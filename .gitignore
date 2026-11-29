@@ -135,3 +135,4 @@ playwright/recordings/*.mp4
 
 # Kiro CLI generated skills/steering (scripts/migrate_to_kiro.py)
 .kiro/
+projects/lol-second-goat/data/csv/v16_lane_adjusted.csv.gz

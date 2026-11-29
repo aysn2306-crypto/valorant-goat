@@ -1,0 +1,12 @@
+{
+ "weights": {
+  "assists_pm": 1.2382,
+  "low_deaths": 0.3952,
+  "kda": 0.6469,
+  "vis_pm": 0.2666,
+  "gd15": 0.6987,
+  "xpd15": 0.2217
+ },
+ "n_support_splits": 790,
+ "note": "v16 test: logistic fit of support All-Pro picks on support stats only (z inside role, league and year)"
+}

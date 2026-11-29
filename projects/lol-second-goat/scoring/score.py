@@ -165,6 +165,8 @@ def zscores(s, use_rating=True):
     s["low_deaths"] = -(s.D / s.Min.fillna(s.G * 32))
     s["kills_pm"] = s.K / s.Min.fillna(s.G * 32)
     s["assists_pm"] = s.A / s.Min.fillna(s.G * 32)
+    if os.environ.get("CHAMP16"):   # v16 test: every stat compared with games on the same champion ("sup" or "all")
+        s = champ_override(s, os.environ["CHAMP16"])
     # each stat is measured against the same role, year AND league (LPL games are faster and bloodier than LCK games,
     # so pooling leagues inflated LPL kill and damage numbers); region strength then handles the leagues' level
     s["grp"] = s.region if CFG.get("z_by_league", True) else "all"
@@ -192,6 +194,12 @@ def zscores(s, use_rating=True):
         # season rating: the stat blend fitted to All-Pro selections (scoring/validate.py), win rate left out
         w = json.load(open(f))["weights"]
         r = sum(w[c] * s["z_" + c].fillna(0).clip(-4, 4) for c in RATING_FEATS)
+        if os.environ.get("SUP16"):
+            # v16 test: supports get their own season rating, on support stats only, weighted by what predicts a
+            # support All-Pro pick (scoring/v16_support.py writes the file named by SUP16)
+            ws = json.load(open(os.path.join(ROOT, "config", os.environ["SUP16"])))["weights"]
+            r_sup = sum(ws[c] * s["z_" + c].fillna(0).clip(-4, 4) for c in ws)
+            r = r.where(s.role != "Support", r_sup)
         ref = s.G >= 3
         mu = r[ref].groupby([s.role[ref], s.year[ref], s.grp[ref]]).mean()
         sd = r[ref].groupby([s.role[ref], s.year[ref], s.grp[ref]]).std()
@@ -203,6 +211,27 @@ def zscores(s, use_rating=True):
         s["mates_impact"] = (tot.zi.reindex(key2 := list(zip(s.Page, s.Team))).values - zi.values) / np.where(others_g > 0, others_g, np.nan)
         s["z_gap"] = s.z_impact - s.mates_impact
     return s
+
+
+def champ_override(s, which):
+    """v16 test (CHAMP16): take the champion's typical numbers out of each player's event stats (scoring/champ_adjust.py).
+    which = "sup" (supports only) or "all" (every role). Games before 2016 have no game-level data and stay as they are."""
+    fx = pd.read_csv(os.path.join(CSV, "v16_champ_effects.csv.gz"))
+    if which == "sup":
+        fx = fx[fx.Role == "Support"]
+    fx["Link"] = [redirect(l) for l in fx.Link]
+    rate = ["kp", "dpm", "gold_share", "kills_pm", "assists_pm", "deaths_pm", "dshare", "vis_pm"]
+    a = fx.groupby(["Page", "Link", "Team"]).agg(**{"dK": ("fx_K", "sum"), "dD": ("fx_D", "sum"), "dA": ("fx_A", "sum")},
+                                                  **{"d_" + c: ("fx_" + c, "mean") for c in rate}).reset_index()
+    s = s.merge(a, on=["Page", "Link", "Team"], how="left")
+    has = s.dK.notna()
+    Ka, Da, Aa = s.K - s.dK, s.D - s.dD, s.A - s.dA
+    s.loc[has, "kda"] = ((Ka + Aa) / Da.clip(lower=1))[has]
+    for c in ["kp", "dpm", "gold_share", "kills_pm", "assists_pm", "dshare", "vis_pm"]:
+        s.loc[has, c] = s.loc[has, c] - s.loc[has, "d_" + c].fillna(0)
+    s.loc[has, "low_deaths"] = s.loc[has, "low_deaths"] + s.loc[has, "d_deaths_pm"].fillna(0)
+    print(f"v16 champion adjustment ({which}): {int(has.sum())} player-event rows adjusted")
+    return s.drop(columns=["dK", "dD", "dA"] + ["d_" + c for c in rate])
 
 
 def opponent_adjust(s):
@@ -279,6 +308,27 @@ def titles(t, s, strength):
             path_mult[(row.Page, row.Team)] = lo + (hi - lo) * (row.pct - 0.5 / max(1, (champs.grp == row.grp).sum())) if (champs.grp == row.grp).sum() > 1 else 1.0
     rows = []
     yr_imp = s.groupby(["Link", "year"]).apply(lambda d: wmean(d, "z_impact"), include_groups=False).to_dict()
+    # v16 test (viewer comments, 29 Nov): a league-year with more title events (OGN 2013-14 three splits, LEC 2023-26
+    # three splits plus Season Finals) handed out more domestic silverware than a two-split year, and the LCK from
+    # 2025 (one season plus the Cup) less. SPLIT_NORM=both makes every league-year worth two full titles, shared
+    # across however many titles it had (a Cup or a half-value split counts as half a title); SPLIT_NORM=down only
+    # shrinks the years with extra titles. Placings in that league-year move by the same factor. Off = v15.3.
+    split_f = {}
+    if SPLIT_NORM:
+        units, seen = {}, set()
+        for e in r[pd.to_numeric(r.PlaceN, errors="coerce") == 1].itertuples():
+            if e.League not in REGION or e.Page in seen:
+                continue
+            cup = e.Name.startswith("LCK Cup") or (e.League == "Tencent LoL Pro League" and "Split" in e.Name and e.IsPlayoffs == "1") \
+                or ((e.League, e.year) in has_final and not final_re.search(e.Name) and e.IsPlayoffs == "1")
+            if not (e.IsPlayoffs == "1" or cup or (e.League == "LoL The Champions" and e.year < 2015)):
+                continue
+            seen.add(e.Page)
+            key = (REGION[e.League], e.year)
+            units[key] = units.get(key, 0.0) + (tp["domestic_cup"] if cup else 1.0)
+        split_f = {k: (2.0 / u if SPLIT_NORM == "both" else min(1.0, 2.0 / u)) for k, u in units.items()}
+        pd.Series({f"{k[0]} {k[1]}": v for k, v in split_f.items() if abs(v - 1) > 1e-9}, name="factor").rename_axis("league_year").to_csv(
+            os.path.join(CSV, f"v16_split_factors_{SPLIT_NORM}.csv"))
     for _, e in r.iterrows():
         if e.League in INTL:
             tier = INTL[e.League]
@@ -298,6 +348,7 @@ def titles(t, s, strength):
             if reg in mt:   # halfway blend (ay 18 Nov): our value and the measured difficulty, title = (20 x strength + measured) / 2
                 b, ours = tp.get("blend", 0.5), tp["domestic"][1] * strength.loc[e.year, reg]
                 pts *= (1 - b) + b * mt[reg] / ours
+            pts *= split_f.get((reg, e.year), 1.0)
         else:
             continue
         if pts <= 0:
@@ -420,6 +471,21 @@ def recognition(s, pool, strength=None):
             return d.assign(pts=d.pts * np.array(w))
         pts, filled = wtd(pts), wtd(filled)
         tot = pts.groupby("Link").pts.sum().reindex(pool).fillna(0)
+    if SPLIT_NORM_REC:
+        # v16 test: honours per league-year. OGN 2013-14 had three splits (three model All-Pro teams a year), the LPL
+        # from 2025 votes three splits, the LCK from 2025 votes once a year. Every league-year's honours are now worth
+        # two splits' worth, shared across however many honour splits it had ("down": only shrink the extra ones).
+        RG2 = {"Champions": "LCK", "LCK": "LCK", "LPL": "LPL", "LEC": "LEC", "EU LCS": "LEC", "LCS": "LCS", "NA LCS": "LCS",
+               "LMS": "LMS", "LTA North": "LCS"}
+        ly = lambda d: d.OverviewPage.str.extract(r"^([^/]+)/")[0].map(RG2) + " " + d.OverviewPage.str.extract(r"(20\d\d)")[0]
+        both_ = pd.concat([pts[["OverviewPage"]], filled[["OverviewPage"]]]).drop_duplicates()
+        n_ = both_.groupby(ly(both_)).size()
+        f_ = (2.0 / n_) if SPLIT_NORM_REC == "both" else (2.0 / n_).clip(upper=1.0)
+        if not os.environ.get("VARIANT", "").startswith("cut"):
+            f_[f_.sub(1).abs() > 1e-9].rename("factor").rename_axis("league_year").to_csv(os.path.join(CSV, f"v16_honour_factors_{SPLIT_NORM_REC}.csv"))
+        pts = pts.assign(pts=pts.pts * ly(pts).map(f_).fillna(1.0).values)
+        filled = filled.assign(pts=filled.pts * ly(filled).map(f_).fillna(1.0).values)
+        tot = pts.groupby("Link").pts.sum().reindex(pool).fillna(0)
     tot = tot.add(filled.groupby("Link").pts.sum().reindex(pool).fillna(0), fill_value=0)
     played = played + rs[rs.Link.isin(pool)].groupby("Link").Page.nunique().reindex(pool).fillna(0)
     # v13: honours are counted in full, the way All-NBA selections are counted in a Hall of Fame case. A rate per
@@ -525,6 +591,9 @@ def add_future(s, T, fut):
 
 FUTURE_CFG = None
 AUDIT20 = os.environ.get("AUDIT20", "1") != "0"
+# v16 test switches (viewer comments, 29 Nov 2026). All off = v15.3 exactly.
+SPLIT_NORM = os.environ.get("SPLIT_NORM", "")            # "both" or "down": every league-year worth the same in titles
+SPLIT_NORM_REC = os.environ.get("SPLIT_NORM_REC", "")    # "both" or "down": the same for All-Pro and MVP honours
 V15 = os.environ.get("V15", "1") != "0"   # ay's three fan-check fixes of 20 Nov (V15=0 reproduces v14.1)   # audit fixes of 20 Nov (AUDIT20=0 reproduces v14 exactly)
 
 def main():
@@ -541,6 +610,8 @@ def main():
     else:
         t, s = load()
         pd.to_pickle((t, s), cache)
+    if os.environ.get("JGL16"):   # v16 test: laning numbers with jungle attention taken out ("full" or "side")
+        s = features.lane_override(s, display, OE_LEAGUE, os.environ["JGL16"])
     CUT = int(os.environ["CUTOFF"]) if os.environ.get("CUTOFF") else None
     if CUT:   # career so far: everything as it stood at the end of year CUT (rank race, ay 18 Nov)
         s = s[s.year <= CUT].copy()
@@ -868,7 +939,10 @@ def main():
     if variant:
         if variant == "split_faker":
             print("shuffle #1:", wins[wins > 0].sort_values(ascending=False).to_dict(), "#2:", seconds[seconds > 0].sort_values(ascending=False).to_dict())
-        P.to_csv(os.path.join(CSV, f"draft_scores_{variant}.csv"))
+        out = os.environ.get("OUT_NAME", variant)   # v16 tests: run a twist (split_faker) under another file name
+        P.to_csv(os.path.join(CSV, f"draft_scores_{out}.csv"))
+        if out.startswith("v16"):   # weight reruns for the v16 tests too
+            pd.DataFrame({"wins": wins, "seconds": seconds}).to_csv(os.path.join(CSV, f"shuffle_counts_{out}.csv"))
         return
     P.to_csv(os.path.join(CSV, "draft_scores.csv"))
     pd.DataFrame({"wins": wins, "seconds": seconds}).to_csv(os.path.join(CSV, "shuffle_counts.csv"))

@@ -80,3 +80,27 @@ def add(s, display, oe_league, redirect):
                     break
         print(f"Oracle's Elixir matched {hit} of {len(s)} player-event rows (laning, damage share, vision)")
     return s
+
+
+def lane_override(s, display, oe_league, kind):
+    """v16 test (JGL16=full or side): laning numbers with the jungle attention taken out (scoring/jungle_side.py).
+    Replaces gd15 / csd15 / xpd15 on every row that had laning numbers, matched the same way as add()."""
+    f = os.path.join(CSV, "v16_lane_adjusted.csv.gz")
+    a = pd.read_csv(f)
+    a["key"] = a.playername.astype(str).str.lower()
+    cols = {"gd15": f"golddiffat15_{kind}", "csd15": f"csdiffat15_{kind}", "xpd15": f"xpdiffat15_{kind}"}
+    agg = a.groupby(["key", "year", "league"]).agg(n_lane=("golddiffat15", "count"), **{k: (v, "mean") for k, v in cols.items()})
+    s = s.copy()
+    hit = 0
+    for i in s.index[s.gd15.notna()]:
+        key = display(s.at[i, "Link"]).lower()
+        for lg in oe_league.get(s.at[i, "League"], []):
+            k = (key, s.at[i, "year"], lg)
+            if k in agg.index:
+                r = agg.loc[k]
+                if r.n_lane >= 3:
+                    s.at[i, "gd15"], s.at[i, "csd15"], s.at[i, "xpd15"] = r.gd15, r.csd15, r.xpd15
+                    hit += 1
+                break
+    print(f"v16 jungle attention ({kind}): laning numbers replaced on {hit} of {int(s.gd15.notna().sum())} rows")
+    return s
