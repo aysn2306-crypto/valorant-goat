@@ -50,7 +50,19 @@ s = 2.0 * yA - 1.0   # +1 if A won
 # 1) k: how much the box-score season ratings alone explain who wins
 nll = lambda k: np.logaddexp(0, -s * k * d).sum()
 k = 0.0 if os.environ.get("ZERO_PRIOR") else minimize_scalar(nll, bounds=(0, 20), method="bounded").x   # ZERO_PRIOR=1 checks this reproduces rapm.py
-off = k * d
+# PRIOR_MODE (30 Nov, ay: T1 players should not be underrated next to Faker, but stats should not count twice):
+#   full  = the box score sets both how much a team's players are worth and how it is split between them
+#   half  = the same at half strength
+#   split = the box score only splits a team's credit between its own players: each player's prior is his rating
+#           minus his team's average that year, so a team's total still comes from its results alone
+MODE = os.environ.get("PRIOR_MODE", "full")
+pk = g.key.map(prior).fillna(0.0)
+if MODE == "split":
+    g["pc"] = pk - g.groupby(["Team", "year"]).prior.transform("mean")
+    pk = g.key.map(g.groupby("key").pc.mean())
+kk = k * (0.5 if MODE == "half" else 1.0)
+off = kk * np.bincount(rows, weights=g.side.values * pk.values, minlength=len(games))
+mu = kk * g.groupby("key").apply(lambda q: pk.loc[q.index].mean(), include_groups=False)
 
 
 # 2) ridge plus-minus on top of the prior (same objective as rapm.py: symmetric rows, penalty |w|^2 / 2C)
@@ -66,11 +78,11 @@ res = minimize(f, np.zeros(X.shape[1]), jac=True, method="L-BFGS-B", options={"m
 w = res.x
 cs = pd.Series(w[:nk], index=keys); cc = pd.Series(w[nk:], index=players)
 ps = pd.DataFrame({"key": keys}); ps[["Link", "year"]] = ps.key.str.split("|", expand=True); ps.year = ps.year.astype(int)
-ps["prior_part"] = k * ps.key.map(prior).fillna(0.0).values
+ps["prior_part"] = ps.key.map(mu).fillna(0.0).values
 ps["r"] = ps.prior_part + cs.values + cc.reindex(ps.Link).values
 ps["G"] = g.groupby("key").size().reindex(ps.key).values
 ps["waa"] = ps.G * ps.r / 4
-ps[["key", "r", "Link", "year", "G", "waa", "prior_part"]].to_csv(os.path.join(CSV, "rapm_seasons_prior_check.csv" if os.environ.get("ZERO_PRIOR") else "rapm_seasons_prior.csv"), index=False)
-print(f"games {len(games)}  k {k:.3f}  converged {res.success}")
+ps[["key", "r", "Link", "year", "G", "waa", "prior_part"]].to_csv(os.path.join(CSV, "rapm_seasons_prior_check.csv" if os.environ.get("ZERO_PRIOR") else ("rapm_seasons_prior.csv" if MODE == "full" else f"rapm_seasons_prior_{MODE}.csv")), index=False)
+print(f"games {len(games)}  k {k:.3f}  mode {MODE}  converged {res.success}")
 car = ps[ps.G >= 10].groupby("Link").apply(lambda q: np.average(q.r, weights=q.G), include_groups=False)
 print(car.sort_values(ascending=False).head(15).round(3).to_string())

@@ -11,6 +11,13 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, "data", "csv")
 K, CARRY, BASE = 24, 0.75, 1500     # Elo step per game; 25% pulled back to the mean each new year
+# v16 test (30 Nov, viewer comment: title difficulty uses domestic form only): ELO_INTL_K=2 makes every Worlds, MSI,
+# First Stand and MSC game move Elo twice as much, so international results count more in team strength.
+# Writes event_opp_v16intl.csv and clutch_v16intl.csv instead of the live files.
+import re
+INTL_K = float(os.environ.get("ELO_INTL_K", 1.0))
+INTL_RE = re.compile(r"World Championship|Mid-Season Invitational|First Stand|Mid-Season Cup")
+SUF = "_v16intl" if INTL_K != 1.0 else ""
 
 
 def team_games():
@@ -40,8 +47,9 @@ def elo(m):
             last_year[t] = row.year
         e = 1 / (1 + 10 ** ((r[row.B] - r[row.A]) / 400))
         pa.append(r[row.A]); pb.append(r[row.B]); ea.append(e)
-        r[row.A] += K * (row.a_win - e)
-        r[row.B] -= K * (row.a_win - e)
+        k_ = K * (INTL_K if INTL_RE.search(str(row.Page)) else 1.0)
+        r[row.A] += k_ * (row.a_win - e)
+        r[row.B] -= k_ * (row.a_win - e)
     m["elo_a"], m["elo_b"], m["exp_a"] = pa, pb, ea
     return m
 
@@ -52,7 +60,7 @@ def main():
     side = pd.concat([m[["Page", "A", "elo_b"]].set_axis(["Page", "Team", "opp"], axis=1),
                       m[["Page", "B", "elo_a"]].set_axis(["Page", "Team", "opp"], axis=1)])
     ev = side.groupby(["Page", "Team"]).agg(opp_elo=("opp", "mean"), games=("opp", "size")).reset_index()
-    ev.to_csv(os.path.join(CSV, "event_opp.csv"), index=False)
+    ev.to_csv(os.path.join(CSV, f"event_opp{SUF}.csv"), index=False)
 
     # series: best-of-five = the winner took 3 games
     s = m.groupby("match").agg(Page=("Page", "first"), A=("A", "first"), B=("B", "first"), year=("year", "first"),
@@ -77,7 +85,7 @@ def main():
         rows.append(dict(match=r.match, Page=r.Page, Team=r.A, year=r.year, kind="game5", won=r.a_win, exp=r.exp_a))
         rows.append(dict(match=r.match, Page=r.Page, Team=r.B, year=r.year, kind="game5", won=1 - r.a_win, exp=1 - r.exp_a))
     S = pd.DataFrame(rows).merge(roster[["match", "Team", "Link"]], on=["match", "Team"])
-    S.to_csv(os.path.join(CSV, "clutch.csv"), index=False)
+    S.to_csv(os.path.join(CSV, f"clutch{SUF}.csv"), index=False)
     print(len(m), "games,", len(s), "best-of-fives,", len(last), "game fives;", len(S), "player rows")
 
 

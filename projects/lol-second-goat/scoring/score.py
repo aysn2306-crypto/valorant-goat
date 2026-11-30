@@ -246,7 +246,7 @@ def opponent_adjust(s):
     """A good game against a strong team is worth more. Each team's average opponent Elo at an event (2016 on,
     scoring/games.py) moves the season rating by the slope the data itself shows: inside the same player and year,
     how much his rating drops per Elo point of opposition. Earlier events stay as they are."""
-    f = os.path.join(CSV, "event_opp.csv")
+    f = os.path.join(CSV, os.environ.get("EVENT_OPP_FILE", "event_opp.csv"))
     if not os.path.exists(f):
         return s
     ev = pd.read_csv(f)
@@ -297,7 +297,7 @@ def titles(t, s, strength):
     # (average opponent Elo, 2016 on), ranked against other titles of the same tier (domestic: same region, so region
     # strength is not counted twice). Earlier titles stay at 1.0.
     path_mult = {}
-    f = os.path.join(CSV, "event_opp.csv")
+    f = os.path.join(CSV, os.environ.get("EVENT_OPP_FILE", "event_opp.csv"))
     if os.path.exists(f):
         eo = pd.read_csv(f)
         # Worlds and MSI games sit on a "/Main Event" sub-page while results sit on the parent page:
@@ -388,6 +388,22 @@ def titles(t, s, strength):
             rows.append(dict(Link=p.Link, event=e.Name, page=e.Page, team=e.Team, year=e.year, tier=tier,
                              place=int(e.PlaceN), base=pts * path, path=path, credit=credit, lead=lead, pts=pts * path * credit, G=p.G,
                              mates=float(mates) if pd.notna(mates) else 0.0))
+    if os.environ.get("EXTRA16"):
+        # v16 test (30 Nov, ay: "did you include EWC?"): Esports World Cup 2024-26 at First Stand values and the IEM
+        # World Championships 2012-2017 at Mid-Season Cup values, every starter at full credit (no box score for
+        # these events in the data). KeSPA Cup, Demacia Cup (off-season cups), Rift Rivals (region against region)
+        # and the Asian Games (national teams) stay out.
+        xe = pd.read_csv(os.path.join(CSV, "v16_extra_events.csv"))
+        xv = {"ewc": tp["first_stand"], "iem": tp["msc"]}
+        for (pg, tm), d in xe.groupby(["Page", "Team"]):
+            d = d[d.G >= tp["min_share_of_games"] * d.G.max()]
+            for x in d.itertuples():
+                if os.environ.get("CUTOFF") and x.year > int(os.environ["CUTOFF"]):
+                    continue
+                pts = bucket(xv[x.tier], int(x.place))
+                if pts > 0:
+                    rows.append(dict(Link=redirect(x.Link), event=x.Name, page=pg, team=tm, year=int(x.year), tier=x.tier,
+                                     place=int(x.place), base=pts, path=1.0, credit=1.0, lead=1.0, pts=pts, G=int(x.G), mates=0.0))
     return pd.DataFrame(rows)
 
 
@@ -760,7 +776,7 @@ def main():
         above = np.minimum(above, LG["year_cap"])
     P["longevity_raw"] = pd.Series(above, index=ok.index).groupby(ok.Link).sum().reindex(pool).fillna(0)
     P["individual_raw"] = best_years(s[s.Link.isin(pool)].assign(a_impact=lambda d: d.a_impact * d.year.map(era_f).fillna(1.0)), "a_impact", k)
-    cf = os.path.join(CSV, "clutch.csv")
+    cf = os.path.join(CSV, os.environ.get("CLUTCH_FILE", "clutch.csv"))   # v16 test: CLUTCH_FILE=clutch_v16intl.csv
     if os.path.exists(cf):
         cl = pd.read_csv(cf)
         cl["Link"] = cl.Link.map(redirect)
@@ -808,10 +824,24 @@ def main():
             P["clutch_raw"] = (g.d / (g.n + PG_K)).reindex(pool)
             if PER_GAME:
                 P["clutch_raw"] = P.clutch_raw.where(g.n.reindex(pool).fillna(0) >= PG_MIN, 0.0)
+            if os.environ.get("CLUTCH16") == "mix":
+                # v16 test (viewer comment: clutch as a total too): half the per-series rate, half the career total of
+                # big series won above expectation, each on the same scale
+                zz = lambda x: (x - x.mean()) / x.std()
+                tot_ = g.d.reindex(pool).fillna(0)
+                P["clutch_raw"] = 0.5 * zz(P.clutch_raw.fillna(0)) + 0.5 * zz(tot_)
         P["clutch_n"] = g.n.reindex(pool).fillna(0).astype(int)
         # v15 (ay 20 Nov): big games also count results. Every best-of-five (playoffs, finals, Worlds, MSI, First
         # Stand) won is +1 and lost is -1, international ones doubled as in clutch: net big series won over a career.
         b5 = cl[cl.kind == "bo5"]
+        if os.environ.get("BIGDOM16") == "strength":
+            # v16 test (ay 30 Nov, Caps too high): a domestic best-of-five counts at that league's strength that year
+            # (LCK about 1.0, LEC and LCS about 0.3 to 0.6), as domestic titles already do; international ones unchanged
+            rg_ = b5.Page.str.extract(r"^([^/]+)/")[0].map({"Champions": "LCK", "LCK": "LCK", "LPL": "LPL", "LEC": "LEC", "EU LCS": "LEC",
+                                                            "LCS": "LCS", "NA LCS": "LCS", "LMS": "LMS", "LTA North": "LCS", "LTA": "LCS"})
+            sw = [strength.loc[int(y), r_] if (isinstance(r_, str) and r_ in strength.columns and int(y) in strength.index) else 1.0
+                  for y, r_ in zip(b5.year, rg_)]
+            b5 = b5.assign(w=np.where(b5.w > 1, b5.w, np.array(sw, dtype=float)))
         if os.environ.get("BIG_DOM_FINALS") == "1":   # what-if: domestic series count in big-game results only if they are the league final
             b5 = b5[(b5.w > 1) | b5.match.str.contains(r"_Finals_\d+$", regex=True)]
         P["big_results_raw"] = ((2 * b5.won - 1) * b5.w).groupby(b5.Link).sum().reindex(pool).fillna(0)
