@@ -48,9 +48,9 @@ export const Footage: React.FC<{ src: string; from?: number; rate?: number; dark
 };
 
 /** Small tag top-left saying the footage is a stand-in. Off for the side-by-side stills. */
-export const PlaceholderTag: React.FC<{ text: string; show: boolean }> = ({ text, show }) =>
+export const PlaceholderTag: React.FC<{ text: string; show: boolean; bottom?: boolean }> = ({ text, show, bottom = false }) =>
   show ? (
-    <div style={{ position: "absolute", left: 28, top: 22, fontFamily: F.body, fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.55)",
+    <div style={{ position: "absolute", left: 28, ...(bottom ? { bottom: 120 } : { top: 22 }), fontFamily: F.body, fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.55)",
       background: "rgba(0,0,0,0.45)", padding: "4px 10px", borderRadius: 6, letterSpacing: 1 }}>PLACEHOLDER FOOTAGE: {text}</div>
   ) : null;
 

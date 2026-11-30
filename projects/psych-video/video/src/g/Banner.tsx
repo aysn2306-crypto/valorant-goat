@@ -23,14 +23,14 @@ export const Banner: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const v80 = Math.round(interpolate(f, [t80, t80 + 16], [0, 80], clamp));
   const v53 = Math.round(interpolate(f, [t53, t53 + 16], [0, 53], clamp));
   const Cell: React.FC<{ label: string; v: string; o: number; col?: string }> = ({ label, v, o, col = "#111" }) => (
-    <div style={{ textAlign: "center", width: 300, opacity: o }}>
+    <div style={{ textAlign: "center", width: 300 }}>
       <div style={{ fontFamily: F.body, fontWeight: 700, fontSize: 17, letterSpacing: 1, color: "#8A8A8A" }}>{label}</div>
-      <div style={{ fontFamily: F.body, fontWeight: 800, fontSize: 76, lineHeight: 1.05, color: col, fontVariantNumeric: "tabular-nums" }}>{v}</div>
+      <div style={{ fontFamily: F.body, fontWeight: 800, fontSize: 76, lineHeight: 1.05, color: col, fontVariantNumeric: "tabular-nums", opacity: o }}>{v}</div>
     </div>
   );
   return (
     <AbsoluteFill>
-      <Footage src="footage/11_broll_blg_desk_laughing.mp4" from={1} rate={0.6} darken={0.08} dur={G9_DUR} />
+      <Footage src="footage/11_broll_blg_desk_laughing.mp4" from={5} rate={0.35} darken={0.08} dur={G9_DUR} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, display: "flex", justifyContent: "center", transform: `translateY(${(1 - slide) * -190}px)` }}>
         <div style={{ position: "relative", width: 1240, height: 170 }}>
           <div style={{ position: "absolute", inset: 0, background: "#FFFFFF", clipPath: "polygon(0 0, 100% 0, 95% 100%, 5% 100%)" }} />
@@ -42,7 +42,7 @@ export const Banner: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </div>
       </div>
       <Source text="Brooks 2014, Journal of Experimental Psychology: General" opacity={slide} />
-      <PlaceholderTag text="BLG at the desk (real shot: our own champ select, or a karaoke stand-in)" show={sub && f > 40} />
+      <PlaceholderTag text="BLG at the desk (real shot: our own champ select, or a karaoke stand-in)" show={sub} bottom />
       <ScratchSub text={`[64] ${L64}`} show={sub} to={O65 - 1} />
       <ScratchSub text={`[65] ${L65}`} show={sub} from={O65} />
     </AbsoluteFill>

@@ -35,7 +35,7 @@ export const UnitGrid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const split = prog(f, tWon, tWon + 10);
   const big = prog(f, t52, t52 + 8);
   const title = f < tAll + 14 ? "EVERY BEST-OF-FIVE, 2014-2026" : "UP 2-0, PEGGED BACK TO 2-2";
-  const titleCount = f < tUp ? "1,364" : f < tAll + 14 ? "789 WENT 2-0" : "106 SERIES";
+  const titleCount = f < tUp ? "1,364" : f < tAll ? "789 WENT 2-0" : "106 WENT FROM 2-0 TO 2-2";
   const pos106 = new Map(idx106.map((i, k) => [i, k]));
   return (
     <AbsoluteFill style={{ background: "#050505" }}>
