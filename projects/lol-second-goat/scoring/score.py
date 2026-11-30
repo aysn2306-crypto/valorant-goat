@@ -742,6 +742,8 @@ def main():
         yr["imp_s"] = yr.imp_s * yr.year.map(era_f).fillna(1.0)
     if not variant:
         yr.to_csv(os.path.join(CSV, "season_ratings.csv"), index=False)   # per player-year season rating (for charts and checks)
+    elif variant.startswith("v16"):
+        yr.to_csv(os.path.join(CSV, f"season_ratings_{variant}.csv"), index=False)   # v16 tests: prior for scoring/rapm_prior.py
     best = yr.loc[yr.groupby("Link").imp_s.idxmax()].set_index("Link")
     P["peak_raw"], P["peak_year"] = best.imp_s, best.year
     LG = CFG.get("longevity", {"min_games": 20, "min_impact": 0.35})
@@ -891,7 +893,7 @@ def main():
     C["skill"] = percentile(0.7 * C.individual + 0.3 * C.peak)
     # team impact (v10, ay 18 Nov): plus-minus over every game from 2016 on (scoring/rapm.py), best 5 seasons;
     # a career that began before 2016 averages its covered seasons, so missing years don't count as zero
-    rf = os.path.join(CSV, "rapm_seasons.csv")
+    rf = os.path.join(CSV, os.environ.get("RAPM_FILE", "rapm_seasons.csv"))   # v16 test: RAPM_FILE=rapm_seasons_prior.csv
     if os.path.exists(rf):
         ps = pd.read_csv(rf)
         ps = ps[ps.G >= 10].copy()
