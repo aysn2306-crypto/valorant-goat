@@ -199,6 +199,14 @@ def zscores(s, use_rating=True):
             # support All-Pro pick (scoring/v16_support.py writes the file named by SUP16)
             ws = json.load(open(os.path.join(ROOT, "config", os.environ["SUP16"])))["weights"]
             r_sup = sum(ws[c] * s["z_" + c].fillna(0).clip(-4, 4) for c in ws)
+            if os.environ.get("SUP16_BLEND"):
+                # 30 Nov test (ay: "kills and damage isn't bad, you shouldn't completely remove that"): the support
+                # rating is a blend, SUP16_BLEND = share of the support-only rating, the rest the all-role rating
+                # (which keeps kills and damage share). Each is put on the same scale inside role, year and league first.
+                b_ = float(os.environ["SUP16_BLEND"])
+                gk = [s.role, s.year, s.grp]
+                zr = lambda x: (x - x.groupby(gk).transform("mean")) / x.groupby(gk).transform("std")
+                r_sup = b_ * zr(r_sup) + (1 - b_) * zr(r)
             r = r.where(s.role != "Support", r_sup)
         ref = s.G >= 3
         mu = r[ref].groupby([s.role[ref], s.year[ref], s.grp[ref]]).mean()

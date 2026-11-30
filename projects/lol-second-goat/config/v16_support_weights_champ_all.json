@@ -1,0 +1,19 @@
+{
+ "weights": {
+  "kda": 0.6718,
+  "kp": -0.4027,
+  "dpm": 0.2212,
+  "gold_share": 0.2907,
+  "low_deaths": 0.8912,
+  "kills_pm": 0.1446,
+  "assists_pm": 1.258,
+  "dshare": 0.3088,
+  "vis_pm": 0.0256,
+  "gd15": 0.5808,
+  "csd15": -0.0654,
+  "xpd15": 0.1855,
+  "gap": -1.3711
+ },
+ "n_support_splits": 790,
+ "note": "v16 test: support All-Pro fit on the all stat set, same champion"
+}

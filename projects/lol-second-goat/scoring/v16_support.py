@@ -76,6 +76,15 @@ def main():
               open(os.path.join(ROOT, "config", f"v16_support_weights{tag}.json"), "w"), indent=1)
     print("support weights:", w)
     print("live blend weights:", {k: fw[k] for k in ALL})
+    # 30 Nov test (ay asked why Keria fell): the same refit with kill share and gap kept (_wide), or every stat (_all).
+    # With the same-champion comparison on, kills and damage no longer favour Pyke or mage picks.
+    for name, feats in [("wide", WIDE_SET), ("all", ALL)]:
+        lr_x = LogisticRegression(C=0.5, max_iter=3000).fit(sup[["f_" + f for f in feats]], y(sup))
+        wx = dict(zip(feats, lr_x.coef_[0].round(4)))
+        json.dump({"weights": wx, "n_support_splits": int(len(sup)),
+                   "note": f"v16 test: support All-Pro fit on the {name} stat set" + (", same champion" if tag else "")},
+                  open(os.path.join(ROOT, "config", f"v16_support_weights{tag}_{name}.json"), "w"), indent=1)
+        print(f"support weights ({name}):", wx)
 
 
 if __name__ == "__main__":
