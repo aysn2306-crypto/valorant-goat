@@ -918,6 +918,21 @@ def main():
     # pillars (research 18 Nov): correlated stat boards are merged before weighting, so kills and damage are not
     # counted four or five times under different names. Every board is still shown in the video, unweighted.
     C["big_stage_clutch"] = percentile(0.6 * C.big_stage + 0.4 * C.clutch)
+    if os.environ.get("BIGOWN16"):
+        # v16 test (ay 30 Nov: ShowMaker and Rookie lose big-games points for their team's losses). The part above is
+        # 30% his own rating in big events and 70% results (series won 30%, won above expectation 40%). BIGOWN16 sets
+        # the own-play share instead (0.5 = half and half, 1.0 = own play only; results still count in trophies).
+        # BIGLANE16=1 makes own play half the event rating and half the lane-opponent comparison in every game of
+        # every big best-of-five (scoring/big_own.py).
+        own_ = float(os.environ["BIGOWN16"])
+        play_ = percentile(P.big_stage_raw)
+        if os.environ.get("BIGLANE16"):
+            lb = pd.read_csv(os.path.join(CSV, "v16_big_own.csv")).set_index("Link").lane_big
+            P["big_lane_raw"] = lb.reindex(pool).fillna(0.0)
+            play_ = percentile(0.5 * play_ + 0.5 * percentile(P.big_lane_raw))
+        res_ = percentile((0.3 * percentile(P.big_results_raw) + 0.4 * C.clutch) / 0.7) if "big_results_raw" in P else C.clutch
+        C["big_play"], C["big_results"] = play_, res_
+        C["big_stage_clutch"] = percentile(own_ * play_ + (1 - own_) * res_)
     C["carry_pillar"] = percentile(C.team_carry + C.solo_carry)
     # skill (audit 18 Nov): peak and individual are the same yearly rating (Spearman 0.90), so one part, not two
     C["skill"] = percentile(0.7 * C.individual + 0.3 * C.peak)
