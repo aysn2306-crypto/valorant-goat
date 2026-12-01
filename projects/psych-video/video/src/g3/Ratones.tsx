@@ -103,12 +103,13 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             </div>);
           return (
             <div key={i} style={{ position: "absolute", left: c.x + 3, top: c.y + 3, width: CW - 6, height: CH - 6, background: g.w ? TEAL : RED, opacity: s, transform: `scale(${0.8 + 0.2 * s})`,
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: DARK, lineHeight: 0.95,
-              boxShadow: i >= 4 && i <= 7 && streak > 0 ? `0 0 0 ${4 * streak}px ${INK}` : undefined }}>
+              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: DARK, lineHeight: 0.95 }}>
               <span style={{ fontSize: 58 }}>{g.w ? "W" : "L"}</span><span style={{ fontSize: 28, letterSpacing: 1 }}>{g.opp}</span>
             </div>
           );
         })}
+        {[4, 5, 6, 7].map((i) => { const c = cell(G[i].m, G[i].d); return (
+          <div key={"r" + i} style={{ position: "absolute", left: c.x - 3, top: c.y - 3, width: CW + 6, height: CH + 6, border: `6px solid ${INK}`, boxSizing: "border-box", opacity: streak }} />); })}
         <div style={{ position: "absolute", right: 110, top: 186, fontFamily: BEBAS, fontSize: 36, letterSpacing: 1.5, color: TEAL, opacity: streak, textAlign: "right" }}>4 IN A ROW · LONGEST STREAK OF THE EVENT</div>
       </div>}
 
