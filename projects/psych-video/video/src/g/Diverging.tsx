@@ -3,12 +3,14 @@
 // (video-research/jxmy-graphs/videos/Rlyp8PLqFS0/graphs/g07_diverging-bars_impact-on-team-defense-build/).
 // Data: Winrate.gg study, 12 Oct 2026 (psych-video/RESEARCH.md section C): any champion, first game -5; worst
 // first-five-games drops Rengar -15.2, Azir -13.0, Qiyana -12.9, Katarina -12.2, Riven -11.4; easiest Seraphine,
-// Sona, Amumu about 0. PROVISIONAL: the champion rows are a first-FIVE-games figure while the average row is the
+// Sona, Amumu about 0. 1 Dec: champion faces beside each name, as the reference has player faces beside its bars
+// (champion squares from Leaguepedia, git-ignored). PROVISIONAL: the champion rows are a first-FIVE-games figure while the average row is the
 // first game, and line 42 says "fifteen" for Azir and Qiyana (13.0 and 12.9). Flagged in GRAPHICS-LIST.md.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { C, F } from "../theme";
 import { ScratchSub, Source, pop, prog, wordAt } from "../kit";
+import { Circle } from "../ml";
 
 const L41 = "That's about five points worse than your usual.";
 const L42 = "On the hardest ones, like Azir and Qiyana, it's more like fifteen points worse.";
@@ -70,7 +72,12 @@ export const Diverging: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         return (
           <div key={r.name} style={{ position: "absolute", left: 0, top: y, height: RH - 14, width: 1920, opacity: prog(f, at - 2, at + 4) }}>
             {/* name sits left of the zero line, like the reference's labels beside each bar */}
-            <div style={{ position: "absolute", right: 1920 - ZX + 18, top: 4, fontFamily: F.barlow, fontWeight: 700, fontSize: r.avg ? 30 : 34, letterSpacing: 1.5,
+            {!r.avg && (
+              <div style={{ position: "absolute", left: ZX - 68, top: -2 }}>
+                <Circle slug={r.name[0] + r.name.slice(1).toLowerCase()} size={54} ring={lit > 0.5 ? "#fff" : "#4A4D4A"} ringW={lit > 0.5 ? 3 : 2} />
+              </div>
+            )}
+            <div style={{ position: "absolute", right: 1920 - ZX + (r.avg ? 18 : 84), top: 4, fontFamily: F.barlow, fontWeight: 700, fontSize: r.avg ? 30 : 34, letterSpacing: 1.5,
               color: lit > 0.5 ? "#fff" : r.avg ? "#C9CCC8" : "#D9DBD7", whiteSpace: "nowrap" }}>{r.name}</div>
             {r.easy ? (
               <div style={{ position: "absolute", left: ZX - 9, top: 15, width: 18, height: 18, borderRadius: 9, background: "#5FA86F", transform: `scale(${pop(f, at)})` }} />

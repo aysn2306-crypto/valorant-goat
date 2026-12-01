@@ -67,8 +67,8 @@ export const ScratchSub: React.FC<{ text: string; show: boolean; from?: number; 
 };
 
 /** Tiny source line, bottom right (League video convention). */
-export const Source: React.FC<{ text: string; opacity?: number; left?: boolean }> = ({ text, opacity = 1, left = false }) => (
-  <div style={{ position: "absolute", ...(left ? { left: 48 } : { right: 48 }), bottom: 86, fontFamily: F.body, fontSize: 18, color: "rgba(237,239,242,0.42)", opacity }}>{text}</div>
+export const Source: React.FC<{ text: string; opacity?: number; left?: boolean; bottom?: number }> = ({ text, opacity = 1, left = false, bottom = 86 }) => (
+  <div style={{ position: "absolute", ...(left ? { left: 48 } : { right: 48 }), bottom, fontFamily: F.body, fontSize: 18, color: "rgba(237,239,242,0.42)", opacity }}>{text}</div>
 );
 
 export const num = (v: number, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });

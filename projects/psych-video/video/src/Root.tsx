@@ -13,6 +13,15 @@ import { NumberSlam, G6_DUR } from "./g/NumberSlam";
 import { LedBox, G7_DUR } from "./g/LedBox";
 import { UnitGrid, G8_DUR } from "./g/UnitGrid";
 import { Banner, G9_DUR } from "./g/Banner";
+// graphics v2 (1 Dec 2026): MachineLoLing-style draft boards and champion stats
+import { LastPickSlot, L49B_DUR } from "./g2/LastPickSlot";
+import { GameFiveDrafts, L49EF_DUR } from "./g2/GameFiveDrafts";
+import { FearlessGrid, L49G_DUR } from "./g2/FearlessGrid";
+import { KeriaPool, L49H_DUR } from "./g2/KeriaPool";
+import { LastPickMosaic, L49C_DUR } from "./g2/LastPickMosaic";
+import { ComfortVsNew, L49D_DUR } from "./g2/ComfortVsNew";
+import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
+import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
 loadFonts();
 
@@ -27,6 +36,14 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L54-comeback-box", LedBox, G7_DUR],
   ["L55-2-2-unit-grid", UnitGrid, G8_DUR],
   ["L64-65-excited-banner", Banner, G9_DUR],
+  ["L49b-last-pick-slot", LastPickSlot, L49B_DUR],
+  ["L49e-f-game5-drafts", GameFiveDrafts, L49EF_DUR],
+  ["L49g-fearless-grid", FearlessGrid, L49G_DUR],
+  ["L49h-keria-pool", KeriaPool, L49H_DUR],
+  ["L49c-716-last-picks", LastPickMosaic, L49C_DUR],
+  ["L49d-comfort-vs-barely", ComfortVsNew, L49D_DUR],
+  ["L16-push-or-walk", PushOrWalk, L16_DUR],
+  ["L58-streak-strip", StreakStrip, L58_DUR],
 ];
 
 export const Root: React.FC = () => (

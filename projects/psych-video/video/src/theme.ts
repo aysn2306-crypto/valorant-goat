@@ -18,6 +18,16 @@ export const C = {
   red: "#B3283F", // Jxmy diverging bars, bad side
   led: "#FF3B2F",
   ledLabel: "#F5A623",
+  // MachineLoLing look (graphics v2: draft boards and champion stats), sampled from the reference frames
+  mlBg: "#0D1112",
+  mlPanel: "#151B1D",
+  mlLine: "#2A3437",
+  mlText: "#E6EBEC",
+  mlMute: "#7E8C90",
+  mlRed: "#E0506E",
+  mlGreen: "#3DB98A",
+  mlCyan: "#3BB3E3",
+  mlGold: "#C8AA6E", // champ-select gold rule and frames
 };
 
 export const F = {
@@ -29,6 +39,7 @@ export const F = {
   heavy: "Archivo Black",
   led: "Orbitron",
   body: "Inter",
+  mono: "IBM Plex Mono",
 };
 
 export const FPS = 30;
@@ -44,5 +55,7 @@ export const loadFonts = () => {
   loadFont({ family: "Barlow Condensed", url: staticFile("fonts/BarlowCondensed-Bold.ttf"), weight: "700" });
   loadFont({ family: "Archivo Black", url: staticFile("fonts/ArchivoBlack.ttf") });
   loadFont({ family: "Orbitron", url: staticFile("fonts/Orbitron.ttf"), weight: "400 900" });
+  loadFont({ family: "IBM Plex Mono", url: staticFile("fonts/IBMPlexMono-Medium.ttf"), weight: "500" });
+  loadFont({ family: "IBM Plex Mono", url: staticFile("fonts/IBMPlexMono-SemiBold.ttf"), weight: "600" });
   loadFont({ family: "Inter", url: staticFile("fonts/Inter-Variable.ttf"), weight: "100 900" });
 };
