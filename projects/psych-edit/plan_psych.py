@@ -356,7 +356,7 @@ for m in music:  # chapter cards carry the music alone, louder
 out = dict(total=t, segs=[dict({("from" if k == "from_" else k): v for k, v in s.items()}) for s in segs],
            music=[dict({("from" if k == "from_" else k): v for k, v in m.items()}) for m in music if m["dur"] > 0])
 json.dump(out, open(os.path.join(VID, "src/psych/timeline.json"), "w"), indent=0)
-srcs = set(re.findall(r'"src": "(_local/[^"]+)"', json.dumps(out)))
+srcs = set(re.findall(r'"(?:src|vo)": "(_local/[^"]+)"', json.dumps(out)))
 missing = link_media(srcs)
 print("MISSING:", missing)
 print(f"{len(segs)} shots, {t / FPS / 60:.2f} min, music beds {len(out['music'])}")
