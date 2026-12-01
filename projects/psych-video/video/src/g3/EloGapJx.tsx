@@ -53,7 +53,6 @@ export const EloGapJx: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Concrete />
-      <Corners />
       {/* ---------- PANEL A ---------- */}
       {aOut > 0 && (
         <AbsoluteFill style={{ opacity: aOut }}>

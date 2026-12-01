@@ -1,5 +1,7 @@
 // Voice lines m54-m55: momentum against Elo. 0-2 down teams come back 7.7% of the time against 6.9% expected; teams that
 // blew a 2-0 lead win game 5 50.0% of the time against 48.6% expected. Both lines are nearly flat.
+// Rebuilt 1 Dec 22:45 in the Jxmy kit as poll-style bars (Jxmy eatF7QHwga4 g13 "Twitter MVP poll": rounded horizontal
+// bars, the percentage at the end) so it no longer repeats the slope chart used for lines 45-46.
 // Reference: Jxmy "The MVP Race Makes No Sense" (eatF7QHwga4) g07, 7:20-7:40, "Expectation vs performance": a slope chart
 // from the expected value (left axis) to the actual (right axis), with cards on the right reading expected → actual
 // (difference) (video-research/jxmy-graphs/videos/eatF7QHwga4/graphs/g07_line-chart_expectation-vs-performance/).
@@ -8,72 +10,61 @@
 // -1.0 to +2.7). 2-0 then 2-2: 114 series, the team that blew it wins game 5 50.0% vs 48.6% (-8.1 to +10.7).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, GREY, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { Badge, JX, OSW, Tiny } from "./jx";
 
 const IDS = ["m54", "m55"];
 const CK = voClock(IDS);
 const T = CK.texts;
 export const M54_55_DUR = CK.dur + 30;
-export const M54_55_STARTS = CK.starts;
 
 const S = [
-  { name: "0-2 DOWN, COME BACK TO WIN", n: "742 SERIES", ex: 6.9, ac: 7.7, d: "+0.8", ci: "−1.0 TO +2.7" },
-  { name: "2-0 UP, PEGGED BACK TO 2-2: WIN GAME 5", n: "114 SERIES", ex: 48.6, ac: 50.0, d: "+1.4", ci: "−8.1 TO +10.7" },
+  { q: "0-2 DOWN: HOW OFTEN THEY COME BACK AND WIN", n: "742 SERIES", ex: 6.9, ac: 7.7, glyph: "0-2", col: JX.blue },
+  { q: "2-0 UP, PEGGED BACK TO 2-2: HOW OFTEN THEY WIN GAME 5", n: "114 SERIES", ex: 48.6, ac: 50.0, glyph: "2-2", col: JX.purple },
 ];
-const XL = 380, XR = 1060, YT = 230, YB = 820, VMAX = 60;
-const Y = (v: number) => YB - (v / VMAX) * (YB - YT);
+const BX = 520, LW = 270, BWMAX = 960, VMAX = 60, BH = 74;
 
 export const Momentum: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = CK;
   const head = k(f, 0, 10);
   const cue = [
-    { ac: wa(0, "seven"), ex: wa(0, "expect"), d: wa(0, "collapse") },
-    { name: wa(1, "two"), ac: wa(1, "half") - 4, ex: wa(1, "forty"), d: wa(1, "nine") + 6 },
+    { q: wa(0, "seven") - 20, ex: wa(0, "expect"), ac: wa(0, "seven") },
+    { q: wa(1, "two"), ex: wa(1, "forty"), ac: wa(1, "half") - 4 },
   ];
   return (
     <AbsoluteFill>
       <Concrete />
-      <TitleTag title="DOES MOMENTUM CHANGE WHO WINS?" sub="BEST-OF-FIVES 2014-2026: WHAT ELO EXPECTED VS WHAT HAPPENED" o={head} />
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        {[0, 10, 20, 30, 40, 50, 60].map((v) => (
-          <g key={v} opacity={head}>
-            <line x1={XL} x2={XR} y1={Y(v)} y2={Y(v)} stroke={INK} strokeOpacity={v === 0 ? 0.6 : 0.1} strokeWidth={2} />
-            <text x={XL - 20} y={Y(v) + 11} textAnchor="end" fontFamily={BEBAS} fontSize={30} fill={MUTE}>{v}%</text>
-            <text x={XR + 20} y={Y(v) + 11} textAnchor="start" fontFamily={BEBAS} fontSize={30} fill={MUTE}>{v}%</text>
-          </g>))}
-        <line x1={XL} x2={XL} y1={YT - 10} y2={YB} stroke={INK} strokeOpacity={0.5} strokeWidth={3} opacity={head} />
-        <line x1={XR} x2={XR} y1={YT - 10} y2={YB} stroke={INK} strokeOpacity={0.5} strokeWidth={3} opacity={head} />
-        <text x={XL} y={YB + 50} textAnchor="middle" fontFamily={BEBAS} fontSize={36} letterSpacing={1.5} fill={INK} opacity={head}>ELO EXPECTED</text>
-        <text x={XR} y={YB + 50} textAnchor="middle" fontFamily={BEBAS} fontSize={36} letterSpacing={1.5} fill={INK} opacity={head}>ACTUAL</text>
-        {S.map((s, i) => {
-          const a = k(f, cue[i].ac), e = k(f, cue[i].ex);
-          const line = interpolate(f, [cue[i].ex, cue[i].ex + 16], [0, 1], { ...clamp, easing: easeOut });
-          const col = i === 0 ? INK : TEAL;
-          return (
-            <g key={i}>
-              <line x1={XR - (XR - XL) * line} y1={Y(s.ac) + (Y(s.ex) - Y(s.ac)) * line} x2={XR} y2={Y(s.ac)} stroke={col} strokeWidth={6} opacity={line > 0 ? 1 : 0} strokeLinecap="round" />
-              <circle cx={XR} cy={Y(s.ac)} r={14 * a} fill={col} />
-              <circle cx={XL} cy={Y(s.ex)} r={14 * e} fill={col} />
-              <text x={XR - 26} y={Y(s.ac) - 22} textAnchor="end" fontFamily={BEBAS} fontSize={46} fill={col} opacity={a}>{s.ac.toFixed(1)}%</text>
-              <text x={XL + 26} y={Y(s.ex) - 22} textAnchor="start" fontFamily={BEBAS} fontSize={46} fill={col} opacity={e}>{s.ex.toFixed(1)}%</text>
-            </g>
-          );
-        })}
-      </svg>
-      {/* cards, as in the reference */}
+      <TitleTag title="DOES MOMENTUM CHANGE WHO WINS?" sub="BEST-OF-FIVES 2014-2026: WHAT ELO EXPECTED VS WHAT HAPPENED" o={head} x={500} />
       {S.map((s, i) => {
-        const o = k(f, i === 0 ? cue[0].ac : cue[1].name), e = k(f, cue[i].ex), d = k(f, cue[i].d);
-        const col = i === 0 ? INK : TEAL;
+        const top = 230 + i * 340;
+        const qo = k(f, Math.min(cue[i].q, cue[i].ex) - 6, 10);
+        const bars = [
+          { label: "ELO EXPECTED", v: s.ex, at: cue[i].ex, col: JX.grey },
+          { label: "ACTUALLY HAPPENED", v: s.ac, at: cue[i].ac, col: s.col },
+        ];
         return (
-          <div key={i} style={{ position: "absolute", left: 1240, width: 580, top: 250 + i * 290, background: "rgba(242,242,238,0.06)", padding: "18px 26px", opacity: o, transform: `translateX(${(1 - o) * 20}px)` }}>
-            <div style={{ fontFamily: BEBAS, fontSize: 34, letterSpacing: 1.5, color: col, lineHeight: 1.05 }}>{s.name}</div>
-            <div style={{ fontFamily: BEBAS, fontSize: 26, letterSpacing: 1.5, color: MUTE }}>{s.n} · EXPECTED → ACTUAL</div>
-            <div style={{ fontFamily: BEBAS, fontSize: 84, lineHeight: 1, color: INK }}>
-              <span style={{ opacity: e }}>{s.ex.toFixed(1)} <span style={{ color: MUTE }}>→</span></span> {s.ac.toFixed(1)}
-              <span style={{ fontSize: 50, color: GREY, opacity: d, marginLeft: 12 }}>({s.d})</span>
+          <div key={i} style={{ opacity: qo }}>
+            <Badge x={300} y={top + 120} r={70} col={s.col} text={s.glyph} size={44} />
+            <div style={{ position: "absolute", left: BX, top }}>
+              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1.1 }}>{s.q}</div>
+              <Tiny col={JX.mute} size={16}>{s.n}</Tiny>
             </div>
-            <div style={{ fontFamily: BEBAS, fontSize: 28, letterSpacing: 1.5, color: MUTE, opacity: d }}>95% RANGE {s.ci} · NO REAL DIFFERENCE</div>
+            {bars.map((b, j) => {
+              const g = interpolate(f, [b.at, b.at + 18], [0, 1], { ...clamp, easing: easeOut });
+              const w = Math.max(BH, (b.v / VMAX) * BWMAX * g);
+              const y = top + 80 + j * (BH + 14);
+              return (
+                <React.Fragment key={j}>
+                  <div style={{ position: "absolute", left: BX + LW, top: y, width: BWMAX, height: BH, borderRadius: BH / 2, background: "rgba(255,255,255,0.05)" }} />
+                  <div style={{ position: "absolute", left: BX + LW, top: y, width: w, height: BH, borderRadius: BH / 2, opacity: k(f, b.at, 6), background: `linear-gradient(90deg, ${b.col}40, ${b.col})` }} />
+                  <div style={{ position: "absolute", left: BX, width: LW - 24, top: y, height: BH, display: "flex", alignItems: "center", justifyContent: "flex-end", opacity: k(f, b.at, 6) }}>
+                    <Tiny size={19} col={j ? JX.ink : JX.mute}>{b.label}</Tiny>
+                  </div>
+                  <div style={{ position: "absolute", left: BX + LW + w + 18, top: y, height: BH, display: "flex", alignItems: "center", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: j ? JX.ink : JX.mute, opacity: k(f, b.at + 10, 6) }}>{b.v.toFixed(1)}%</div>
+                </React.Fragment>
+              );
+            })}
           </div>
         );
       })}

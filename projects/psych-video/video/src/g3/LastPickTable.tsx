@@ -1,5 +1,6 @@
 // Line 44: the database. Every last pick since 2017 scrolls past in date order, stops on the last one (knight's Twisted
 // Fate, game 4 of the Worlds 2026 final), the camera pushes in on that row and the column that splits them lights up.
+// Restyled 1 Dec 22:40 to the Jxmy kit (jx.tsx): Oswald type, Jxmy title box, colours by meaning.
 // Reference: Jxmy "The Greatest MVP Race of Our Time" (GPH4nK5sQ-8) g04, 4:01-4:12: a plain web table scrolls, then the
 // camera pushes in on it (video-research/jxmy-graphs/videos/GPH4nK5sQ-8/graphs/g04_web-table_bpm-single-season-leaders-scroll/).
 // Motion and page from the League video's ArticlePage (pale page, eased push, teal marker sweep).
@@ -8,6 +9,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { BEBAS, DARK, INK, TEAL, Subs, clamp, easeOut, inOut, k, voClock } from "./lk";
+import { JX, OSW } from "./jx";
 import ROWS from "../data/lp_rows.json";
 
 const IDS = ["44"];
@@ -37,7 +39,7 @@ const Cells: React.FC<{ vals: (string | number)[]; y: number; bold?: boolean; co
           <div key={i} style={{ position: "absolute", left, top: y, width: c.w, height: RH, display: "flex", alignItems: "center",
             justifyContent: c.al === "right" ? "flex-end" : c.al === "center" ? "center" : "flex-start", paddingRight: c.al === "right" ? 24 : 0,
             fontFamily: "Inter", fontWeight: bold ? 700 : 500, fontSize: bold ? 21 : 25, letterSpacing: bold ? 1.5 : 0, color, whiteSpace: "nowrap", overflow: "hidden", boxSizing: "border-box" }}>
-            <span style={{ backgroundImage: `linear-gradient(90deg, ${TEAL} ${on * 100}%, transparent ${on * 100}%)`, padding: "2px 8px" }}>{v}</span>
+            <span style={{ backgroundImage: `linear-gradient(90deg, ${JX.good} ${on * 100}%, transparent ${on * 100}%)`, padding: "2px 8px" }}>{v}</span>
           </div>
         );
       })}
@@ -90,14 +92,14 @@ export const LastPickTable: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       </div>
       {/* the running count, top right, while the table scrolls */}
       <div style={{ position: "absolute", right: X0, top: 92, opacity: head * (1 - rowHi) }}>
-        <div style={{ display: "inline-block", background: DARK, color: INK, fontFamily: BEBAS, fontSize: 64, letterSpacing: 2, padding: "4px 20px" }}>
+        <div style={{ display: "inline-block", background: DARK, color: INK, fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 2, padding: "4px 20px" }}>
           {count.toLocaleString("en-US")} LAST PICKS
         </div>
       </div>
       {/* the total, under the last row once the scroll stops */}
       <div style={{ position: "absolute", left: 0, right: 0, top: STOP_Y + RH * 1.25 + 70, textAlign: "center", opacity: tag, transform: `translateY(${(1 - tag) * 12}px)` }}>
-        <div style={{ display: "inline-block", background: DARK, color: TEAL, fontFamily: BEBAS, fontSize: 96, letterSpacing: 3, padding: "6px 30px" }}>19,499 LAST PICKS · 2017-2026</div>
-        <div style={{ fontFamily: BEBAS, fontSize: 38, letterSpacing: 2, color: "#5A5D64", marginTop: 10 }}>MAJOR LEAGUES, MSI AND WORLDS</div>
+        <div style={{ display: "inline-block", background: DARK, color: JX.good, fontFamily: OSW, fontWeight: 700, fontSize: 96, letterSpacing: 3, padding: "6px 30px" }}>19,499 LAST PICKS · 2017-2026</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 38, letterSpacing: 2, color: "#5A5D64", marginTop: 10 }}>MAJOR LEAGUES, MSI AND WORLDS</div>
       </div>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.42) 100%)" }} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />

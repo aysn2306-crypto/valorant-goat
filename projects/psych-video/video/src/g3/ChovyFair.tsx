@@ -31,7 +31,7 @@ export const ChovySeries: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const won = k(f, wa(0, "won"));
   return (
     <AbsoluteFill>
-      <Concrete /><Corners />
+      <Concrete />
       <JTitle title="EVERY BIG SERIES CHOVY HAS PLAYED" sub="75 BEST-OF-FIVES ON STAGE, 2018-2026, IN ORDER" o={head} x={150} />
       {S.map((s, i) => {
         const c = i % COLS, r = Math.floor(i / COLS);
@@ -81,7 +81,7 @@ export const ChovyVsGreats: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const lit = k(f, wa(0, "opposite"));
   return (
     <AbsoluteFill>
-      <Concrete /><Corners />
+      <Concrete />
       <JTitle title="BIG SERIES WON ABOVE EXPECTED" sub="SERIES WON MINUS WHAT ELO EXPECTED, WHOLE CAREER" o={head} x={560} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {[-5, 0, 5, 10, 15].map((v) => (
@@ -143,7 +143,7 @@ export const ChovyLosses: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const g5n = LOST.filter((s) => s.s === "2-3").length;
   return (
     <AbsoluteFill>
-      <Concrete /><Corners />
+      <Concrete />
       <JTitle title="CHOVY'S 25 LOST SERIES" sub="SPLIT BY WHAT ELO EXPECTED BEFORE EACH ONE" o={head} x={150} />
       {order.map(({ s, grp, j }, idx) => {
         const a = startPos(idx), b = endPos(grp, j);
@@ -192,7 +192,7 @@ export const ChovyWhenFavourite: React.FC<{ sub?: boolean }> = ({ sub = true }) 
   const cue = [wa(0, "chovy"), wa(0, "teammates"), wa(0, "faker"), wa(0, "drops")];
   return (
     <AbsoluteFill>
-      <Concrete /><Corners />
+      <Concrete />
       <JTitle title="WHEN THE FAVOURITE LOSES" sub="LEVEL IN BIG SERIES LOST AS FAVOURITES, AGAINST EACH PLAYER'S OWN NORMAL" o={head} x={430} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {[0, -0.1, -0.2, -0.3, -0.4, -0.5].map((v) => (

@@ -14,6 +14,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { BEBAS, Concrete, DARK, GREY, INK, MUTE, RED, Subs, TEAL, TitleTag, k, voClock } from "./lk";
+import { JX, OSW } from "./jx";
 
 const IDS = ["35", "36", "37", "38", "39", "40"];
 const CK = voClock(IDS);
@@ -68,12 +69,12 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       {/* record, top right, on both panels */}
       <div style={{ position: "absolute", right: 110, top: 40, display: "flex", alignItems: "flex-end", gap: 56, opacity: head }}>
         {ninth > 0 && <div style={{ textAlign: "center", opacity: ninth, transform: `translateY(${(1 - ninth) * 10}px)` }}>
-          <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: RED }}>9TH</div>
-          <div style={{ fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE }}>MISSED PLAYOFFS</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 0.9, color: RED }}>9TH</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 28, letterSpacing: 2, color: MUTE }}>MISSED PLAYOFFS</div>
         </div>}
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: INK, letterSpacing: 2 }}>{wins} - {losses}</div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE }}><span>WINS</span><span>LOSSES</span></div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 0.9, color: INK, letterSpacing: 2 }}>{wins} - {losses}</div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 28, letterSpacing: 2, color: MUTE }}><span>WINS</span><span>LOSSES</span></div>
         </div>
       </div>
 
@@ -82,14 +83,14 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <TitleTag title="LOS RATONES" sub="LEC VERSUS 2026 · EVERY GAME" o={head} />
         {MONTHS.map((m, mi) => (
           <React.Fragment key={mi}>
-            <div style={{ position: "absolute", left: CX[mi], width: CW * 7, top: CY - 96, textAlign: "center", fontFamily: BEBAS, fontSize: 44, letterSpacing: 2, color: INK, opacity: head }}>{m.name}</div>
+            <div style={{ position: "absolute", left: CX[mi], width: CW * 7, top: CY - 96, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 44, letterSpacing: 2, color: INK, opacity: head }}>{m.name}</div>
             {["M", "T", "W", "T", "F", "S", "S"].map((d, j) => (
-              <div key={j} style={{ position: "absolute", left: CX[mi] + j * CW, width: CW, top: CY - 40, textAlign: "center", fontFamily: BEBAS, fontSize: 28, color: MUTE, opacity: head }}>{d}</div>
+              <div key={j} style={{ position: "absolute", left: CX[mi] + j * CW, width: CW, top: CY - 40, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 28, color: MUTE, opacity: head }}>{d}</div>
             ))}
             {Array.from({ length: m.days }, (_, i) => {
               const c = cell(mi, i + 1);
               return <div key={i} style={{ position: "absolute", left: c.x, top: c.y, width: CW, height: CH, border: "1.5px solid rgba(242,242,238,0.28)", boxSizing: "border-box", opacity: head,
-                fontFamily: BEBAS, fontSize: 22, color: MUTE, padding: "4px 8px" }}>{i + 1}</div>;
+                fontFamily: OSW, fontWeight: 700, fontSize: 22, color: MUTE, padding: "4px 8px" }}>{i + 1}</div>;
             })}
           </React.Fragment>
         ))}
@@ -98,36 +99,36 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           const s = k(f, land[i], 8);
           if (i === 10) return (
             <div key={i} style={{ position: "absolute", left: c.x + 4, top: c.y + 4, width: CW - 8, height: CH - 8, border: `3px dashed ${INK}`, boxSizing: "border-box", opacity: head,
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: INK, lineHeight: 1 }}>
+              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: OSW, fontWeight: 700, color: INK, lineHeight: 1 }}>
               <span style={{ fontSize: 24, letterSpacing: 1 }}>LAST DAY</span><span style={{ fontSize: 24, color: MUTE }}>VIT</span>
             </div>);
           return (
-            <div key={i} style={{ position: "absolute", left: c.x + 3, top: c.y + 3, width: CW - 6, height: CH - 6, background: g.w ? TEAL : RED, opacity: s, transform: `scale(${0.8 + 0.2 * s})`,
-              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: DARK, lineHeight: 0.95 }}>
+            <div key={i} style={{ position: "absolute", left: c.x + 3, top: c.y + 3, width: CW - 6, height: CH - 6, background: g.w ? JX.good : RED, opacity: s, transform: `scale(${0.8 + 0.2 * s})`,
+              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: OSW, fontWeight: 700, color: DARK, lineHeight: 0.95 }}>
               <span style={{ fontSize: 58 }}>{g.w ? "W" : "L"}</span><span style={{ fontSize: 28, letterSpacing: 1 }}>{g.opp}</span>
             </div>
           );
         })}
         {[4, 5, 6, 7].map((i) => { const c = cell(G[i].m, G[i].d); return (
           <div key={"r" + i} style={{ position: "absolute", left: c.x - 3, top: c.y - 3, width: CW + 6, height: CH + 6, border: `6px solid ${INK}`, boxSizing: "border-box", opacity: streak }} />); })}
-        <div style={{ position: "absolute", right: 110, top: 186, fontFamily: BEBAS, fontSize: 36, letterSpacing: 1.5, color: TEAL, opacity: streak, textAlign: "right" }}>4 IN A ROW · LONGEST STREAK OF THE EVENT</div>
+        <div style={{ position: "absolute", right: 110, top: 186, fontFamily: OSW, fontWeight: 700, fontSize: 36, letterSpacing: 1.5, color: JX.good, opacity: streak, textAlign: "right" }}>4 IN A ROW · LONGEST STREAK OF THE EVENT</div>
       </div>}
 
       {/* ===== panel 2: gold lead at 15, bar colour = result ===== */}
       {p2 > 0 && <div style={{ position: "absolute", inset: 0, opacity: p2 }}>
-        <TitleTag title="GOLD LEAD AT 15 MINUTES" sub="EVERY GAME IN ORDER · TEAL = WON, RED = LOST" o={1} />
+        <TitleTag title="GOLD LEAD AT 15 MINUTES" sub="EVERY GAME IN ORDER · GREEN = WON, RED = LOST" o={1} />
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           {[3000, 2000, 1000, 0, -1000, -2000, -3000].map((v) => (
             <g key={v}>
               <line x1={X0 - 24} x2={bx(10) + SLOT - 20} y1={Y(v)} y2={Y(v)} stroke={INK} strokeOpacity={v === 0 ? 0.8 : 0.1} strokeWidth={v === 0 ? 3 : 2} />
-              <text x={X0 - 40} y={Y(v) + 11} textAnchor="end" fontFamily={BEBAS} fontSize={32} fill={v === 0 ? INK : MUTE}>{v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v / 1000) + "K"}</text>
+              <text x={X0 - 40} y={Y(v) + 11} textAnchor="end" fontFamily={OSW} fontWeight={700} fontSize={32} fill={v === 0 ? INK : MUTE}>{v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v / 1000) + "K"}</text>
             </g>))}
-          <text x={X0 - 150} y={Y(2600)} textAnchor="middle" fontFamily={BEBAS} fontSize={30} letterSpacing={1.5} fill={MUTE}>AHEAD</text>
-          <text x={X0 - 150} y={Y(-2700)} textAnchor="middle" fontFamily={BEBAS} fontSize={30} letterSpacing={1.5} fill={MUTE}>BEHIND</text>
+          <text x={X0 - 150} y={Y(2600)} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={30} letterSpacing={1.5} fill={MUTE}>AHEAD</text>
+          <text x={X0 - 150} y={Y(-2700)} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={30} letterSpacing={1.5} fill={MUTE}>BEHIND</text>
           {G.map((g, i) => {
             const s = k(f, barAt(i), 12);
             const h = Math.abs(g.gd) * PPG * s;
-            const col = i === 10 ? (lastLost > 0 ? RED : INK) : g.w ? TEAL : RED;
+            const col = i === 10 ? (lastLost > 0 ? RED : INK) : g.w ? JX.good : RED;
             const y = g.gd >= 0 ? ZY - h : ZY;
             const x = bx(i) + (SLOT - BW) / 2 - 10;
             const ring = (g.w && i < 10 ? allWins * (1 - exp) : 0) + (i === 10 ? vit : 0);
@@ -136,42 +137,42 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
               <g key={i}>
                 <rect x={x} y={y} width={BW} height={h} fill={col} />
                 {ring > 0 && <rect x={x - 7} y={(g.gd >= 0 ? ZY - full : ZY) - 7} width={BW + 14} height={full + 14} fill="none" stroke={INK} strokeWidth={4} opacity={ring} />}
-                <text x={x + BW / 2} y={g.gd >= 0 ? y - 14 : y + h + 34} textAnchor="middle" fontFamily={BEBAS} fontSize={30} fill={INK} opacity={k(f, barAt(i) + 8, 6)}>
+                <text x={x + BW / 2} y={g.gd >= 0 ? y - 14 : y + h + 34} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={30} fill={INK} opacity={k(f, barAt(i) + 8, 6)}>
                   {(g.gd > 0 ? "+" : "−") + Math.abs(g.gd).toLocaleString("en-US")}</text>
-                <text x={x + BW / 2} y={ZY + (g.gd >= 0 ? 36 : -14)} textAnchor="middle" fontFamily={BEBAS} fontSize={28} letterSpacing={1} fill={MUTE} opacity={s}>{g.opp}</text>
+                <text x={x + BW / 2} y={ZY + (g.gd >= 0 ? 36 : -14)} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={28} letterSpacing={1} fill={MUTE} opacity={s}>{g.opp}</text>
               </g>
             );
           })}
         </svg>
         {/* "10 of 11 behind", then "all 5 wins" */}
-        <div style={{ position: "absolute", left: X0, top: Y(3000) - 10, opacity: tenOf, fontFamily: BEBAS, fontSize: 56, letterSpacing: 1.5, color: INK, lineHeight: 1 }}>
+        <div style={{ position: "absolute", left: X0, top: Y(3000) - 10, opacity: tenOf, fontFamily: OSW, fontWeight: 700, fontSize: 56, letterSpacing: 1.5, color: INK, lineHeight: 1 }}>
           BEHIND IN <span style={{ color: RED }}>10 OF 11</span>
-          <div style={{ fontSize: 38, color: TEAL, opacity: allWins, marginTop: 6 }}>INCLUDING ALL 5 WINS</div>
+          <div style={{ fontSize: 38, color: JX.good, opacity: allWins, marginTop: 6 }}>INCLUDING ALL 5 WINS</div>
         </div>
         {/* the model: win chance from that gold, one per game */}
         {G.map((g, i) => {
           const s = k(f, chAt(i), 8);
           const hot = i === 10 ? vit : 0;
           return <div key={i} style={{ position: "absolute", left: bx(i) - 10, width: SLOT, top: 832, textAlign: "center", opacity: s }}>
-            <span style={{ fontFamily: BEBAS, fontSize: 40, color: hot > 0.5 ? DARK : INK, background: hot > 0.5 ? TEAL : "rgba(242,242,238,0.10)", padding: "2px 14px" }}>{Math.round(chance(g.gd) * 100)}%</span>
+            <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: hot > 0.5 ? DARK : INK, background: hot > 0.5 ? JX.good : "rgba(242,242,238,0.10)", padding: "2px 14px" }}>{Math.round(chance(g.gd) * 100)}%</span>
           </div>;
         })}
-        <div style={{ position: "absolute", left: 0, width: X0 - 40, top: 838, textAlign: "right", fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: k(f, chAt(0), 8) }}>WIN CHANCE</div>
+        <div style={{ position: "absolute", left: 0, width: X0 - 40, top: 838, textAlign: "right", fontFamily: OSW, fontWeight: 700, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: k(f, chAt(0), 8) }}>WIN CHANCE</div>
         {/* expected vs actual */}
         <div style={{ position: "absolute", left: bx(5), top: Y(3000) - 16, display: "flex", gap: 44, alignItems: "flex-end", opacity: exp * (1 - vit) }}>
           <div style={{ textAlign: "center" }}>
-            <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: GREY }}>3.4</div>
-            <div style={{ fontFamily: BEBAS, fontSize: 30, letterSpacing: 2, color: MUTE }}>EXPECTED WINS</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 0.9, color: GREY }}>3.4</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: MUTE }}>EXPECTED WINS</div>
           </div>
           <div style={{ textAlign: "center", opacity: act, transform: `scale(${0.9 + 0.1 * act})` }}>
-            <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: TEAL }}>5</div>
-            <div style={{ fontFamily: BEBAS, fontSize: 30, letterSpacing: 2, color: TEAL }}>ACTUAL WINS</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 0.9, color: JX.good }}>5</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 30, letterSpacing: 2, color: JX.good }}>ACTUAL WINS</div>
           </div>
         </div>
         {/* the Vitality game */}
         <div style={{ position: "absolute", right: 1920 - bx(10) + 4, top: Y(2994) - 6, textAlign: "right", opacity: vit, transform: `translateX(${(1 - vit) * 10}px)` }}>
-          <div style={{ fontFamily: BEBAS, fontSize: 54, color: INK, lineHeight: 1, letterSpacing: 1 }}>+2,994 VS VITALITY · LAST DAY</div>
-          <div style={{ fontFamily: BEBAS, fontSize: 38, color: TEAL, letterSpacing: 1.5, marginTop: 6, opacity: eighty }}>84% WIN CHANCE FROM HERE</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 54, color: INK, lineHeight: 1, letterSpacing: 1 }}>+2,994 VS VITALITY · LAST DAY</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 38, color: JX.good, letterSpacing: 1.5, marginTop: 6, opacity: eighty }}>84% WIN CHANCE FROM HERE</div>
         </div>
       </div>}
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />

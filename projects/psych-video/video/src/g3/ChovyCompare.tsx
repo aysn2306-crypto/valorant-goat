@@ -1,4 +1,5 @@
 // Line 2: Chovy's farming against KT two months before the final (10.6 CS a minute) and in the final (7.7).
+// Restyled 1 Dec 22:40 to the Jxmy kit (jx.tsx): Oswald type, Jxmy title box, colours by meaning.
 // Reference: Jxmy "The Greatest MVP Race of Our Time" (GPH4nK5sQ-8) g01, 0:40-0:55: two-player box score board, a tall
 // player panel at each edge and a centre column of stat rows (left value, stat, right value) with a check by the better
 // value (video-research/jxmy-graphs/videos/GPH4nK5sQ-8/graphs/g01_head-to-head_box-score-stats-two-player-board/).
@@ -11,6 +12,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, clamp, easeOut, voClock } from "./lk";
+import { JX, OSW } from "./jx";
 
 const IDS = ["2"];
 const CK = voClock(IDS);
@@ -27,7 +29,7 @@ const ROWS: { label: string; l: string; r: string; better: "l" | "r" | null; big
 
 const Check: React.FC<{ on: boolean; o: number }> = ({ on, o }) => (
   <svg width={34} height={34} viewBox="0 0 34 34" style={{ opacity: on ? o : 0, flex: "none" }}>
-    <circle cx={17} cy={17} r={16} fill={TEAL} />
+    <circle cx={17} cy={17} r={16} fill={JX.good} />
     <path d="M9 17.5l5.5 5.5L25.5 11" fill="none" stroke="#10241F" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -35,8 +37,8 @@ const Check: React.FC<{ on: boolean; o: number }> = ({ on, o }) => (
 const Panel: React.FC<{ side: "l" | "r"; o: number; title: string; sub: string }> = ({ side, o, title, sub }) => (
   <div style={{ position: "absolute", top: 0, bottom: 0, width: 470, [side === "l" ? "left" : "right"]: 0, background: "#262A33",
     transform: `translateX(${(1 - o) * (side === "l" ? -470 : 470)}px)`, overflow: "hidden" }}>
-    <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: BEBAS, fontSize: 92, color: INK, letterSpacing: 2, lineHeight: 1 }}>{title}</div>
-    <div style={{ position: "absolute", top: 162, left: 0, right: 0, textAlign: "center", fontFamily: BEBAS, fontSize: 34, color: MUTE, letterSpacing: 2 }}>{sub}</div>
+    <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 70, color: INK, letterSpacing: 1, lineHeight: 1, whiteSpace: "nowrap" }}>{title}</div>
+    <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 26, color: MUTE, letterSpacing: 1, whiteSpace: "nowrap" }}>{sub}</div>
     <Img src={staticFile("players/chovy.png")} style={{ position: "absolute", bottom: 0, left: -40, width: 550, height: 550, objectFit: "cover", objectPosition: "50% 0%", filter: side === "r" ? "grayscale(0.6)" : undefined }} />
   </div>
 );
@@ -53,7 +55,7 @@ export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <Concrete />
       <Panel side="l" o={ko(lIn)} title="CHOVY VS KT" sub="LCK PLAYOFFS · 1 SEP 2026" />
       <Panel side="r" o={ko(rIn)} title="CHOVY VS BLG" sub="WORLDS FINAL · 14 NOV 2026" />
-      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: BEBAS, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>TWO MONTHS APART</div>
+      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>TWO MONTHS APART</div>
       {ROWS.map((r, i) => {
         const la = r.big ? lVal + 4 : lIn + 6 + i * 5, ra = r.big ? rVal : rIn + 6 + i * 5;
         const lo = pop(la), ro = pop(ra), labelO = pop(Math.min(la, ra));
@@ -65,11 +67,11 @@ export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             borderTop: r.big ? `2px solid rgba(242,242,238,${0.25 * labelO})` : undefined, paddingTop: r.big ? 16 : 0 }}>
             <div style={{ width: 280, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 14, opacity: lo, transform: `translateY(${(1 - lo) * 10}px)` }}>
               <Check on={r.better === "l"} o={chk} />
-              <span style={{ fontFamily: BEBAS, fontSize: fs, color: r.better === "l" && chk > 0.5 ? TEAL : INK, whiteSpace: "nowrap" }}>{r.l}</span>
+              <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: fs, color: r.better === "l" && chk > 0.5 ? JX.good : INK, whiteSpace: "nowrap" }}>{r.l}</span>
             </div>
-            <div style={{ flex: 1, textAlign: "center", fontFamily: BEBAS, fontSize: r.big ? 56 : 46, lineHeight: 1, letterSpacing: 1.5, color: "#C3C9D1", opacity: labelO }}>{r.label}</div>
+            <div style={{ flex: 1, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: r.big ? 56 : 46, lineHeight: 1, letterSpacing: 1.5, color: "#C3C9D1", opacity: labelO }}>{r.label}</div>
             <div style={{ width: 280, display: "flex", alignItems: "center", gap: 14, opacity: ro, transform: `translateY(${(1 - ro) * 10}px)` }}>
-              <span style={{ fontFamily: BEBAS, fontSize: fs, color: r.better === "r" ? TEAL : INK, whiteSpace: "nowrap" }}>{r.r}</span>
+              <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: fs, color: r.better === "r" ? JX.good : INK, whiteSpace: "nowrap" }}>{r.r}</span>
               <Check on={r.better === "r"} o={chk} />
             </div>
           </div>

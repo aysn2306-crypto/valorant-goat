@@ -1,5 +1,6 @@
 // Line 47: judge the pick in its own lane. Gold at 15 minutes against the enemy laner, compared with that player's own
 // usual, by how many stage games he had on the champion before the last pick.
+// Restyled 1 Dec 22:40 to the Jxmy kit (jx.tsx): Oswald type, Jxmy title box, colours by meaning.
 // Reference: Jxmy "NBA Myths We All Believed Were True" (E-F0qcmdWRA) g05, 7:04-7:14, "The hot hand effect": a line drawn
 // point by point across a few categories on the x axis, each point labelled with its value
 // (video-research/jxmy-graphs/videos/E-F0qcmdWRA/graphs/g05_line-chart_hot-hand-effect-lines/). Ours adds a 95% range
@@ -10,6 +11,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { JX, OSW } from "./jx";
 
 const IDS = ["47"];
 const CK = voClock(IDS);
@@ -50,23 +52,23 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         {[50, 0, -50, -100, -150].map((v) => (
           <g key={v} opacity={head}>
             <line x1={L} x2={R} y1={Y(v)} y2={Y(v)} stroke={INK} strokeOpacity={v === 0 ? 0 : 0.1} strokeWidth={2} />
-            <text x={L - 18} y={Y(v) + 11} textAnchor="end" fontFamily={BEBAS} fontSize={32} fill={MUTE}>{v > 0 ? "+" + v : v}</text>
+            <text x={L - 18} y={Y(v) + 11} textAnchor="end" fontFamily={OSW} fontWeight={700} fontSize={32} fill={MUTE}>{v > 0 ? "+" + v : v}</text>
           </g>))}
-        <text transform={`translate(${L - 110} ${Y(-50)}) rotate(-90)`} textAnchor="middle" fontFamily={BEBAS} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>GOLD VS OWN USUAL</text>
+        <text transform={`translate(${L - 110} ${Y(-50)}) rotate(-90)`} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>GOLD VS OWN USUAL</text>
         {/* the player's own usual */}
         <line x1={L} x2={R} y1={Y(0)} y2={Y(0)} stroke={INK} strokeOpacity={0.35 + 0.45 * zero} strokeWidth={3} strokeDasharray="14 10" />
-        <text x={L + 6} y={Y(0) - 14} textAnchor="start" fontFamily={BEBAS} fontSize={34} letterSpacing={1.5} fill={INK} opacity={zero}>THE PLAYER'S OWN USUAL</text>
+        <text x={L + 6} y={Y(0) - 14} textAnchor="start" fontFamily={OSW} fontWeight={700} fontSize={34} letterSpacing={1.5} fill={INK} opacity={zero}>THE PLAYER'S OWN USUAL</text>
         {/* x axis */}
         {P.map((p, i) => (
           <g key={i} opacity={head}>
-            <text x={X(i)} y={YB + 50} textAnchor="middle" fontFamily={BEBAS} fontSize={40} fill={INK}>{p.x}</text>
-            <text x={X(i)} y={YB + 82} textAnchor="middle" fontFamily={BEBAS} fontSize={24} fill={MUTE}>{p.n.toLocaleString("en-US")} PICKS</text>
+            <text x={X(i)} y={YB + 50} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={40} fill={INK}>{p.x}</text>
+            <text x={X(i)} y={YB + 82} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={24} fill={MUTE}>{p.n.toLocaleString("en-US")} PICKS</text>
           </g>))}
-        <text x={(L + R) / 2} y={YB + 128} textAnchor="middle" fontFamily={BEBAS} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>STAGE GAMES ON THE CHAMPION BEFORE THE LAST PICK</text>
+        <text x={(L + R) / 2} y={YB + 128} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>STAGE GAMES ON THE CHAMPION BEFORE THE LAST PICK</text>
         {/* after a few games: the average of every last pick with 3+ games on the champion before (9,761 picks): -45 */}
         <g opacity={half}>
-          <line x1={X(2) - 30} x2={X(6) + 30} y1={Y(-45.4)} y2={Y(-45.4)} stroke={TEAL} strokeWidth={4} strokeDasharray="16 10" />
-          <text x={X(0) - 20} y={Y(30)} fontFamily={BEBAS} fontSize={40} fill={TEAL}>- - -  3+ GAMES ON IT: −45 ON AVERAGE, ABOUT HALF</text>
+          <line x1={X(2) - 30} x2={X(6) + 30} y1={Y(-45.4)} y2={Y(-45.4)} stroke={JX.good} strokeWidth={4} strokeDasharray="16 10" />
+          <text x={X(0) - 20} y={Y(30)} fontFamily={OSW} fontWeight={700} fontSize={40} fill={JX.good}>- - -  3+ GAMES ON IT: −45 ON AVERAGE, ABOUT HALF</text>
         </g>
         {/* line segments */}
         {P.slice(0, -1).map((p, i) => {
@@ -79,18 +81,18 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           const lit = i === 0;
           return (
             <g key={i} opacity={o}>
-              <line x1={X(i)} x2={X(i)} y1={Y(p.hi)} y2={Y(p.lo)} stroke={lit ? TEAL : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.hi)} y2={Y(p.hi)} stroke={lit ? TEAL : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.lo)} y2={Y(p.lo)} stroke={lit ? TEAL : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10) * (0.6 + 0.4 * o)} fill={lit ? TEAL : INK} />
-              {!lit && <text x={X(i) + 22} y={Y(p.m) + (i < P.length - 1 && P[i + 1].m < p.m ? -16 : i === P.length - 1 ? 12 : 44)} fontFamily={BEBAS} fontSize={lit ? 44 : 34} fill={lit ? TEAL : INK}>{p.m > 0 ? "+" : "−"}{Math.abs(Math.round(p.m))}</text>}
+              <line x1={X(i)} x2={X(i)} y1={Y(p.hi)} y2={Y(p.lo)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
+              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.hi)} y2={Y(p.hi)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
+              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.lo)} y2={Y(p.lo)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
+              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10) * (0.6 + 0.4 * o)} fill={lit ? JX.good : INK} />
+              {!lit && <text x={X(i) + 22} y={Y(p.m) + (i < P.length - 1 && P[i + 1].m < p.m ? -16 : i === P.length - 1 ? 12 : 44)} fontFamily={OSW} fontWeight={700} fontSize={lit ? 44 : 34} fill={lit ? JX.good : INK}>{p.m > 0 ? "+" : "−"}{Math.abs(Math.round(p.m))}</text>}
             </g>
           );
         })}
       </svg>
       {/* notes on the two narrated points */}
-      <div style={{ position: "absolute", left: X(0) + 34, top: Y(-128), fontFamily: BEBAS, fontSize: 40, color: TEAL, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −111 GOLD</div>
-      <div style={{ position: "absolute", right: 1920 - R, top: 180, fontFamily: BEBAS, fontSize: 28, letterSpacing: 1.5, color: MUTE, opacity: lane, textAlign: "right" }}>
+      <div style={{ position: "absolute", left: X(0) + 34, top: Y(-128), fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.good, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −111 GOLD</div>
+      <div style={{ position: "absolute", right: 1920 - R, top: 180, fontFamily: OSW, fontWeight: 700, fontSize: 28, letterSpacing: 1.5, color: MUTE, opacity: lane, textAlign: "right" }}>
         BARS: 95% RANGE
       </div>
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />

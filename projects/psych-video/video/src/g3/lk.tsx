@@ -3,6 +3,7 @@
 // Concrete, draft/KillsLine.tsx boxed title tag, draft/HeadToHead.tsx, draft/LeadBars.tsx. No push or zoom on anything.
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
+import { Corners, JTitle } from "./jx";
 import { ScratchSub } from "../kit";
 import VO from "../data/vo_d3.json";
 
@@ -26,15 +27,13 @@ export const Concrete: React.FC = () => (
       <rect width={1920} height={1080} filter="url(#grain)" />
     </svg>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)" }} />
+    <Corners />
   </AbsoluteFill>
 );
 
-/** The League graphs' title: a white boxed tag (KillsLine) with a muted line under it (LeadBars) */
-export const TitleTag: React.FC<{ title: string; sub?: string; o: number; x?: number; y?: number }> = ({ title, sub, o, x = 110, y = 56 }) => (
-  <div style={{ position: "absolute", left: x, top: y, opacity: o, transform: `translateY(${(1 - o) * -10}px)` }}>
-    <div style={{ display: "inline-block", background: INK, color: DARK, fontFamily: BEBAS, fontSize: 56, letterSpacing: 2, padding: "4px 18px", whiteSpace: "nowrap" }}>{title}</div>
-    {sub && <div style={{ fontFamily: BEBAS, fontSize: 32, letterSpacing: 2, color: MUTE, marginTop: 10, whiteSpace: "nowrap" }}>{sub}</div>}
-  </div>
+/** Title, Jxmy style since 1 Dec 22:15 (ay): grey box, heavy condensed caps, dark pill subtitle inside (jx.tsx JTitle) */
+export const TitleTag: React.FC<{ title: string; sub?: string; o: number; x?: number; y?: number }> = ({ title, sub, o, x = 110, y = 40 }) => (
+  <JTitle title={title} sub={sub} o={o} x={x} y={y} />
 );
 
 /** Source line, bottom left, clear of the caption box */

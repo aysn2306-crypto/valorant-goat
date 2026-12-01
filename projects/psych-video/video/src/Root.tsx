@@ -28,6 +28,8 @@ import { Ratones, L35_40_DUR } from "./g3/Ratones";
 import { LastPickTable, L44_DUR } from "./g3/LastPickTable";
 import { EloGap, L45_46_DUR } from "./g3/EloGap";
 import { EloGapJx, L45_46J_DUR } from "./g3/EloGapJx";
+import { VerdictRanking, Counter3, Words4, L03_DUR, L04_DUR, LV1_3_DUR } from "./g3/CaseBoard";
+import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR } from "./g3/Suspects";
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { BigGames, L48_DUR } from "./g3/BigGames";
@@ -60,8 +62,8 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L58-streak-strip", StreakStrip, L58_DUR],
   ["L35-40-los-ratones", Ratones, L35_40_DUR],
   ["L44-last-pick-table", LastPickTable, L44_DUR],
-  ["L45-46-elo-gap", EloGap, L45_46_DUR],
-  ["L45-46-elo-gap-jx", EloGapJx, L45_46J_DUR],
+  ["L45-46-elo-gap", EloGapJx, L45_46J_DUR],
+  ["L45-46-elo-gap-plain", EloGap, L45_46_DUR],
   ["L47-lane-curve", LaneCurve, L47_DUR],
   ["L48-big-games", BigGames, L48_DUR],
   ["L52-counter-pick", CounterPick, L52_DUR],
@@ -73,6 +75,12 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L08d-above-expected", ChovyVsGreats, L8D_DUR],
   ["L08e-chovy-25-losses", ChovyLosses, L8E_DUR],
   ["L08f-favourite-losses", ChovyWhenFavourite, L8F_DUR],
+  ["L08g-h-choking-trait", TraitScatter, L8GH_DUR],
+  ["L08j-k-favourites-pressure", PressureBars, L8JK_DUR],
+  ["L28b-drx-odds", DrxOdds, L28B_DUR],
+  ["L03-games-counter", Counter3, L03_DUR],
+  ["L04-five-reasons", Words4, L04_DUR],
+  ["LV1-3-verdict-ranking", VerdictRanking, LV1_3_DUR],
 ];
 
 export const Root: React.FC = () => (
