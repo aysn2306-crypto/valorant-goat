@@ -18,9 +18,10 @@ LG = "/mnt/project-files/lol-second-goat"
 VID = sys.argv[1]
 PUB = os.path.join(VID, "public", "_local")
 FPS = 30
-LINKS = {"vo": PV + "/draft-v2/vo", "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
+LINKS = {"vo": PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo"), "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
          "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
-         "music": LG + "/music/suno", "champ": PV + "/assets/champions"}
+         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze")}
+FREEZE = os.path.join(VID, "out", "freeze")
 
 
 def link_media(srcs):
@@ -43,8 +44,31 @@ def link_media(srcs):
 
 def fr(s): return int(round(s * FPS))
 
+_LEN = {}
 
-VO = {r["id"]: float(r["seconds"]) for r in csv.DictReader(open(PV + "/draft-v2/vo/timing.csv"))}
+
+def media_len(src):
+    import subprocess
+    if src not in _LEN:
+        k, rest = src[len("_local/"):].split("/", 1)
+        _LEN[src] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(LINKS[k], rest)], capture_output=True, text=True).stdout)
+    return _LEN[src]
+
+
+def last_frame(src):
+    """last frame of a graphic as a still, kept in the scratch freeze folder"""
+    import subprocess
+    k, rest = src[len("_local/"):].split("/", 1)
+    name = re.sub(r"\W", "_", rest) + ".png"
+    dst = os.path.join(FREEZE, name)
+    if not os.path.exists(dst):
+        os.makedirs(FREEZE, exist_ok=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.2", "-i", os.path.join(LINKS[k], rest), "-frames:v", "1", "-update", "1", dst], check=True)
+    return "_local/freeze/" + name
+
+
+
+VO = {r["id"]: float(r["seconds"]) for r in csv.DictReader(open(PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo") + "/timing.csv"))}
 
 # ------------------------------------------------------------------ shot helpers
 F26 = sorted(int(f.split("_")[1].split(".")[0]) for f in os.listdir(PV + "/footage/proxy/F26") if f.endswith(".mp4"))
@@ -180,32 +204,53 @@ def fclip(pieces, tag=None):
     SEQ.append(dict(kind="fclip", id="clip", pieces=pieces, tag=tag, music=False))
 
 
-# 0. cold open
+VO_DIR = os.environ.get("PSYCH_VO", "draft-v5/vo")
+
+
+def GG(name, ids, music=False):
+    """one graphic across several lines: each line plays its share, offsets in proportion to the voice lengths"""
+    if not have_g(name) and not have_g(name + "-clean"): raise SystemExit("missing graphic " + name)
+    import subprocess
+    f = f"{PV}/graphics-v3/clips/{name}-clean.mp4" if have_g(name + "-clean") else f"{PV}/graphics-v3/clips/{name}.mp4"
+    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
+    # draft-5 clips are timed to the voice: line k starts at the sum of earlier lines + 0.25 s each (graphics-v3/TIMING-DRAFT5.md)
+    vs = [VO[i] for i in ids]; cum = 0
+    for i, v in zip(ids, vs):
+        talk(i, dict(G(name, cum), span=v + 0.25), music=music); cum += v + 0.25
+
+
+# 0. cold open (DRAFT-5)
 talk("1", (L("03_blg_trophy_lift", 0, 0.6), 1))
 kclip("K1", [(72, 75.8), (82, 87.6), (88, 90.9)], L("03_blg_trophy_lift", 39), tag=("knight", "on stream after the final, 14 Nov"))
 talk("2", G("L02-chovy-cs-compare"))
-talk("3", L("48_chovy_closeup_mvp_film", 0, 0.7))
-talk("4", F(216), RF("51:06"), TR("0:57"))
-card("WHAT ACTUALLY HAPPENED TO GEN.G", L("05_broll_stage_trophy_pregame4"))
+talk("2b", L("09_broll_knight_with_fans"), F(3160), F(214))
+talk("3", G("L03-games-counter"))
+talk("4", G("L04-five-reasons"))
+card("IS CHOVY ACTUALLY A CHOKER?", L("05_broll_stage_trophy_pregame4"))
 
-# 1. Gen.G
-talk("5", L("28_chovy_back_gen_screens"), L("27_chovy_alone_in_arena"))
-talk("6", dict(G("L06-07-geng-blg-table", 0), span=20.20), music=False)
-talk("7", dict(G("L06-07-geng-blg-table", 20.20), span=18.9), music=False)
-talk("8", NUM("7.65", "CHOVY'S CS/MIN IN THE SEMI-FINAL VS IG · GEN.G WON 3-0"))
-talk("9", L("09_broll_knight_with_fans"))
+# 1. the player
+GG("L06-07-geng-blg-table", ["6", "7"])
+talk("8", NUM("7.65", "CHOVY'S CS PER MINUTE IN THE SEMI-FINAL VS IG · GEN.G WON 3-0"))
+talk("9", L("09_broll_knight_with_fans", 3))
 kclip("K2", [(212, 225)], L("08_broll_knight_viper_walk_worlds_sign"), tag=("knight", "solo stream after the final"))
+talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lift"))
+talk("8c", G("L08c-chovy-75-series"), music=False)
+talk("8d", G("L08d-above-expected"), music=False)
+talk("8e", G("L08e-chovy-25-losses"), music=False)
+talk("8f", G("L08f-favourite-losses"), music=False)
+talk("8gh", G("L08g-h-choking-trait"), music=False)
+talk("8i", F(12520, 0.7))
+card("DOES PRESSURE MAKE PROS WORSE?", F(10100))
+
+# 2. the pressure
+GG("L08j-k-favourites-pressure", ["8j", "8k"])
 talk("10", ART("Chovy interview", "INVEN GLOBAL · 23 APR 2026 · TRANSLATED", "",
-               "“It's fine to fall a bit behind in CS if you can leverage your team composition's strengths.”", "", 1.0), music=False)
+               "\u201cIt's fine to fall a bit behind in CS if you can leverage your team composition's strengths.\u201d", "", 1.0), music=False)
 talk("11", ART("When paying attention becomes counterproductive", "BEILOCK, CARR, MACMAHON & STARKES · 2002",
                "Experienced soccer players dribbled through a slalom of cones, either while listening for a tone or ", "while attending to which side of the foot touched the ball", "."), music=False)
-talk("12", WORDS([(0.3, 4.5, "Round one: dribble and listen for a beep"), (4.6, 9.5, "Round two: watch which part of your foot touches the ball"),
-                  (9.6, 15.5, "The experienced players were slower in round two")]), music=False)
 talk("13", (NUM("AUTOPILOT", "YOUR HANDS RUN IT · YOUR EYES ARE ON THE MAP", bg=dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=3)), 0.55),
-     (NUM("CHECKING", "WATCHING YOUR OWN HANDS · BACK TO PLAYING LIKE A BEGINNER", bg=dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=8)), 0.45))
-talk("14", ART("Knowledge, knerves and know-how", "RICH MASTERS · BRITISH JOURNAL OF PSYCHOLOGY · 1992",
-               "Golfers learned to putt either with a list of explicit rules or without them. ", "Under pressure, the group that learned with rules got worse", "."), music=False)
-talk("15", dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=8))
+     (NUM("CHECKING", "WATCHING YOUR OWN HANDS", bg=dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=8)), 0.45))
+talk("15", F(3480))
 talk("16", G("L16-push-or-walk", 0, 2))
 fclip([(1497, 1507), (1528, 1542)], tag=("GAME 1", "the Hextech drake"))
 talk("17", F(1536))
@@ -213,82 +258,63 @@ talk("18", F(7230))
 kclip("K1", [(104, 114)], F(7250), tag=("knight", "on laning against Chovy"))
 talk("19", L("10_broll_blg_on_stage_crowd"))
 kclip("K3", [(74, 78.5), (190, 194.5)], L("11_broll_blg_desk_laughing"), tag=("BLG", "Xia An's stream, the night of the final"))
-talk("20", WORDS([(0.3, 6.0, "THREAT: all you can think about is what you could lose"), (6.1, 11.5, "CHALLENGE: you've got what it takes for what's in front of you"),
-                  (11.6, 17.0, "Golfers who felt challenged putted better (Moore et al. 2012)")]), music=False)
-talk("21", L("12_broll_geng_barclays_walk"), L("11_broll_blg_desk_laughing", 4))
+talk("20", WORDS([(0.3, 6.0, "THREAT: all you can think about is what you could lose"), (6.1, 11.5, "CHALLENGE: you've got what it takes for what's in front of you")]), music=False)
 talk("22", ART("Choking in competitive gaming", "BERES ET AL. · 210 COMPETITIVE GAMERS",
                "The players who choked most were the ones who ", "turned inward and worried about how others saw them", "."), music=False)
-talk("23", WORDS([(0.3, 4.5, "One win from Diamond"), (4.6, 9.0, "Your duo's watching"), (9.1, 17.2, "The same threat feeling Gen.G had")], bg=F(240)))
-talk("24", RF("8:32"))
+talk("23", WORDS([(0.3, 4.5, "One win from Diamond"), (4.6, 9.0, "Your duo's watching")], bg=F(240)))
+talk("60", RF("45:40"))
+talk("61", RF("45:50"))
+rclip("45:55.5", "45:59", tag=("Pyosik", "DRX jungler"))
+talk("23b", F(10100, 0.7))
 card("NOTHING TO LOSE", RF("8:21"))
 
-# 2. nothing to lose
+# 3. the expectations
 talk("25", (RF("1:43"), 0.5), (NUM("4TH SEED", "DRX · KOREA'S LAST SPOT AT WORLDS 2022", bg=RF("2:10")), 0.5))
 rclip("04:16", "04:29", tag=("DRX: The Rise", "2022"))
 talk("26", RF("28:34"))
 rclip("28:34", "28:44", tag=("Deft", "DRX AD carry"))
-talk("27", RF("28:40"))
 talk("28", RF("37:30"))
 rclip("37:35", "37:51", tag=("T1", "before the 2022 final"))
+talk("28b", G("L28b-drx-odds"), music=False)
 talk("29", ART("Avoidance motivation and choking under pressure in soccer penalty shootouts", "JORDET & HARTMAN · JOURNAL OF SPORT & EXERCISE PSYCHOLOGY · 2008",
                "Shots were split by what was riding on them: ", "score and your team wins, or miss and your team loses", "."), music=False)
 talk("30", (NUM("92%", "SCORED WHEN A GOAL WOULD WIN THE SHOOTOUT"), 0.5), (NUM("62%", "SCORED WHEN A MISS WOULD LOSE IT"), 0.5), music=False)
-talk("31", RF("49:40"))
 talk("32", RF("46:50"))
 rclip("46:55", "47:15", tag=("Ssong", "DRX coach, 2022"))
 rclip("50:56.5", "51:04")
 talk("34", TR("0:09"), TR("0:25"))
-# Los Ratones graph runs across 35-40 (graphics thread: line starts 0, 4.83, 10.73, 20.43, 35.50, 49.27, end 59.9)
-LR = [0, 6.98, 13.55, 24.95, 43.38, 57.75, 69.0]
-for k, i in enumerate(["35", "36", "37", "38", "39", "40"]):
-    talk(i, dict(G("L35-40-los-ratones", LR[k]), span=LR[k + 1] - LR[k]), music=(i in ("35", "36")))
-talk("41", WORDS([(0.3, 6, "A fresh account"), (6.1, 12, "Nothing's riding on it, so your hands just play")], bg=L("41_lpl26_ig_vs_lgd_river_fight")))
-talk("42", F(3200))
-card("SHOULD YOU EVER FIRST-TIME?", F(3260))
-
-# 3. there's always a first
-talk("43", F(3300))
-talk("44", G("L44-last-pick-table"), music=False)
-talk("45", dict(G("L45-46-elo-gap", 0), span=15.04), music=False)
-talk("46", dict(G("L45-46-elo-gap", 15.04), span=16.46), music=False)
-talk("47", G("L47-lane-curve"), music=False)
-talk("48", G("L48-big-games"), music=False)
-talk("49", NUM("MEL", "KNIGHT'S FIRST PRO MEL · LPL 2025 FINAL, GAME 5 · BLG WON THE TITLE", bg=L("08_broll_knight_viper_walk_worlds_sign")))
-talk("50", NUM("SION, THEN KLED", "BROKENBLADE · LEC 2026 SPRING PLAYOFFS VS KC, GAMES 4 & 5 · G2 WON BOTH"))
-talk("51", (NUM("CASSIOPEIA", "CHOVY'S LAST PICK INTO FAKER'S TF · LCK 2025 PLAYOFFS, GAME 4"), 0.55), (NUM("+1,040", "GOLD UP ON FAKER AT 15 MINUTES"), 0.45))
-talk("52", G("L52-counter-pick"), music=False)
-talk("53", L("09_broll_knight_with_fans", 3), F(3340))
-talk("54", WORDS([(0.3, 3.8, "AP Irelia"), (3.9, 7.6, "\"We don't want you getting banned\"")]))
+GG("L35-40-los-ratones", ["35", "36", "37", "38", "39", "40"])
+talk("41b", TR("1:10"))
 card("MOMENTUM IS MOSTLY A FEELING", L("46_worlds2025_final_g5_t1_vs_kt"))
 
 # 4. momentum
 talk("m50", RF("20:20"))
 talk("m51", RF("21:30"))
-talk("m52b", L("02_victory_crowd_knight_walk"))
 talk("m53", NUM("1,312", "BEST-OF-FIVES · MAJOR LEAGUES, WORLDS AND MSI SINCE 2014", bg=L("47_lck2024s_final_g5_hle_vs_geng")))
-talk("m54", dict(G("Lm54-55-momentum-elo", 0), span=18.55), music=False)
-talk("m55", dict(G("Lm54-55-momentum-elo", 18.55), span=13.05), music=False)
-talk("m56", NUM("MOSTLY A FEELING", "", bg=L("47_lck2024s_final_g5_hle_vs_geng", 4)))
-talk("m57", ART("The hot hand in professional darts", "ÖTTING, LANGROCK, DEUTSCHER & VINCIOTTI", "Throw after throw from professional darts: ", "the effect is real, but small", "."), music=False)
+GG("Lm54-55-momentum-elo", ["m54", "m55"])
 talk("m58", NUM("81%", "CHANCE OF A 5-GAME LOSING STREAK IN 100 GAMES AT A 50% WIN RATE"))
-talk("m59", L("45_worlds2024_final_g5_t1_vs_blg"))
-card("WHAT PROS DO BEFORE THEY PLAY", RF("45:50"))
+card("SHOULD YOU EVER FIRST-TIME?", F(3260))
 
-# 5. what pros do
-talk("60", RF("45:40"))
-talk("61", RF("45:50"))
-rclip("45:55.5", "45:59", tag=("Pyosik", "DRX jungler"))
-talk("62", F(7300))
-talk("63", ART("The effects of music choice on task performance", "CASSIDY & MACDONALD · MUSICAE SCIENTIAE · 2009",
-               "People played a driving game in silence, or with music ", "they had picked themselves", "."), music=False)
-talk("64", F(3500))
+# 5. the pick
+talk("42", F(3200))
+talk("43", F(3300))
+talk("44", G("L44-last-pick-table"), music=False)
+GG("L45-46-elo-gap", ["45", "46"])
+talk("47", G("L47-lane-curve"), music=False)
+talk("48", G("L48-big-games"), music=False)
+talk("49", NUM("MEL", "KNIGHT'S FIRST PRO MEL · LPL 2025 FINAL, GAME 5 · BLG WON THE TITLE", bg=L("08_broll_knight_viper_walk_worlds_sign")))
+talk("51", (NUM("CASSIOPEIA", "CHOVY'S LAST PICK INTO FAKER'S TF · LCK 2025 PLAYOFFS, GAME 4"), 0.55), (NUM("+1,040", "GOLD UP ON FAKER AT 15 MINUTES"), 0.45))
+talk("53", L("09_broll_knight_with_fans", 3), F(3340))
+talk("54", WORDS([(0.3, 3.8, "AP Irelia"), (3.9, 7.6, "\"We don't want you getting banned\"")]))
+card("THE TRUTH", L("13_broll_trophy_closeup_night"))
 
-# 6. close
-talk("66", F(214, 0.6))
+# 6. the truth
+GG("LV1-3-verdict-ranking", ["V1", "V2", "V3"])
+talk("V4", WORDS([(0.3, 5, "Most lost promos are just the odds")], bg=F(240)))
 talk("67", G("L67-first-time-picks"))
 talk("68", RF("50:24"))
 rclip("50:29", "50:44", tag=("Deft", "DRX AD carry"))
-talk("69", dict(type="outro", lines=["HAVE A BLESSED DAY", "Not endorsed by Riot Games. League of Legends footage © Riot Games."]))
+talk("69", dict(type="outro", lines=["HAVE A BLESSED DAY", "Not endorsed by Riot Games. League of Legends footage \u00a9 Riot Games."]))
 
 # ------------------------------------------------------------------ to frames
 segs, music_on, t = [], [], 0
@@ -303,9 +329,16 @@ for it in SEQ:
             v = dict(v)
             if v.get("span"):  # a shared graphic: fit its span to this line
                 v["rate"] = max(0.6, min(1.6, v.pop("span") / (dur / FPS)))
-            seg = dict(from_=t, dur=dur, kind="talk", id=it["id"], visual=v)
+            hold = 0
+            if v["type"] in ("graphic", "video"):  # never run past the end of a file: hold its last frame instead
+                avail = fr((media_len(v["src"]) - v.get("start", 0)) / v.get("rate", 1)) - 2
+                if dur > avail > 0: hold = dur - avail
+            seg = dict(from_=t, dur=dur - hold, kind="talk", id=it["id"], visual=v)
             if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; first = False
-            segs.append(seg); music_on.append((t, dur, it["music"])); t += dur
+            segs.append(seg); music_on.append((t, dur - hold, it["music"])); t += dur - hold
+            if hold:
+                segs.append(dict(from_=t, dur=hold, kind="talk", id=it["id"] + "-hold", visual=dict(type="image", src=last_frame(v["src"]))))
+                music_on.append((t, hold, it["music"])); t += hold
     elif it["kind"] == "card":
         dur = fr(it["dur"]); segs.append(dict(from_=t, dur=dur, kind="card", id="card", visual=it["shots"][0][0])); music_on.append((t, dur, True)); t += dur
     elif it["kind"] == "clip":

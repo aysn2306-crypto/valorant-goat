@@ -58,7 +58,7 @@ const V: React.FC<{ v: Visual; dur: number }> = ({ v, dur }) => {
   if (v.type === "reveal") return <TextReveal {...v} markAt={s2f(v.markAt)} scrollAt={s2f(v.scrollAt)} scrollEnd={s2f(v.scrollEnd)} />;
   if (v.type === "number")
     return <AbsoluteFill>{v.bg && <V v={{ ...v.bg, dim: 0.35 } as Visual} dur={dur} />}<TypedNumber text={v.text} sub={v.sub} at={s2f(v.at ?? 0.2)} subAt={s2f((v.at ?? 0.2) + 0.6)} /></AbsoluteFill>;
-  if (v.type === "chapter") return <AbsoluteFill>{v.bg && <V v={v.bg} dur={dur} />}<ChapterTitle text={v.text} at={4} size={Math.min(200, Math.round(1650 / (0.42 * v.text.length)))} /></AbsoluteFill>;
+  if (v.type === "chapter") return <AbsoluteFill>{v.bg && <V v={v.bg} dur={dur} />}<ChapterTitle text={v.text} at={4} size={Math.min(180, Math.round(1500 / (0.56 * v.text.length)))} /></AbsoluteFill>;
   if (v.type === "image")
     return <AbsoluteFill style={{ background: "#000" }}><Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       {v.dim ? <AbsoluteFill style={{ background: `rgba(10,12,16,${v.dim})` }} /> : null}</AbsoluteFill>;
