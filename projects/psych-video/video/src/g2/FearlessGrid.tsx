@@ -57,8 +57,8 @@ export const FearlessGrid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div key={i} style={{ position: "absolute", left: X0 + i * (S + G), top: Y0 + 4 * RH, width: S, height: S, borderRadius: 6, border: `2px dashed ${C.mlGold}`, opacity: g5 * 0.8,
           display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.body, fontWeight: 600, fontSize: 40, color: C.mlGold }}>?</div>
       ))}
-      <Source text="Leaguepedia · Worlds 2025 quarter-final, games 1-4 (picks only)" left bottom={118} />
-      <ScratchSub text={`[49g] ${LINE}`} show={sub} />
+      <Source text="Leaguepedia · Worlds 2025 quarter-final, games 1-4 (picks only)" left />
+      <ScratchSub text={`[49g] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

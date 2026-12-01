@@ -26,8 +26,8 @@ export const LastPickSlot: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         focus: { slug: "Ahri", name: "Ahri", at: w(18) },
         tag: { text: "SAFE BLIND PICK", at: w(21), color: C.mlRed },
       }} />
-      <Source text={'MachineLoLing, "The math behind who should pick first"'} left bottom={118} />
-      <ScratchSub text={`[49b] ${LINE}`} show={sub} />
+      <Source text={'MachineLoLing, "The math behind who should pick first"'} left top={20} />
+      <ScratchSub text={`[49b] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

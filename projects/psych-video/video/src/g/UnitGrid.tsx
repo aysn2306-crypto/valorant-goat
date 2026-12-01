@@ -73,7 +73,7 @@ export const UnitGrid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div style={{ fontFamily: F.serif, fontVariantNumeric: "lining-nums tabular-nums", fontWeight: 700, fontSize: 30, color: C.jxGold, letterSpacing: 1 }}>STILL WON GAME 5</div>
       </div>
       <Source text="Data: Oracle's Elixir, 1,364 best-of-fives in the major leagues and internationals, 2014-2026" />
-      <ScratchSub text={`[55] ${LINE}`} show={sub} />
+      <ScratchSub text={`[55] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

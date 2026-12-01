@@ -51,7 +51,7 @@ export const PushOrWalk: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Box title="Walk to dragon" arrowLeft={false} o={prog(f, w(12), w(12) + 8)} tint={tint} good={false} lines={[{ text: "Chovy", o: prog(f, w(17), w(17) + 8) }]} />
       </div>
       <PlaceholderTag text="a game from our League clips (real shot: Worlds 2026 final game 1, the Hextech drake, frozen at the decision)" show={sub} bottom />
-      <ScratchSub text={`[16] ${LINE}`} show={sub} />
+      <ScratchSub text={`[16] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

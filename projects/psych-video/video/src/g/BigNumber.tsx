@@ -39,7 +39,7 @@ export const BigNumber: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       </AbsoluteFill>
       <Source text="Data: Leaguepedia game stats, Worlds 2026 final (4 games) · career 2018-2026" opacity={appear} />
       <PlaceholderTag text="Chovy walk-on (real shot: Chovy last-hitting in the final, games 2-4)" show={sub} />
-      <ScratchSub text={`[2] ${LINE}`} show={sub} />
+      <ScratchSub text={`[2] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

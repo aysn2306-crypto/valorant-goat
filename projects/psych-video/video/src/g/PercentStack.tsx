@@ -82,8 +82,8 @@ export const PercentStack: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       })}
       <Source text="Galily et al. 2018, Frontiers in Psychology · 1,930 NBA playoff games" opacity={panel} />
       <PlaceholderTag text="stage b-roll (real shot: T1 before the 2022 final, or NBA playoff footage if licensed)" show={sub} />
-      <ScratchSub text={`[30] ${L30}`} show={sub} to={O31 - 1} />
-      <ScratchSub text={`[31] ${L31}`} show={sub} from={O31} />
+      <ScratchSub text={`[30] ${L30}`} show={sub} to={O31 - 1} sec={S30} />
+      <ScratchSub text={`[31] ${L31}`} show={sub} from={O31} sec={S31} />
     </AbsoluteFill>
   );
 };

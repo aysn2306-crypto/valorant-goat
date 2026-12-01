@@ -44,9 +44,9 @@ export const GameFiveDrafts: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           result: { winner: "b", at: wordAt(SF, NF, 18) },
         }} />
       </Sequence>
-      <Source text="Leaguepedia · pro games on the champion before that game" left bottom={118} />
-      <ScratchSub text={`[49e] ${L49E}`} show={sub} to={OF - 1} />
-      <ScratchSub text={`[49f] ${L49F}`} show={sub} from={OF} />
+      <Source text="Leaguepedia · pro games on the champion before that game" left top={20} />
+      <ScratchSub text={`[49e] ${L49E}`} show={sub} to={OF - 1} sec={SE} />
+      <ScratchSub text={`[49f] ${L49F}`} show={sub} from={OF} sec={SF} />
     </AbsoluteFill>
   );
 };

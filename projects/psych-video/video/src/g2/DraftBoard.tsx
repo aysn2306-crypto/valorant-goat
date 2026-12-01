@@ -58,7 +58,7 @@ const SlotRow: React.FC<{ p: Pick; side: "b" | "r"; i: number; pickNo: number; l
         <div style={{ fontFamily: F.body, fontWeight: 500, fontSize: 23, color: C.mlMute, marginTop: 4, opacity: s }}>{locked && p.champ ? p.champ : ""}</div>
       </div>
       {label && (
-        <div style={{ position: "absolute", top: y + SLOT + 14, right: 1920 - x - SLOT, opacity: label.o, textAlign: "right" }}>
+        <div style={{ position: "absolute", top: y + 62, right: 1920 - x + 26, opacity: label.o, textAlign: "right" }}>
           <Tag text={label.text} bg={C.mlGold} size={22} />
         </div>
       )}

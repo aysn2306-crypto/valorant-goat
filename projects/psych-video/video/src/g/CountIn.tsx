@@ -36,7 +36,7 @@ export const CountIn: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Cell o={b} big={`${v45.toFixed(1)}%`} small="WIN RATE, 1ST GAME ON A NEW CHAMPION" />
       </AbsoluteFill>
       <Source text="Winrate.gg study, 12 Oct 2026 · 95 million ranked games, 6.3 million first games" opacity={a} />
-      <ScratchSub text={`[41] ${LINE}`} show={sub} />
+      <ScratchSub text={`[41] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

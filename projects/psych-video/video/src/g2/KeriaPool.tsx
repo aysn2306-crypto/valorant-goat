@@ -89,8 +89,8 @@ export const KeriaPool: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div style={{ fontFamily: F.body, fontSize: 26, color: C.mlMute, marginTop: 8 }}>in pro play before it</div>
         <div style={{ marginTop: 18, opacity: won, transform: `translateY(${(1 - won) * 8}px)` }}><Tag text="T1 WON THE SERIES 3-2" bg={C.mlGreen} size={28} /></div>
       </div>
-      <Source text="Leaguepedia · Keria's pro games before 31 Oct 2025" left bottom={118} />
-      <ScratchSub text={`[49h] ${LINE}`} show={sub} />
+      <Source text="Leaguepedia · Keria's pro games before 31 Oct 2025" left />
+      <ScratchSub text={`[49h] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

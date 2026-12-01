@@ -43,8 +43,8 @@ export const Banner: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       </div>
       <Source text="Brooks 2014, Journal of Experimental Psychology: General" opacity={slide} />
       <PlaceholderTag text="BLG at the desk (real shot: our own champ select, or a karaoke stand-in)" show={sub} bottom />
-      <ScratchSub text={`[64] ${L64}`} show={sub} to={O65 - 1} />
-      <ScratchSub text={`[65] ${L65}`} show={sub} from={O65} />
+      <ScratchSub text={`[64] ${L64}`} show={sub} to={O65 - 1} sec={S64} />
+      <ScratchSub text={`[65] ${L65}`} show={sub} from={O65} sec={S65} />
     </AbsoluteFill>
   );
 };

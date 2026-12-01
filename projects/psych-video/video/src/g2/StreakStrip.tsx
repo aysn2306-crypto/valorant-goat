@@ -48,8 +48,8 @@ export const StreakStrip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: a.x - 8, top: a.y - 8, width: b.x + BW - a.x + 16, height: BH + 16, border: "3px solid #fff", borderRadius: 5, opacity: box }} />
       <div style={{ position: "absolute", left: a.x - 8, top: a.y + BH + 16, opacity: box, fontFamily: F.mono, fontWeight: 600, fontSize: 26, color: "#fff", whiteSpace: "nowrap" }}>5 losses in a row</div>
       <div style={{ position: "absolute", left: X0, top: Y0 + 4 * (BH + 18) + 4, fontFamily: F.body, fontSize: 22, color: C.mlMute, opacity: prog(f, 20, 30) }}>one random run of 100 games at a 50% win rate</div>
-      <Source text="Simulated games; 81% is the exact chance for 100 games at 50%" left bottom={118} />
-      <ScratchSub text={`[58] ${LINE}`} show={sub} />
+      <Source text="Simulated games; 81% is the exact chance for 100 games at 50%" left />
+      <ScratchSub text={`[58] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

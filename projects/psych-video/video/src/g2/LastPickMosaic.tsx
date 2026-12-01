@@ -54,8 +54,8 @@ export const LastPickMosaic: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </div>
         );
       })}
-      <Source text="Leaguepedia · red-side pick 5 in games 4 and 5, 2017-2026" left bottom={118} />
-      <ScratchSub text={`[49c] ${LINE}`} show={sub} />
+      <Source text="Leaguepedia · red-side pick 5 in games 4 and 5, 2017-2026" left />
+      <ScratchSub text={`[49c] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

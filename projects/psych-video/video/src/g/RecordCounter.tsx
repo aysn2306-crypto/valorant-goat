@@ -48,7 +48,7 @@ export const RecordCounter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       </div>
       <Source text="Data: Leaguepedia pro games · players with 100+ games, after their first 50" opacity={head} />
       <PlaceholderTag text="BLG on stage (real shot: a stage draft screen)" show={sub} />
-      <ScratchSub text={`[43] ${LINE}`} show={sub} />
+      <ScratchSub text={`[43] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

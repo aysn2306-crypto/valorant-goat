@@ -45,7 +45,7 @@ export const NumberSlam: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </div>
       </AbsoluteFill>
       <PlaceholderTag text="3 real game 5s on repeat (real burst: 8 game 5s from different years)" show={sub} />
-      <ScratchSub text={`[53] ${LINE}`} show={sub} />
+      <ScratchSub text={`[53] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

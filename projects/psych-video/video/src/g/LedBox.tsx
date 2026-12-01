@@ -29,7 +29,7 @@ export const LedBox: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div style={{ fontFamily: F.led, fontWeight: 600, fontSize: 22, letterSpacing: 1.5, color: "rgba(245,166,35,0.75)" }}>51 OF 789 SERIES</div>
       </div>
       <PlaceholderTag text="DRX: The Rise frame of Deft (real shot: DRX vs EDG game 5, 2022)" show={sub} />
-      <ScratchSub text={`[54] ${LINE}`} show={sub} />
+      <ScratchSub text={`[54] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

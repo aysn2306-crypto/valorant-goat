@@ -50,25 +50,45 @@ export const Footage: React.FC<{ src: string; from?: number; rate?: number; dark
 /** Small tag top-left saying the footage is a stand-in. Off for the side-by-side stills. */
 export const PlaceholderTag: React.FC<{ text: string; show: boolean; bottom?: boolean }> = ({ text, show, bottom = false }) =>
   show ? (
-    <div style={{ position: "absolute", left: 28, ...(bottom ? { bottom: 120 } : { top: 22 }), fontFamily: F.body, fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.55)",
+    <div style={{ position: "absolute", left: 28, ...(bottom ? { bottom: 170 } : { top: 22 }), fontFamily: F.body, fontSize: 20, fontWeight: 600, color: "rgba(255,255,255,0.55)",
       background: "rgba(0,0,0,0.45)", padding: "4px 10px", borderRadius: 6, letterSpacing: 1 }}>PLACEHOLDER FOOTAGE: {text}</div>
   ) : null;
 
-/** Scratch subtitle: the script line, so the clip can be read without a voice. Off for the side-by-side stills. */
-export const ScratchSub: React.FC<{ text: string; show: boolean; from?: number; to?: number }> = ({ text, show, from = 0, to = 99999 }) => {
+/**
+ * Scratch subtitle in the draft's caption style (draft-v1/tools/build.py png_sub, doubled for 1080p: Inter SemiBold 48,
+ * white on a rounded black box, one phrase at a time, centred 68 px from the bottom). Each phrase shows from its first
+ * word's scratch time. sec = the line's length (default: words / 3.7); lead = the comp frame of the line's first word.
+ * Off for the side-by-side stills.
+ */
+export const ScratchSub: React.FC<{ text: string; show: boolean; from?: number; to?: number; sec?: number; lead?: number }> = ({ text, show, from = 0, to = 99999, sec, lead }) => {
   const f = useCurrentFrame();
   if (!show || f < from || f > to) return null;
+  const words = text.replace(/^\[[^\]]+\]\s*/, "").split(/\s+/);
+  const L = sec ?? words.length / 3.7;
+  const start = lead ?? from;
+  // phrases of up to ~46 characters, broken after punctuation where possible
+  const chunks: { w0: number; text: string }[] = [];
+  let cur: string[] = [], w0 = 0;
+  words.forEach((w, i) => {
+    const next = [...cur, w].join(" ");
+    if (cur.length && next.length > 46) { chunks.push({ w0, text: cur.join(" ") }); cur = []; w0 = i; }
+    cur.push(w);
+    if (/[.?!,]$/.test(w) && cur.join(" ").length > 24 && i < words.length - 1) { chunks.push({ w0, text: cur.join(" ") }); cur = []; w0 = i + 1; }
+  });
+  if (cur.length) chunks.push({ w0, text: cur.join(" ") });
+  const at = (k: number) => start + Math.round((chunks[k].w0 / words.length) * L * 30);
+  let k = 0;
+  while (k + 1 < chunks.length && f >= at(k + 1)) k++;
   return (
-    <div style={{ position: "absolute", left: 160, right: 160, bottom: 26, textAlign: "center" }}>
-      <span style={{ fontFamily: F.body, fontSize: 25, lineHeight: 1.35, color: "rgba(255,255,255,0.82)", background: "rgba(0,0,0,0.6)", padding: "3px 10px",
-        boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{text}</span>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 68, textAlign: "center" }}>
+      <span style={{ fontFamily: F.body, fontWeight: 600, fontSize: 48, lineHeight: "62px", color: "#fff", background: "rgba(0,0,0,0.59)", padding: "14px 28px 12px", borderRadius: 16 }}>{chunks[k].text}</span>
     </div>
   );
 };
 
 /** Tiny source line, bottom right (League video convention). */
-export const Source: React.FC<{ text: string; opacity?: number; left?: boolean; bottom?: number }> = ({ text, opacity = 1, left = false, bottom = 86 }) => (
-  <div style={{ position: "absolute", ...(left ? { left: 48 } : { right: 48 }), bottom, fontFamily: F.body, fontSize: 18, color: "rgba(237,239,242,0.42)", opacity }}>{text}</div>
+export const Source: React.FC<{ text: string; opacity?: number; left?: boolean; bottom?: number; top?: number }> = ({ text, opacity = 1, left = false, bottom = 168, top }) => (
+  <div style={{ position: "absolute", ...(left ? { left: 48 } : { right: 48 }), ...(top !== undefined ? { top } : { bottom }), fontFamily: F.body, fontSize: 18, color: "rgba(237,239,242,0.42)", opacity }}>{text}</div>
 );
 
 export const num = (v: number, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });

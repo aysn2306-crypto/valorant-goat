@@ -90,7 +90,7 @@ export const ClutchList: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         })}
       </AbsoluteFill>
       <Source text="Our League model v15.3 · 123 players with 40+ big series (playoffs, finals, MSI, Worlds)" opacity={1 - out * 0.3} left />
-      <ScratchSub text={`[18] ${LINE}`} show={sub} />
+      <ScratchSub text={`[18] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

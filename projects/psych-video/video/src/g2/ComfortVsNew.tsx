@@ -65,8 +65,8 @@ export const ComfortVsNew: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", right: 100, top: (Y1 + Y2) / 2 + 26, opacity: same, transform: `translateX(${(1 - same) * 12}px)` }}>
         <Tag text="LESS THAN 1 POINT APART" bg={C.mlGold} size={26} />
       </div>
-      <Source text="Leaguepedia · 716 last picks, Worlds, MSI and major league playoffs, 2017-2026 (118 + 180 shown)" left bottom={118} />
-      <ScratchSub text={`[49d] ${LINE}`} show={sub} />
+      <Source text="Leaguepedia · 716 last picks, Worlds, MSI and major league playoffs, 2017-2026 (118 + 180 shown)" left />
+      <ScratchSub text={`[49d] ${LINE}`} show={sub} sec={SEC} />
     </AbsoluteFill>
   );
 };

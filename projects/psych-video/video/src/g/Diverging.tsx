@@ -91,8 +91,8 @@ export const Diverging: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         );
       })}
       <Source text="Winrate.gg study, 12 Oct 2026 · 95 million ranked games" opacity={frame} />
-      <ScratchSub text={`[41] ${L41}`} show={sub} to={O42 - 1} />
-      <ScratchSub text={`[42] ${L42}`} show={sub} from={O42} />
+      <ScratchSub text={`[41] ${L41}`} show={sub} to={O42 - 1} sec={S41} lead={-START} />
+      <ScratchSub text={`[42] ${L42}`} show={sub} from={O42} sec={S42} />
     </AbsoluteFill>
   );
 };
