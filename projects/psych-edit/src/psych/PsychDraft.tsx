@@ -2,7 +2,7 @@
 // component (draft/Overlays.tsx) or plain footage: no Ken Burns, no shake, no stills pretending to be footage
 // (ay 1 Dec 19:52). Media lives in public/_local (never pushed). timeline.json is written by plan_psych.py.
 import React from "react";
-import { AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { ArticlePage, ChapterTitle, TextReveal, TypedNumber } from "../draft/Overlays";
 import T from "./timeline.json";
 
@@ -14,15 +14,34 @@ const TEAL = "#3FD0B5";
 type Sub = { t0: number; t1: number; text: string };
 type Visual =
   | { type: "video"; src: string; start?: number; rate?: number; muted?: boolean; dim?: number }
-  | { type: "graphic"; src: string; start?: number }
+  | { type: "graphic"; src: string; start?: number; rate?: number }
   | { type: "article"; title: string; kicker: string; before: string; mark: string; after: string; markAt: number }
   | { type: "reveal"; before: string; mark: string; after: string; markAt: number; scroll: string; scrollAt: number; scrollEnd: number }
   | { type: "number"; text: string; sub?: string; at?: number; bg?: Visual }
   | { type: "chapter"; text: string; bg?: Visual }
-  | { type: "words"; lines: Sub[]; bg?: Visual; size?: number };
+  | { type: "words"; lines: Sub[]; bg?: Visual; size?: number }
+  | { type: "image"; src: string; dim?: number }
+  | { type: "rows"; title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }
+  | { type: "outro"; lines: string[] };
 type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number } };
 
 const s2f = (s: number) => Math.round(s * 30);
+
+// the League video's ground (samples/Climb.tsx), copied so this entry does not pull in the League VO timing
+const Concrete: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0F1012" }}>
+    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+      <filter id="blot"><feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves={3} seed={4} />
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 -0.08" /></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={2} seed={9} />
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0" /></filter>
+      <rect width={1920} height={1080} filter="url(#blot)" />
+      <rect width={1920} height={1080} filter="url(#grain)" />
+    </svg>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)" }} />
+  </AbsoluteFill>
+);
+
 
 const V: React.FC<{ v: Visual; dur: number }> = ({ v, dur }) => {
   if (v.type === "video")
@@ -34,14 +53,55 @@ const V: React.FC<{ v: Visual; dur: number }> = ({ v, dur }) => {
       </AbsoluteFill>
     );
   if (v.type === "graphic")
-    return <AbsoluteFill style={{ background: "#0E1116" }}><OffthreadVideo src={staticFile(v.src)} startFrom={s2f(v.start ?? 0)} muted style={{ width: "100%", height: "100%" }} /></AbsoluteFill>;
+    return <AbsoluteFill style={{ background: "#0E1116" }}><OffthreadVideo src={staticFile(v.src)} startFrom={s2f(v.start ?? 0)} playbackRate={v.rate ?? 1} muted style={{ width: "100%", height: "100%" }} /></AbsoluteFill>;
   if (v.type === "article") return <ArticlePage {...v} markAt={s2f(v.markAt)} />;
   if (v.type === "reveal") return <TextReveal {...v} markAt={s2f(v.markAt)} scrollAt={s2f(v.scrollAt)} scrollEnd={s2f(v.scrollEnd)} />;
   if (v.type === "number")
     return <AbsoluteFill>{v.bg && <V v={{ ...v.bg, dim: 0.35 } as Visual} dur={dur} />}<TypedNumber text={v.text} sub={v.sub} at={s2f(v.at ?? 0.2)} subAt={s2f((v.at ?? 0.2) + 0.6)} /></AbsoluteFill>;
-  if (v.type === "chapter") return <AbsoluteFill>{v.bg && <V v={v.bg} dur={dur} />}<ChapterTitle text={v.text} at={4} /></AbsoluteFill>;
+  if (v.type === "chapter") return <AbsoluteFill>{v.bg && <V v={v.bg} dur={dur} />}<ChapterTitle text={v.text} at={4} size={Math.min(200, Math.round(1650 / (0.42 * v.text.length)))} /></AbsoluteFill>;
+  if (v.type === "image")
+    return <AbsoluteFill style={{ background: "#000" }}><Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {v.dim ? <AbsoluteFill style={{ background: `rgba(10,12,16,${v.dim})` }} /> : null}</AbsoluteFill>;
+  if (v.type === "rows") return <Rows {...v} />;
+  if (v.type === "outro")
+    return <AbsoluteFill><Concrete /><AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 28 }}>
+      {v.lines.map((l, i) => <div key={i} style={{ fontFamily: i ? "Inter" : BEBAS, fontSize: i ? 30 : 110, letterSpacing: i ? 0 : 3, color: i ? "#9BA3AE" : INK }}>{l}</div>)}
+    </AbsoluteFill></AbsoluteFill>;
   if (v.type === "words") return <AbsoluteFill>{v.bg && <V v={{ ...v.bg, dim: 0.45 } as Visual} dur={dur} />}<Words lines={v.lines} size={v.size} /></AbsoluteFill>;
   return null;
+};
+
+/** a table that builds one row at a time (League look: Concrete ground, Bebas, one teal accent) */
+const Rows: React.FC<{ title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }> = ({ title, sub, cols, rows, step = 1.1 }) => {
+  const f = useCurrentFrame();
+  const tO = interpolate(f, [0, 8], [0, 1], clamp);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 90, textAlign: "center", opacity: tO }}>
+        <div style={{ display: "inline-block", background: INK, color: "#111", fontFamily: BEBAS, fontSize: 64, letterSpacing: 3, padding: "4px 26px" }}>{title}</div>
+        <div style={{ fontFamily: BEBAS, fontSize: 32, letterSpacing: 2, color: "#9BA3AE", marginTop: 14 }}>{sub}</div>
+      </div>
+      <div style={{ position: "absolute", left: 420, right: 420, top: 300, display: "flex", fontFamily: BEBAS, fontSize: 34, letterSpacing: 2, color: "#9BA3AE", opacity: tO }}>
+        <div style={{ flex: 1.3 }} /><div style={{ flex: 1, textAlign: "center" }}>{cols[0]}</div><div style={{ flex: 1, textAlign: "center" }}>{cols[1]}</div><div style={{ flex: 1.4 }} />
+      </div>
+      {rows.map((r, i) => {
+        const at = s2f(0.4 + i * step);
+        const o = interpolate(f, [at, at + 8], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+        const bo = interpolate(f, [at + 12, at + 20], [0, 1], clamp);
+        const col = r.hi ? TEAL : INK;
+        return (
+          <div key={i} style={{ position: "absolute", left: 420, right: 420, top: 360 + i * 108, height: 92, display: "flex", alignItems: "center", opacity: o,
+            transform: `translateX(${(1 - o) * -40}px)`, borderBottom: "2px solid rgba(242,242,238,0.12)" }}>
+            <div style={{ flex: 1.3, fontFamily: BEBAS, fontSize: 62, letterSpacing: 2, color: col }}>{r.name}</div>
+            <div style={{ flex: 1, textAlign: "center", fontFamily: BEBAS, fontSize: 62, color: "#9BA3AE" }}>{r.a}</div>
+            <div style={{ flex: 1, textAlign: "center", fontFamily: BEBAS, fontSize: 70, color: r.hi ? TEAL : r.down ? "#E8625A" : INK, opacity: bo }}>{r.b}</div>
+            <div style={{ flex: 1.4, fontFamily: "Inter", fontWeight: 600, fontSize: 26, color: col, opacity: bo }}>{r.note ?? ""}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
 };
 
 /** quote lines in the middle of the frame, each shown only while it's being said (ay 1 Dec: no long holds) */
@@ -97,8 +157,9 @@ export const PsychDraft: React.FC = () => {
           {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={s.clipAudio.vol} />}
         </Sequence>
       ))}
-      {((T as any).music as { from: number; dur: number; src: string; vol: number }[]).map((m, i) => (
-        <Sequence key={"m" + i} from={m.from} durationInFrames={m.dur}><Audio src={staticFile(m.src)} volume={m.vol} /></Sequence>
+      {((T as any).music as { from: number; dur: number; src: string; vol: number; start?: number }[]).map((m, i) => (
+        <Sequence key={"m" + i} from={m.from} durationInFrames={m.dur}><Audio src={staticFile(m.src)} startFrom={s2f(m.start ?? 0)}
+          volume={(fr) => m.vol * Math.min(1, fr / 15, (m.dur - fr) / 15)} /></Sequence>
       ))}
     </AbsoluteFill>
   );
