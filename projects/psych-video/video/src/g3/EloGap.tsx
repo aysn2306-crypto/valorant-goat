@@ -8,7 +8,7 @@
 // wins above expected, comfort minus first timer, +2.3 points (0.8 to 3.8). Elo: K 28, 25% pulled back each year.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, GREY, INK, MUTE, RED, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, GREY, INK, MUTE, RED, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["45", "46"];
 const CK = voClock(IDS);
@@ -93,7 +93,6 @@ export const EloGap: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </div>
         <div style={{ fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: ci }}>95% RANGE 0.8 TO 3.8 POINTS</div>
       </div>
-      <Src text="LEAGUEPEDIA · 19,499 LAST PICKS · ELO: OUR MODEL (K 28)" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

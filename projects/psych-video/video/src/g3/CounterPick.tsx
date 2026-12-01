@@ -9,7 +9,7 @@
 // (-2.7 to +1.7), 3,801 vs 3,090 picks.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, DARK, GREY, INK, MUTE, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, DARK, GREY, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["52"];
 const CK = voClock(IDS);
@@ -66,7 +66,6 @@ export const CounterPick: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: 1000, width: 760, top: 770, textAlign: "center", opacity: none }}>
         <span style={{ background: INK, color: DARK, fontFamily: BEBAS, fontSize: 40, letterSpacing: 2, padding: "2px 16px" }}>NO CHANGE</span>
       </div>
-      <Src text="LEAGUEPEDIA + ORACLE'S ELIXIR · LAST PICKS 2017-2026 · MATCHUP EDGE OF 5+ POINTS EITHER WAY" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

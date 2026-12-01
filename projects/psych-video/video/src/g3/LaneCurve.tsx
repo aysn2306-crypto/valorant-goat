@@ -9,7 +9,7 @@
 // All picks with 3+ games before: -45 (9,761 picks), the "about half" of line 47.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, INK, MUTE, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["47"];
 const CK = voClock(IDS);
@@ -93,7 +93,6 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", right: 1920 - R, top: 180, fontFamily: BEBAS, fontSize: 28, letterSpacing: 1.5, color: MUTE, opacity: lane, textAlign: "right" }}>
         BARS: 95% RANGE
       </div>
-      <Src text="LEAGUEPEDIA + ORACLE'S ELIXIR · 14,678 LAST PICKS WITH 15-MINUTE NUMBERS, 2017-2026" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

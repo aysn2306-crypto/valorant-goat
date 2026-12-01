@@ -81,7 +81,7 @@ export const LastPickTable: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </div>
         {/* page head, fixed like a sticky table header */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: TOP, background: "#E9E6DE", opacity: head }}>
-          <div style={{ position: "absolute", left: X0, top: 96, fontFamily: "Inter", fontSize: 22, fontWeight: 600, letterSpacing: 2, color: "#7A7D84" }}>OUR DATABASE · LEAGUEPEDIA MATCH HISTORY</div>
+          <div style={{ position: "absolute", left: X0, top: 96, fontFamily: "Inter", fontSize: 22, fontWeight: 600, letterSpacing: 2, color: "#7A7D84" }}>OUR DATABASE</div>
           <div style={{ position: "absolute", left: X0, top: 130, fontFamily: "Inter", fontSize: 58, fontWeight: 700, color: "#2A2C30" }}>Every last pick, 2017-2026</div>
           <div style={{ position: "absolute", left: X0 - 10, right: X0 - 10, top: TOP - 58, height: 2, background: "#C9C5BB" }} />
           <Cells y={TOP - RH - 4} vals={COLS.map((c) => c.h)} bold color="#5A5D64" hiCol={6} hi={colHi} />

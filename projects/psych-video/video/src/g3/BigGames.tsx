@@ -9,7 +9,7 @@
 // Game 4/5 of big series: comfort -1.3 (-6.1 to 3.7, 374), first timers -1.9 (-8.7 to 4.6, 221), gap +0.6 (-7.4 to 8.8).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, GREY, INK, MUTE, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, GREY, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["48"];
 const CK = voClock(IDS);
@@ -78,7 +78,6 @@ export const BigGames: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", right: 110, top: 66, display: "flex", gap: 30, fontFamily: BEBAS, fontSize: 32, letterSpacing: 1.5, opacity: head }}>
         <span style={{ color: INK }}>● COMFORT (10+ GAMES)</span><span style={{ color: GREY }}>● FIRST TIMERS (0-2)</span>
       </div>
-      <Src text="LEAGUEPEDIA · LAST PICKS 2017-2026 · ELO: OUR MODEL" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

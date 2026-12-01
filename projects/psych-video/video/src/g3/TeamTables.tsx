@@ -9,7 +9,7 @@
 // before the final, BLG 15; 4 games in the final. KDA = (kills + assists) / deaths over the games.
 import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, DARK, GREY, INK, MUTE, RED, Src, Subs, TEAL, TitleTag, k, voClock } from "./lk";
+import { BEBAS, Concrete, DARK, GREY, INK, MUTE, RED, Subs, TEAL, TitleTag, k, voClock } from "./lk";
 import D from "../data/worlds26_teams.json";
 
 const IDS = ["6", "7"];
@@ -96,7 +96,6 @@ export const TeamTables: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", right: 110, top: 66, display: "flex", gap: 28, fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5 }}>
         <span style={{ color: RED }}>■ CLEARLY WORSE</span><span style={{ color: GREY }}>■ ABOUT THE SAME</span>
       </div>
-      <Src text="LEAGUEPEDIA MATCH HISTORY · WORLDS 2026 · FINAL 14 NOV" o={1} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

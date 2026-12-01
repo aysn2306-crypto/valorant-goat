@@ -8,7 +8,7 @@
 // -1.0 to +2.7). 2-0 then 2-2: 114 series, the team that blew it wins game 5 50.0% vs 48.6% (-8.1 to +10.7).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, GREY, INK, MUTE, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, GREY, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["m54", "m55"];
 const CK = voClock(IDS);
@@ -77,7 +77,6 @@ export const Momentum: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </div>
         );
       })}
-      <Src text="LEAGUEPEDIA · 1,312 BEST-OF-FIVES (MAJOR LEAGUES, WORLDS, MSI) · ELO: OUR MODEL" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

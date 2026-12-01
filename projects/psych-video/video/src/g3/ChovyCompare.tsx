@@ -75,7 +75,7 @@ export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 150, textAlign: "center", fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE, opacity: ko(lIn) }}>LEAGUEPEDIA MATCH HISTORY</div>
+      
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

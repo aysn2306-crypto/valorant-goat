@@ -1,16 +1,19 @@
-// Lines 35-40: Los Ratones at LEC Versus 2026, one graphic across six lines.
-// Reference: Jxmy "We Are Witnessing The Worst Pro Sports Team Of All-Time" (4lbvnNVGd-I) g05, 4:41-4:56: the team's
-// record big in the header, and under it one diverging bar per game, losses red below zero and wins green above
-// (video-research/jxmy-graphs/videos/4lbvnNVGd-I/graphs/g05_diverging-bars_point-diff-bars-under-records/).
-// Ours: the W/L blocks fill first (35-36), then each game's gold lead at 15 minutes grows under its block (37), the
-// model's win chance lands under each bar and adds up to 3.4 expected wins against 5 (38), the one bar above zero
-// lights (39) and its block goes red (40). Bar colour is the result, bar height is the gold.
-// Data: sources/FACTS-LOG.md (1 Dec evening): Leaguepedia results in order, Oracle's Elixir team gold at 15 (sum of the
-// five players' golddiffat15), win chance = 1 / (1 + e^(-0.566 x gold lead in thousands)), fitted on 23,654 team
-// games (LEC, LCK, LPL, LCS, MSI, Worlds 2021-26). At +2,994 the model says 84% (line 39: "about eighty five percent").
+// Lines 35-40: Los Ratones at LEC Versus 2026, in two full panels (ay 1 Dec 21:37: never the results and the graph on
+// screen together, no source text on screen).
+// Panel 1 (lines 35-36), the results: reference Jxmy "We Are Witnessing The Worst Pro Sports Team Of All-Time"
+// (4lbvnNVGd-I) g07, 5:26-5:36, the win calendar: month grids with each game day marked
+// (video-research/jxmy-graphs/videos/4lbvnNVGd-I/graphs/g07_calendar-grid_pistons-win-calendar-years/). Ours: January and
+// February 2026, each game day filling red (lost) or teal (won) with the opponent, the record counting top right.
+// Panel 2 (lines 37-40), the gold: reference the same video's g05, 4:41-4:56, one bar per game above or below zero
+// (.../g05_diverging-bars_point-diff-bars-under-records/). The bar colour carries the result over from panel 1, the height
+// is the gold lead at 15 minutes. The model's win chance lands under each game and adds up to 3.4 expected wins against
+// 5 (38), the one bar above zero lights (39) and turns red (40).
+// Data: sources/FACTS-LOG.md (1 Dec evening): Leaguepedia results and dates, Oracle's Elixir team gold at 15 (sum of the
+// five players' golddiffat15), win chance = 1 / (1 + e^(-0.566 x gold lead in thousands)) fitted on 23,654 team games
+// (LEC, LCK, LPL, LCS, MSI, Worlds 2021-26). At +2,994 the model says 84% (line 39: "about eighty five percent").
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, DARK, GREY, INK, MUTE, RED, Src, Subs, TEAL, TitleTag, k, voClock } from "./lk";
+import { BEBAS, Concrete, DARK, GREY, INK, MUTE, RED, Subs, TEAL, TitleTag, k, voClock } from "./lk";
 
 const IDS = ["35", "36", "37", "38", "39", "40"];
 const CK = voClock(IDS);
@@ -18,47 +21,51 @@ const T = CK.texts;
 export const L35_40_DUR = CK.dur + 20;
 export const L35_40_STARTS = CK.starts;
 
-const G: { opp: string; w: boolean; gd: number }[] = [
-  { opp: "FNC", w: false, gd: -320 }, { opp: "KCB", w: false, gd: -2741 }, { opp: "KC", w: false, gd: -2628 }, { opp: "GX", w: false, gd: -3119 },
-  { opp: "TH", w: true, gd: -2898 }, { opp: "SHF", w: true, gd: -2431 }, { opp: "MKOI", w: true, gd: -1362 }, { opp: "G2", w: true, gd: -1018 },
-  { opp: "NAVI", w: false, gd: -1127 }, { opp: "SK", w: true, gd: -2069 }, { opp: "VIT", w: false, gd: 2994 },
+// month 0 = January 2026, 1 = February 2026
+const G: { opp: string; w: boolean; gd: number; m: 0 | 1; d: number }[] = [
+  { opp: "FNC", w: false, gd: -320, m: 0, d: 17 }, { opp: "KCB", w: false, gd: -2741, m: 0, d: 18 }, { opp: "KC", w: false, gd: -2628, m: 0, d: 19 },
+  { opp: "GX", w: false, gd: -3119, m: 0, d: 24 }, { opp: "TH", w: true, gd: -2898, m: 0, d: 25 }, { opp: "SHF", w: true, gd: -2431, m: 0, d: 26 },
+  { opp: "MKOI", w: true, gd: -1362, m: 0, d: 31 }, { opp: "G2", w: true, gd: -1018, m: 1, d: 1 }, { opp: "NAVI", w: false, gd: -1127, m: 1, d: 2 },
+  { opp: "SK", w: true, gd: -2069, m: 1, d: 7 }, { opp: "VIT", w: false, gd: 2994, m: 1, d: 8 },
 ];
 const chance = (gd: number) => 1 / (1 + Math.exp(-0.566 * gd / 1000));
 
-const X0 = 270, BW = 124, GAP = 14, BY = 236, BH = 78;
-const ZY = 568, PPG = 0.054; // zero line, px per gold
-const bx = (i: number) => X0 + i * (BW + GAP);
+// calendar: Monday-first weeks; 1 Jan 2026 is a Thursday (col 3), 1 Feb 2026 a Sunday (col 6)
+const MONTHS = [{ name: "JANUARY 2026", first: 3, days: 31 }, { name: "FEBRUARY 2026", first: 6, days: 28 }];
+const CW = 118, CH = 106, CX = [110, 990], CY = 330;
+const cell = (m: number, d: number) => { const n = MONTHS[m].first + d - 1; return { x: CX[m] + (n % 7) * CW, y: CY + Math.floor(n / 7) * CH }; };
+
+// bars
+const X0 = 300, SLOT = 136, BW = 96, ZY = 540, PPG = 0.075;
+const bx = (i: number) => X0 + i * SLOT;
+const Y = (gd: number) => ZY - gd * PPG;
 
 export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
-  const { wa, at, starts } = CK;
-  // when each block lands
+  const { wa, at, starts, end } = CK;
   const land = [0, 1, 2, 3].map((i) => wa(0, "lost") + 4 + i * 6)
     .concat([4, 5, 6, 7].map((i) => wa(1, "won") + 3 + (i - 4) * 6))
-    .concat([wa(2, "went"), wa(2, "went") + 6, at(5, 1) + 2]);
-  const lastLost = k(f, land[10], 8);
+    .concat([end(1) + 1, end(1) + 7, at(5, 1) + 2]);
+  const swap = starts[2] + 4;
+  const p1 = 1 - k(f, swap, 8), p2 = k(f, swap + 4, 10);
   const streak = k(f, wa(1, "longest"));
-  const g2 = k(f, wa(1, "g2"), 8);
-  const axis = k(f, wa(2, "behind"), 12);
   const barAt = (i: number) => wa(2, "gold") + i * 4;
   const tenOf = k(f, wa(2, "ten"));
   const allWins = k(f, wa(2, "every"));
-  const model = k(f, wa(3, "model"));
   const chAt = (i: number) => wa(3, "wins") + i * 4;
   const exp = k(f, wa(3, "three"));
   const act = k(f, wa(3, "five"));
   const vit = k(f, wa(4, "ahead"));
   const eighty = k(f, wa(4, "eighty"));
+  const lastLost = k(f, land[10], 8);
   const ninth = k(f, wa(5, "missed"));
   const wins = G.filter((g, i) => g.w && f >= land[i]).length;
   const losses = G.filter((g, i) => !g.w && f >= land[i]).length;
   const head = k(f, 0, 10);
-  const Y = (gd: number) => ZY - gd * PPG;
   return (
     <AbsoluteFill>
       <Concrete />
-      <TitleTag title="LOS RATONES" sub="LEC VERSUS 2026 · ALL 11 GAMES IN ORDER" o={head} />
-      {/* record, top right (the reference's header) */}
+      {/* record, top right, on both panels */}
       <div style={{ position: "absolute", right: 110, top: 40, display: "flex", alignItems: "flex-end", gap: 56, opacity: head }}>
         {ninth > 0 && <div style={{ textAlign: "center", opacity: ninth, transform: `translateY(${(1 - ninth) * 10}px)` }}>
           <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: RED }}>9TH</div>
@@ -69,92 +76,103 @@ export const Ratones: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           <div style={{ display: "flex", justifyContent: "space-between", fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE }}><span>WINS</span><span>LOSSES</span></div>
         </div>
       </div>
-      {/* row labels */}
-      <div style={{ position: "absolute", left: 0, width: X0 - 26, top: BY, height: BH, display: "flex", alignItems: "center", justifyContent: "flex-end", fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: head }}>RESULT</div>
-      {/* the blocks */}
-      {G.map((g, i) => {
-        const s = k(f, land[i], 8);
-        const col = i === 10 ? (lastLost > 0 ? RED : "transparent") : g.w ? TEAL : RED;
-        const lit = i === 7 ? g2 : 0;
-        return (
-          <React.Fragment key={i}>
-            <div style={{ position: "absolute", left: bx(i), top: BY, width: BW, height: BH, border: `2px dashed rgba(242,242,238,${0.35 * head})`, boxSizing: "border-box" }} />
-            {i === 10 && lastLost === 0 && <div style={{ position: "absolute", left: bx(i), top: BY, width: BW, height: BH, display: "flex", alignItems: "center", justifyContent: "center",
-              fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: head }}>LAST DAY</div>}
-            <div style={{ position: "absolute", left: bx(i), top: BY, width: BW, height: BH, background: col, opacity: s, transform: `scale(${0.85 + 0.15 * s})`,
-              display: "flex", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, fontSize: 60, color: DARK,
-              boxShadow: lit > 0 ? `0 0 0 ${5 * lit}px ${INK}` : undefined }}>{g.w ? "W" : "L"}</div>
-            <div style={{ position: "absolute", left: bx(i), width: BW, top: BY + BH + 8, textAlign: "center", fontFamily: BEBAS, fontSize: 32, letterSpacing: 1, color: INK, opacity: Math.max(s, i === 10 ? head : 0) }}>{i === 10 ? "VIT" : g.opp}</div>
+
+      {/* ===== panel 1: the results calendar ===== */}
+      {p1 > 0 && <div style={{ position: "absolute", inset: 0, opacity: p1 }}>
+        <TitleTag title="LOS RATONES" sub="LEC VERSUS 2026 · EVERY GAME" o={head} />
+        {MONTHS.map((m, mi) => (
+          <React.Fragment key={mi}>
+            <div style={{ position: "absolute", left: CX[mi], width: CW * 7, top: CY - 96, textAlign: "center", fontFamily: BEBAS, fontSize: 44, letterSpacing: 2, color: INK, opacity: head }}>{m.name}</div>
+            {["M", "T", "W", "T", "F", "S", "S"].map((d, j) => (
+              <div key={j} style={{ position: "absolute", left: CX[mi] + j * CW, width: CW, top: CY - 40, textAlign: "center", fontFamily: BEBAS, fontSize: 28, color: MUTE, opacity: head }}>{d}</div>
+            ))}
+            {Array.from({ length: m.days }, (_, i) => {
+              const c = cell(mi, i + 1);
+              return <div key={i} style={{ position: "absolute", left: c.x, top: c.y, width: CW, height: CH, border: "1.5px solid rgba(242,242,238,0.28)", boxSizing: "border-box", opacity: head,
+                fontFamily: BEBAS, fontSize: 22, color: MUTE, padding: "4px 8px" }}>{i + 1}</div>;
+            })}
           </React.Fragment>
-        );
-      })}
-      {/* longest streak bracket over games 5-8 */}
-      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <g opacity={streak}>
-          <path d={`M${bx(4)} ${BY - 14} v-12 H${bx(7) + BW} v12`} fill="none" stroke={TEAL} strokeWidth={4} />
-        </g>
-        {/* gold axis */}
-        <g opacity={axis}>
-          {[3000, 2000, 1000, 0, -1000, -2000, -3000].map((v) => (
-            <g key={v}>
-              <line x1={X0 - 12} x2={bx(10) + BW} y1={Y(v)} y2={Y(v)} stroke={INK} strokeOpacity={v === 0 ? 0.8 : 0.12} strokeWidth={v === 0 ? 3 : 2} />
-              <text x={X0 - 26} y={Y(v) + 11} textAnchor="end" fontFamily={BEBAS} fontSize={32} fill={v === 0 ? INK : MUTE}>{v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v / 1000) + "K"}</text>
-            </g>))}
-          <text transform={`translate(${120} ${ZY}) rotate(-90)`} textAnchor="middle" fontFamily={BEBAS} fontSize={30} letterSpacing={2} fill={MUTE}>GOLD LEAD AT 15 MIN</text>
-          <text x={124} y={Y(2600)} textAnchor="middle" fontFamily={BEBAS} fontSize={26} letterSpacing={1.5} fill={MUTE}>AHEAD</text>
-          <text x={124} y={Y(-2900)} textAnchor="middle" fontFamily={BEBAS} fontSize={26} letterSpacing={1.5} fill={MUTE}>BEHIND</text>
-        </g>
+        ))}
         {G.map((g, i) => {
-          const s = k(f, barAt(i), 12);
-          const h = Math.abs(g.gd) * PPG * s;
-          const col = i === 10 ? (lastLost > 0 ? RED : INK) : g.w ? TEAL : RED;
-          const y = g.gd >= 0 ? ZY - h : ZY;
-          const x = bx(i) + (BW - 84) / 2;
-          const ring = (g.w && i < 10 ? allWins * (1 - model) : 0) + (i === 10 ? vit : 0);
+          const c = cell(g.m, g.d);
+          const s = k(f, land[i], 8);
+          if (i === 10) return (
+            <div key={i} style={{ position: "absolute", left: c.x + 4, top: c.y + 4, width: CW - 8, height: CH - 8, border: `3px dashed ${INK}`, boxSizing: "border-box", opacity: head,
+              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: INK, lineHeight: 1 }}>
+              <span style={{ fontSize: 24, letterSpacing: 1 }}>LAST DAY</span><span style={{ fontSize: 24, color: MUTE }}>VIT</span>
+            </div>);
           return (
-            <g key={i}>
-              <rect x={x} y={y} width={84} height={h} fill={col} opacity={i === 10 ? 1 : g.w ? 1 : 0.8} />
-              {ring > 0 && <rect x={x - 7} y={g.gd >= 0 ? ZY - Math.abs(g.gd) * PPG - 7 : ZY - 7} width={98} height={Math.abs(g.gd) * PPG + 14} fill="none" stroke={INK} strokeWidth={4} opacity={ring} />}
-              <text x={bx(i) + BW / 2} y={g.gd >= 0 ? y - 14 : y + h + 34} textAnchor="middle" fontFamily={BEBAS} fontSize={30} fill={INK} opacity={k(f, barAt(i) + 8, 6)}>
-                {(g.gd > 0 ? "+" : "−") + Math.abs(g.gd).toLocaleString("en-US")}</text>
-            </g>
+            <div key={i} style={{ position: "absolute", left: c.x + 3, top: c.y + 3, width: CW - 6, height: CH - 6, background: g.w ? TEAL : RED, opacity: s, transform: `scale(${0.8 + 0.2 * s})`,
+              display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: BEBAS, color: DARK, lineHeight: 0.95,
+              boxShadow: i >= 4 && i <= 7 && streak > 0 ? `0 0 0 ${4 * streak}px ${INK}` : undefined }}>
+              <span style={{ fontSize: 58 }}>{g.w ? "W" : "L"}</span><span style={{ fontSize: 28, letterSpacing: 1 }}>{g.opp}</span>
+            </div>
           );
         })}
-      </svg>
-      {/* "10 of 11 behind", then "all 5 wins from behind" */}
-      <div style={{ position: "absolute", left: bx(0) + 10, top: Y(2900), opacity: tenOf, fontFamily: BEBAS, fontSize: 54, letterSpacing: 1.5, color: INK, lineHeight: 1 }}>
-        BEHIND AT 15 IN <span style={{ color: TEAL }}>10 OF 11</span>
-        <div style={{ fontSize: 36, color: TEAL, opacity: allWins, marginTop: 6 }}>INCLUDING ALL 5 WINS</div>
-      </div>
-      {/* model row: win chance from that gold, one tag per game */}
-      <div style={{ position: "absolute", left: 0, width: X0 - 26, top: 778, textAlign: "right", fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: model }}>WIN CHANCE</div>
-      {G.map((g, i) => {
-        const s = k(f, chAt(i), 8);
-        const hot = i === 10 ? vit : 0;
-        return <div key={i} style={{ position: "absolute", left: bx(i), width: BW, top: 772, textAlign: "center", opacity: s }}>
-          <span style={{ fontFamily: BEBAS, fontSize: 40, color: hot > 0.5 ? DARK : INK, background: hot > 0.5 ? TEAL : "rgba(242,242,238,0.10)", padding: "2px 14px" }}>{Math.round(chance(g.gd) * 100)}%</span>
-        </div>;
-      })}
-      <div style={{ position: "absolute", left: X0, top: 838, fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: model }}>
-        OUR MODEL, FROM 23,654 PRO GAMES: GOLD LEAD AT 15 MIN → WIN CHANCE
-      </div>
-      {/* expected vs actual, in the space above the bars on the right */}
-      <div style={{ position: "absolute", left: bx(6), top: Y(2900) - 6, display: "flex", gap: 44, alignItems: "flex-end", opacity: exp * (1 - vit) }}>
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: BEBAS, fontSize: 110, lineHeight: 0.9, color: GREY }}>3.4</div>
-          <div style={{ fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE }}>EXPECTED WINS</div>
+        <div style={{ position: "absolute", right: 110, top: 186, fontFamily: BEBAS, fontSize: 36, letterSpacing: 1.5, color: TEAL, opacity: streak, textAlign: "right" }}>4 IN A ROW · LONGEST STREAK OF THE EVENT</div>
+      </div>}
+
+      {/* ===== panel 2: gold lead at 15, bar colour = result ===== */}
+      {p2 > 0 && <div style={{ position: "absolute", inset: 0, opacity: p2 }}>
+        <TitleTag title="GOLD LEAD AT 15 MINUTES" sub="EVERY GAME IN ORDER · TEAL = WON, RED = LOST" o={1} />
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          {[3000, 2000, 1000, 0, -1000, -2000, -3000].map((v) => (
+            <g key={v}>
+              <line x1={X0 - 24} x2={bx(10) + SLOT - 20} y1={Y(v)} y2={Y(v)} stroke={INK} strokeOpacity={v === 0 ? 0.8 : 0.1} strokeWidth={v === 0 ? 3 : 2} />
+              <text x={X0 - 40} y={Y(v) + 11} textAnchor="end" fontFamily={BEBAS} fontSize={32} fill={v === 0 ? INK : MUTE}>{v === 0 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v / 1000) + "K"}</text>
+            </g>))}
+          <text x={X0 - 150} y={Y(2600)} textAnchor="middle" fontFamily={BEBAS} fontSize={30} letterSpacing={1.5} fill={MUTE}>AHEAD</text>
+          <text x={X0 - 150} y={Y(-2700)} textAnchor="middle" fontFamily={BEBAS} fontSize={30} letterSpacing={1.5} fill={MUTE}>BEHIND</text>
+          {G.map((g, i) => {
+            const s = k(f, barAt(i), 12);
+            const h = Math.abs(g.gd) * PPG * s;
+            const col = i === 10 ? (lastLost > 0 ? RED : INK) : g.w ? TEAL : RED;
+            const y = g.gd >= 0 ? ZY - h : ZY;
+            const x = bx(i) + (SLOT - BW) / 2 - 10;
+            const ring = (g.w && i < 10 ? allWins * (1 - exp) : 0) + (i === 10 ? vit : 0);
+            const full = Math.abs(g.gd) * PPG;
+            return (
+              <g key={i}>
+                <rect x={x} y={y} width={BW} height={h} fill={col} />
+                {ring > 0 && <rect x={x - 7} y={(g.gd >= 0 ? ZY - full : ZY) - 7} width={BW + 14} height={full + 14} fill="none" stroke={INK} strokeWidth={4} opacity={ring} />}
+                <text x={x + BW / 2} y={g.gd >= 0 ? y - 14 : y + h + 34} textAnchor="middle" fontFamily={BEBAS} fontSize={30} fill={INK} opacity={k(f, barAt(i) + 8, 6)}>
+                  {(g.gd > 0 ? "+" : "−") + Math.abs(g.gd).toLocaleString("en-US")}</text>
+                <text x={x + BW / 2} y={ZY + (g.gd >= 0 ? 36 : -14)} textAnchor="middle" fontFamily={BEBAS} fontSize={28} letterSpacing={1} fill={MUTE} opacity={s}>{g.opp}</text>
+              </g>
+            );
+          })}
+        </svg>
+        {/* "10 of 11 behind", then "all 5 wins" */}
+        <div style={{ position: "absolute", left: X0, top: Y(3000) - 10, opacity: tenOf, fontFamily: BEBAS, fontSize: 56, letterSpacing: 1.5, color: INK, lineHeight: 1 }}>
+          BEHIND IN <span style={{ color: RED }}>10 OF 11</span>
+          <div style={{ fontSize: 38, color: TEAL, opacity: allWins, marginTop: 6 }}>INCLUDING ALL 5 WINS</div>
         </div>
-        <div style={{ textAlign: "center", opacity: act, transform: `scale(${0.9 + 0.1 * act})` }}>
-          <div style={{ fontFamily: BEBAS, fontSize: 110, lineHeight: 0.9, color: TEAL }}>5</div>
-          <div style={{ fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: TEAL }}>ACTUAL WINS</div>
+        {/* the model: win chance from that gold, one per game */}
+        {G.map((g, i) => {
+          const s = k(f, chAt(i), 8);
+          const hot = i === 10 ? vit : 0;
+          return <div key={i} style={{ position: "absolute", left: bx(i) - 10, width: SLOT, top: 832, textAlign: "center", opacity: s }}>
+            <span style={{ fontFamily: BEBAS, fontSize: 40, color: hot > 0.5 ? DARK : INK, background: hot > 0.5 ? TEAL : "rgba(242,242,238,0.10)", padding: "2px 14px" }}>{Math.round(chance(g.gd) * 100)}%</span>
+          </div>;
+        })}
+        <div style={{ position: "absolute", left: 0, width: X0 - 40, top: 838, textAlign: "right", fontFamily: BEBAS, fontSize: 30, letterSpacing: 1.5, color: MUTE, opacity: k(f, chAt(0), 8) }}>WIN CHANCE</div>
+        {/* expected vs actual */}
+        <div style={{ position: "absolute", left: bx(5), top: Y(3000) - 16, display: "flex", gap: 44, alignItems: "flex-end", opacity: exp * (1 - vit) }}>
+          <div style={{ textAlign: "center" }}>
+            <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: GREY }}>3.4</div>
+            <div style={{ fontFamily: BEBAS, fontSize: 30, letterSpacing: 2, color: MUTE }}>EXPECTED WINS</div>
+          </div>
+          <div style={{ textAlign: "center", opacity: act, transform: `scale(${0.9 + 0.1 * act})` }}>
+            <div style={{ fontFamily: BEBAS, fontSize: 120, lineHeight: 0.9, color: TEAL }}>5</div>
+            <div style={{ fontFamily: BEBAS, fontSize: 30, letterSpacing: 2, color: TEAL }}>ACTUAL WINS</div>
+          </div>
         </div>
-      </div>
-      {/* the Vitality game */}
-      <div style={{ position: "absolute", right: 1920 - bx(10) + 24, top: Y(2994) - 8, textAlign: "right", opacity: vit, transform: `translateX(${(1 - vit) * 10}px)` }}>
-        <div style={{ fontFamily: BEBAS, fontSize: 50, color: INK, lineHeight: 1, letterSpacing: 1 }}>+2,994 VS VITALITY · LAST DAY</div>
-        <div style={{ fontFamily: BEBAS, fontSize: 34, color: TEAL, letterSpacing: 1.5, marginTop: 6, opacity: eighty }}>MODEL: 84% WIN CHANCE FROM HERE</div>
-      </div>
-      <Src text="RESULTS: LEAGUEPEDIA · GOLD AT 15: ORACLE'S ELIXIR · WIN CHANCE: OUR MODEL" o={head} top={174} />
+        {/* the Vitality game */}
+        <div style={{ position: "absolute", right: 1920 - bx(10) + 4, top: Y(2994) - 6, textAlign: "right", opacity: vit, transform: `translateX(${(1 - vit) * 10}px)` }}>
+          <div style={{ fontFamily: BEBAS, fontSize: 54, color: INK, lineHeight: 1, letterSpacing: 1 }}>+2,994 VS VITALITY · LAST DAY</div>
+          <div style={{ fontFamily: BEBAS, fontSize: 38, color: TEAL, letterSpacing: 1.5, marginTop: 6, opacity: eighty }}>84% WIN CHANCE FROM HERE</div>
+        </div>
+      </div>}
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

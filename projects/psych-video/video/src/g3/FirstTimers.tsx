@@ -6,7 +6,7 @@
 // knight 19 first-time stage picks in 355 games, Chovy 15 in 534, Faker 14 in 605. EWC and First Stand not counted.
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, DARK, GREY, INK, MUTE, Src, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { BEBAS, Concrete, DARK, GREY, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
 
 const IDS = ["67"];
 const CK = voClock(IDS);
@@ -59,7 +59,6 @@ export const FirstTimers: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </React.Fragment>
       ))}
       <div style={{ position: "absolute", left: bx(0) + BW + 30, top: Y(5.4) - 10, fontFamily: BEBAS, fontSize: 40, color: TEAL, opacity: twice, letterSpacing: 1 }}>TWICE AS OFTEN AS CHOVY</div>
-      <Src text="LEAGUEPEDIA · MAJOR LEAGUES, WORLDS, MSI · EWC AND FIRST STAND NOT COUNTED" o={head} top={172} />
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );
