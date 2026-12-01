@@ -1,0 +1,82 @@
+// Line 2: Chovy's farming against KT two months before the final (10.6 CS a minute) and in the final (7.7).
+// Reference: Jxmy "The Greatest MVP Race of Our Time" (GPH4nK5sQ-8) g01, 0:40-0:55: two-player box score board, a tall
+// player panel at each edge and a centre column of stat rows (left value, stat, right value) with a check by the better
+// value (video-research/jxmy-graphs/videos/GPH4nK5sQ-8/graphs/g01_head-to-head_box-score-stats-two-player-board/).
+// Built from the League video's HeadToHead (lol-second-goat/video/src/draft/HeadToHead.tsx): same panels, rows and
+// checks, here one player against himself. The left side lands on "KT", the right side on "biggest series".
+// Data: Leaguepedia ScoreboardPlayers: Gen.G 3-0 KT Rolster, LCK 2026 playoffs, 1 Sep 2026 (Chovy Ryze, Akali, Syndra:
+// 1,035 CS in 97.3 min = 10.64, 46,434 gold = 477 a minute); Worlds 2026 final vs BLG, 14 Nov 2026, Gen.G lost 1-3
+// (Syndra, Orianna, Annie, Akali: 1,340 CS in 172.9 min = 7.75, 65,660 gold = 380 a minute). KDA 12/3/21 = 11.0 vs
+// 17/17/18 = 2.1. sources/FACTS-LOG.md.
+import React from "react";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, clamp, easeOut, voClock } from "./lk";
+
+const IDS = ["2"];
+const CK = voClock(IDS);
+const T = CK.texts;
+export const L02_DUR = CK.dur + 30;
+
+const ROWS: { label: string; l: string; r: string; better: "l" | "r" | null; big?: boolean }[] = [
+  { label: "SERIES", l: "WON 3-0", r: "LOST 1-3", better: null },
+  { label: "GAMES", l: "3", r: "4", better: null },
+  { label: "GOLD PER MIN", l: "477", r: "380", better: "l" },
+  { label: "KDA", l: "11.0", r: "2.1", better: "l" },
+  { label: "CS PER MINUTE", l: "10.6", r: "7.7", better: "l", big: true },
+];
+
+const Check: React.FC<{ on: boolean; o: number }> = ({ on, o }) => (
+  <svg width={34} height={34} viewBox="0 0 34 34" style={{ opacity: on ? o : 0, flex: "none" }}>
+    <circle cx={17} cy={17} r={16} fill={TEAL} />
+    <path d="M9 17.5l5.5 5.5L25.5 11" fill="none" stroke="#10241F" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Panel: React.FC<{ side: "l" | "r"; o: number; title: string; sub: string }> = ({ side, o, title, sub }) => (
+  <div style={{ position: "absolute", top: 0, bottom: 0, width: 470, [side === "l" ? "left" : "right"]: 0, background: "#262A33",
+    transform: `translateX(${(1 - o) * (side === "l" ? -470 : 470)}px)`, overflow: "hidden" }}>
+    <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: BEBAS, fontSize: 92, color: INK, letterSpacing: 2, lineHeight: 1 }}>{title}</div>
+    <div style={{ position: "absolute", top: 162, left: 0, right: 0, textAlign: "center", fontFamily: BEBAS, fontSize: 34, color: MUTE, letterSpacing: 2 }}>{sub}</div>
+    <Img src={staticFile("players/chovy.png")} style={{ position: "absolute", bottom: 0, left: -40, width: 550, height: 550, objectFit: "cover", objectPosition: "50% 0%", filter: side === "r" ? "grayscale(0.6)" : undefined }} />
+  </div>
+);
+
+export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CK;
+  const lIn = wa(0, "two"), lVal = wa(0, "kt") - 2, rIn = wa(0, "biggest") - 4, rVal = wa(0, "seven");
+  const ko = (a: number, n = 8) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: easeOut });
+  const pop = (a: number) => interpolate(f, [a, a + 6], [0, 1], clamp);
+  const x0 = 480, x1 = 1440;
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <Panel side="l" o={ko(lIn)} title="CHOVY VS KT" sub="LCK PLAYOFFS · 1 SEP 2026" />
+      <Panel side="r" o={ko(rIn)} title="CHOVY VS BLG" sub="WORLDS FINAL · 14 NOV 2026" />
+      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: BEBAS, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>TWO MONTHS APART</div>
+      {ROWS.map((r, i) => {
+        const la = r.big ? lVal + 4 : lIn + 6 + i * 5, ra = r.big ? rVal : rIn + 6 + i * 5;
+        const lo = pop(la), ro = pop(ra), labelO = pop(Math.min(la, ra));
+        const chk = r.big ? pop(rVal + 10) : ro;
+        const y = r.big ? 700 : 240 + i * 96;
+        const fs = r.big ? 120 : 60;
+        return (
+          <div key={r.label} style={{ position: "absolute", left: x0, width: x1 - x0, top: y, height: r.big ? 160 : 80, display: "flex", alignItems: "center",
+            borderTop: r.big ? `2px solid rgba(242,242,238,${0.25 * labelO})` : undefined, paddingTop: r.big ? 16 : 0 }}>
+            <div style={{ width: 280, display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 14, opacity: lo, transform: `translateY(${(1 - lo) * 10}px)` }}>
+              <Check on={r.better === "l"} o={chk} />
+              <span style={{ fontFamily: BEBAS, fontSize: fs, color: r.better === "l" && chk > 0.5 ? TEAL : INK, whiteSpace: "nowrap" }}>{r.l}</span>
+            </div>
+            <div style={{ flex: 1, textAlign: "center", fontFamily: BEBAS, fontSize: r.big ? 56 : 46, lineHeight: 1, letterSpacing: 1.5, color: "#C3C9D1", opacity: labelO }}>{r.label}</div>
+            <div style={{ width: 280, display: "flex", alignItems: "center", gap: 14, opacity: ro, transform: `translateY(${(1 - ro) * 10}px)` }}>
+              <span style={{ fontFamily: BEBAS, fontSize: fs, color: r.better === "r" ? TEAL : INK, whiteSpace: "nowrap" }}>{r.r}</span>
+              <Check on={r.better === "r"} o={chk} />
+            </div>
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 150, textAlign: "center", fontFamily: BEBAS, fontSize: 28, letterSpacing: 2, color: MUTE, opacity: ko(lIn) }}>LEAGUEPEDIA MATCH HISTORY</div>
+      <Subs show={sub} ids={IDS} texts={T} clock={CK} />
+    </AbsoluteFill>
+  );
+};

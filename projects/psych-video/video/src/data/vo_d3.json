@@ -1,0 +1,74 @@
+{
+"2": {
+"text": "And honestly, you can see why. Chovy is the guy who farms like a robot, and two months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it was seven point seven.",
+"sec": 14.592
+},
+"6": {
+"text": "Here's every Gen.G player at the rest of Worlds, against the final. Canyon went from a KDA of nine point six to under two. Kiin went from seven point four to two point two. Chovy dropped about the same, and the only Gen.G player who actually did more was Ruler, who did a third of the team's damage on his own.",
+"sec": 19.704
+},
+"7": {
+"text": "Now here's BLG. Knight went from nine point two to nine. Bin, Viper and ON all basically the same. So BLG didn't play some crazy, perfect final. They just played like they'd played all tournament, and Gen.G didn't.",
+"sec": 16.872
+},
+"35": {
+"text": "And at first, it looked like they were right. Los Ratones lost their first four games.",
+"sec": 6.48
+},
+"36": {
+"text": "And then they won four in a row, including G2, which was the longest win streak of the whole event.",
+"sec": 6.072
+},
+"37": {
+"text": "But here's the part I didn't expect when I went through their games. Los Ratones were behind in gold at fifteen minutes in ten of their eleven games, and that includes every single win.",
+"sec": 10.896
+},
+"38": {
+"text": "So I built a quick model from about twenty three thousand pro games to work out how often a team wins from those positions. From where Los Ratones were at fifteen minutes, a normal team wins about three or four of those games. Los Ratones won five, from behind, and with nothing to lose.",
+"sec": 17.928
+},
+"39": {
+"text": "And the one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. They were three thousand gold up, and teams that far ahead win about eighty five percent of the time.",
+"sec": 13.872
+},
+"40": {
+"text": "They lost it, and missed playoffs on the last day. So the team that kept coming back when nobody believed in them lost the one game where they finally had something to lose.",
+"sec": 9.624
+},
+"44": {
+"text": "I went through every last pick in the major leagues, at Worlds and at MSI since 2017, which is nineteen and a half thousand of them, and split them by how many times that player had played the champion on stage before.",
+"sec": 12.456
+},
+"45": {
+"text": "If you just look at win rate, it looks like the rule is right. Comfort picks win fifty and a half percent, and first timers win forty two. But win rate is kind of a terrible way to judge a pick, because good teams win more whatever they play.",
+"sec": 14.544
+},
+"46": {
+"text": "So I gave every team an Elo rating, the same idea chess uses, worked out how likely they were to win before the game even started, and only counted what the pick added on top. Once you take team strength out, that eight point gap turns into about two.",
+"sec": 14.712
+},
+"47": {
+"text": "And if you judge the pick in its own lane, against the enemy laner, a first timer is about a hundred gold behind where that player normally is at fifteen minutes, and after a few games on the champion, that gap is about half.",
+"sec": 12.384
+},
+"48": {
+"text": "And here's the bit that surprised me. In game four or five of a playoff or international series, where you'd think comfort would matter most, I can't find any difference at all.",
+"sec": 10.44
+},
+"52": {
+"text": "And counter picks are interesting too. A real counter pick is worth about fifty gold in lane by fifteen minutes, but it doesn't change who wins the game at all, which is honestly kind of humbling for every draft I've ever complained about.",
+"sec": 13.128
+},
+"m54": {
+"text": "Teams that go down oh and two come back about seven and a half percent of the time, which is what DRX did against EDG. But when I checked how good those teams actually were, you'd expect about seven percent anyway. So being oh and two down doesn't make a team collapse any more than the skill gap already says.",
+"sec": 18.048
+},
+"m55": {
+"text": "And the series that feels completely lost, two nil up and pegged back to two all? The team that blew the lead still wins game five exactly half the time, when their Elo says forty nine.",
+"sec": 11.064
+},
+"67": {
+"text": "And the guy who beat him does the opposite. Since 2023, knight has played a champion for the first time on stage about five times every hundred games, which is twice as often as Chovy.",
+"sec": 11.52
+}
+}

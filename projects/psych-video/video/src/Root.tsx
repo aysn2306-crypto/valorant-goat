@@ -23,6 +23,18 @@ import { ComfortVsNew, L49D_DUR } from "./g2/ComfortVsNew";
 import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
 import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
+// graphics v3 (1 Dec 2026, draft 3): the League video's look
+import { Ratones, L35_40_DUR } from "./g3/Ratones";
+import { LastPickTable, L44_DUR } from "./g3/LastPickTable";
+import { EloGap, L45_46_DUR } from "./g3/EloGap";
+import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
+import { BigGames, L48_DUR } from "./g3/BigGames";
+import { CounterPick, L52_DUR } from "./g3/CounterPick";
+import { Momentum, M54_55_DUR } from "./g3/Momentum";
+import { TeamTables, L06_07_DUR } from "./g3/TeamTables";
+import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
+import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
+
 loadFonts();
 
 const list: [string, React.FC<{ sub?: boolean }>, number][] = [
@@ -44,6 +56,16 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L49d-comfort-vs-barely", ComfortVsNew, L49D_DUR],
   ["L16-push-or-walk", PushOrWalk, L16_DUR],
   ["L58-streak-strip", StreakStrip, L58_DUR],
+  ["L35-40-los-ratones", Ratones, L35_40_DUR],
+  ["L44-last-pick-table", LastPickTable, L44_DUR],
+  ["L45-46-elo-gap", EloGap, L45_46_DUR],
+  ["L47-lane-curve", LaneCurve, L47_DUR],
+  ["L48-big-games", BigGames, L48_DUR],
+  ["L52-counter-pick", CounterPick, L52_DUR],
+  ["Lm54-55-momentum-elo", Momentum, M54_55_DUR],
+  ["L06-07-geng-blg-table", TeamTables, L06_07_DUR],
+  ["L02-chovy-cs-compare", ChovyCompare, L02_DUR],
+  ["L67-first-time-picks", FirstTimers, L67_DUR],
 ];
 
 export const Root: React.FC = () => (
