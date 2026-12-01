@@ -28,6 +28,7 @@ import { Ratones, L35_40_DUR } from "./g3/Ratones";
 import { LastPickTable, L44_DUR } from "./g3/LastPickTable";
 import { EloGap, L45_46_DUR } from "./g3/EloGap";
 import { EloGapJx, L45_46J_DUR } from "./g3/EloGapJx";
+import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { BigGames, L48_DUR } from "./g3/BigGames";
 import { CounterPick, L52_DUR } from "./g3/CounterPick";
@@ -68,6 +69,10 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L06-07-geng-blg-table", TeamTables, L06_07_DUR],
   ["L02-chovy-cs-compare", ChovyCompare, L02_DUR],
   ["L67-first-time-picks", FirstTimers, L67_DUR],
+  ["L08c-chovy-75-series", ChovySeries, L8C_DUR],
+  ["L08d-above-expected", ChovyVsGreats, L8D_DUR],
+  ["L08e-chovy-25-losses", ChovyLosses, L8E_DUR],
+  ["L08f-favourite-losses", ChovyWhenFavourite, L8F_DUR],
 ];
 
 export const Root: React.FC = () => (

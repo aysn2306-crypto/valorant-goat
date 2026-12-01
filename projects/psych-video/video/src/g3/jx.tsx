@@ -9,7 +9,7 @@
 //  - side panel: a slightly lighter dark column with cards (badge, tiny label, big numbers, coloured difference);
 //  - small "+" marks in the four corners.
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 
 export const OSW = "Oswald", INTER = "Inter";
 export const JX = {
@@ -54,4 +54,12 @@ export const Corners: React.FC = () => (
 
 export const Tiny: React.FC<{ children: React.ReactNode; col?: string; size?: number; style?: React.CSSProperties }> = ({ children, col = JX.ink, size = 18, style }) => (
   <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: size, letterSpacing: 0.8, color: col, textTransform: "uppercase", lineHeight: 1.15, ...style }}>{children}</div>
+);
+
+/** Round photo badge (Jxmy's face circles): photo from public/players, coloured ring */
+export const Face: React.FC<{ x: number; y: number; r?: number; col: string; src: string; s?: number; dim?: number }> = ({ x, y, r = 50, col, src, s = 1, dim = 1 }) => (
+  <div style={{ position: "absolute", left: x - r, top: y - r, width: r * 2, height: r * 2, borderRadius: "50%", overflow: "hidden", transform: `scale(${s})`,
+    background: `radial-gradient(circle at 50% 30%, ${col}, #0d0e10 110%)`, border: `5px solid ${col}`, boxSizing: "border-box", opacity: dim }}>
+    <Img src={staticFile(`players/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%" }} />
+  </div>
 );
