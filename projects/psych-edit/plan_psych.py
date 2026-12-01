@@ -19,7 +19,7 @@ VID = sys.argv[1]
 PUB = os.path.join(VID, "public", "_local")
 FPS = 30
 LINKS = {"vo": PV + "/draft-v2/vo", "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
-         "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "refs": PV + "/refs",
+         "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
          "music": LG + "/music/suno", "champ": PV + "/assets/champions"}
 
 
@@ -86,7 +86,12 @@ def ts(s):
     return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
 
 
+RISE_V = os.path.exists(PV + "/footage/proxy/RISE/RISE_full.mp4")
+
+
 def RF(t):
+    """DRX: The Rise at time t: the film itself once the proxy is here, else its nearest scene frame"""
+    if RISE_V: return dict(type="video", src="_local/risev/RISE_full.mp4", start=ts(t))
     k = min(RISE_K, key=lambda x: abs(x - ts(t)))
     return dict(type="image", src=f"_local/rise/frames-scene/{RISE_F[k]}")
 
@@ -321,7 +326,7 @@ for it in SEQ:
             b = ks[j + 1] if j + 1 < len(ks) else e
             dur = fr(b - a)
             if dur <= 0: continue
-            seg = dict(from_=t, dur=dur, kind="clip", id="rise", visual=dict(type="image", src=f"_local/rise/frames-scene/{RISE_F[k]}"),
+            seg = dict(from_=t, dur=dur, kind="clip", id="rise", visual=(dict(type="video", src="_local/risev/RISE_full.mp4", start=a) if RISE_V else dict(type="image", src=f"_local/rise/frames-scene/{RISE_F[k]}")),
                        subs=[dict(x, t0=x["t0"] - (a - s), t1=x["t1"] - (a - s)) for x in subs if x["t1"] > a - s and x["t0"] < b - s],
                        clipAudio=dict(src="_local/rise/audio.mp3", start=a, vol=1.0))
             if j == 0 and it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
