@@ -27,6 +27,7 @@ import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 import { Ratones, L35_40_DUR } from "./g3/Ratones";
 import { LastPickTable, L44_DUR } from "./g3/LastPickTable";
 import { EloGap, L45_46_DUR } from "./g3/EloGap";
+import { EloGapJx, L45_46J_DUR } from "./g3/EloGapJx";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { BigGames, L48_DUR } from "./g3/BigGames";
 import { CounterPick, L52_DUR } from "./g3/CounterPick";
@@ -59,6 +60,7 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L35-40-los-ratones", Ratones, L35_40_DUR],
   ["L44-last-pick-table", LastPickTable, L44_DUR],
   ["L45-46-elo-gap", EloGap, L45_46_DUR],
+  ["L45-46-elo-gap-jx", EloGapJx, L45_46J_DUR],
   ["L47-lane-curve", LaneCurve, L47_DUR],
   ["L48-big-games", BigGames, L48_DUR],
   ["L52-counter-pick", CounterPick, L52_DUR],
