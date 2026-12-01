@@ -33,7 +33,6 @@ import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR } fro
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { BigGames, L48_DUR } from "./g3/BigGames";
-import { CounterPick, L52_DUR } from "./g3/CounterPick";
 import { Momentum, M54_55_DUR } from "./g3/Momentum";
 import { TeamTables, L06_07_DUR } from "./g3/TeamTables";
 import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
@@ -66,7 +65,6 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L45-46-elo-gap-plain", EloGap, L45_46_DUR],
   ["L47-lane-curve", LaneCurve, L47_DUR],
   ["L48-big-games", BigGames, L48_DUR],
-  ["L52-counter-pick", CounterPick, L52_DUR],
   ["Lm54-55-momentum-elo", Momentum, M54_55_DUR],
   ["L06-07-geng-blg-table", TeamTables, L06_07_DUR],
   ["L02-chovy-cs-compare", ChovyCompare, L02_DUR],

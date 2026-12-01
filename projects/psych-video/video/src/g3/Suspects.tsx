@@ -16,7 +16,7 @@ import TP from "../data/trait_points.json";
 const PTS = TP as { n: string; a: number; b: number; ra: number; rb: number }[];
 
 /* ------------------------------------------------ 8g-8h ------------------------------------------------ */
-const CG = voClock(["8g", "8h"]);
+const CG = voClock(["8gh"]);
 export const L8GH_DUR = CG.dur + 24;
 type Pan = { x0: number; lo: number; hi: number; get: (p: typeof PTS[0]) => [number, number]; col: string; r: string; title: string; sub: string };
 const PW = 620, PH = 520, PY = 270;
@@ -34,8 +34,8 @@ export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa, starts } = CG;
   const head = k(f, 0, 10);
   const dots = wa(0, "hundred");
-  const lit = [k(f, wa(1, "normal")), k(f, wa(1, "big"))];
-  const faces = k(f, wa(1, "nothing") + 10);
+  const lit = [k(f, wa(0, "normal")), k(f, wa(0, "big", 4))];
+  const faces = k(f, wa(0, "nothing") + 10);
   return (
     <AbsoluteFill>
       <Concrete />
@@ -65,7 +65,7 @@ export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
                 return <circle key={i} cx={X(a)} cy={Y(b)} r={7.5 * t} fill={P.col} fillOpacity={0.75} stroke="#0d0e10" strokeWidth={1.5} />;
               })}
               {lit[pi] > 0 && (() => {
-                const t = interpolate(f, [pi === 0 ? wa(1, "normal") : wa(1, "big"), (pi === 0 ? wa(1, "normal") : wa(1, "big")) + 20], [0, 1], { ...clamp, easing: easeOut });
+                const t = interpolate(f, [pi === 0 ? wa(0, "normal") : wa(0, "big", 4), (pi === 0 ? wa(0, "normal") : wa(0, "big", 4)) + 20], [0, 1], { ...clamp, easing: easeOut });
                 const a0 = pi === 0 ? -0.33 : P.lo, a1 = pi === 0 ? 0.62 : P.hi; const x1 = a0, x2 = a0 + (a1 - a0) * t;
                 return <line x1={X(x1)} y1={Y(L.m * x1 + L.c)} x2={X(x2)} y2={Y(L.m * x2 + L.c)} stroke={pi === 0 ? JX.good : JX.red} strokeWidth={6} strokeLinecap="round" />;
               })()}
@@ -92,7 +92,7 @@ export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </React.Fragment>
         );
       })}
-      <Subs show={sub} ids={["8g", "8h"]} texts={CG.texts} clock={CG} />
+      <Subs show={sub} ids={["8gh"]} texts={CG.texts} clock={CG} />
     </AbsoluteFill>
   );
 };

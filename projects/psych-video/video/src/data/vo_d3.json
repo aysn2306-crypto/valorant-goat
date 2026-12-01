@@ -1,144 +1,122 @@
 {
 "2": {
 "text": "And honestly, you can see why. Chovy is the guy who farms like a robot, and two months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it was seven point seven.",
-"sec": 14.592
+"sec": 12.821
 },
 "6": {
-"text": "Here's every Gen.G player at the rest of Worlds, against the final. Canyon went from a KDA of nine point six to under two. Kiin went from seven point four to two point two. Chovy dropped about the same, and the only Gen.G player who actually did more was Ruler, who did a third of the team's damage on his own.",
-"sec": 19.704
+"text": "I went through the numbers for all ten players in that final, and here's every Gen.G player at the rest of Worlds against the final. Canyon went from a KDA of nine point six to under two, Kiin went from seven point four to two point two, Chovy dropped about the same, and the only Gen.G player who actually did more was Ruler, who did a third of the team's damage on his own.",
+"sec": 20.011
 },
 "7": {
 "text": "Now here's BLG. Knight went from nine point two to nine. Bin, Viper and ON all basically the same. So BLG didn't play some crazy, perfect final. They just played like they'd played all tournament, and Gen.G didn't.",
-"sec": 16.872
+"sec": 13.333
 },
 "35": {
 "text": "And at first, it looked like they were right. Los Ratones lost their first four games.",
-"sec": 6.48
+"sec": 4.629
 },
 "36": {
 "text": "And then they won four in a row, including G2, which was the longest win streak of the whole event.",
-"sec": 6.072
+"sec": 5.525
 },
 "37": {
 "text": "But here's the part I didn't expect when I went through their games. Los Ratones were behind in gold at fifteen minutes in ten of their eleven games, and that includes every single win.",
-"sec": 10.896
+"sec": 10.56
 },
 "38": {
 "text": "So I built a quick model from about twenty three thousand pro games to work out how often a team wins from those positions. From where Los Ratones were at fifteen minutes, a normal team wins about three or four of those games. Los Ratones won five, from behind, and with nothing to lose.",
-"sec": 17.928
+"sec": 16.192
 },
 "39": {
 "text": "And the one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. They were three thousand gold up, and teams that far ahead win about eighty five percent of the time.",
-"sec": 13.872
+"sec": 13.675
 },
 "40": {
 "text": "They lost it, and missed playoffs on the last day. So the team that kept coming back when nobody believed in them lost the one game where they finally had something to lose.",
-"sec": 9.624
+"sec": 9.067
 },
 "44": {
 "text": "I went through every last pick in the major leagues, at Worlds and at MSI since 2017, which is nineteen and a half thousand of them, and split them by how many times that player had played the champion on stage before.",
-"sec": 12.456
+"sec": 13.632
 },
 "45": {
 "text": "If you just look at win rate, it looks like the rule is right. Comfort picks win fifty and a half percent, and first timers win forty two. But win rate is kind of a terrible way to judge a pick, because good teams win more whatever they play.",
-"sec": 14.544
+"sec": 13.397
 },
 "46": {
 "text": "So I gave every team an Elo rating, the same idea chess uses, worked out how likely they were to win before the game even started, and only counted what the pick added on top. Once you take team strength out, that eight point gap turns into about two.",
-"sec": 14.712
+"sec": 14.677
 },
 "47": {
 "text": "And if you judge the pick in its own lane, against the enemy laner, a first timer is about a hundred gold behind where that player normally is at fifteen minutes, and after a few games on the champion, that gap is about half.",
-"sec": 12.384
+"sec": 12.544
 },
 "48": {
 "text": "And here's the bit that surprised me. In game four or five of a playoff or international series, where you'd think comfort would matter most, I can't find any difference at all.",
-"sec": 10.44
-},
-"52": {
-"text": "And counter picks are interesting too. A real counter pick is worth about fifty gold in lane by fifteen minutes, but it doesn't change who wins the game at all, which is honestly kind of humbling for every draft I've ever complained about.",
-"sec": 13.128
+"sec": 9.621
 },
 "m54": {
 "text": "Teams that go down oh and two come back about seven and a half percent of the time, which is what DRX did against EDG. But when I checked how good those teams actually were, you'd expect about seven percent anyway. So being oh and two down doesn't make a team collapse any more than the skill gap already says.",
-"sec": 18.048
+"sec": 17.493
 },
 "m55": {
-"text": "And the series that feels completely lost, two nil up and pegged back to two all? The team that blew the lead still wins game five exactly half the time, when their Elo says forty nine.",
-"sec": 11.064
+"text": "And the series that feels completely lost, two nil up and pegged back to two all? The team that blew the lead still wins game five exactly half the time, when their Elo says forty nine. So momentum is honestly mostly a feeling.",
+"sec": 12.992
 },
 "67": {
 "text": "And the guy who beat him does the opposite. Since 2023, knight has played a champion for the first time on stage about five times every hundred games, which is twice as often as Chovy.",
-"sec": 11.52
+"sec": 11.584
 },
 "8c": {
-"text": "So I went through every best of five Chovy has ever played on stage, all seventy five of them, and used Elo to work out how likely his team was to win each one before it started. He was expected to win about fifty and a half of them, and he won fifty.",
-"sec": 16.806,
-"est": true
+"text": "So is he actually a choker? I went through every best of five Chovy has ever played on stage, all seventy five of them, and used Elo to work out how likely his team was to win each one before it started. He was expected to win about fifty and a half of them, and he won fifty.",
+"sec": 15.637
 },
 "8d": {
-"text": "So by results, Chovy wins exactly as many big series as his teams were good enough to win, which honestly is the opposite of choking. It's just that Faker wins about thirteen more than he should, and that's who everyone compares him to.",
-"sec": 13.635,
-"est": true
+"text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win, which to be fair is kind of the opposite of choking. It's just that Faker wins about thirteen more than he should, which honestly isn't fair on anyone, and obviously that's who everyone compares him to.",
+"sec": 16.875
 },
 "8e": {
 "text": "And of the twenty five series he's lost, thirteen were ones his team was expected to lose anyway, and ten went all the way to game five, which is basically a coin flip.",
-"sec": 10.464,
-"est": true
+"sec": 9.728
 },
 "8f": {
 "text": "But here's the bit the choke comments get right. In the twelve series his teams lost as favourites, Chovy played further below his own normal level than his teammates did, while Faker in the same spot drops about the same as his team. So he's not a choker, but when it goes wrong, it tends to go wrong for him a bit more, and that's exactly what happened in this final.",
-"sec": 22.514,
-"est": true
+"sec": 18.837
 },
-"3": {
-"text": "So did Chovy choke? Pretty much everyone in the comments thinks so. But I wanted to know the actual truth, so I went through every pro game in the major leagues, Worlds and MSI since 2014, about twenty four thousand of them, to figure out what's actually going on.",
-"sec": 15.538,
-"est": true
-},
-"4": {
-"text": "Is it the player himself, the pressure of the stage, the weight of being the favourite, momentum, or the champion you lock in? And at the end, I'll rank them, and tell you which ones are actually happening in your own games.",
-"sec": 13.318,
-"est": true
-},
-"8g": {
-"text": "And then I checked something bigger. If being a choker is a real thing, a player who chokes in half of his big series should choke in the other half too. So I took every player with twenty or more big series, two hundred and three of them, and split their careers in two.",
-"sec": 17.123,
-"est": true
-},
-"8h": {
-"text": "In normal games, how good you are in one half predicts the other half almost perfectly. But in big series, how a player did in one half tells you basically nothing about the other half. So for almost every pro, choking isn't who you are, it's something that happens to you on a given day.",
-"sec": 17.44,
-"est": true
+"8gh": {
+"text": "And then I checked something bigger. If being a choker is a real thing, a player who chokes in half of his big series should choke in the other half too. So I took every pro with twenty or more big series, two hundred and three of them, and split their careers in two. In normal games, one half predicts the other almost perfectly, but in big series, one half tells you basically nothing about the other.",
+"sec": 20.16
 },
 "8j": {
-"text": "If pressure makes the better team freeze, then favourites should win less than they're supposed to in finals. So I checked seven hundred and thirty one games from finals, and the favourite won fifty nine and a half percent of them, when Elo said they'd win about sixty.",
-"sec": 15.221,
-"est": true
+"text": "Because if pressure actually makes the better team freeze, then you'd expect favourites to win less than they're supposed to in finals. So I checked seven hundred and thirty one games from finals, and the favourite won fifty nine and a half percent of them, when Elo said they'd win about sixty.",
+"sec": 15.637
 },
 "8k": {
-"text": "Even in game fives, it's within a couple of points of what you'd expect. So pressure doesn't make good teams lose more often overall. But when a choke does happen, it happens in the head, and that's what the science is about.",
-"sec": 13.318,
-"est": true
+"text": "And even in game fives, it's within a couple of points of what you'd expect. So pressure doesn't really make good teams lose more often overall. But when a choke does happen, it happens in the head, and that's where the actual science comes in.",
+"sec": 12.8
 },
 "28b": {
-"text": "And by my Elo, DRX had about a one in three chance in that final. That's an upset, but it's the kind of upset that happens one time in three.",
-"sec": 9.513,
-"est": true
+"text": "And to be fair, by my Elo, DRX actually had about a one in three chance in that final. So it's an upset, but it's the kind of upset that's going to happen one time in three.",
+"sec": 10.027
+},
+"3": {
+"text": "So did Chovy actually choke? Pretty much everyone in the comments thinks so, but I wanted to know the actual truth, so I went through every pro game in the major leagues, Worlds and MSI since 2014, about twenty four thousand of them, to figure out what's actually going on.",
+"sec": 16.021
+},
+"4": {
+"text": "Like, is it the player himself, the pressure of the stage, the weight of being the favourite, momentum, or even the champion you lock in? At the end I'm going to rank them, and obviously tell you which ones are happening in your own games too.",
+"sec": 12.843
 },
 "V1": {
-"text": "So here's the truth, ranked. The biggest reason pros \"choke\" is that they mostly don't. The favourite loses about four finals games in ten anyway, and when it happens to a famous player in a big final, we call it a choke instead of the odds.",
-"sec": 14.587,
-"est": true
+"text": "So here's the truth, ranked. The biggest reason pros \"choke\" is honestly that most of the time they don't. The favourite loses about four finals games in ten anyway, and when it happens to a famous player in a big final, we just call it a choke instead of the odds.",
+"sec": 14.976
 },
 "V2": {
-"text": "The second reason is the real one. Under the most pressure, a player whose habits aren't on autopilot yet starts thinking about every move, and that's what I think happened to Chovy, who was in the middle of changing how he plays.",
-"sec": 13.318,
-"est": true
+"text": "The second one is where it actually is a choke. Under the most pressure, a player whose habits aren't on autopilot yet starts thinking about every move, and I feel like that's exactly what happened to Chovy, who was kind of in the middle of changing how he plays, and the final just came before the new version of him was ready.",
+"sec": 17.365
 },
 "V3": {
-"text": "After that come the small ones: the weight of being the favourite, and one player dipping a bit more than his team when it goes wrong. And right at the bottom are momentum and the champion you pick, which barely move anything.",
-"sec": 13.318,
-"est": true
+"text": "After that, you've got the smaller ones, like the weight of being the favourite, and one player dipping a bit more than his team when it goes wrong. And right at the bottom are momentum and the champion you pick, which barely move anything at all.",
+"sec": 12.288
 }
 }

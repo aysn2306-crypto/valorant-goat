@@ -67,7 +67,7 @@ export const lineClock = (texts: string[], gapSec = 0.5, secs?: number[]) => {
  * line), so each clip runs as long as its line does in draft 2. Words are spread evenly over the line until ay records.
  */
 const V = VO as Record<string, { text: string; sec: number }>;
-export const voClock = (ids: string[], gapSec = 0.5) => lineClock(ids.map((i) => V[i].text), gapSec, ids.map((i) => V[i].sec));
+export const voClock = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V[i].text), gapSec, ids.map((i) => V[i].sec));
 
 /** One scratch caption per line, each shown only during its own line */
 export const Subs: React.FC<{ show: boolean; ids: string[]; texts: string[]; clock: ReturnType<typeof lineClock> }> = ({ show, ids, texts, clock }) => (
