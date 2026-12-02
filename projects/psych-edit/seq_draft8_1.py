@@ -16,9 +16,9 @@ def X8P(page, n):
 # cold open
 talk("1", X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 49), X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 37))  # ay n1: knight alone
 kclip("K1", [(72.5, 92.5)], tag=("knight", "on stream, a day or two after the final"))  # ay d7 n2: "I feel" to "you can't do that in pro play" (VAD 72.7-92.4)
-talk("2", GX("L02-chovy-cs-compare", G("L02-two-chovys")))  # ay d6 n8 + d7 n3 (KT photo with the photo thread)
+talk("2", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=3), 5.0), (G("L02-chovy-cs-compare", 5.0), 13.355 - 5.0))  # L02 is blank for its first 5 s: Chovy farming on "farms like a robot"  # ay d6 n8 + d7 n3 (KT photo with the photo thread)
 talk("3", MS("DL3 fan comments as cards", F(12520, 0.7)))
-talk("4", GX("L04-suspects-d7", F(12520, 0.7)))
+talk("4", FP("K3", 10), RF("51:05"), X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312), X8("I14_T1_LIFT_2023", "I14_T1_LIFT_2023_full.mp4", 20), X8("I05_DRX_EDG_G2_END", "I05_DRX_EDG_G2_LAST3MIN_5645-5952.mp4", 45))  # shot list: Jxmy myths-hook montage, one clip per idea (BLG stream, DRX lift, a lock-in, T1 lift, Deft at the inhibitor); was the d7 suspects card
 
 # 1. Chovy
 GG("L06-07-lane-gold-15", ["6", "7"])  # restored (REGRESSIONS-DRAFT7)
