@@ -11,11 +11,11 @@
 // 17/17/18 = 2.1. sources/FACTS-LOG.md.
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, clamp, easeOut, voClock } from "./lk";
+import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, clamp, easeOut, voClock8 } from "./lk";
 import { JX, OSW } from "./jx";
 
 const IDS = ["2"];
-const CK = voClock(IDS);
+const CK = voClock8(IDS);
 const T = CK.texts;
 export const L02_DUR = CK.dur + 30;
 
@@ -43,14 +43,14 @@ const Panel: React.FC<{ side: "l" | "r"; o: number; title: string; sub: string; 
     transform: `translateX(${(1 - o) * (side === "l" ? -470 : 470)}px)`, overflow: "hidden" }}>
     <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 70, color: INK, letterSpacing: 1, lineHeight: 1, whiteSpace: "nowrap" }}>{title}</div>
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 26, color: MUTE, letterSpacing: 1, whiteSpace: "nowrap" }}>{sub}</div>
-    <Img src={staticFile(photo.src)} style={{ position: "absolute", top: 210, bottom: 0, left: 0, width: 470, objectFit: "cover", objectPosition: photo.pos }} />
+    <Img src={staticFile(photo.src)} style={{ position: "absolute", top: 210, left: 0, width: 470, height: 870, objectFit: "cover", objectPosition: photo.pos }} />
   </div>
 );
 
 export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = CK;
-  const lIn = wa(0, "two"), lVal = wa(0, "kt") - 2, rIn = wa(0, "biggest") - 4, rVal = wa(0, "seven");
+  const lIn = wa(0, "couple"), lVal = wa(0, "kt") - 2, rIn = wa(0, "biggest") - 4, rVal = wa(0, "seven");
   const ko = (a: number, n = 8) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: easeOut });
   const pop = (a: number) => interpolate(f, [a, a + 6], [0, 1], clamp);
   const x0 = 480, x1 = 1440;
