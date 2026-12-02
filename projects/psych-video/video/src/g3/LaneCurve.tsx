@@ -7,7 +7,7 @@
 // on every point (ay 19:58: real methods, CIs). Line build as in the League video's KillsLine.
 // Data: analysis/lastpick/curve_all.csv and lastpicks_full.csv (14,678 last picks with 15-minute numbers; ranges
 // bootstrapped, 1,000 resamples): 0 games -111 (-146 to -79), 1-2 -87, 3-5 -30, 6-10 -73, 11-20 -59, 21-40 -34, 41+ +6.
-// All picks with 3+ games before: -45 (9,761 picks), the "about half" of line 47.
+// Fact-check 2 Dec: line 47 now ends "that gap's gone"; the 41+ point (+6) is lit, no "about half" mark.
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
@@ -36,13 +36,13 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa, end } = CK;
   const head = k(f, 0, 10);
   const lane = k(f, wa(0, "lane"));
-  const a0 = wa(0, "few");
+  const a0 = wa(0, "played");
   const ptAt = [wa(0, "first"), a0 - 8, a0, a0 + 5, a0 + 10, a0 + 15, a0 + 20];
   const ptK = ptAt.map((a) => k(f, a, 10));
   // the line grows from point to point as each lands
   const seg = (i: number) => interpolate(f, [ptAt[i + 1] - 8, ptAt[i + 1]], [0, 1], { ...clamp, easing: easeOut });
   const lab0 = k(f, wa(0, "hundred"));
-  const half = k(f, wa(0, "half"));
+  const gone = k(f, wa(0, "gone"));
   const zero = k(f, wa(0, "normally"));
   return (
     <AbsoluteFill>
@@ -65,11 +65,8 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             <text x={X(i)} y={YB + 82} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={24} fill={MUTE}>{p.n.toLocaleString("en-US")} PICKS</text>
           </g>))}
         <text x={(L + R) / 2} y={YB + 128} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>STAGE GAMES ON THE CHAMPION BEFORE THE LAST PICK</text>
-        {/* after a few games: the average of every last pick with 3+ games on the champion before (9,761 picks): -45 */}
-        <g opacity={half}>
-          <line x1={X(2) - 30} x2={X(6) + 30} y1={Y(-45.4)} y2={Y(-45.4)} stroke={JX.blue} strokeWidth={4} strokeDasharray="16 10" />
-          <text x={X(0) - 20} y={Y(30)} fontFamily={OSW} fontWeight={700} fontSize={40} fill={JX.blue}>3+ GAMES ON IT: ABOUT HALF THE GAP</text>
-        </g>
+        {/* fact-check 2 Dec: the curve bounces, so no "flattening" mark; the 41+ end is lit on "gone" */}
+        <text x={X(6) + 30} y={Y(6.4) - 70} textAnchor="end" fontFamily={OSW} fontWeight={700} fontSize={40} fill={JX.good} opacity={gone}>PLAYED IT A LOT: GAP GONE</text>
         {/* line segments */}
         {P.slice(0, -1).map((p, i) => {
           const t = seg(i);
@@ -78,11 +75,11 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         {/* points with their 95% range */}
         {P.map((p, i) => {
           const o = ptK[i];
-          const lit = i === 0;
+          const lit = i === 0, end6 = i === P.length - 1 ? gone : 0;
           return (
             <g key={i} opacity={o}>
-              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10) * (0.6 + 0.4 * o)} fill={lit ? JX.bad : INK} />
-              {!lit && <text x={X(i) + 22} y={Y(p.m) + (i < P.length - 1 && P[i + 1].m < p.m ? -16 : i === P.length - 1 ? 12 : 44)} fontFamily={OSW} fontWeight={700} fontSize={lit ? 44 : 34} fill={lit ? JX.good : INK}>{p.m > 0 ? "+" : "−"}{Math.abs(Math.round(p.m))}</text>}
+              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10 + 6 * end6) * (0.6 + 0.4 * o)} fill={lit ? JX.bad : end6 > 0.5 ? JX.good : INK} />
+              {!lit && <text x={X(i) + 22} y={Y(p.m) + (i < P.length - 1 && P[i + 1].m < p.m ? -16 : i === P.length - 1 ? 12 : 44)} fontFamily={OSW} fontWeight={700} fontSize={lit ? 44 : 34} fill={end6 > 0.5 ? JX.good : INK}>{p.m > 0 ? "+" : "−"}{Math.abs(Math.round(p.m))}</text>}
             </g>
           );
         })}

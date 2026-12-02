@@ -46,7 +46,7 @@ export const RatonesCalendar: React.FC<{ sub?: boolean }> = ({ sub = true }) => 
   });
   const head = k(f, 0, 10);
   const firstFour = interpolate(f, [wa(0, "four"), wa(0, "four") + 8, starts[1], starts[1] + 8], [0, 1, 1, 0], clamp);
-  const inARow = k(f, wa(1, "row"), 10), longest = k(f, wa(1, "longest"), 10);
+  const inARow = k(f, wa(1, "row"), 10), longest = k(f, wa(1, "tied"), 10);
   const colX = (c: number) => CX0 + c * COL - camX;
   const months = [{ c: 0, m: "JANUARY" }, { c: 15, m: "FEBRUARY" }];
   const bracket = (c0: number, c1: number, col: string, o: number, label: React.ReactNode) => {
@@ -89,7 +89,7 @@ export const RatonesCalendar: React.FC<{ sub?: boolean }> = ({ sub = true }) => 
       {bracket(0, 7, DOWN, firstFour, <Big size={44} col={DOWN}>LOST THE FIRST FOUR</Big>)}
       {bracket(8, 15, UP, inARow, <>
         <Big size={44} col={UP}>WON FOUR IN A ROW</Big>
-        <Tiny col={JX.ink} size={20} style={{ marginTop: 8, opacity: longest }}>THE LONGEST WIN STREAK OF THE EVENT</Tiny>
+        <Tiny col={JX.ink} size={20} style={{ marginTop: 8, opacity: longest }}>TIED FOR THE LONGEST WIN STREAK OF THE EVENT</Tiny>
       </>)}
       <Subs show={sub} ids={["35", "36"]} texts={CC.texts} clock={CC} />
     </AbsoluteFill>

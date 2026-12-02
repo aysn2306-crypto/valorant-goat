@@ -419,6 +419,8 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const p1 = 1 - k(f, sw, 8), p2 = k(f, sw + 6, 10);
   const head = k(f, 0, 10);
   const a = k(f, wa(0, "regular"), 10), b = ease(f, wa(0, "worlds"), 20), s17 = k(f, wa(0, "seventeen"), 8);
+  // P2 (fact-check 2 Dec): part of +17 is Korea being under-rated; against the other Korean teams at the same Worlds T1 are +5.8
+  const dim = 1 - 0.55 * k(f, wa(0, "korea"), 12), kr = ease(f, wa(0, "korean"), 20), krL = k(f, wa(0, "korean") + 14, 8), ahead = k(f, wa(0, "ahead"), 8);
   const XL = 640, XR = 1280, Y0 = 640, PPU = 14;
   const yv = (v: number) => Y0 - v * PPU;
   const gb = ease(f, wa(1, "worse"), 20), tb = ease(f, wa(1, "better"), 20);
@@ -431,13 +433,17 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
           {[20, 10, 0, -10].map((v) => <g key={v} opacity={head}><line x1={440} x2={1480} y1={yv(v)} y2={yv(v)} stroke="#fff" strokeOpacity={v ? 0.07 : 0.5} strokeWidth={v ? 2 : 3} strokeDasharray={v ? undefined : "14 10"} />
             <text x={420} y={yv(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={20} fill={JX.mute}>{v > 0 ? `+${v}` : v ? `−${-v}` : "0"}</text></g>)}
-          <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * b} y2={yv(-1.1 + (17.5 + 1.1) * b)} stroke={UP} strokeWidth={8} strokeLinecap="round" />
+          <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * b} y2={yv(-1.1 + (17.5 + 1.1) * b)} stroke={UP} strokeWidth={8} strokeLinecap="round" opacity={dim} />
+          {kr > 0 && <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * kr} y2={yv(-1.1 + (5.8 + 1.1) * kr)} stroke={UP} strokeWidth={8} strokeLinecap="round" />}
         </svg>
         <div style={{ position: "absolute", left: 1490, top: yv(0) - 38, opacity: head }}><Tiny col={JX.mute} size={18}>WHAT THE<br />MODEL EXPECTS</Tiny></div>
         <Logo src="T1.png" x={XL} y={yv(-1.1)} s={110} o={a} />
-        <Logo src="T1.png" x={XR} y={yv(17.5)} s={110} o={k(f, wa(0, "worlds") + 14, 8)} />
+        <Logo src="T1.png" x={XR} y={yv(17.5)} s={110} o={k(f, wa(0, "worlds") + 14, 8) * dim} />
+        <Logo src="T1.png" x={XR} y={yv(5.8)} s={110} o={krL} />
+        <div style={{ position: "absolute", left: XR + 80, top: yv(5.8) - 92, opacity: krL }}>
+          <Big size={70} col={ahead > 0.5 ? UP : JX.ink}>+6</Big><Tiny col={JX.ink} size={18}>AGAINST THE OTHER<br />KOREAN TEAMS</Tiny></div>
         <div style={{ position: "absolute", left: XL - 200, width: 400, top: 830, textAlign: "center", opacity: a }}><Big size={46}>REGULAR SEASON</Big><Big size={70} col={DOWN}>−1</Big></div>
-        <div style={{ position: "absolute", left: XR - 200, width: 400, top: 830, textAlign: "center", opacity: k(f, wa(0, "worlds"), 8) }}><Big size={46}>WORLDS</Big><Big size={70} col={UP} style={{ opacity: s17 }}>+17</Big></div>
+        <div style={{ position: "absolute", left: XR - 200, width: 400, top: 830, textAlign: "center", opacity: k(f, wa(0, "worlds"), 8) }}><Big size={46}>WORLDS</Big><Big size={70} col={UP} style={{ opacity: s17 * dim }}>+17</Big></div>
       </div>
       <div style={{ opacity: p2 }}>
         <TitleTag title="AT WORLDS, AGAINST THE OTHER KOREAN TEAMS" sub="GAMES WON ABOVE WHAT OUR MODEL EXPECTS, PER 100" o={p2} x={110} />
@@ -683,7 +689,7 @@ export const TwoChovys: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C2;
   const P = [
-    { img: "chovy_2026_trailer.jpg", pos: "22% 35%", w: 780, at: wa(0, "chovy"), num: "10.6", numAt: wa(0, "ten"), tag: "VS KT, TWO MONTHS BEFORE", col: UP },
+    { img: "chovy_2026_trailer.jpg", pos: "22% 35%", w: 780, at: wa(0, "chovy"), num: "10.6", numAt: wa(0, "ten"), tag: "VS KT IN THE LCK PLAYOFFS", col: UP },
     { img: "chovy_final_cam.jpg", pos: "50% 50%", w: 381, at: wa(0, "biggest"), num: "7.7", numAt: wa(0, "seven"), tag: "THE WORLDS FINAL", col: DOWN },
   ];
   const PW = 780, PH = 560, X = [150, 990], TOP = 110;
