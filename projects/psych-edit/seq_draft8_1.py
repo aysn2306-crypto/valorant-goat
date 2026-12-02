@@ -80,7 +80,7 @@ talk("43", GX("L43-draft-head", F(3300)), music=False)
 GG("L45-46b-first-time-flip", ["45", "46b"])
 talk("48", (F(3340), 0.6), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.15), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 425), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.25))  # MachineLoLing: blindability definition, then Ahri vs Yasuo spread; credit tag to add
 talk("EX1", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
-talk("EX2", MS("DL20 Oner Sylas vs DK", F(3300)))
+talk("EX2", *((X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 420), X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 1405)) if os.path.exists(PV + "/draft8-extras/proxy/I20_ONER_SYLAS_T1_DK_G4/I20_ONER_SYLAS_T1_DK_G4_12525.mp4") else (MS("DL20 Oner Sylas vs DK (on the PC, copy pending)", F(3300)),)))
 talk("53", G("L45-46b-first-time-flip", 20), music=False)
 talk("54", X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 8), X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 64))  # ay n31: no AP Irelia
 
