@@ -19,8 +19,8 @@ const T = CK.texts;
 export const M54_55_DUR = CK.dur + 30;
 
 const S = [
-  { q: "0-2 DOWN: HOW OFTEN THEY COME BACK AND WIN", n: "742 SERIES", ex: 6.9, ac: 7.7, glyph: "0-2", col: JX.blue },
-  { q: "2-0 UP, PEGGED BACK TO 2-2: HOW OFTEN THEY WIN GAME 5", n: "114 SERIES", ex: 48.6, ac: 50.0, glyph: "2-2", col: JX.purple },
+  { q: "0-2 DOWN: HOW OFTEN THEY COME BACK AND WIN", n: "742 SERIES", ex: 6.9, ac: 7.7, glyph: "0-2", col: JX.good },
+  { q: "2-0 UP, PEGGED BACK TO 2-2: HOW OFTEN THEY WIN GAME 5", n: "114 SERIES", ex: 48.6, ac: 50.0, glyph: "2-2", col: JX.good },
 ];
 const BX = 520, LW = 270, BWMAX = 960, VMAX = 60, BH = 74;
 
@@ -30,7 +30,7 @@ export const Momentum: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const head = k(f, 0, 10);
   const cue = [
     { q: wa(0, "seven") - 20, ex: wa(0, "expect"), ac: wa(0, "seven") },
-    { q: wa(1, "two"), ex: wa(1, "forty"), ac: wa(1, "half") - 4 },
+    { q: wa(1, "two"), ex: wa(1, "half") - 16, ac: wa(1, "half") },
   ];
   return (
     <AbsoluteFill>

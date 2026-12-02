@@ -24,19 +24,13 @@ import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
 import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
 // graphics v3 (1 Dec 2026, draft 3): the League video's look
-import { Ratones, L35_40_DUR } from "./g3/Ratones";
-import { LastPickTable, L44_DUR } from "./g3/LastPickTable";
-import { EloGap, L45_46_DUR } from "./g3/EloGap";
-import { EloGapJx, L45_46J_DUR } from "./g3/EloGapJx";
-import { VerdictRanking, Counter3, Words4, L03_DUR, L04_DUR, LV1_3_DUR } from "./g3/CaseBoard";
 import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR } from "./g3/Suspects";
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
-import { BigGames, L48_DUR } from "./g3/BigGames";
 import { Momentum, M54_55_DUR } from "./g3/Momentum";
-import { TeamTables, L06_07_DUR } from "./g3/TeamTables";
-import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
 import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
+import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
+  Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6 } from "./g3/D6";
 
 loadFonts();
 
@@ -59,15 +53,8 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L49d-comfort-vs-barely", ComfortVsNew, L49D_DUR],
   ["L16-push-or-walk", PushOrWalk, L16_DUR],
   ["L58-streak-strip", StreakStrip, L58_DUR],
-  ["L35-40-los-ratones", Ratones, L35_40_DUR],
-  ["L44-last-pick-table", LastPickTable, L44_DUR],
-  ["L45-46-elo-gap", EloGapJx, L45_46J_DUR],
-  ["L45-46-elo-gap-plain", EloGap, L45_46_DUR],
   ["L47-lane-curve", LaneCurve, L47_DUR],
-  ["L48-big-games", BigGames, L48_DUR],
   ["Lm54-55-momentum-elo", Momentum, M54_55_DUR],
-  ["L06-07-geng-blg-table", TeamTables, L06_07_DUR],
-  ["L02-chovy-cs-compare", ChovyCompare, L02_DUR],
   ["L67-first-time-picks", FirstTimers, L67_DUR],
   ["L08c-chovy-75-series", ChovySeries, L8C_DUR],
   ["L08d-above-expected", ChovyVsGreats, L8D_DUR],
@@ -76,9 +63,19 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L08g-h-choking-trait", TraitScatter, L8GH_DUR],
   ["L08j-k-favourites-pressure", PressureBars, L8JK_DUR],
   ["L28b-drx-odds", DrxOdds, L28B_DUR],
-  ["L03-games-counter", Counter3, L03_DUR],
-  ["L04-five-reasons", Words4, L04_DUR],
-  ["LV1-3-verdict-ranking", VerdictRanking, LV1_3_DUR],
+  // draft 6 (2 Dec)
+  ["L04-six-reasons", SixCards, L4_DUR],
+  ["L06-07-lane-gold-15", LaneBars, L6_7_DUR],
+  ["L07b-damage-share", DamageShare, L7B_DUR],
+  ["LE1-elo-explainer", EloExplainer, LE1_DUR],
+  ["L30-penalty-goal", PenaltyGoal, L30_DUR],
+  ["L35-40-los-ratones", RatonesStrip, L35_40_DUR6],
+  ["LP2-3-peaking", Peaking, LP2_3_DUR],
+  ["LP3b-worlds-rank", WorldsRank, LP3B_DUR],
+  ["Lm56-after-a-win", AfterWin, LM56_DUR],
+  ["L45-46-comfort-first-time", PickBars, L45_46_DUR6],
+  ["L48-game-4-5-comfort", BigGameComfort, L48_DUR6],
+  ["LV1-3b-ranking", Ranking6, LV_DUR6],
 ];
 
 export const Root: React.FC = () => (

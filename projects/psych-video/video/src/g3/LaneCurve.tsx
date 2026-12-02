@@ -11,7 +11,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { BEBAS, Concrete, INK, MUTE, Subs, TEAL, TitleTag, clamp, easeOut, k, voClock } from "./lk";
-import { JX, OSW } from "./jx";
+import { Face, JX, OSW, Tiny } from "./jx";
 
 const IDS = ["47"];
 const CK = voClock(IDS);
@@ -67,8 +67,8 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <text x={(L + R) / 2} y={YB + 128} textAnchor="middle" fontFamily={OSW} fontWeight={700} fontSize={32} letterSpacing={2} fill={MUTE} opacity={head}>STAGE GAMES ON THE CHAMPION BEFORE THE LAST PICK</text>
         {/* after a few games: the average of every last pick with 3+ games on the champion before (9,761 picks): -45 */}
         <g opacity={half}>
-          <line x1={X(2) - 30} x2={X(6) + 30} y1={Y(-45.4)} y2={Y(-45.4)} stroke={JX.good} strokeWidth={4} strokeDasharray="16 10" />
-          <text x={X(0) - 20} y={Y(30)} fontFamily={OSW} fontWeight={700} fontSize={40} fill={JX.good}>- - -  3+ GAMES ON IT: −45 ON AVERAGE, ABOUT HALF</text>
+          <line x1={X(2) - 30} x2={X(6) + 30} y1={Y(-45.4)} y2={Y(-45.4)} stroke={JX.blue} strokeWidth={4} strokeDasharray="16 10" />
+          <text x={X(0) - 20} y={Y(30)} fontFamily={OSW} fontWeight={700} fontSize={40} fill={JX.blue}>3+ GAMES ON IT: ABOUT HALF THE GAP</text>
         </g>
         {/* line segments */}
         {P.slice(0, -1).map((p, i) => {
@@ -81,20 +81,24 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           const lit = i === 0;
           return (
             <g key={i} opacity={o}>
-              <line x1={X(i)} x2={X(i)} y1={Y(p.hi)} y2={Y(p.lo)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.hi)} y2={Y(p.hi)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <line x1={X(i) - 12} x2={X(i) + 12} y1={Y(p.lo)} y2={Y(p.lo)} stroke={lit ? JX.good : INK} strokeOpacity={0.45} strokeWidth={4} />
-              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10) * (0.6 + 0.4 * o)} fill={lit ? JX.good : INK} />
+              <circle cx={X(i)} cy={Y(p.m)} r={(lit ? 14 : 10) * (0.6 + 0.4 * o)} fill={lit ? JX.bad : INK} />
               {!lit && <text x={X(i) + 22} y={Y(p.m) + (i < P.length - 1 && P[i + 1].m < p.m ? -16 : i === P.length - 1 ? 12 : 44)} fontFamily={OSW} fontWeight={700} fontSize={lit ? 44 : 34} fill={lit ? JX.good : INK}>{p.m > 0 ? "+" : "−"}{Math.abs(Math.round(p.m))}</text>}
             </g>
           );
         })}
       </svg>
       {/* notes on the two narrated points */}
-      <div style={{ position: "absolute", left: X(0) + 34, top: Y(-128), fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.good, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −111 GOLD</div>
-      <div style={{ position: "absolute", right: 1920 - R, top: 180, fontFamily: OSW, fontWeight: 700, fontSize: 28, letterSpacing: 1.5, color: MUTE, opacity: lane, textAlign: "right" }}>
-        BARS: 95% RANGE
-      </div>
+      <div style={{ position: "absolute", left: X(0) + 30, top: Y(-111) + 8, fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.bad, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −111 GOLD</div>
+      {/* draft 6 (ay n35): no whiskers; two real first times on the curve */}
+      {[{ i: 0, src: "knight.png", col: JX.blue, t: "KNIGHT · MEL" }, { i: 1, src: "chovy.png", col: JX.gold, t: "CHOVY · CASSIOPEIA" }].map((q, j) => {
+        const o = k(f, ptAt[q.i] + 12, 10), cy = Y(P[q.i].m) - (q.i ? 84 : 100);
+        return (
+          <React.Fragment key={j}>
+            <Face x={X(q.i)} y={cy} r={40} col={q.col} src={q.src} s={o} />
+            <div style={{ position: "absolute", left: q.i ? X(q.i) - 130 : X(q.i) - 50, width: 260, textAlign: q.i ? "center" : "left", top: cy - 74, opacity: o }}><Tiny size={18}>{q.t}</Tiny></div>
+          </React.Fragment>
+        );
+      })}
       <Subs show={sub} ids={IDS} texts={T} clock={CK} />
     </AbsoluteFill>
   );

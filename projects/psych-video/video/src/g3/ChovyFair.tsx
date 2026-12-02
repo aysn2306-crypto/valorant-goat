@@ -26,7 +26,7 @@ export const ChovySeries: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = C8C;
   const head = k(f, 0, 10);
   const grid = k(f, wa(0, "every"), 12);
-  const f0 = wa(0, "seventy"), f1 = wa(0, "started");
+  const f0 = wa(0, "seventy"), f1 = wa(0, "expected") - 6;
   const ex = k(f, wa(0, "expected"));
   const won = k(f, wa(0, "won"));
   return (
@@ -169,7 +169,7 @@ export const ChovyLosses: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: 0, width: 1920, top: 790, textAlign: "center", opacity: g5 }}>
         <span style={{ display: "inline-block", background: JX.gold, color: JX.dark, fontFamily: OSW, fontWeight: 700, fontSize: 44, letterSpacing: 1.5, padding: "6px 28px", borderRadius: 40 }}>{g5n} OF 25 WENT TO GAME 5</span>
       </div>
-      <Tiny col={JX.mute} size={16} style={{ position: "absolute", left: 250, top: 870, opacity: all }}>EACH SQUARE: THE SERIES SCORE AND HIS TEAM'S ELO WIN CHANCE BEFORE IT</Tiny>
+      {/* ay draft-5 n11: no writing under "10 OF 25" */}
       <Subs show={sub} ids={["8e"]} texts={C8E.texts} clock={C8E} />
     </AbsoluteFill>
   );

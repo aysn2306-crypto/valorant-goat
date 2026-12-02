@@ -5,7 +5,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Corners, JTitle } from "./jx";
 import { ScratchSub } from "../kit";
-import VO from "../data/vo_d3.json";
+import VO from "../data/vo_d6.json";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);

@@ -15,80 +15,68 @@ import TP from "../data/trait_points.json";
 
 const PTS = TP as { n: string; a: number; b: number; ra: number; rb: number }[];
 
-/* ------------------------------------------------ 8g-8h ------------------------------------------------ */
+/* ------------------------------------------------ 8gh ------------------------------------------------ */
+// Draft 6 (ay n13: the two side-by-side scatters weren't understood). ONE scatter at a time, filling the frame
+// (Jxmy GPH4nK5sQ-8 g10 / Rlyp8PLqFS0 g04: one grid, faces on the named dots). First normal games: each dot a player,
+// across = first half of his career, up = second half; Faker, Chovy and knight named; the dots sit on a line. On "big"
+// the same dots move to their big-series places (one graph changing, never two on screen) and the line goes.
+// Data: analysis/suspects/trait_points_merged.csv (202 players; knight's two Leaguepedia spellings merged 2 Dec).
 const CG = voClock(["8gh"]);
 export const L8GH_DUR = CG.dur + 24;
-type Pan = { x0: number; lo: number; hi: number; get: (p: typeof PTS[0]) => [number, number]; col: string; r: string; title: string; sub: string };
-const PW = 620, PH = 520, PY = 270;
-const fit = (xs: number[], ys: number[]) => {
-  const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
-  let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
-  const m = sxy / sxx; return { m, c: my - m * mx };
-};
-const PAN: Pan[] = [
-  { x0: 200, lo: -0.4, hi: 0.7, get: (p) => [p.ra, p.rb], col: JX.blue, r: "0.89", title: "NORMAL GAMES", sub: "HOW WELL HE PLAYED" },
-  { x0: 1080, lo: -3, hi: 4, get: (p) => [p.a / 10, p.b / 10], col: JX.gold, r: "−0.13", title: "BIG SERIES", sub: "SERIES WON ABOVE ELO, PER 10" },
-];
+const SX0 = 560, SY0 = 210, SW = 800, SH = 700;
+const NAMED = [{ n: "Faker", src: "faker.png", col: JX.red }, { n: "Chovy", src: "chovy.png", col: JX.gold }, { n: "Knight", src: "knight.png", col: JX.blue }];
 export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
-  const { wa, starts } = CG;
+  const { wa } = CG;
   const head = k(f, 0, 10);
-  const dots = wa(0, "hundred");
-  const lit = [k(f, wa(0, "normal")), k(f, wa(0, "big", 4))];
-  const faces = k(f, wa(0, "nothing") + 10);
+  const grid = k(f, wa(0, "split"), 12);
+  const dotsAt = wa(0, "normal");
+  const line = interpolate(f, [wa(0, "sits"), wa(0, "sits") + 20], [0, 1], { ...clamp, easing: easeOut });
+  const bigAt = wa(0, "big", 2);
+  const m = interpolate(f, [bigAt, bigAt + 24], [0, 1], { ...clamp, easing: easeOut });
+  const faces = k(f, dotsAt + 12, 10);
+  // normal: player level (vs role average), -0.4..0.7; big: series won above Elo per 10, -3..4 (a/10)
+  const nx = (v: number) => (v + 0.4) / 1.1, bx = (v: number) => (v / 10 + 3) / 7;
+  const PX = (u: number) => SX0 + Math.max(0, Math.min(1, u)) * SW, PY = (u: number) => SY0 + SH - Math.max(0, Math.min(1, u)) * SH;
+  const pos = (p: typeof PTS[0]) => [PX(nx(p.ra) * (1 - m) + bx(p.a) * m), PY(nx(p.rb) * (1 - m) + bx(p.b) * m)];
+  const lineO = line * (1 - m);
+  const title = m < 0.5 ? "NORMAL GAMES" : "BIG SERIES";
   return (
     <AbsoluteFill>
       <Concrete />
-      <TitleTag title="IS CHOKING A TRAIT?" sub="203 PLAYERS WITH 20+ BIG SERIES · EACH CAREER SPLIT INTO TWO HALVES" o={head} x={560} />
-      {PAN.map((P, pi) => {
-        const X = (v: number) => P.x0 + ((v - P.lo) / (P.hi - P.lo)) * PW;
-        const Y = (v: number) => PY + PH - ((v - P.lo) / (P.hi - P.lo)) * PH;
-        const xy = PTS.map(P.get);
-        const L = fit(xy.map((q) => q[0]), xy.map((q) => q[1]));
-        const other = 1 - lit[pi] * 0;
-        const ticks = pi === 0 ? [-0.4, -0.2, 0, 0.2, 0.4, 0.6] : [-3, -2, -1, 0, 1, 2, 3, 4];
-        const o = k(f, pi === 0 ? wa(0, "if") : wa(0, "if") + 10, 10);
-        const dim = pi === 0 ? 1 - 0.5 * lit[1] : 1;
-        return (
-          <div key={pi} style={{ opacity: o * dim }}>
-            <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-              <rect x={P.x0} y={PY} width={PW} height={PH} fill="rgba(255,255,255,0.03)" />
-              {ticks.map((t) => (
-                <g key={t}>
-                  <line x1={X(t)} x2={X(t)} y1={PY} y2={PY + PH} stroke="#fff" strokeOpacity={t === 0 ? 0.3 : 0.06} strokeWidth={2} />
-                  <line x1={P.x0} x2={P.x0 + PW} y1={Y(t)} y2={Y(t)} stroke="#fff" strokeOpacity={t === 0 ? 0.3 : 0.06} strokeWidth={2} />
-                  <text x={X(t)} y={PY + PH + 28} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={17} fill={JX.mute}>{t > 0 ? `+${t}` : `${t}`.replace("-", "−")}</text>
-                  <text x={P.x0 - 12} y={Y(t) + 6} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={17} fill={JX.mute}>{t > 0 ? `+${t}` : `${t}`.replace("-", "−")}</text>
-                </g>))}
-              {xy.map(([a, b], i) => {
-                const t = interpolate(f, [dots + i * 0.25, dots + i * 0.25 + 8], [0, 1], clamp);
-                return <circle key={i} cx={X(a)} cy={Y(b)} r={7.5 * t} fill={P.col} fillOpacity={0.75} stroke="#0d0e10" strokeWidth={1.5} />;
-              })}
-              {lit[pi] > 0 && (() => {
-                const t = interpolate(f, [pi === 0 ? wa(0, "normal") : wa(0, "big", 4), (pi === 0 ? wa(0, "normal") : wa(0, "big", 4)) + 20], [0, 1], { ...clamp, easing: easeOut });
-                const a0 = pi === 0 ? -0.33 : P.lo, a1 = pi === 0 ? 0.62 : P.hi; const x1 = a0, x2 = a0 + (a1 - a0) * t;
-                return <line x1={X(x1)} y1={Y(L.m * x1 + L.c)} x2={X(x2)} y2={Y(L.m * x2 + L.c)} stroke={pi === 0 ? JX.good : JX.red} strokeWidth={6} strokeLinecap="round" />;
-              })()}
-            </svg>
-            <div style={{ position: "absolute", left: P.x0, width: PW, top: PY - 62, textAlign: "center" }}>
-              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 36, color: JX.ink, lineHeight: 1 }}><span style={{ color: P.col }}>●</span> {P.title}</div>
-              <Tiny col={JX.mute} size={15}>{P.sub}: ONE HALF (ACROSS) VS THE OTHER (UP)</Tiny>
-            </div>
-            <div style={{ position: "absolute", left: P.x0, width: PW, top: PY + PH + 44, display: "flex", justifyContent: "center", alignItems: "center", gap: 18, opacity: lit[pi] }}>
-              <Tiny col={JX.mute} size={18}>CORRELATION</Tiny>
-              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 72, lineHeight: 1, color: pi === 0 ? JX.good : JX.red }}>{P.r}</div>
-            </div>
-          </div>
-        );
-      })}
-      {/* two names in the big-series cloud */}
-      {[{ n: "Chovy", src: "chovy.png", col: JX.gold }, { n: "Faker", src: "faker.png", col: JX.red }].map((p, i) => {
-        const P = PAN[1], q = PTS.find((x) => x.n === p.n)!;
-        const X = P.x0 + ((q.a / 10 - P.lo) / (P.hi - P.lo)) * PW, Y = PY + PH - ((q.b / 10 - P.lo) / (P.hi - P.lo)) * PH;
+      <TitleTag title={title} sub="EVERY PRO WITH 20+ BIG SERIES · ONE DOT EACH" o={head} x={SX0 + SW / 2 - 330} />
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: grid }}>
+        <rect x={SX0} y={SY0} width={SW} height={SH} fill="rgba(255,255,255,0.03)" />
+        {[0.25, 0.5, 0.75].map((t) => (
+          <g key={t}>
+            <line x1={SX0 + t * SW} x2={SX0 + t * SW} y1={SY0} y2={SY0 + SH} stroke="#fff" strokeOpacity={0.06} strokeWidth={2} />
+            <line x1={SX0} x2={SX0 + SW} y1={SY0 + t * SH} y2={SY0 + t * SH} stroke="#fff" strokeOpacity={0.06} strokeWidth={2} />
+          </g>))}
+        <line x1={SX0} x2={SX0 + SW} y1={SY0 + SH} y2={SY0 + SH} stroke="#fff" strokeOpacity={0.5} strokeWidth={3} />
+        <line x1={SX0} x2={SX0} y1={SY0} y2={SY0 + SH} stroke="#fff" strokeOpacity={0.5} strokeWidth={3} />
+        {PTS.map((p, i) => {
+          const t = interpolate(f, [dotsAt + i * 0.12, dotsAt + i * 0.12 + 8], [0, 1], clamp);
+          const [x, y] = pos(p);
+          return NAMED.some((q) => q.n === p.n) ? null : <circle key={i} cx={x} cy={y} r={9 * t} fill={m < 0.5 ? JX.blue : JX.purple} fillOpacity={0.7} stroke="#0d0e10" strokeWidth={1.5} />;
+        })}
+        {lineO > 0 && <line x1={PX(0.05)} y1={PY(0.05)} x2={PX(0.05 + 0.9 * line)} y2={PY(0.05 + 0.9 * line)} stroke={JX.good} strokeOpacity={lineO} strokeWidth={7} strokeLinecap="round" />}
+      </svg>
+      {/* axis words: plain, no numbers */}
+      <div style={{ position: "absolute", left: SX0, width: SW, top: SY0 + SH + 18, textAlign: "center", opacity: grid }}>
+        <Tiny col={JX.ink} size={22}>FIRST HALF OF HIS CAREER →</Tiny>
+      </div>
+      <div style={{ position: "absolute", left: SX0 - 60 - SH / 2, top: SY0 + SH / 2 - 14, width: SH, textAlign: "center", transform: "rotate(-90deg)", opacity: grid }}>
+        <Tiny col={JX.ink} size={22}>SECOND HALF OF HIS CAREER →</Tiny>
+      </div>
+      <div style={{ position: "absolute", left: SX0 + SW + 30, top: SY0 + 10, opacity: grid }}><Tiny col={JX.good} size={20}>GOOD IN BOTH ↗</Tiny></div>
+      <div style={{ position: "absolute", left: SX0 + SW + 30, top: SY0 + SH - 34, opacity: grid }}><Tiny col={JX.mute} size={20}>↙ BAD IN BOTH</Tiny></div>
+      {NAMED.map((q, i) => {
+        const p = PTS.find((x) => x.n === q.n)!;
+        const [x, y] = pos(p);
         return (
           <React.Fragment key={i}>
-            <Face x={X} y={Y} r={30} col={p.col} src={p.src} s={faces} />
-            <div style={{ position: "absolute", left: X + 38, top: Y - 12, opacity: faces, background: "rgba(13,14,16,0.85)", padding: "2px 8px", borderRadius: 6 }}><Tiny size={16}>{p.n}</Tiny></div>
+            <Face x={x} y={y} r={34} col={q.col} src={q.src} s={faces} />
+            <div style={{ position: "absolute", left: x + 42, top: y - 14, opacity: faces, background: "rgba(13,14,16,0.85)", padding: "2px 10px", borderRadius: 6 }}><Tiny size={20}>{q.n.toUpperCase()}</Tiny></div>
           </React.Fragment>
         );
       })}
@@ -112,7 +100,7 @@ export const PressureBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const head = k(f, 0, 10);
   const cue = [
     { elo: wa(0, "favourites"), won: wa(0, "favourites") + 10 },
-    { elo: wa(0, "seven"), won: wa(0, "fifty") },
+    { elo: wa(0, "fifty"), won: wa(0, "fifty") + 10 },
     { elo: wa(1, "even"), won: wa(1, "even") + 12 },
   ];
   const ci = k(f, wa(1, "couple"), 12);
