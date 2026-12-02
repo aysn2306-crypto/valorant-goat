@@ -35,7 +35,7 @@ talk("11", GX("L11-cones-study", G("L11-beilock-cite")), music=False)  # ay n10:
 talk("13", (GX("L13-wave-to-map", F(3700)), 8.5), (X8("I15_F26_3730", "I15_F26_3730_3730.mp4", 0), 16.192 - 8.5))  # graphics thread: L13 ends just after "But"  # ay n11: wave, then map
 talk("15", X8("I18_F26_LONG", "I18_F26_LONG_7200.mp4", 1262))  # ay n12: knight's Annie example
 kclip("K2", [(216.6, 227.2)], tag=("knight", "solo stream after the final"))  # ay d7 n4: "I think" to "poorly"
-talk("18", (FP("KPOV", 300), 0.45), (G("L18-knight-board"), 0.55))  # ay n13
+talk("18", (FP("KPOV", 300), 9.8), (G("L18-knight-board", 9.8), 21.781 - 9.8))  # the board is clocked to the whole line, so it joins at the same second  # ay n13
 talk("V0", F(12520, 0.7))
 talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lift"))  # Q1 on the wording
 
@@ -43,7 +43,7 @@ talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lif
 talk("19", L("10_broll_blg_on_stage_crowd"))
 kclip("K3", [(6.7, 19.0), (48.5, 81.85)], tag=("BLG", "Xia An's stream, the night of the final"))
 kclip("K3", [(180.7, 195.45)])
-talk("19b", (F(10100, 0.7), 0.3), (G("L19b-next-game"), 0.7), music=False)  # first number lands ~9.5 s
+talk("19b", (F(10100, 0.7), 8.5), (G("L19b-next-game", 8.5), 17.963 - 8.5), music=False)  # clocked to the whole line; first number lands ~9.5 s  # first number lands ~9.5 s
 talk("8j", G("L08j-k-favourites-pressure"), music=False)  # restored
 talk("22", PAGE("beres-2021", G("L22-beres-cite")), music=False)
 talk("23", GX("L23-azir-promo", F(240)))  # ay n14-15
@@ -61,13 +61,13 @@ talk("32", RF("46:50"))
 rclip("47:03.5", "47:16.9", tag=("Ssong", "DRX coach, 2022"))
 rclip("50:57", "51:04", fade=1.2)  # ay n18: "He had been doubted" to "DRX are your World Champions"
 talk("U1", G("LU1-underdog-counter"), music=False)
-talk("U2", G("LU2-ahead-columns"), music=False)
+talk("U2", (FP("LRV", 2480), 4.8), (G("LU2-ahead-columns", 4.8), 14.656 - 4.8), music=False)  # LU2 is blank for ~5 s
 talk("34", FP("TRL", 67), FP("LRH", 2190))
 GG("L35-40-los-ratones", ["35", "36", "37", "38", "39", "40"])  # ay n19-20: no calendar, win chance row
 talk("41b", FP("LRV", 2540))
 talk("8k", G("L08j-k-favourites-pressure", 12), music=False)  # Q2
 talk("S1", F(3160))
-talk("S2", G("LS2-debut-count"), music=False)
+talk("S2", (F(3175), 4.8), (G("LS2-debut-count", 4.8), 18.325 - 4.8), music=False)  # LS2 is blank for ~5 s
 talk("S3", G("LS3-host-spikes"), music=False)
 talk("S4", G("LS4-pace-tracks"), music=False)
 
