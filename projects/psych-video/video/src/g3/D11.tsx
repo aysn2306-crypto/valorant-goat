@@ -203,8 +203,12 @@ export const GoldByGame: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * below his own normal level each player played (combined score, in standard deviations): Chovy 0.49 vs his teammates
  * 0.28 (12 series); Faker 0.23 vs his teammates 0.24 (19 series). c1_graph_mids_gap_in_favourite_losses.csv: Chovy's gap
  * is the biggest of the 16 mids. */
-const CN = voClock8(["8n"]);
-export const L8N_C1_DUR = CN.dur + 20;
+// Council 8.1 fix 2 (2 Dec): the clip now runs on through [8n2] (gap 0.18 s, as cut in draft 8.1) and hard cuts on "farm"
+// to three plain rows, each lit as said (MODELS-3 A1, c1_dip_vs_teammates): CS a minute vs his normal (Chovy -0.5, his
+// teammates -0.2, same 52 games), deaths about the same, damage share +2% (games 1,000+ behind at 15). Frame 0 shows the
+// axes and Chovy's head ("himself") so the cut never opens on an empty ground (03:37 black frame).
+const CN = voClock8(["8n", "8n2"], 0.18);
+export const L8N_C1_DUR = CN.end(1) + 45;
 export const OwnVsMates: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   // Critic round 1: bars hang DOWN from a zero line ("fell", "dropped"), flat fills, no in-bar numbers (never said), each
   // label lands with its word, a gold bracket marks the gap on "biggest".
@@ -212,7 +216,8 @@ export const OwnVsMates: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CN;
   const ZERO = 400, PP = 900, BW = 170;
   const head = k(f, wa(0, "twelve") - 4, 10);
-  const axes = k(f, wa(0, "normal"), 10);
+  const axes = 1;
+  const rowsCut = wa(1, "farm");
   const cues = [wa(0, "twice"), wa(0, "teammates"), wa(0, "faker"), wa(0, "exactly")];
   const g = cues.map((a) => grow(f, a, 16));
   const lab = cues.map((a) => k(f, a, 8));
@@ -221,7 +226,8 @@ export const OwnVsMates: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { x: 330, name: "CHOVY", face: "chovy.png", logo: "GenG.png", bars: [{ v: 0.49, col: JX.gold, who: "CHOVY", i: 0 }, { v: 0.28, col: JX.grey, who: "HIS TEAMMATES", i: 1 }] },
     { x: 1170, name: "FAKER", face: "faker.png", logo: "T1.png", bars: [{ v: 0.23, col: JX.red, who: "FAKER", i: 2 }, { v: 0.24, col: JX.grey, who: "HIS TEAMMATES", i: 3 }] },
   ];
-  const gHead = [k(f, wa(0, "chovy") - 6, 10), k(f, cues[2] - 6, 10)];
+  const gHead = [1, k(f, cues[2] - 6, 10)];
+  if (f >= rowsCut) return <PlainRows f={f} sub={sub} />;
   const gAx = [axes, gHead[1]];
   const bx = 330 + 60 + 2 * (BW + 10) + 4;
   return (
@@ -270,7 +276,55 @@ export const OwnVsMates: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Tiny size={26} col={JX.gold}>OF THE 16 MIDS</Tiny>
       </div>
       <Corners />
-      <Subs show={sub} ids={["8n"]} texts={CN.texts} clock={CN} />
+      <Subs show={sub} ids={["8n", "8n2"]} texts={CN.texts} clock={CN} />
+    </AbsoluteFill>
+  );
+};
+
+const PlainRows: React.FC<{ f: number; sub: boolean }> = ({ f, sub }) => {
+  const { wa } = CN;
+  const rows = [
+    { stat: "CS A MINUTE", note: "VS HIS NORMAL", a: wa(1, "farm"), c: "−0.5", cAt: wa(1, "half"), m: "−0.2", mAt: wa(1, "normal"), span: false, cCol: JX.gold },
+    { stat: "DEATHS", note: "VS HIS TEAMMATES", a: wa(1, "die"), c: "ABOUT THE SAME", cAt: wa(1, "teammates"), m: "", mAt: 0, span: true, cCol: JX.gold },
+    { stat: "DAMAGE SHARE", note: "OF HIS TEAM'S DAMAGE", a: wa(1, "damage"), c: "+2%", cAt: wa(1, "damage"), m: "", mAt: 0, span: false, cCol: JX.gold },
+  ];
+  const X0 = 250, CX = 1010, MX = 1400, CW = 330, ROW0 = 330, RH = 190;
+  const colC = 1, colM = k(f, wa(1, "normal"), 8);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <JTitle title="WHEN THE FAVOURITE LOSES" sub="WHAT DROPS" o={1} x={560} />
+      <div style={{ position: "absolute", left: CX, width: CW, top: 190, height: 110, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: colC }}>
+        <Img src={staticFile("players/chovy.png")} style={{ width: 76, height: 76, borderRadius: "50%", objectFit: "cover", objectPosition: "50% 12%", border: `3px solid ${JX.gold}` }} />
+        <Tiny size={28}>CHOVY</Tiny>
+      </div>
+      <div style={{ position: "absolute", left: MX, width: CW, top: 190, height: 110, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, opacity: colM }}>
+        <div style={{ width: 76, height: 76, borderRadius: "50%", background: "#1A1C20", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid #555" }}>
+          <Img src={staticFile("logos/GenG.png")} style={{ width: 50, height: 50, objectFit: "contain" }} />
+        </div>
+        <Tiny size={28} col={JX.mute}>HIS TEAMMATES</Tiny>
+      </div>
+      {rows.map((r, i) => {
+        const o = k(f, r.a, 8), oc = k(f, r.cAt, 8), om = r.m ? k(f, r.mAt, 8) : 0;
+        const y = ROW0 + i * RH;
+        const lit = oc > 0;
+        return (
+          <div key={i} style={{ position: "absolute", left: X0, top: y, width: 1480, height: RH - 30, opacity: o, transform: `translateY(${(1 - o) * 14}px)` }}>
+            <div style={{ position: "absolute", inset: 0, background: lit ? "rgba(255,255,255,0.07)" : "rgba(255,255,255,0.03)", borderLeft: `8px solid ${lit ? r.cCol : "#444"}` }} />
+            <div style={{ position: "absolute", left: 40, top: 26, fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.ink, lineHeight: 1 }}>{r.stat}</div>
+            <div style={{ position: "absolute", left: 42, top: 104 }}><Tiny size={24} col={JX.mute}>{r.note}</Tiny></div>
+            <div style={{ position: "absolute", left: CX - X0, width: r.span ? MX + CW - CX : CW, top: 0, height: RH - 30, display: "flex", alignItems: "center", justifyContent: "center", opacity: oc, transform: `scale(${0.85 + 0.15 * oc})` }}>
+              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: r.span ? 64 : 96, color: r.cCol, lineHeight: 1, whiteSpace: "nowrap" }}>{r.c}</div>
+            </div>
+            {r.m && (
+              <div style={{ position: "absolute", left: MX - X0, width: CW, top: 0, height: RH - 30, display: "flex", alignItems: "center", justifyContent: "center", opacity: om }}>
+                <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 80, color: JX.mute, lineHeight: 1 }}>{r.m}</div>
+              </div>)}
+          </div>
+        );
+      })}
+      <Corners />
+      <Subs show={sub} ids={["8n", "8n2"]} texts={CN.texts} clock={CN} />
     </AbsoluteFill>
   );
 };

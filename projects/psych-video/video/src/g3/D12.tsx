@@ -165,7 +165,7 @@ export const ConesStudy: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * brightness) in one 0.5 s step; the lit ones keep their colour; it holds to 11:16.
  * Ours: the tiles are the chapters' own graphs (last frame of each clean clip, public/recap/). Each one lands full
  * frame on the word that names it and shrinks into its place in the grid; on "But" the four myths grey out at once
- * (top row) on "those", once the grid is complete, as in the ref; at the same moment the three real ones (bottom row) get a gold frame. Tile labels are the spoken words.
+ * (top row) on "But"; the three real ones (bottom row) go gold one by one on "real", "real" and (softly, MY GUESS) "too". Tile labels are the spoken words.
  * The editing thread's list had LS2 (debuts); the line doesn't say debuts, so "nothing to lose" takes LU1 instead, and
  * "pressure" takes the L08j favourites-freeze chart (the line's claim; critic R1 swapped it from L19b, the next-game
  * chart, which is the tilt finding). */
@@ -188,13 +188,17 @@ export const RecapGrid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     ? { x: (1920 - (4 * TW + 3 * GAP)) / 2 + i * (TW + GAP), y: 200 }
     : { x: (1920 - (3 * TW + 2 * GAP)) / 2 + (i - 4) * (TW + GAP), y: 600 });
   const cues = TILES.map((t) => wa(0, t.w[0], t.w[1]));
-  const grey = k(f, wa(0, "those"), 15);
-  const realK = k(f, wa(0, "those"), 10);
+  // V1 re-voiced (council 8.1 fix 4): "...is real, peaking at the right time is real, and my guess is the habits that aren't
+  // on autopilot yet are too." Myths grey on "But"; each real tile goes gold on its own "real" ("really" is the 1st match),
+  // HABITS only softly on "too", with MY GUESS, because it's ay's guess, not a finding.
+  const grey = k(f, wa(0, "but"), 15);
+  const realAt = [wa(0, "real", 2), wa(0, "real", 3), wa(0, "too")];
   return (
     <AbsoluteFill style={{ background: "#0B0B0B" }}>
       {TILES.map((t, i) => {
         const c = cues[i];
-        if (f < c) return null;
+        const realK = t.real ? k(f, realAt[i - 4], 10) : 0, soft = i === 6;
+        if (f < (i === 0 ? 0 : c)) return null; // critic 8.1: open on the Chovy chart, never on black
         const next = i < TILES.length - 1 ? cues[i + 1] : c + 60;
         const hold = Math.max(c + 8, Math.min(c + 45, next - 14));
         const fly = interpolate(f, [hold, hold + 12], [0, 1], { ...clamp, easing: easeOut });
@@ -206,11 +210,12 @@ export const RecapGrid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         return (
           <React.Fragment key={i}>
             <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", borderRadius: 8 * fly, zIndex: landed ? 1 : 5,
-              boxShadow: "none", outline: t.real && realK > 0 ? `${5 * realK}px solid ${JX.gold}` : `3px solid rgba(255,255,255,${0.18 * fly})`,
+              boxShadow: "none", outline: t.real && realK > 0 ? `${(soft ? 4 : 6) * realK}px ${soft ? "dashed" : "solid"} ${soft ? "rgba(226,174,58,0.5)" : JX.gold}` : `3px solid rgba(255,255,255,${0.18 * fly})`,
               filter: `grayscale(${g}) brightness(${1 - 0.55 * g})` }}>
               <Img src={staticFile(t.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
-            <div style={{ position: "absolute", left: s0.x - 40, width: TW + 80, top: s0.y + TH + 16, textAlign: "center", opacity: k(f, hold + 8, 8), fontFamily: OSW, fontWeight: 700, fontSize: 36, letterSpacing: 1.5, color: t.real ? (realK > 0 ? JX.gold : JX.ink) : interpolateColor(g), whiteSpace: "nowrap" }}>{t.lab}</div>
+            <div style={{ position: "absolute", left: s0.x - 40, width: TW + 80, top: s0.y + TH + 16, textAlign: "center", opacity: k(f, hold + 8, 8), fontFamily: OSW, fontWeight: 700, fontSize: 36, letterSpacing: 1.5, color: t.real ? (realK > 0 ? (soft ? "#E9CF8E" : JX.gold) : JX.ink) : interpolateColor(g), whiteSpace: "nowrap" }}>{t.lab}</div>
+            {soft && <div style={{ position: "absolute", left: s0.x - 40, width: TW + 80, top: s0.y + TH + 62, textAlign: "center", opacity: realK, fontFamily: OSW, fontWeight: 700, fontSize: 28, letterSpacing: 1.5, color: "#E9CF8E", whiteSpace: "nowrap" }}>MY GUESS</div>}
           </React.Fragment>
         );
       })}

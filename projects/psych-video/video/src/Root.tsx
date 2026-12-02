@@ -24,7 +24,7 @@ import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
 import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
 // graphics v3 (1 Dec 2026, draft 3): the League video's look
-import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR } from "./g3/Suspects";
+import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR, GapsD8, L8K_D8_DUR } from "./g3/Suspects";
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { Momentum, M54_55_DUR } from "./g3/Momentum";
@@ -75,6 +75,7 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L08g-h-choking-trait", TraitScatter, L8GH_DUR],
   ["L08g-h-lane-trait", LaneTraitScatter, L8GH_DUR6],
   ["L08j-k-favourites-pressure", PressureBars, L8JK_DUR],
+  ["L08k-gaps", GapsD8, L8K_D8_DUR],
   ["L28b-drx-odds", DrxOdds, L28B_DUR],
   ["L28b-drx-one-in-three", DrxOneInThree, L28B_DUR6],
   // draft 6 (2 Dec)

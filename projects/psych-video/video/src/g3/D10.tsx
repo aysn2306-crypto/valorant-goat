@@ -118,14 +118,16 @@ const SurprisePicksIn: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       {rows.map((r, i) => {
         const o = eo(f, r.a, 12), w = eo(f, r.b, 12);
         return (
-          <div key={i} style={{ position: "absolute", left: 360, width: 1200, top: 260 + i * 330, height: 290, background: "rgba(40,42,38,0.85)", border: "1px solid #34362F", opacity: o, transform: `translateY(${(1 - o) * 16}px)` }}>
+          // council 8.1 fix 2: the playoffs row lights on "four" (green edge, brighter panel), so the +3.9 is the thing on screen
+          <div key={i} style={{ position: "absolute", left: 360, width: 1200, top: 260 + i * 330, height: 290, background: i === 1 && w > 0 ? `rgba(${40 + 12 * w},${42 + 22 * w},${38 + 10 * w},0.9)` : "rgba(40,42,38,0.85)",
+            border: i === 1 && w > 0 ? `${1 + 5 * w}px solid ${i === 1 && w > 0.5 ? JX.good : "#34362F"}` : "1px solid #34362F", boxSizing: "border-box", opacity: o, transform: `translateY(${(1 - o) * 16}px)` }}>
             <div style={{ position: "absolute", left: 50, top: 34, fontFamily: OSW, fontWeight: 700, fontSize: 44, letterSpacing: 2, color: CREAM }}>{r.t}<span style={{ fontFamily: INTER, fontWeight: 700, fontSize: 18, color: JX.mute, marginLeft: 18, letterSpacing: 1 }}>{r.n}</span></div>
             <div style={{ position: "absolute", left: 50, top: 112, width: 330, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 18, letterSpacing: 1, color: JX.mute }}>EXPECTED TO WIN</div>
             <div style={{ position: "absolute", left: 50, top: 140, width: 330, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 110, lineHeight: 1, color: CREAM }}>{r.ex}</div>
             <svg width={200} height={40} style={{ position: "absolute", left: 410, top: 182 }}><line x1={10} y1={20} x2={10 + 170 * w} y2={20} stroke={CREAM} strokeWidth={3} />{w > 0.9 && <path d="M168 12 L182 20 L168 28" fill="none" stroke={CREAM} strokeWidth={3} />}</svg>
             <div style={{ position: "absolute", left: 630, top: 112, width: 330, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 18, letterSpacing: 1, color: JX.mute, opacity: w }}>ACTUALLY WON</div>
             <div style={{ position: "absolute", left: 630, top: 140, width: 330, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 110, lineHeight: 1, color: CREAM, opacity: w }}>{r.won}</div>
-            <div style={{ position: "absolute", left: 960, top: 186, fontFamily: OSW, fontWeight: 700, fontSize: 56, color: r.col, opacity: w }}>({r.d})</div>
+            <div style={{ position: "absolute", left: 960, top: i === 1 ? 166 : 186, fontFamily: OSW, fontWeight: 700, fontSize: i === 1 ? 82 : 56, lineHeight: 1, color: r.col, opacity: w, transform: `scale(${i === 1 ? 0.8 + 0.2 * w : 1})`, transformOrigin: "0 50%" }}>{i === 1 ? r.d : `(${r.d})`}</div>
           </div>
         );
       })}

@@ -9,7 +9,7 @@
 //         Ref: Jxmy 3hZ6Su5PVnI g02 head-to-head (two sides facing, a sign between).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock, voClock7 } from "./lk";
+import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock, voClock7, voClock8 } from "./lk";
 import { Badge, Face, INTER, JX, OSW, Tiny } from "./jx";
 import TP from "../data/trait_points.json";
 
@@ -88,6 +88,7 @@ export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 /* ------------------------------------------------ 8j-8k ------------------------------------------------ */
 // Draft 8 (ay 2 Dec 08:05, R1/R2): the draft 6 graph restored. [8k] is longer now; its new words ("in big games the gaps
 // get bigger") get the +49 / -44 beat so the screen matches the line (R4). Nothing else changed.
+// Council 8.1 fix 2: the big-game values are +55 / -52 (MODELS-3 A5, c4b). Draft 8 uses GapsD8 below for [8k].
 const CJ = voClock7(["8j", "8k"]);
 export const L8JK_DUR = CJ.dur + 24;
 const GRP = [
@@ -158,7 +159,7 @@ export const PressureBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <AbsoluteFill style={{ opacity: gapIn }}>
           <TitleTag title="IN BIG GAMES, THE GAPS GET BIGGER" sub="LANE GOLD AT 15 MINUTES, COMPARED WITH THEIR NORMAL GAMES" o={1} x={470} />
           <div style={{ position: "absolute", left: 560, width: 800, top: 600, height: 3, background: "rgba(255,255,255,0.55)" }} />
-          {[{ t: "FAVOURITE'S LANERS", v: 49, x: 700, g: favT, col: JX.blue }, { t: "UNDERDOG'S LANERS", v: -44, x: 1090, g: dogT, col: JX.grey }].map((b) => {
+          {[{ t: "FAVOURITE'S LANERS", v: 55, x: 700, g: favT, col: JX.blue }, { t: "UNDERDOG'S LANERS", v: -52, x: 1090, g: dogT, col: JX.grey }].map((b) => {
             const h = Math.abs(b.v) * 5 * b.g, up = b.v > 0;
             return (
               <React.Fragment key={b.t}>
@@ -172,6 +173,53 @@ export const PressureBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </AbsoluteFill>
       )}
       <Subs show={sub} ids={["8j", "8k"]} texts={CJ.texts} clock={CJ} />
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------ 8k (draft 8 voice) ------------------------------------------------
+ * Council 8.1 fix 2 (2 Dec): the voice says "about fifty five gold instead of twenty three", so the gap panel above now
+ * shows normal then big for each side. Same design as the [8k] panel (zero line, favourite bars up, underdog bars down,
+ * big white numbers); flat fills, since this is new work. Data: MODELS-3 A5 (c4b): lane gold at 15 against the lane
+ * model, favourites' laners +23 in normal games and +55 in big games, underdogs' laners -22 and -52.
+ * Clock: "usual" grows both NORMAL bars, "fifty" the BIG bars with +55, "twenty" puts +23 on the normal bar; the
+ * underdogs' numbers (not said) come in quieter a beat later, on "three". */
+const CK8 = voClock8(["8k"]);
+export const L8K_D8_DUR = CK8.dur + 24;
+export const GapsD8: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CK8;
+  const head = k(f, 0, 8), title = k(f, wa(0, "big") - 4, 8);
+  const nG = interpolate(f, [wa(0, "usual"), wa(0, "usual") + 18], [0, 1], { ...clamp, easing: easeOut });
+  const bG = interpolate(f, [wa(0, "fifty"), wa(0, "fifty") + 18], [0, 1], { ...clamp, easing: easeOut });
+  const n23 = k(f, wa(0, "twenty"), 8), b55 = k(f, wa(0, "fifty"), 8), dogN = k(f, wa(0, "three") + 4, 10);
+  const Z = 600, PX = 5, BW = 130;
+  const groups = [
+    { t: "FAVOURITE'S LANERS", up: true, bars: [{ x: 560, v: 23, g: nG, col: JX.grey, n: n23, lab: "NORMAL" }, { x: 720, v: 55, g: bG, col: JX.blue, n: b55, lab: "BIG GAMES" }], lo: head },
+    { t: "UNDERDOG'S LANERS", up: false, bars: [{ x: 1080, v: 22, g: nG, col: JX.grey, n: dogN, lab: "NORMAL" }, { x: 1240, v: 52, g: bG, col: "#70747C", n: dogN, lab: "BIG GAMES" }], lo: k(f, wa(0, "usual"), 10) },
+  ];
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <TitleTag title="IN BIG GAMES, THE GAPS GET BIGGER" sub="LANE GOLD AT 15 MINUTES, COMPARED WITH WHAT THE MATCHUP PREDICTS" o={title} x={470} />
+      <div style={{ position: "absolute", left: 440, width: 1040, top: Z, height: 3, background: "rgba(255,255,255,0.55)", opacity: head }} />
+      {groups.map((G) => (
+        <React.Fragment key={G.t}>
+          <div style={{ position: "absolute", left: G.bars[0].x - 40, width: 2 * BW + 110, textAlign: "center", top: G.up ? Z + 64 : Z - 104, opacity: G.lo, fontFamily: OSW, fontWeight: 700, fontSize: 34, color: JX.ink }}>{G.t}</div>
+          {G.bars.map((b) => {
+            const h = b.v * PX * b.g;
+            const quiet = !G.up;
+            return (
+              <React.Fragment key={b.lab}>
+                {h > 0 && <div style={{ position: "absolute", left: b.x, width: BW, top: G.up ? Z - h : Z + 3, height: h, borderRadius: G.up ? `${BW / 2}px ${BW / 2}px 0 0` : `0 0 ${BW / 2}px ${BW / 2}px`, background: b.col }} />}
+                <div style={{ position: "absolute", left: b.x - 60, width: BW + 120, textAlign: "center", top: G.up ? Z - h - 90 : Z + 3 + h + 10, opacity: b.n, fontFamily: OSW, fontWeight: 700, fontSize: quiet ? 52 : 72, color: quiet ? JX.mute : JX.ink }}>{G.up ? "+" : "−"}{b.v}</div>
+                <div style={{ position: "absolute", left: b.x - 30, width: BW + 60, textAlign: "center", top: G.up ? Z + 16 : Z - 44, opacity: b.g }}><Tiny size={24} col={b.col === JX.blue ? JX.blue : JX.mute}>{b.lab}</Tiny></div>
+              </React.Fragment>
+            );
+          })}
+        </React.Fragment>
+      ))}
+      <Subs show={sub} ids={["8k"]} texts={CK8.texts} clock={CK8} />
     </AbsoluteFill>
   );
 };
