@@ -20,7 +20,7 @@ talk("E1", G("LE1-elo-explainer"), music=False)
 talk("8c", G("L08c-chovy-75-series"), music=False)
 talk("8d", G("L08d-above-expected-line"), music=False)
 talk("8e", G("L08e-chovy-25-losses"), music=False)
-talk("8m", PAGE("inkl-chovy-anxiety", FP("KT25", 2290)), music=False)
+talk("8m", (PAGE("inkl-chovy-anxiety", FP("KT25", 2290)), 0.45), (FP("KT25", 2290), 0.55), music=False)  # the page, then Chovy vs KT 2025
 talk("8gh", G("L08g-h-lane-trait"), music=False)
 talk("8i", F(12520, 0.7))
 
@@ -66,7 +66,7 @@ talk("P1", L("46_worlds2025_final_g5_t1_vs_kt"), FP("W23", 1500))
 GG("LP2-3-peaking", ["P2", "P3"])
 talk("P3b", G("LP3b-worlds-rank"), music=False)
 talk("P4", FP("W23", 1200), L("46_worlds2025_final_g5_t1_vs_kt", 20))
-talk("P5", (L("13_broll_trophy_closeup_night"), 0.40), (L("46_worlds2025_final_g5_t1_vs_kt", 60), 0.60), music=False)  # no free Mujika copy: b-roll, two clips so nothing freezes
+talk("P5", (L("13_broll_trophy_closeup_night"), 0.40), (FP("T1G5", 4000), 0.60), music=False)  # no free Mujika copy: b-roll, two clips so nothing freezes
 
 # momentum
 talk("m50", RF("20:20"))

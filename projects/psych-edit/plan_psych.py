@@ -215,8 +215,24 @@ def kclip(src, pieces, bg=None, tag=None):
     SEQ.append(dict(kind="clip", id="clip", src=src, pieces=pieces, bg=bg, tag=tag, music=False))
 
 
-def rclip(s, e, tag=None):
-    SEQ.append(dict(kind="rise", id="clip", s=ts(s), e=ts(e), tag=tag, music=False))
+def rclip(s, e, tag=None, fade=0):
+    """fade: seconds of picture and sound fade-in (ay 2 Dec: no hard cut into the win)"""
+    SEQ.append(dict(kind="rise", id="clip", s=ts(s), e=ts(e), tag=tag, music=False, fade=fade))
+
+
+SPEECH = {}
+def speech_end(key, e):
+    """never cut inside speech (ay 2 Dec): if e falls inside a detected speech segment, move it to that segment's end.
+    Segments come from tools/speech_times.py (Silero VAD) in transcripts/words/<key>-speech-fine.json or -speech.json."""
+    if key not in SPEECH:
+        import json as _j
+        for nm in (f"{key}-speech-fine.json", f"{key}-speech.json"):
+            fp = f"{PV}/transcripts/words/{nm}"
+            if os.path.exists(fp): SPEECH[key] = _j.load(open(fp)); break
+        else: SPEECH[key] = []
+    for a, b in SPEECH[key]:
+        if a < e < b: return b + 0.12
+    return e
 
 
 def fclip(pieces, tag=None):
@@ -272,6 +288,7 @@ for it in SEQ:
         dur = fr(it["dur"]); segs.append(dict(from_=t, dur=dur, kind="card", id="card", visual=it["shots"][0][0])); music_on.append((t, dur, True)); t += dur
     elif it["kind"] == "clip":
         for j, (a, b) in enumerate(it["pieces"]):
+            b = speech_end(it["src"], b)  # never end a piece mid-word (VAD)
             dur = fr(b - a)
             if it["bg"] is None:
                 v = FP(it["src"], a)
@@ -284,9 +301,7 @@ for it in SEQ:
     elif it["kind"] == "rise":
         s, e = it["s"], it["e"]
         # never cut a speaker mid-sentence (ay 2 Dec): run on to just before the next caption, unless that's far away
-        last = [c for c, _ in RISE_CAP if s - 1 <= c < e]
-        nxt = [c for c, _ in RISE_CAP if c >= e]
-        if last and nxt and nxt[0] - e < 6: e = max(e, nxt[0] - 0.15)
+        e = speech_end("RISE", e)  # end only where the speaker stops (VAD), never run into the next speaker
         ks = [k for k in RISE_K if s <= k < e]
         before = [k for k in RISE_K if k < s]
         ks = ([before[-1]] if before else []) + ks
@@ -300,6 +315,7 @@ for it in SEQ:
                        subs=[dict(x, t0=x["t0"] - (a - s), t1=x["t1"] - (a - s)) for x in subs if x["t1"] > a - s and x["t0"] < b - s],
                        clipAudio=dict(src="_local/rise/audio.mp3", start=a, vol=1.0))
             if j == 0 and it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
+            if j == 0 and it.get("fade"): seg["fadeIn"] = fr(it["fade"])
             segs.append(seg); music_on.append((t, dur, False)); t += dur
     elif it["kind"] == "fclip":
         for j, (a, b) in enumerate(it["pieces"]):

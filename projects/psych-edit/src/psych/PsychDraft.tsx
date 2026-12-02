@@ -23,7 +23,7 @@ type Visual =
   | { type: "image"; src: string; dim?: number }
   | { type: "rows"; title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }
   | { type: "outro"; lines: string[] };
-type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number } };
+type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number }; fadeIn?: number };
 
 const s2f = (s: number) => Math.round(s * 30);
 
@@ -143,6 +143,11 @@ const Tag: React.FC<{ name: string; detail: string }> = ({ name, detail }) => {
   );
 };
 
+const FadeIn: React.FC<{ n: number; children: React.ReactNode }> = ({ n, children }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: interpolate(f, [0, n], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
+};
+
 export const PSYCH_TOTAL = (T as any).total as number;
 export const PsychDraft: React.FC = () => {
   const segs = (T as any).segs as Seg[];
@@ -150,10 +155,10 @@ export const PsychDraft: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       {segs.map((s, i) => (
         <Sequence key={i} from={s.from} durationInFrames={s.dur}>
-          <V v={s.visual} dur={s.dur} />
+          {s.fadeIn ? <FadeIn n={s.fadeIn}><V v={s.visual} dur={s.dur} /></FadeIn> : <V v={s.visual} dur={s.dur} />}
           {s.tag && <Tag {...s.tag} />}
           {s.subs && <Subs subs={s.subs} />}
-          {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={s.clipAudio.vol} />}
+          {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={(fr) => s.clipAudio!.vol * (s.fadeIn ? Math.min(1, fr / s.fadeIn) : 1)} />}
         </Sequence>
       ))}
       {segs.filter((s) => s.vo).map((s, i) => (
