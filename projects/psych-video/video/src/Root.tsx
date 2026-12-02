@@ -30,7 +30,9 @@ import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { Momentum, M54_55_DUR } from "./g3/Momentum";
 import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
 import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
-  Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR } from "./g3/D6";
+  Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR, L37_40_DUR6 } from "./g3/D6";
+import { RatonesCalendar, L35_36_DUR, WorldsPath, L41C_DUR, FinalsUnits, L41D_DUR } from "./g3/D6b";
+const Ratones37: React.FC<{ sub?: boolean }> = (p) => <RatonesStrip {...p} from37 />;
 
 loadFonts();
 
@@ -71,6 +73,10 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["LE1-elo-explainer", EloExplainer, LE1_DUR],
   ["L30-penalty-goal", PenaltyGoal, L30_DUR],
   ["L35-40-los-ratones", RatonesStrip, L35_40_DUR6],
+  ["L35-36-ratones-calendar", RatonesCalendar, L35_36_DUR],
+  ["L37-40-los-ratones", Ratones37, L37_40_DUR6],
+  ["L41c-worlds-path", WorldsPath, L41C_DUR],
+  ["L41d-already-lost", FinalsUnits, L41D_DUR],
   ["LP2-3-peaking", Peaking, LP2_3_DUR],
   ["LP3b-worlds-rank", WorldsRank, LP3B_DUR],
   ["Lm56-after-a-win", AfterWin, LM56_DUR],

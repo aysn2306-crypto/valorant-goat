@@ -317,13 +317,19 @@ const RG: { opp: string; logo?: string; w: boolean; gd: number }[] = [
   { opp: "NAVI", w: false, gd: -1127 }, { opp: "SK", w: true, gd: -2069 }, { opp: "VIT", logo: "Team_Vitality.png", w: false, gd: 2994 },
 ];
 const RX0 = 330, RSL = 128, RBW = 88, RZY = 590, RPPG = 0.072, RFIX = 120;
-export const RatonesStrip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+const CR37 = voClock(["37", "38", "39", "40"]);
+export const L37_40_DUR6 = CR37.dur + 24;
+export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ sub = true, from37 = false }) => {
   const f = useCurrentFrame();
-  const { wa, starts, end } = CR;
-  const head = k(f, 0, 10);
-  const land = [0, 1, 2, 3].map((i) => wa(0, "lost") + 2 + i * 6)
-    .concat([0, 1, 2, 3].map((i) => wa(1, "won") + 2 + i * 6))
-    .concat([starts[2] + 2, starts[2] + 8, starts[2] + 14]);
+  // from37: the calendar (L35-36) has already shown the first 8 games, so those bars stand from frame 0
+  const C = from37 ? CR37 : CR, o = from37 ? 2 : 0;
+  const wa = (i: number, t: string, n?: number) => C.wa(i - o, t, n);
+  const starts = [0, 0, ...C.starts.slice(from37 ? 0 : 2)];
+  const end = (i: number) => C.end(i - o);
+  const head = from37 ? 1 : k(f, 0, 10);
+  const land = (from37 ? [0, 1, 2, 3, 4, 5, 6, 7].map(() => -30) : [0, 1, 2, 3].map((i) => wa(0, "lost") + 2 + i * 6)
+    .concat([0, 1, 2, 3].map((i) => wa(1, "won") + 2 + i * 6)))
+    .concat([0, 6, 12].map((d) => starts[2] + (from37 ? 12 : 2) + d));
   const goldAt = wa(2, "gold");
   const g = (i: number) => ease(f, goldAt + i * 3, 18);
   const tenOf = interpolate(f, [wa(2, "ten"), wa(2, "ten") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
@@ -391,7 +397,7 @@ export const RatonesStrip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Tiny col={JX.mute} size={18}>WIN CHANCE</Tiny><Big size={80} col={UP}>84%</Big>
       </div>
       <div style={{ position: "absolute", left: 860, top: 50, opacity: ninth }}><Big size={130} col={DOWN}>9TH</Big><Tiny col={JX.mute} size={18}>MISSED PLAYOFFS</Tiny></div>
-      <Subs show={sub} ids={["35", "36", "37", "38", "39", "40"]} texts={CR.texts} clock={CR} />
+      <Subs show={sub} ids={from37 ? ["37", "38", "39", "40"] : ["35", "36", "37", "38", "39", "40"]} texts={C.texts} clock={C} />
     </AbsoluteFill>
   );
 };
