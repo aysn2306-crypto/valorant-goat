@@ -88,7 +88,7 @@ talk("54", X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 8), X8("I
 talk("P1", X8("I14_T1_LIFT_2023", "I14_T1_LIFT_2023_full.mp4", 20), X8("I14_T1_LIFT_2024", "I14_T1_LIFT_2024_full.mp4", 19), X8("I14_T1_LIFT_2025", "I14_T1_LIFT_2025_full.mp4", 10))
 GG("LP2-3-peaking-one", ["P2", "P3"])  # restored + Gen.G (ay n23-24)
 talk("P3b", G("LP3b-worlds-rank"), music=False)
-talk("P3c", F(12520, 0.7))
+talk("P3c", GX("LP3c-year-to-year", F(12520, 0.7)), music=False)
 talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 160))
 
 # 6. Tilt
