@@ -27,7 +27,7 @@ GG("L08-41c-gold-by-game", ["8", "41c"])  # ay n5 + data c2b
 talk("E1", G("LE1-elo-explainer"), music=False)  # ay n7: right before 8c
 talk("8c", G("L08c-chovy-75-series"), music=False)
 talk("8d", G("L08d-above-expected"), music=False)  # restored, Chovy then Faker (ay d7 n6)
-talk("8m", MS("DL9 Chaofun interview", G("L08m-page-anxiety")), music=False)
+talk("8m", G("L08m-page-anxiety"), music=False)  # DL9 NOT FOUND on the PC (only Doublelift reading the post): the real page, quote lit, as in draft 7
 GG("L08n-own-vs-mates", ["8n", "8n2"])  # ay n8, data c1
 talk("8i", G("L08i-geng-vs-chovy"), music=False)  # ay n9
 talk("10", G("L10-page-cs"), music=False)
@@ -55,7 +55,7 @@ talk("26", RF("28:30"))
 rclip("28:34", "28:48", tag=("Deft", "DRX AD carry"))
 talk("28", RF("37:30"))
 rclip("37:35", "37:52", tag=("T1", "before the 2022 final"))  # ay n16: Gumayusi whole (speech_end snaps past the pause)
-talk("29", MS("DL10 Jordet PDF", G("L29-jordet-cite")), G("L30-penalty-goal"), music=False)  # ay n13
+talk("29", G("L29-jordet-cite"), G("L30-penalty-goal"), music=False)  # ay n13; DL10 PDF NOT FOUND (host gone), the cite clip stays
 talk("28b", G("L28b-drx-odds"), music=False)  # restored, ay n17
 talk("32", RF("46:50"))
 rclip("47:03.5", "47:16.9", tag=("Ssong", "DRX coach, 2022"))
