@@ -46,7 +46,7 @@ kclip("K3", [(180.7, 195.45)])
 talk("19b", (F(10100, 0.7), 0.3), (G("L19b-next-game"), 0.7), music=False)  # first number lands ~9.5 s
 talk("8j", G("L08j-k-favourites-pressure"), music=False)  # restored
 talk("22", PAGE("beres-2021", G("L22-beres-cite")), music=False)
-talk("23", MS("DL8 Azir animation", F(240)))  # ay n14-15
+talk("23", GX("L23-azir-promo", F(240)))  # ay n14-15
 
 # 3. Nothing to lose
 talk("25", RF("1:43"), RF("2:10"))
@@ -76,7 +76,7 @@ talk("D1", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 36), X8("I12_T1_H
 talk("D2", G("D2-t1-hle-series"), music=False)
 talk("D3", G("D3-surprise-picks"), music=False)
 talk("D4", G("D4-blue-side"), music=False)
-talk("43", F(3300))
+talk("43", GX("L43-draft-head", F(3300)), music=False)
 GG("L45-46b-first-time-flip", ["45", "46b"])
 talk("48", (F(3340), 0.6), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.15), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 425), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.25))  # MachineLoLing: blindability definition, then Ahri vs Yasuo spread; credit tag to add
 talk("EX1", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
