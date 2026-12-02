@@ -78,7 +78,7 @@ talk("D3", G("D3-surprise-picks"), music=False)
 talk("D4", G("D4-blue-side"), music=False)
 talk("43", F(3300))
 GG("L45-46b-first-time-flip", ["45", "46b"])
-talk("48", (F(3340), 0.6), (X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), 0.15), (X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 425), 0.25))  # MachineLoLing: blindability definition, then Ahri vs Yasuo spread; credit tag to add
+talk("48", (F(3340), 0.6), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.15), (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 425), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), 0.25))  # MachineLoLing: blindability definition, then Ahri vs Yasuo spread; credit tag to add
 talk("EX1", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
 talk("EX2", MS("DL20 Oner Sylas vs DK", F(3300)))
 talk("53", G("L45-46b-first-time-flip", 20), music=False)

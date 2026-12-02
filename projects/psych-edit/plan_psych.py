@@ -278,7 +278,9 @@ for it in SEQ:
                 if dur > avail > 0:
                     hold = dur - avail
                     if v["type"] == "video": FROZEN.append(f"{it['id']}: {v['src']} runs out {hold / FPS:.1f}s early")
+            tag = v.pop("tag", None)  # a name tag on a shot of someone else's video (credit, Jxmy style)
             seg = dict(from_=t, dur=dur - hold, kind="talk", id=it["id"], visual=v)
+            if tag: seg["tag"] = dict(name=tag[0], detail=tag[1])
             if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; seg["voDur"] = fr(d) + 15; first = False  # the voice plays over every shot of its line
             segs.append(seg); music_on.append((t, dur - hold, it["music"])); t += dur - hold
             if hold:
