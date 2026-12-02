@@ -1,4 +1,4 @@
-// Voice lines m54-m55: momentum against Elo. 0-2 down teams come back 7.7% of the time against 6.9% expected; teams that
+// Voice lines m54-m55: momentum against Elo. 0-2 down teams come back 7.7% of the time against 7.8% expected (models-v2, 2 Dec); teams that
 // blew a 2-0 lead win game 5 50.0% of the time against 48.6% expected. Both lines are nearly flat.
 // Rebuilt 1 Dec 22:45 in the Jxmy kit as poll-style bars (Jxmy eatF7QHwga4 g13 "Twitter MVP poll": rounded horizontal
 // bars, the percentage at the end) so it no longer repeats the slope chart used for lines 45-46.
@@ -19,7 +19,7 @@ const T = CK.texts;
 export const M54_55_DUR = CK.dur + 30;
 
 const S = [
-  { q: "0-2 DOWN: HOW OFTEN THEY COME BACK AND WIN", n: "742 SERIES", ex: 6.9, ac: 7.7, glyph: "0-2", col: JX.good },
+  { q: "0-2 DOWN: HOW OFTEN THEY COME BACK AND WIN", n: "742 SERIES", ex: 7.8, ac: 7.7, glyph: "0-2", col: JX.ink },
   { q: "2-0 UP, PEGGED BACK TO 2-2: HOW OFTEN THEY WIN GAME 5", n: "114 SERIES", ex: 48.6, ac: 50.0, glyph: "2-2", col: JX.good },
 ];
 const BX = 520, LW = 270, BWMAX = 960, VMAX = 60, BH = 74;

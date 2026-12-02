@@ -69,7 +69,7 @@ const C8D = voClock(["8d"]);
 export const L8D_DUR = C8D.dur + 24;
 const P8D = [
   { name: "FAKER", src: "faker.png", col: JX.red, won: 84, ex: 71.1, n: 126, v: 12.9 },
-  { name: "KNIGHT", src: "knight.png", col: JX.blue, won: 34, ex: 30.4, n: 44, v: 3.6 },
+  { name: "KNIGHT", src: "knight.png", col: JX.blue, won: 66, ex: 58.6, n: 89, v: 7.4 },
   { name: "CHOVY", src: "chovy.png", col: JX.gold, won: 50, ex: 50.7, n: 75, v: -0.7 },
 ];
 const ZY = 770, PPD = 18, CX = [470, 960, 1450], BWD = 170;

@@ -4,7 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Concrete, Subs, clamp, easeOut, k, voClock } from "./lk";
-import { INTER, JX, OSW, Tiny } from "./jx";
+import { Face, INTER, JX, OSW, Tiny } from "./jx";
 
 const UP = JX.good, DOWN = JX.red;
 const ease = (f: number, a: number, n = 18) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: easeOut });
@@ -227,6 +227,221 @@ export const FinalsUnits: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Tiny col={JX.mute} size={24}>54 FINALS</Tiny>
       </div>
       <Subs show={sub} ids={["41d"]} texts={C41d.texts} clock={C41d} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [28b] DRX: one in three =================================================
+ * Ref: Jxmy big number, "The Odds Of This Happening Are 1 In 12,728,144" (l38FEWdJnhg) g04 ("1 / IN / 12,000,538" stacked,
+ * centred) and "NBA Myths" (E-F0qcmdWRA) g09 (the odds set over a real photo). Number: T1 68%, DRX 32% by our Elo before
+ * the Worlds 2022 final (analysis/chovy/series_faker.csv, T1 0.684). Photo: DRX desk frame (public/footage/drx-deft-desk.jpg). */
+const C28 = voClock(["28b"]);
+export const L28B_DUR6 = C28.dur + 24;
+export const DrxOneInThree: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C28;
+  const ph = k(f, 0, 12), n1 = ease(f, wa(0, "one") - 2, 10), n2 = ease(f, wa(0, "three") - 2, 10), tag = k(f, wa(0, "chance"), 10);
+  const push = interpolate(f, [0, C28.dur + 24], [1.04, 1.12]);
+  return (
+    <AbsoluteFill style={{ background: JX.dark }}>
+      <Img src={staticFile("footage/drx-deft-desk.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: ph,
+        transform: `scale(${push})`, filter: "brightness(0.42) saturate(0.8)" }} />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 250, textAlign: "center" }}>
+        <Big size={230} style={{ opacity: n1, transform: `translateY(${(1 - n1) * 30}px)` }}>1</Big>
+        <Big size={70} style={{ opacity: n1, letterSpacing: 6, marginTop: -6 }}>IN</Big>
+        <Big size={230} style={{ opacity: n2, transform: `scale(${0.85 + 0.15 * n2})` }}>3</Big>
+        <Tiny col={JX.ink} size={26} style={{ marginTop: 22, opacity: tag, letterSpacing: 2 }}>DRX'S CHANCE IN THE 2022 FINAL</Tiny>
+      </div>
+      <Subs show={sub} ids={["28b"]} texts={C28.texts} clock={C28} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [7b] damage share, as a lifeline stack =================================================
+ * Ref: Jxmy "This Is The Only Way To Settle This Debate" (XMaPrXzclaQ) g08, 11:51-12:10: a column of round icons, each
+ * with a big percentage, added one by one beside a framed close-up of the person. Here two rows (all year, the final)
+ * beside Chovy's player cam from the final (F26_1075 at 106 s, label CHOVY). Data: lane_final.csv damageshare
+ * 0.251 season, 0.264 final. Same as always, so both numbers stay ink (no better/worse colour). */
+const C7b = voClock(["7b"]);
+export const L7B_DUR6 = C7b.dur + 24;
+const IconCal = () => (<svg width={58} height={58} viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 9h14M9 3v4M15 3v4" fill="none" stroke={JX.ink} strokeWidth={1.8} strokeLinejoin="round" /></svg>);
+const IconCup = () => (<svg width={58} height={58} viewBox="0 0 24 24"><path d="M7 3h10v3h3v2a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V6h3V3z" fill="none" stroke={JX.ink} strokeWidth={1.6} strokeLinejoin="round" /></svg>);
+export const DamageStack: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C7b;
+  const head = k(f, 0, 10), ph = ease(f, wa(0, "chovy"), 16);
+  const rows = [
+    { icon: <IconCal />, t: "ALL YEAR", v: "25%", at: wa(0, "same") - 10 },
+    { icon: <IconCup />, t: "THE FINAL", v: "26%", at: wa(0, "final") },
+  ];
+  const job = k(f, wa(0, "job"), 10);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 220, top: 250, opacity: head }}><Big size={40} col={JX.mute} style={{ letterSpacing: 2 }}>CHOVY'S SHARE OF GEN.G'S DAMAGE</Big></div>
+      {rows.map((r, i) => {
+        const t = ease(f, r.at, 14);
+        return (
+          <div key={i} style={{ position: "absolute", left: 220, top: 360 + i * 200, display: "flex", alignItems: "center", gap: 40, opacity: t, transform: `translateX(${(1 - t) * -30}px)` }}>
+            <div style={{ width: 130, height: 130, borderRadius: "50%", border: `5px solid ${JX.ink}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: "#22252B" }}>{r.icon}</div>
+            <div><Big size={140}>{r.v}</Big><Tiny col={JX.mute} size={22} style={{ marginTop: 4 }}>{r.t}</Tiny></div>
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: 220, top: 790, opacity: job }}><Big size={48} col={JX.ink}>STILL DOING HIS JOB IN FIGHTS</Big></div>
+      <div style={{ position: "absolute", left: 1140, top: 170, width: 500, height: 736, borderRadius: 26, overflow: "hidden", border: `6px solid ${JX.ink}`, boxSizing: "border-box",
+        opacity: ph, transform: `scale(${0.94 + 0.06 * ph})` }}>
+        <Img src={staticFile("cards/chovy_final_cam2.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      </div>
+      <Subs show={sub} ids={["7b"]} texts={C7b.texts} clock={C7b} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [m56] after a win, as record cards =================================================
+ * Ref: Jxmy record counter, "We Are Witnessing The Worst Pro Sports Team Of All-Time" (4lbvnNVGd-I) g04 / g06: a badge on
+ * the left, a small label, the record, and the percentage set big to the right; a second card slides in under the first.
+ * Data: analysis/draft6/momentum_g2g.json: after a win 55.5% vs 54.0% expected; after a stomp (<27 min) 63.2% vs 59.5%. */
+const CM6 = voClock(["m56"]);
+export const LM56_DUR6 = CM6.dur + 24;
+export const AfterWinCards: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CM6;
+  const cards = [
+    { badge: "W", t: "JUST WON THE LAST GAME", ex: "54.0%", won: "55.5%", gap: "+1.5%", at: wa(0, "won"), wAt: wa(0, "more") - 6, gAt: wa(0, "more") + 4 },
+    { badge: "27'", t: "JUST STOMPED IT, UNDER 27 MIN", ex: "59.5%", won: "63.2%", gap: "+3.7%", at: wa(0, "stomped"), wAt: wa(0, "four") - 8, gAt: wa(0, "four") + 2 },
+  ];
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      {cards.map((c, i) => {
+        const t = ease(f, c.at, 16), w = k(f, c.wAt, 10), g = k(f, c.gAt, 10), y = 200 + i * 370;
+        return (
+          <div key={i} style={{ position: "absolute", left: 230, top: y, opacity: t, transform: `translateY(${(1 - t) * 30}px)`, display: "flex", alignItems: "center", gap: 70 }}>
+            <div style={{ width: 210, height: 210, borderRadius: "50%", border: `8px solid ${UP}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Big size={c.badge.length > 1 ? 86 : 110} col={UP}>{c.badge}</Big></div>
+            <div style={{ width: 520 }}>
+              <Tiny col={JX.ink} size={24}>{c.t}</Tiny>
+              <Tiny col={JX.mute} size={20} style={{ marginTop: 26 }}>EXPECTED NEXT GAME</Tiny>
+              <Big size={96} col={JX.grey} style={{ marginTop: 6 }}>{c.ex}</Big>
+            </div>
+            <div style={{ opacity: w }}>
+              <Tiny col={JX.mute} size={20}>WON THE NEXT GAME</Tiny>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 26, marginTop: 6 }}>
+                <Big size={150} col={UP}>{c.won}</Big>
+                <span style={{ opacity: g, background: UP, color: JX.dark, fontFamily: OSW, fontWeight: 700, fontSize: 44, padding: "4px 20px", borderRadius: 30 }}>{c.gap}</span>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <Subs show={sub} ids={["m56"]} texts={CM6.texts} clock={CM6} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [48] game 4 or 5: comfort vs first time, as two options =================================================
+ * Ref: Jxmy text explainer, "Are NBA Players Getting Too Good At Basketball?" (NKrTSqZXOI8) g02, 2:20: two framed panels
+ * side by side under a heading ("OPTION 1 / OPTION 2"), one caption under each. Here COMFORT PICK (blue) and FIRST TIME
+ * (orange), each with its result against Elo in game 4 or 5 of a big series, then the gap between them. Data:
+ * analysis/models-v2/m12_lastpick_merged.json game4_5 wins_above_elo: comfort -0.9%, first time -2.8% (gap 1.9%; pooled
+ * estimate 2.1%, the "about two percent" of the line). */
+const C48b = voClock(["48"]);
+export const L48_DUR7 = C48b.dur + 24;
+export const ComfortOptions: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C48b;
+  const head = k(f, 0, 10);
+  const P = [
+    { t: "COMFORT PICK", v: "−0.9%", col: JX.blue, x: 300, at: wa(0, "four") },
+    { t: "FIRST TIME", v: "−2.8%", col: JX.bad, x: 1020, at: wa(0, "four") + 8 },
+  ];
+  const gap = k(f, wa(0, "only"), 10), tiny = k(f, wa(0, "small"), 10);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 120, textAlign: "center", opacity: head }}>
+        <Big size={60} style={{ letterSpacing: 3 }}>GAME 4 OR 5 OF A BIG SERIES</Big>
+        <Tiny col={JX.mute} size={22} style={{ marginTop: 12 }}>WINS COMPARED WITH WHAT WAS EXPECTED</Tiny>
+      </div>
+      {P.map((p, i) => {
+        const t = ease(f, p.at, 14);
+        return (
+          <div key={i} style={{ position: "absolute", left: p.x, top: 330, width: 600, opacity: t, transform: `translateY(${(1 - t) * 24}px)` }}>
+            <div style={{ height: 380, borderRadius: 22, border: `8px solid ${p.col}`, boxSizing: "border-box", background: `${p.col}22`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+              <Big size={170} col={JX.ink}>{p.v}</Big>
+            </div>
+            <div style={{ textAlign: "center", marginTop: 20 }}><Big size={54} col={p.col} style={{ letterSpacing: 2 }}>{p.t}</Big></div>
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", left: 900, width: 120, top: 470, textAlign: "center", opacity: gap }}>
+        <Big size={44} col={JX.ink}>~2%</Big><Tiny col={JX.mute} size={18} style={{ marginTop: 6 }}>GAP</Tiny>
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 900, textAlign: "center", opacity: tiny }}><Big size={56} col={JX.ink}>NOT ZERO, BUT SMALL</Big></div>
+      <Subs show={sub} ids={["48"]} texts={C48b.texts} clock={C48b} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [8d] big series above expected, as a number line =================================================
+ * Ref: Jxmy "The Greatest MVP Race of Our Time" (GPH4nK5sQ-8) g06, 4:58: one value axis, each player a face sitting at
+ * his number with the value beside it, and the leader left far out on his own (the big gap). Data (unchanged from the
+ * draft 6 8d, analysis/chovy/series_*.csv, won minus the sum of Elo chances): Chovy 50 won / 50.7 expected (−0.7),
+ * Faker 84 / 71.1 (+12.9); knight 66 / 58.6 (+7.4) after the models-v2 name merge (2 Dec). */
+const C8d = voClock(["8d"]);
+export const L8D_DUR6 = C8d.dur + 24;
+const NL = [
+  { name: "CHOVY", src: "chovy.png", ring: JX.gold, v: -0.7, cue: "chovy", up: true },
+  { name: "KNIGHT", src: "knight.png", ring: JX.blue, v: 7.4, cue: "chovy", up: true },
+  { name: "FAKER", src: "faker.png", ring: JX.red, v: 12.9, cue: "faker", up: true },
+];
+const NX0 = 420, NPX = 82, NY = 600; // x of 0, px per series
+export const AboveExpectedLine: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C8d;
+  const head = k(f, 0, 10);
+  const xv = (v: number) => NX0 + v * NPX;
+  const fk = ease(f, wa(0, "faker"), 30), gap = k(f, wa(0, "thirteen"), 10), opp = k(f, wa(0, "opposite"), 10);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 110, textAlign: "center", opacity: head }}>
+        <Big size={60} style={{ letterSpacing: 3 }}>BIG SERIES WON ABOVE EXPECTED</Big>
+        <Tiny col={JX.mute} size={22} style={{ marginTop: 12 }}>WHOLE CAREER</Tiny>
+      </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: head }}>
+        <line x1={xv(-3)} x2={xv(15)} y1={NY} y2={NY} stroke={JX.ink} strokeOpacity={0.6} strokeWidth={4} />
+        {[-2, 0, 2, 4, 6, 8, 10, 12, 14].map((v) => (
+          <g key={v}>
+            <line x1={xv(v)} x2={xv(v)} y1={NY - 12} y2={NY + 12} stroke={JX.ink} strokeOpacity={0.6} strokeWidth={3} />
+            <text x={xv(v)} y={NY + 50} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={22} fill={JX.mute}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0"}</text>
+          </g>))}
+        <line x1={xv(0)} x2={xv(0)} y1={NY - 300} y2={NY + 120} stroke={JX.ink} strokeOpacity={0.45} strokeWidth={3} strokeDasharray="12 10" />
+      </svg>
+      <div style={{ position: "absolute", left: xv(0) - 340, width: 320, top: NY + 92, textAlign: "right", opacity: opp }}><Tiny col={JX.ink} size={20}>EXACTLY AS MANY<br />AS EXPECTED</Tiny></div>
+      {/* the gap between Faker and the pack */}
+      <div style={{ position: "absolute", left: xv(0), width: xv(12.9) - xv(0), top: NY + 90, opacity: gap }}>
+        <div style={{ height: 26, borderLeft: `5px solid ${UP}`, borderRight: `5px solid ${UP}`, borderBottom: `5px solid ${UP}` }} />
+        <div style={{ textAlign: "center", marginTop: 14 }}><Big size={72} col={UP}>13 MORE THAN EXPECTED</Big></div>
+      </div>
+      {NL.map((p, i) => {
+        const o = k(f, wa(0, p.cue) + (i === 1 ? 14 : 0), 10);
+        const v = p.name === "FAKER" ? p.v * fk : p.v;
+        const x = xv(v), cy = p.up ? NY - 170 : NY + 150;
+        return (
+          <div key={i} style={{ opacity: o }}>
+            <div style={{ position: "absolute", left: x - 2, top: Math.min(cy, NY), width: 4, height: Math.abs(cy - NY), background: JX.ink, opacity: 0.5 }} />
+            <div style={{ position: "absolute", left: x - 11, top: NY - 11, width: 22, height: 22, borderRadius: "50%", background: p.name === "FAKER" ? UP : JX.ink }} />
+            <Face x={x} y={cy} r={70} col={p.ring} src={p.src} />
+            <div style={{ position: "absolute", left: x - 150, width: 300, top: p.up ? cy - 158 : cy + 78, textAlign: "center" }}>
+              <Big size={38}>{p.name}</Big>
+              <Big size={36} col={p.name === "FAKER" ? UP : JX.ink}>{p.v > 0 ? "+" : "−"}{Math.abs(p.v).toFixed(1)}</Big>
+            </div>
+          </div>
+        );
+      })}
+      <Subs show={sub} ids={["8d"]} texts={C8d.texts} clock={C8d} />
     </AbsoluteFill>
   );
 };

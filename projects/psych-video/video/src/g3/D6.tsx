@@ -411,7 +411,8 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
  * (Gen.G's own season -> Worlds slope is +3.7 -> +4.6, i.e. NOT the opposite of T1's, so it isn't drawn.) */
 const CP = voClock(["P2", "P3"]);
 export const LP2_3_DUR = CP.dur + 24;
-const PY = [{ y: 2022, g: -27.1, t: 2.4 }, { y: 2023, g: -14.0, t: 26.9 }, { y: 2024, g: -18.4, t: 33.0 }, { y: 2025, g: -17.7, t: 1.8 }];
+// models-v2/m9_peaking.json (2 Dec, overrides peaking.json): vs other same-league teams at the same Worlds, per 100
+const PY = [{ y: 2022, g: -34.8, t: 3.2 }, { y: 2023, g: -17.6, t: 40.8 }, { y: 2024, g: -25.2, t: 49.1 }, { y: 2025, g: -22.4, t: 3.0 }];
 export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa, starts } = CP;
@@ -419,12 +420,11 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const p1 = 1 - k(f, sw, 8), p2 = k(f, sw + 6, 10);
   const head = k(f, 0, 10);
   const a = k(f, wa(0, "regular"), 10), b = ease(f, wa(0, "worlds"), 20), s17 = k(f, wa(0, "seventeen"), 8);
-  // P2 (fact-check 2 Dec): part of +17 is Korea being under-rated; against the other Korean teams at the same Worlds T1 are +5.8
+  // P2 (fact-check 2 Dec): part of +17 is Korea being under-rated; against the other Korean teams at the same Worlds T1 are +8.3 (m9)
   const dim = 1 - 0.55 * k(f, wa(0, "korea"), 12), kr = ease(f, wa(0, "korean"), 20), krL = k(f, wa(0, "korean") + 14, 8), ahead = k(f, wa(0, "ahead"), 8);
   const XL = 640, XR = 1280, Y0 = 640, PPU = 14;
   const yv = (v: number) => Y0 - v * PPU;
   const gb = ease(f, wa(1, "worse"), 20), tb = ease(f, wa(1, "better"), 20);
-  const ZX = 1060, PX = 12, RY0 = 300, RH = 150;
   return (
     <AbsoluteFill>
       <Concrete />
@@ -434,44 +434,40 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           {[20, 10, 0, -10].map((v) => <g key={v} opacity={head}><line x1={440} x2={1480} y1={yv(v)} y2={yv(v)} stroke="#fff" strokeOpacity={v ? 0.07 : 0.5} strokeWidth={v ? 2 : 3} strokeDasharray={v ? undefined : "14 10"} />
             <text x={420} y={yv(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={20} fill={JX.mute}>{v > 0 ? `+${v}` : v ? `−${-v}` : "0"}</text></g>)}
           <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * b} y2={yv(-1.1 + (17.5 + 1.1) * b)} stroke={UP} strokeWidth={8} strokeLinecap="round" opacity={dim} />
-          {kr > 0 && <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * kr} y2={yv(-1.1 + (5.8 + 1.1) * kr)} stroke={UP} strokeWidth={8} strokeLinecap="round" />}
+          {kr > 0 && <line x1={XL} y1={yv(-1.1)} x2={XL + (XR - XL) * kr} y2={yv(-1.1 + (8.3 + 1.1) * kr)} stroke={UP} strokeWidth={8} strokeLinecap="round" />}
         </svg>
         <div style={{ position: "absolute", left: 1490, top: yv(0) - 38, opacity: head }}><Tiny col={JX.mute} size={18}>WHAT THE<br />MODEL EXPECTS</Tiny></div>
         <Logo src="T1.png" x={XL} y={yv(-1.1)} s={110} o={a} />
         <Logo src="T1.png" x={XR} y={yv(17.5)} s={110} o={k(f, wa(0, "worlds") + 14, 8) * dim} />
-        <Logo src="T1.png" x={XR} y={yv(5.8)} s={110} o={krL} />
-        <div style={{ position: "absolute", left: XR + 80, top: yv(5.8) - 92, opacity: krL }}>
-          <Big size={70} col={ahead > 0.5 ? UP : JX.ink}>+6</Big><Tiny col={JX.ink} size={18}>AGAINST THE OTHER<br />KOREAN TEAMS</Tiny></div>
+        <Logo src="T1.png" x={XR} y={yv(8.3)} s={110} o={krL} />
+        <div style={{ position: "absolute", left: XR + 80, top: yv(8.3) - 92, opacity: krL }}>
+          <Big size={70} col={ahead > 0.5 ? UP : JX.ink}>+8</Big><Tiny col={JX.ink} size={18}>AGAINST THE OTHER<br />KOREAN TEAMS</Tiny></div>
         <div style={{ position: "absolute", left: XL - 200, width: 400, top: 830, textAlign: "center", opacity: a }}><Big size={46}>REGULAR SEASON</Big><Big size={70} col={DOWN}>−1</Big></div>
         <div style={{ position: "absolute", left: XR - 200, width: 400, top: 830, textAlign: "center", opacity: k(f, wa(0, "worlds"), 8) }}><Big size={46}>WORLDS</Big><Big size={70} col={UP} style={{ opacity: s17 * dim }}>+17</Big></div>
       </div>
+      {/* P3 as a heatmap table (rebuilt 2 Dec for variety). Ref: Jxmy "This Is The Only Way To Settle This Debate"
+          (XMaPrXzclaQ) g05: a table whose cells are coloured by value, a row per subject, a column per measure. */}
       <div style={{ opacity: p2 }}>
         <TitleTag title="AT WORLDS, AGAINST THE OTHER KOREAN TEAMS" sub="GAMES WON ABOVE WHAT OUR MODEL EXPECTS, PER 100" o={p2} x={110} />
-        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-          <line x1={ZX} x2={ZX} y1={RY0 - 40} y2={RY0 + 4 * RH - 10} stroke="#fff" strokeOpacity={0.5} strokeWidth={3} />
-          {[-30, -20, -10, 10, 20, 30].map((v) => <g key={v}><line x1={ZX + v * PX} x2={ZX + v * PX} y1={RY0 - 40} y2={RY0 + 4 * RH - 10} stroke="#fff" strokeOpacity={0.06} strokeWidth={2} />
-            <text x={ZX + v * PX} y={RY0 - 50} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={18} fill={JX.mute}>{v > 0 ? `+${v}` : `−${-v}`}</text></g>)}
-        </svg>
-        {PY.map((r, i) => {
-          const y = RY0 + i * RH;
-          const bar = (v: number, t: number, top: number, logo: string, col: string) => {
-            const w = Math.abs(v) * PX * t, left = v >= 0 ? ZX : ZX - w;
-            return t <= 0 ? null : (
-              <>
-                <div style={{ position: "absolute", left, top, width: w, height: 48, background: `linear-gradient(${v >= 0 ? 90 : 270}deg, ${col}40, ${col})`, borderRadius: v >= 0 ? "0 24px 24px 0" : "24px 0 0 24px" }} />
-                <Logo src={logo} x={v >= 0 ? ZX + w + 40 : ZX - w - 40} y={top + 24} s={56} o={t} />
-                <div style={{ position: "absolute", top: top + 2, ...(v >= 0 ? { left: ZX + w + 80 } : { left: ZX - w - 214, width: 128, textAlign: "right" }), opacity: t }}><Big size={42} col={col}>{v > 0 ? "+" : "−"}{Math.abs(Math.round(v))}</Big></div>
-              </>
-            );
-          };
-          return (
-            <React.Fragment key={r.y}>
-              <div style={{ position: "absolute", left: 160, top: y + 22, opacity: p2 }}><Big size={64}>{r.y}</Big></div>
-              {bar(r.g, gb, y, "GenG.png", DOWN)}
-              {bar(r.t, tb, y + 60, "T1.png", UP)}
-            </React.Fragment>
-          );
-        })}
+        {PY.map((r, c) => (
+          <div key={r.y} style={{ position: "absolute", left: 560 + c * 300, width: 280, top: 300, textAlign: "center" }}><Big size={60}>{r.y}</Big></div>
+        ))}
+        {[{ logo: "GenG.png", key: "g" as const, t: gb, y: 400 }, { logo: "T1.png", key: "t" as const, t: tb, y: 640 }].map((row) => (
+          <React.Fragment key={row.logo}>
+            <Logo src={row.logo} x={400} y={row.y + 110} s={150} o={p2} />
+            {PY.map((r, c) => {
+              const v = r[row.key], t = ease(f, (row.key === "g" ? wa(1, "worse") : wa(1, "better")) + c * 5, 12);
+              const col = v >= 0 ? UP : DOWN, a = Math.min(1, 0.3 + Math.abs(v) / 36), hex = Math.round(a * 255).toString(16).padStart(2, "0");
+              return (
+                <div key={c} style={{ position: "absolute", left: 560 + c * 300, top: row.y, width: 280, height: 220, borderRadius: 14, opacity: t,
+                  background: `${col}${hex}`, border: `4px solid ${col}`, boxSizing: "border-box",
+                  display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.9 + 0.1 * t})` }}>
+                  <Big size={88} col={JX.ink}>{v > 0 ? "+" : "−"}{Math.abs(Math.round(v))}</Big>
+                </div>
+              );
+            })}
+          </React.Fragment>
+        ))}
       </div>
       <Subs show={sub} ids={["P2", "P3"]} texts={CP.texts} clock={CP} />
     </AbsoluteFill>

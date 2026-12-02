@@ -18,14 +18,15 @@ const CK = voClock(IDS);
 const T = CK.texts;
 export const L47_DUR = CK.dur + 30;
 
+// models-v2/m12_lastpick_merged.json curve_bins (2 Dec, player names merged across spellings; overrides curve_all.csv)
 const P = [
-  { x: "0", n: 2425, m: -110.6, lo: -145.5, hi: -78.7 },
-  { x: "1-2", n: 2492, m: -86.8, lo: -118.9, hi: -54.2 },
-  { x: "3-5", n: 2211, m: -30.1, lo: -63.1, hi: 5.6 },
-  { x: "6-10", n: 2341, m: -73.4, lo: -104.0, hi: -41.0 },
-  { x: "11-20", n: 2506, m: -58.9, lo: -90.6, hi: -28.1 },
-  { x: "21-40", n: 1843, m: -34.0, lo: -68.6, hi: 1.1 },
-  { x: "41+", n: 860, m: 6.4, lo: -45.1, hi: 53.5 },
+  { x: "0", n: 2356, m: -111.8 },
+  { x: "1-2", n: 2438, m: -84.2 },
+  { x: "3-5", n: 2161, m: -30.9 },
+  { x: "6-10", n: 2344, m: -82.8 },
+  { x: "11-20", n: 2531, m: -55.2 },
+  { x: "21-40", n: 1936, m: -31.4 },
+  { x: "41+", n: 912, m: 2.4 },
 ];
 const L = 330, R = 1640, TOPV = 60, BOTV = -160, YT = 250, YB = 790;
 const X = (i: number) => L + 60 + (i * (R - L - 120)) / (P.length - 1);
@@ -85,7 +86,7 @@ export const LaneCurve: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         })}
       </svg>
       {/* notes on the two narrated points */}
-      <div style={{ position: "absolute", left: X(0) + 30, top: Y(-111) + 8, fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.bad, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −111 GOLD</div>
+      <div style={{ position: "absolute", left: X(0) + 30, top: Y(-112) + 8, fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.bad, opacity: lab0, letterSpacing: 1 }}>FIRST TIME: −112 GOLD</div>
       {/* draft 6 (ay n35): no whiskers; two real first times on the curve */}
       {[{ i: 0, src: "knight.png", col: JX.blue, t: "KNIGHT · MEL" }, { i: 1, src: "chovy.png", col: JX.gold, t: "CHOVY · CASSIOPEIA" }].map((q, j) => {
         const o = k(f, ptAt[q.i] + 12, 10), cy = Y(P[q.i].m) - (q.i ? 84 : 100);
