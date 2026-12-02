@@ -32,7 +32,7 @@ import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
 import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
   Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR, L37_40_DUR6 } from "./g3/D6";
 import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
-import { ComebackRate, L8N_DUR, WhoHolds, L8GH_D7 } from "./g3/D8";
+import { ComebackRate, L8N_DUR, WhoHolds, L8GH_D7, SimpsonBars, L46B_DUR, LaneDots, L47_D7, SpreadTable, L48B_D7, CiteBeilock, CiteBeres, CiteJordet, L11_D7, L22_D7, L29_D7, KnightCallback, L15_D7, Suspects, L4_D7 } from "./g3/D8";
 import { PageAnxiety, L8M_DUR7, PageCs, L10_DUR7, RankingJx, LV_DUR8, PeakingLines, PEAK_DUR, RankingJx7, LV_DUR_D7, PeakingLines7, PEAK_DUR7 } from "./g3/D7";
 import { RatonesCalendar, L35_36_DUR, WorldsPath, L41C_DUR, FinalsUnits, L41D_DUR, DrxOneInThree, L28B_DUR6, DamageStack, L7B_DUR6, AfterWinCards, LM56_DUR6, ComfortOptions, L48_DUR7, AboveExpectedLine, L8D_DUR6, LaneTraitScatter, L8GH_DUR6, HotHandFlat, LM56_DUR7, RankingList, LV_DUR7, LaneTable, L6_7_DUR7, FreezeRings, L8JK_DUR7 } from "./g3/D6b";
 const Ratones37: React.FC<{ sub?: boolean }> = (p) => <RatonesStrip {...p} from37 />;
@@ -82,6 +82,14 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["LP-peaking-lines", PeakingLines7, PEAK_DUR7],
   ["L08n-comeback-rate", ComebackRate, L8N_DUR],
   ["L08gh-who-holds", WhoHolds, L8GH_D7],
+  ["L46b-simpsons", SimpsonBars, L46B_DUR],
+  ["L47-lane-d7", LaneDots, L47_D7],
+  ["L48b-spread-early-late", SpreadTable, L48B_D7],
+  ["L11-beilock-cite", CiteBeilock, L11_D7],
+  ["L15-knight-callback", KnightCallback, L15_D7],
+  ["L04-suspects-d7", Suspects, L4_D7],
+  ["L22-beres-cite", CiteBeres, L22_D7],
+  ["L29-jordet-cite", CiteJordet, L29_D7],
   ["L04-six-reasons", SixCards, L4_DUR],
   ["L06-07-lane-gold-15", LaneBars, L6_7_DUR],
   ["L06-07-lane-table", LaneTable, L6_7_DUR7],
