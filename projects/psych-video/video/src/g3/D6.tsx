@@ -307,7 +307,8 @@ export const PenaltyGoal: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * g05, 4:41-4:56: wins up green, losses down red. One graph that changes: first the results, then the same bars re-grow
  * to the gold lead at 15 (colour keeps the result), never two views on screen at once.
  * Data: sources/FACTS-LOG.md (1 Dec evening): Leaguepedia results, Oracle's Elixir team gold at 15; win chance
- * 1 / (1 + e^(-0.566 x lead in thousands)) -> 3.4 expected wins from the 10 games behind + VIT; +2,994 -> 84%. */
+ * 1 / (1 + e^(-0.566 x lead in thousands)). Fact-check 2 Dec (models-v2/m6_winprob15.json): from the 10 games behind a normal
+ * team wins 2.8, five or more about 1 in 9 (11%); VIT +2,994 -> 86%. */
 const CR = voClock(["35", "36", "37", "38", "39", "40"]);
 export const L35_40_DUR6 = CR.dur + 24;
 const RG: { opp: string; logo?: string; w: boolean; gd: number }[] = [
@@ -336,6 +337,7 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
   const every = interpolate(f, [wa(2, "every"), wa(2, "every") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
   const exp = interpolate(f, [wa(3, "three"), wa(3, "three") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
   const act = interpolate(f, [wa(3, "five"), wa(3, "five") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
+  const nine = interpolate(f, [wa(3, "nine"), wa(3, "nine") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
   const vit = k(f, wa(4, "ahead"), 10), eighty = k(f, wa(4, "eighty"), 10);
   const lostV = k(f, wa(5, "lost"), 10), ninth = k(f, wa(5, "missed"), 10);
   const gk = g(5);
@@ -351,9 +353,10 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
         <Big size={110}>{w} - {l}</Big><Tiny col={JX.mute} size={18}>WINS · LOSSES</Tiny>
       </div>
       {/* [38] expected vs actual */}
-      <div style={{ position: "absolute", left: 820, top: 66, display: "flex", gap: 60, alignItems: "flex-end" }}>
-        <div style={{ textAlign: "center", opacity: exp }}><Big size={100} col={JX.grey}>3.4</Big><Tiny col={JX.mute} size={18}>A NORMAL TEAM WINS</Tiny></div>
+      <div style={{ position: "absolute", left: 680, top: 66, display: "flex", gap: 50, alignItems: "flex-end" }}>
+        <div style={{ textAlign: "center", opacity: exp }}><Big size={100} col={JX.grey}>2.8</Big><Tiny col={JX.mute} size={18}>A NORMAL TEAM WINS</Tiny></div>
         <div style={{ textAlign: "center", opacity: act }}><Big size={100} col={UP}>5</Big><Tiny col={JX.mute} size={18}>LOS RATONES WON</Tiny></div>
+        <div style={{ textAlign: "center", opacity: nine }}><Big size={100} col={JX.ink}>1 IN 9</Big><Tiny col={JX.mute} size={18}>HOW OFTEN THAT HAPPENS</Tiny></div>
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         <line x1={RX0 - 40} x2={RX0 + 11 * RSL} y1={RZY} y2={RZY} stroke="#fff" strokeOpacity={0.6 * head} strokeWidth={3} />
@@ -394,7 +397,7 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
       {/* [39] VIT: +2,994 and the win chance */}
       <div style={{ position: "absolute", left: RX0 + 10 * RSL - 150, width: RBW + 300, top: RZY - 2994 * RPPG - 76, textAlign: "center", opacity: vit }}><Big size={50}>+2,994</Big></div>
       <div style={{ position: "absolute", left: RX0 + 10 * RSL - 330, top: RZY - 2994 * RPPG - 12, textAlign: "right", width: 300, opacity: eighty }}>
-        <Tiny col={JX.mute} size={18}>WIN CHANCE</Tiny><Big size={80} col={UP}>84%</Big>
+        <Tiny col={JX.mute} size={18}>WIN CHANCE</Tiny><Big size={80} col={UP}>86%</Big>
       </div>
       <div style={{ position: "absolute", left: 860, top: 50, opacity: ninth }}><Big size={130} col={DOWN}>9TH</Big><Tiny col={JX.mute} size={18}>MISSED PLAYOFFS</Tiny></div>
       <Subs show={sub} ids={from37 ? ["37", "38", "39", "40"] : ["35", "36", "37", "38", "39", "40"]} texts={C.texts} clock={C} />
@@ -685,7 +688,7 @@ export const TwoChovys: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C2;
   const P = [
-    { img: "chovy_2026_trailer.jpg", pos: "22% 35%", w: 780, at: wa(0, "chovy"), num: "10.6", numAt: wa(0, "ten"), tag: "VS KT IN THE LCK PLAYOFFS", col: UP },
+    { img: "chovy_kt_walkout.jpg", pos: "50% 50%", w: 780, at: wa(0, "chovy"), num: "10.6", numAt: wa(0, "ten"), tag: "VS KT IN THE LCK PLAYOFFS", col: UP },
     { img: "chovy_final_cam.jpg", pos: "50% 50%", w: 381, at: wa(0, "biggest"), num: "7.7", numAt: wa(0, "seven"), tag: "THE WORLDS FINAL", col: DOWN },
   ];
   const PW = 780, PH = 560, X = [150, 990], TOP = 110;

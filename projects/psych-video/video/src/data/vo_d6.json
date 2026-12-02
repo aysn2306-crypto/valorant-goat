@@ -48,24 +48,24 @@
 "sec": 14.699
 },
 "8d": {
-"text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win, which to be fair is kind of the opposite of choking. It's just that Faker wins about thirteen more than he should, which honestly isn't fair on anyone, and obviously that's who everyone compares him to.",
-"sec": 16.875
+"text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win, which to be fair is kind of the opposite of choking. It's just that Faker wins about thirteen more than he should, which honestly isn't fair on anyone, and obviously that's who everyone compares him to. And even Faker's thirteen is about what the luckiest player out of two hundred would look like if clutch didn't exist at all.",
+"sec": 21.973
 },
 "8e": {
 "text": "And of the twenty five series he's lost, thirteen were ones his team was expected to lose anyway, and ten went all the way to game five, which is basically a coin flip.",
 "sec": 9.728
 },
 "8f": {
-"text": "But here's the bit the choke comments get right. In the twelve series his teams lost as favourites, Chovy played further below his own normal level than his teammates did, while Faker in the same spot drops about the same as his team.",
+"text": "(CUT 2 Dec 03:22, ay said apply the recommendations: models-v2/REPORT.md) ~~But here's the bit the choke comments get right. In the twelve series his teams lost as favourites, Chovy played further below his own normal level than his teammates did, while Faker in the same spot drops about the same as his team.~~",
 "sec": 12.587
 },
 "8m": {
-"text": "And Chovy has actually said this about himself. After Gen.G lost to KT at Worlds last year, he said: \"I tend to get anxious when we lack late-game value or when the game is not going our way. This anxiety gets to me, I think, and I start making misplays.\" So when it starts going wrong, it goes wrong for him a bit more, and he knows it.",
-"sec": 18.069
+"text": "But Chovy has actually said that it does get to him. After Gen.G lost to KT at Worlds last year, he said: \"I tend to get anxious when we lack late-game value or when the game is not going our way. This anxiety gets to me, I think, and I start making misplays.\" So when it starts going wrong, it goes wrong for him a bit more, and he knows it.",
+"sec": 18.347
 },
 "8gh": {
-"text": "And then I checked whether choking is actually a thing some players just are. I took every pro with twenty or more big series and split their careers into two halves. In normal games, if you played well in one half, you played well in the other, so every player sits on this line. But in big series, it's a cloud. A player who choked in one half was no more likely to choke in the other than anyone else.",
-"sec": 20.821
+"text": "And then I checked whether choking is actually a thing some players just are. I took every pro with twenty or more big series and split their games in half. In normal games, how good your lane is in one half tells you the other half almost perfectly, so every player sits on this line. But how much you drop in big series? One half tells you nothing about the other, it's just a cloud.",
+"sec": 19.904
 },
 "8i": {
 "text": "So honestly, I feel like for almost every pro, choking isn't really who you are, it's more something that happens to you on a given day. But that still doesn't explain why the best team in Korea kind of fell apart in one final, so let's look at the stage itself.",
@@ -116,7 +116,7 @@
 "sec": 18.645
 },
 "60": {
-"text": "So what do pros actually do to feel normal on stage? Knight, for example, plays with League's own music on in his headset, so the biggest final of his life sounds exactly like every solo queue game he's ever played.",
+"text": "(CUT 2 Dec 03:22, ay said apply the recommendations: models-v2/REPORT.md) ~~So what do pros actually do to feel normal on stage? Knight, for example, plays with League's own music on in his headset, so the biggest final of his life sounds exactly like every solo queue game he's ever played.~~",
 "sec": 12.651
 },
 "23b": {
@@ -168,8 +168,8 @@
 "sec": 10.56
 },
 "38": {
-"text": "So I used our model to check how often a team wins from those positions, which is basically your win chance at fifteen minutes from how much gold you're up or down. From where Los Ratones were, a normal team wins about three or four of those games. Los Ratones won five, from behind, and with nothing to lose.",
-"sec": 17.237
+"text": "So I used our model to check how often a team wins from those positions, which is basically your win chance at fifteen minutes from how much gold you're up or down. From the ten games they were behind, a normal team wins about three, and winning five happens about one time in nine. Los Ratones won five, from behind, and with nothing to lose.",
+"sec": 18.731
 },
 "39": {
 "text": "And the one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. They were three thousand gold up, and teams that far ahead win about eighty five percent of the time.",
@@ -228,8 +228,8 @@
 "sec": 9.899
 },
 "m56": {
-"text": "But momentum isn't completely fake either. If you just won the last game, you win the next one about one and a half percent more often than your level says, and if you stomped the last game in under twenty seven minutes, it's nearly four percent. So it's real, it's just small, and part of it is probably that a team that stomps you was a bit better than anyone thought anyway.",
-"sec": 19.093
+"text": "But here's the thing. When the model learns from each game, the way we do when we're watching, the momentum basically disappears. The team that won the last game wasn't on a roll, it was usually just the better team, and even after two, three or five wins in a row, teams win about as often as their level says.",
+"sec": 16.917
 },
 "m58": {
 "text": "And streaks feel way bigger than they are, because random stuff is clumpy. If you win half your games, there's about an eighty one percent chance of a five game losing streak somewhere in your next hundred.",
@@ -268,35 +268,35 @@
 "sec": 14.613
 },
 "53": {
-"text": "So yeah, a first time costs you a little bit, the cost shrinks fast once you've played it a few times, and in the biggest games it's tiny. There's always a first time for every champion, even for knight in a league final.",
-"sec": 12.096
+"text": "So yeah, a first time costs you a little bit, the cost shrinks once you've played it a bit, and in the biggest games it's still only a couple of percent. There's always a first time for every champion, even for knight in a league final.",
+"sec": 12.565
 },
 "54": {
-"text": "Just maybe don't first time AP Irelia in your promos because you watched Baus do it. We don't want you getting banned.",
-"sec": 6.293
+"text": "Just maybe don't first time Hail of Blades Skarner in your promos because you watched Baus do it. We don't want you getting banned.",
+"sec": 6.741
 },
 "V1": {
-"text": "So here's the truth, ranked. The biggest reason pros \"choke\" is honestly that most of the time they were expected to lose anyway. The favourite loses about four finals games in ten, and when it happens to a famous player in a big final, we just call it a choke.",
-"sec": 14.805
+"text": "So here's the truth, ranked. The biggest reason pros \"choke\" is honestly that most of the time they were expected to lose anyway. The favourite loses about four finals games in ten, and when it happens to a famous player in a big final, we just call it a choke. That 2026 final wasn't one of those though, Gen.G were clear favourites, so the next ones matter.",
+"sec": 19.947
 },
 "V2": {
-"text": "Second is pressure, and this is where it actually is a choke. Under the most pressure, a player whose habits aren't on autopilot yet starts thinking about every move, and I feel like that's exactly what happened to Chovy, who was in the middle of changing how he plays, and the final came before the new version of him was ready.",
-"sec": 17.685
+"text": "Second is peaking at the right time, which is why T1 keep showing up at Worlds, even against the other Korean teams, and Gen.G keep peaking in the regular season.",
+"sec": 9.451
 },
 "V3": {
-"text": "Third is expectations, the weight of being the favourite, which moves things a few percent. And fourth is peaking at the right time, which is why T1 keep showing up at Worlds and Gen.G keep peaking in the regular season.",
-"sec": 12.373
+"text": "Third is the champion you pick, which is worth about two percent, and fourth is expectations, the weight of being the favourite, which moves things a few percent at most.",
+"sec": 9.131
 },
 "V3b": {
-"text": "And right at the bottom are momentum and the champion you pick. They're real, but they're small.",
-"sec": 5.077
+"text": "Then there's pressure. It barely changes who wins as a team, but it's the one that hits single players, and I feel like that's exactly what happened to Chovy, who was in the middle of changing how he plays, and the final came before the new version of him was ready. And right at the bottom is momentum, which honestly, once you know who the better team is, isn't really there at all.",
+"sec": 19.584
 },
 "V4": {
 "text": "And it's honestly the exact same in your games. Most of your lost promos are just the odds. The part you can actually change is that threat feeling, where you're worrying about what you could lose instead of what you can do, and the new habits you haven't played enough yet to put on autopilot.",
 "sec": 15.211
 },
 "67": {
-"text": "And the guy who beat him does the opposite. Since 2023, knight has played a champion for the first time on stage about five times every hundred games, which is twice as often as Chovy.",
+"text": "(CUT 2 Dec 03:22, ay said apply the recommendations: models-v2/REPORT.md) ~~And the guy who beat him does the opposite. Since 2023, knight has played a champion for the first time on stage about five times every hundred games, which is twice as often as Chovy.~~",
 "sec": 11.584
 },
 "68": {
@@ -312,8 +312,8 @@
 "sec": 15.979
 },
 "41d": {
-"text": "And there's actually research on this. Psychologists found that people who'd been through some setbacks coped better with stress later than people who'd been through none at all. And when I checked finals where only one team had already lost a series at that event, that team won a little more often than expected, about forty one percent when the model said thirty seven. It's only fifty four finals, so I wouldn't bet my house on it, but it points the same way.",
-"sec": 22.293
+"text": "And there's actually research on this. Psychologists found that people who'd been through some setbacks coped better with stress later than people who'd been through none at all. And when I checked every knockout series where only one team had already lost at that event, that team won a tiny bit more than expected, forty two percent when the model said forty. It's small enough that it could just be luck, but it points the same way.",
+"sec": 21.141
 },
 "15b": {
 "text": "And you can actually see it in game two. About five minutes in, Chovy leaves his wave to go help at the scuttle crab in the bot river, Xun kills him, and BLG take the dragon, and by six minutes knight's twenty CS ahead. And in game one it happens again: for a whole minute around eighteen minutes, Chovy's in the jungle with his team and doesn't take a single minion, while knight farms seventeen.",
