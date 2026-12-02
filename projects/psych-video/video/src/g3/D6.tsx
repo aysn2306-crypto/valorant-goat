@@ -309,7 +309,10 @@ export const PenaltyGoal: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * Data: sources/FACTS-LOG.md (1 Dec evening): Leaguepedia results, Oracle's Elixir team gold at 15; win chance
  * 1 / (1 + e^(-0.566 x lead in thousands)). Fact-check 2 Dec (models-v2/m6_winprob15.json): from the 10 games behind a normal
  * team wins 2.8, five or more about 1 in 9 (11%); VIT +2,994 -> 86%. */
-const CR = voClock(["35", "36", "37", "38", "39", "40"]);
+// ay draft 7 notes 19/20 (R1/R2): no calendar, this graph from line 35, with the win chance under every bar back (draft 5's
+// row, never asked to change). Clocked on the draft 7 lines; m6 win chance per game (models-v2/m6_winprob15.json).
+const CR = voClock7(["35", "36", "37", "38", "39", "40"]);
+const WINP = [48, 19, 20, 16, 18, 22, 34, 38, 37, 26, 86];
 export const L35_40_DUR6 = CR.dur + 24;
 // Logos (ay draft 6 note 20): Leaguepedia square logos; KC Blue uses Karmine Corp's logo, so it carries a small "BLUE" tag.
 const RG: { opp: string; logo?: string; inv?: boolean; tag?: string; w: boolean; gd: number }[] = [
@@ -321,7 +324,7 @@ const RG: { opp: string; logo?: string; inv?: boolean; tag?: string; w: boolean;
   { opp: "VIT", logo: "Team_Vitality.png", w: false, gd: 2994 },
 ];
 const RX0 = 330, RSL = 128, RBW = 88, RZY = 590, RPPG = 0.072, RFIX = 120;
-const CR37 = voClock(["37", "38", "39", "40"]);
+const CR37 = voClock7(["37", "38", "39", "40"]);
 export const L37_40_DUR6 = CR37.dur + 24;
 export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ sub = true, from37 = false }) => {
   const f = useCurrentFrame();
@@ -399,6 +402,15 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
               <div style={{ position: "absolute", left: x - 20, width: RBW + 40, top: 866, textAlign: "center", opacity: t }}><Tiny col={JX.mute} size={20}>{r.opp}</Tiny></div>}
           </React.Fragment>
         );
+      })}
+      {/* ay draft 7 note 20: the model's win chance at 15 under each game (draft 5 row), on "chance" in line 38 */}
+      <div style={{ position: "absolute", left: 0, width: RX0 - 30, top: 962, textAlign: "right", opacity: k(f, wa(3, "chance"), 8) }}><Tiny col={JX.mute} size={18}>WIN CHANCE<br />AT 15 MIN</Tiny></div>
+      {RG.map((r, i) => {
+        const s = k(f, wa(3, "chance") + i * 3, 8);
+        const hot = i === 10 ? eighty : 0;
+        return <div key={"wc" + i} style={{ position: "absolute", left: RX0 + i * RSL - 20, width: RBW + 40, top: 952, textAlign: "center", opacity: s }}>
+          <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 38, color: hot > 0.5 ? "#101114" : JX.ink, background: hot > 0.5 ? UP : "rgba(242,242,238,0.10)", padding: "2px 12px" }}>{WINP[i]}%</span>
+        </div>;
       })}
       {/* "10 OF 11" only while it's said */}
       <div style={{ position: "absolute", left: 0, width: 1920, top: 960, textAlign: "center", opacity: tenOf }}>
@@ -483,6 +495,55 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         ))}
       </div>
       <Subs show={sub} ids={["P2", "P3"]} texts={CP.texts} clock={CP} />
+    </AbsoluteFill>
+  );
+};
+
+/* ================================================= [P2]-[P3c] peaking, one graph (ay draft 7 notes 23/24) =================================================
+ * Restore of the draft 6 P2 graph above ("T1: when do they peak?": regular season and Worlds columns, logos at their values;
+ * ref eatF7QHwga4 g07 expectation vs performance), changed only as ay asked: the line between the logos is gone (draft 6
+ * note 23, the logos stay on the graph) and Gen.G's regular season and Worlds go on the same graph (draft 7 note 24, draft 6
+ * note 24: one graph, not two). Data: models-v2/m9_peaking.json, per 100 games, 2015-2026: T1 regular season -1.1, Worlds
+ * +17.5, Worlds vs the other Korean teams +8.3; Gen.G regular season +3.7, Worlds vs the other Korean teams -6.2.
+ * Clock: the draft 6 P2+P3 words for now (the draft 8 P2/P3 lines are being rewritten; retime on lines-draft8.json). */
+export const PeakingOne: React.FC<{ sub?: boolean; C?: ReturnType<typeof voClock> }> = ({ sub = true, C = CP }) => {
+  const f = useCurrentFrame();
+  const { wa } = C;
+  const head = k(f, 0, 10);
+  const XL = 760, XR = 1280, Y0 = 640, PPU = 14, DX = 75;
+  const yv = (v: number) => Y0 - v * PPU;
+  const tReg = k(f, wa(0, "regular"), 10), tW = k(f, wa(0, "worlds") + 6, 10), s17 = k(f, wa(0, "seventeen"), 8);
+  const dim = 1 - 0.65 * k(f, wa(0, "korea"), 12), krL = k(f, wa(0, "korean"), 10), ahead = k(f, wa(0, "ahead"), 8);
+  const gReg = k(f, wa(1, "best"), 10), gW = k(f, wa(1, "worse"), 10), tBet = k(f, wa(1, "better"), 10);
+  const lab = (x: number, v: number, o: number, col: string, right: boolean, txt: string) => (
+    <div style={{ position: "absolute", left: right ? x + 62 : x - 62 - 160, width: 160, top: yv(v) - 40, textAlign: right ? "left" : "right", opacity: o }}><Big size={64} col={col}>{txt}</Big></div>);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <TitleTag title="T1 AND GEN.G: WHEN DO THEY PEAK?" sub="GAMES WON ABOVE WHAT OUR MODEL EXPECTS, PER 100, 2015 TO 2026" o={head} x={110} />
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        {[20, 10, 0, -10].map((v) => <g key={v} opacity={head}><line x1={440} x2={1480} y1={yv(v)} y2={yv(v)} stroke="#fff" strokeOpacity={v ? 0.07 : 0.5} strokeWidth={v ? 2 : 3} strokeDasharray={v ? undefined : "14 10"} />
+          <text x={420} y={yv(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={20} fill={JX.mute}>{v > 0 ? `+${v}` : v ? `−${-v}` : "0"}</text></g>)}
+      </svg>
+      <div style={{ position: "absolute", left: 1490, top: yv(0) - 38, opacity: head }}><Tiny col={JX.mute} size={18}>WHAT THE<br />MODEL EXPECTS</Tiny></div>
+      {/* T1, left of each column */}
+      <Logo src="T1.png" x={XL - DX} y={yv(-1.1)} s={100} o={tReg} />
+      {lab(XL - DX, -1.1, tReg, DOWN, false, "−1")}
+      <Logo src="T1.png" x={XR - DX} y={yv(17.5)} s={100} o={tW * dim} />
+      {lab(XR - DX, 17.5, s17 * dim, UP, false, "+17")}
+      <Logo src="T1.png" x={XR - DX} y={yv(8.3)} s={100} o={krL} />
+      {lab(XR - DX, 8.3, krL, ahead > 0.5 || tBet > 0.5 ? UP : JX.ink, false, "+8")}
+      {/* Gen.G, right of each column */}
+      <Logo src="GenG.png" x={XL + DX} y={yv(3.7)} s={100} o={gReg} />
+      {lab(XL + DX, 3.7, gReg, UP, true, "+4")}
+      <Logo src="GenG.png" x={XR + DX} y={yv(-6.2)} s={100} o={gW} />
+      {lab(XR + DX, -6.2, gW, DOWN, true, "−6")}
+      <div style={{ position: "absolute", left: XL - 260, width: 520, top: 850, textAlign: "center", opacity: tReg }}><Big size={46}>REGULAR SEASON</Big></div>
+      <div style={{ position: "absolute", left: XR - 300, width: 600, top: 850, textAlign: "center", opacity: tW }}>
+        <Big size={46}>WORLDS</Big>
+        <div style={{ opacity: krL }}><Tiny col={JX.ink} size={20}>AGAINST THE OTHER KOREAN TEAMS</Tiny></div>
+      </div>
+      <Subs show={sub} ids={["P2", "P3"]} texts={C.texts} clock={C} />
     </AbsoluteFill>
   );
 };
