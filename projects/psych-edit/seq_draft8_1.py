@@ -65,7 +65,7 @@ talk("U2", (FP("LRV", 2480), 4.8), (G("LU2-ahead-columns", 4.8), 14.656 - 4.8), 
 talk("34", FP("TRL", 67), FP("LRH", 2190))
 GG("L35-40-los-ratones", ["35", "36", "37", "38", "39", "40"])  # ay n19-20: no calendar, win chance row
 talk("41b", FP("LRV", 2540))
-talk("8k", G("L08j-k-favourites-pressure", 12), music=False)  # Q2
+talk("8k", G("L08k-gaps"), music=False)  # council 8.1 fix 2: its own clip on the draft 8 clock  # Q2
 talk("S1", F(3160))
 talk("S2", (F(3175), 4.8), (G("LS2-debut-count", 4.8), 18.325 - 4.8), music=False)  # LS2 is blank for ~5 s
 talk("S3", G("LS3-host-spikes"), music=False)
@@ -102,7 +102,7 @@ talk("m58", G("Lm58-streak-grid"), music=False)
 talk("m60", X8P("I17_deng2024_streaks_hkbu", 0))
 
 # ending
-talk("V1", (F(12520, 0.7), 1.5), (G("LV1-recap-grid", 1.5), 16.512 - 1.5))  # LV1 is black for its first 1.5 s
+talk("V1", G("LV1-recap-grid"))  # re-clocked to the new V1 line; opens on the Chovy chart
 talk("V4", (X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330), 9.0), (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=9), 13.952 - 9.0))  # shot list: a solo queue game, then the autopilot (farming) shot on "autopilot"
 talk("68", RF("50:24"))
 rclip("50:29", "50:45", tag=("Deft", "DRX AD carry"))
