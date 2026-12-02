@@ -23,7 +23,7 @@ type Visual =
   | { type: "image"; src: string; dim?: number }
   | { type: "rows"; title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }
   | { type: "outro"; lines: string[] };
-type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number } };
+type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number } };
 
 const s2f = (s: number) => Math.round(s * 30);
 
@@ -153,9 +153,11 @@ export const PsychDraft: React.FC = () => {
           <V v={s.visual} dur={s.dur} />
           {s.tag && <Tag {...s.tag} />}
           {s.subs && <Subs subs={s.subs} />}
-          {s.vo && <Audio src={staticFile(s.vo)} />}
           {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={s.clipAudio.vol} />}
         </Sequence>
+      ))}
+      {segs.filter((s) => s.vo).map((s, i) => (
+        <Sequence key={"v" + i} from={s.from} durationInFrames={s.voDur ?? s.dur}><Audio src={staticFile(s.vo!)} /></Sequence>
       ))}
       {((T as any).music as { from: number; dur: number; src: string; vol: number; start?: number }[]).map((m, i) => (
         <Sequence key={"m" + i} from={m.from} durationInFrames={m.dur}><Audio src={staticFile(m.src)} startFrom={s2f(m.start ?? 0)}

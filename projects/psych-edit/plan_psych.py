@@ -258,7 +258,7 @@ talk("18", F(7230))
 kclip("K1", [(104, 114)], F(7250), tag=("knight", "on laning against Chovy"))
 talk("19", L("10_broll_blg_on_stage_crowd"))
 kclip("K3", [(74, 78.5), (190, 194.5)], L("11_broll_blg_desk_laughing"), tag=("BLG", "Xia An's stream, the night of the final"))
-talk("20", WORDS([(0.3, 6.0, "THREAT: all you can think about is what you could lose"), (6.1, 11.5, "CHALLENGE: you've got what it takes for what's in front of you")]), music=False)
+talk("20", WORDS([(0.3, 6.0, "THREAT: all you can think about is what you could lose"), (6.1, 11.5, "CHALLENGE: you've got what it takes for what's in front of you")], bg=F(10255)), music=False)
 talk("22", ART("Choking in competitive gaming", "BERES ET AL. · 210 COMPETITIVE GAMERS",
                "The players who choked most were the ones who ", "turned inward and worried about how others saw them", "."), music=False)
 talk("23", WORDS([(0.3, 4.5, "One win from Diamond"), (4.6, 9.0, "Your duo's watching")], bg=F(240)))
@@ -305,7 +305,7 @@ talk("48", G("L48-big-games"), music=False)
 talk("49", NUM("MEL", "KNIGHT'S FIRST PRO MEL · LPL 2025 FINAL, GAME 5 · BLG WON THE TITLE", bg=L("08_broll_knight_viper_walk_worlds_sign")))
 talk("51", (NUM("CASSIOPEIA", "CHOVY'S LAST PICK INTO FAKER'S TF · LCK 2025 PLAYOFFS, GAME 4"), 0.55), (NUM("+1,040", "GOLD UP ON FAKER AT 15 MINUTES"), 0.45))
 talk("53", L("09_broll_knight_with_fans", 3), F(3340))
-talk("54", WORDS([(0.3, 3.8, "AP Irelia"), (3.9, 7.6, "\"We don't want you getting banned\"")]))
+talk("54", WORDS([(0.3, 3.8, "AP Irelia"), (3.9, 7.6, "\"We don't want you getting banned\"")], bg=F(10400)))
 card("THE TRUTH", L("13_broll_trophy_closeup_night"))
 
 # 6. the truth
@@ -334,7 +334,7 @@ for it in SEQ:
                 avail = fr((media_len(v["src"]) - v.get("start", 0)) / v.get("rate", 1)) - 2
                 if dur > avail > 0: hold = dur - avail
             seg = dict(from_=t, dur=dur - hold, kind="talk", id=it["id"], visual=v)
-            if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; first = False
+            if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; seg["voDur"] = fr(d) + 15; first = False  # the voice plays over every shot of its line
             segs.append(seg); music_on.append((t, dur - hold, it["music"])); t += dur - hold
             if hold:
                 segs.append(dict(from_=t, dur=hold, kind="talk", id=it["id"] + "-hold", visual=dict(type="image", src=last_frame(v["src"]))))
