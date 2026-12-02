@@ -94,7 +94,7 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["D3-surprise-picks", SurprisePicks, D3_DUR],
   ["D2-t1-hle-series", SeriesHLE, D2_DUR],
   ["L08i-geng-vs-chovy", GenGvsChovy, L8I_DUR],
-  ["Lm54-drx-comeback", SeriesDRX, M54_DUR],
+  ["Lm52-drx-series", SeriesDRX, M54_DUR],
   ["Lm58-streak-grid", StreakGrid, M58_DUR],
   ["Lm54-55-tilt-bars", TiltBars, M54C5_DUR],
   ["L08-41c-gold-by-game", GoldByGame, L8C2_DUR],

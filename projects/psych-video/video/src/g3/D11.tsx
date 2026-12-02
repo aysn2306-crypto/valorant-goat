@@ -212,7 +212,7 @@ export const OwnVsMates: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CN;
   const BASE = 900, PP = 900, BW = 170;
   const head = k(f, 0, 10);
-  const cues = [wa(0, "twice"), wa(0, "everyone"), wa(0, "faker"), wa(0, "exactly")];
+  const cues = [wa(0, "twice"), wa(0, "teammates"), wa(0, "faker"), wa(0, "exactly")];
   const g = cues.map((a) => grow(f, a, 16));
   const num = cues.map((a) => k(f, a + 10, 8));
   const big = k(f, wa(0, "sixteen"));
@@ -297,7 +297,7 @@ export const KnightBoard: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { l: "TWISTED FATE", stat: "CHAMPION", r: "AKALI", a: [wa(0, "twisted"), wa(0, "akali")], tick: 0 },
     { l: "+1,209", stat: "GOLD LEAD AT 15", r: "−1,209", a: [wa(0, "twelve"), wa(0, "twelve") + 6], tick: 1 },
     { l: "−2", stat: "CS LEAD AT 15", r: "+2", a: [wa(0, "same"), wa(0, "same")], tick: 0 },
-    { l: "91%", stat: "KILL PARTICIPATION", r: "55%", a: [wa(0, "ninety"), wa(0, "fifty")], tick: 1 },
+    { l: "91%", stat: "KILL PARTICIPATION", r: "55%", a: [wa(0, "ninety"), wa(0, "ninety") + 6], tick: 1 },
   ];
   const ROW0 = 330, RH = 150;
   const Tick: React.FC<{ o: number }> = ({ o }) => (
@@ -431,7 +431,6 @@ export const AheadColumns: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { x: 840, col: ORNG, v: -5.0, ci: [-7.8, -2.3], big: ["UNDERDOG", "AHEAD"], a: [wa(0, "underdog"), wa(0, "five")], side: "L", label: "UNDERDOG", n: "7,254 GAMES" },
     { x: 1080, col: YEL, v: -0.3, ci: [-2.1, 1.5], big: ["FAVOURITE", "AHEAD"], a: [wa(0, "favourites"), wa(0, "problem")], side: "R", label: "FAVOURITE", n: "10,558 GAMES" },
   ];
-  const some = k(f, wa(0, "something"));
   return (
     <AbsoluteFill style={{ background: "#141513" }}>
       <div style={{ position: "absolute", left: 0, width: 1920, top: 40, textAlign: "center", opacity: head }}>
@@ -476,10 +475,6 @@ export const AheadColumns: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: 860, width: 200, top: yv(0) - 12, textAlign: "center", opacity: k(f, cols[0].a[0], 10) }}>
         <Tiny size={15} col={JX.mute}>NORMAL GAME = 0</Tiny>
       </div>
-      <div style={{ position: "absolute", right: 1920 - 840 + 250, top: 640, textAlign: "right", opacity: some, transform: `translateY(${(1 - some) * 10}px)` }}>
-        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 54, lineHeight: 1, color: JX.ink }}>SUDDENLY HAS</div>
-        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 54, lineHeight: 1, color: ORNG }}>SOMETHING TO LOSE</div>
-      </div>
       <div style={{ position: "absolute", left: 0, width: 1920, top: 1000, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 20, letterSpacing: 1, color: JX.mute, opacity: head }}>WIN CHANCE, BIG GAME VS NORMAL GAME</div>
       <Subs show={sub} ids={["U2"]} texts={CU2.texts} clock={CU2} />
     </AbsoluteFill>
@@ -494,7 +489,7 @@ export const AheadColumns: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * top; one vertical zero line; horizontal bars growing out of the zero line one at a time (about 0.25 s each, 7:43-7:51),
  * green to the left, red to the right; a small dark value tag with a face badge at each bar's end; row names in small caps
  * by the zero line. Holds from 7:51.
- * Ours: two rows. In [45] both grow left in red (mixing players); on "himself" they pull back into the zero line and grow
+ * Ours: one row (the 8.1 lines name only the high-spread pick). In [45] it grows left in red (mixing players); on "himself" it pulls back into the zero line and grows
  * right in green ([46b], each player against his own comfort picks in the same month). The flip is the Simpson's paradox.
  * Data: analysis/models-v3/c3_graph_late_clutch_comfort_vs_first_time.csv, late_important: first_high_spread looks -3.1,
  * fair +3.4 (-2.1 to +8.8; 1,269 picks vs 8,738 comfort); first_blind_safe looks -3.0, fair +2.0 (-4.9 to +8.9; 749). */
@@ -504,11 +499,10 @@ export const FirstTimeFlip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C45;
   const head = k(f, 0, 10);
-  const ZX = 840, PPU = 84, ROWY = [430, 640], BH = 110;
+  const ZX = 840, PPU = 84, ROWY = [500], BH = 150;
   const flip = wa(1, "himself");
   const rows = [
     { name: "FIRST TIME, HIGH SPREAD", sub: "ONLY GOOD IN THE RIGHT MATCHUP", a: -3.1, b: 3.4, lo: -2.1, hi: 8.8, ca: wa(0, "three"), cb: wa(1, "less") },
-    { name: "FIRST TIME, SAFE PICK", sub: "", a: -3.0, b: 2.0, lo: -4.9, hi: 8.9, ca: wa(0, "three") + 6, cb: wa(1, "same", 2) },
   ];
   const back = interpolate(f, [flip, flip + 10], [1, 0], { ...clamp, easing: easeOut });
   const stageA = k(f, wa(0, "compare"));
@@ -527,8 +521,8 @@ export const FirstTimeFlip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </g>))}
         <line x1={ZX} x2={ZX} y1={310} y2={790} stroke="#fff" strokeOpacity={0.55} strokeWidth={3} />
       </svg>
-      <div style={{ position: "absolute", left: ZX - 480, width: 460, top: 800, textAlign: "right", opacity: head }}><Tiny size={17} col={JX.red}>◀ WORSE THAN HIS COMFORT PICK</Tiny></div>
-      <div style={{ position: "absolute", left: ZX + 20, width: 460, top: 800, textAlign: "left", opacity: head }}><Tiny size={17} col={JX.good}>BETTER THAN HIS COMFORT PICK ▶</Tiny></div>
+      <div style={{ position: "absolute", left: ZX - 480, width: 460, top: 760, textAlign: "right", opacity: head }}><Tiny size={17} col={JX.red}>◀ WORSE THAN HIS COMFORT PICK</Tiny></div>
+      <div style={{ position: "absolute", left: ZX + 20, width: 460, top: 760, textAlign: "left", opacity: head }}><Tiny size={17} col={JX.good}>BETTER THAN HIS COMFORT PICK ▶</Tiny></div>
       {rows.map((r, i) => {
         const gA = interpolate(f, [r.ca, r.ca + 12], [0, 1], { ...clamp, easing: easeOut }) * back;
         const gB = interpolate(f, [r.cb, r.cb + 12], [0, 1], { ...clamp, easing: easeOut });
@@ -553,8 +547,8 @@ export const FirstTimeFlip: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
                 <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 46, color: JX.ink }}>{shownVal > 0 ? "+" : "−"}{Math.abs(shownVal).toFixed(1)}%</div>
               </div>)}
             <div style={{ position: "absolute", [f < flip ? "left" : "right"]: f < flip ? ZX + 22 : 1920 - ZX + 22, top: y + 22, textAlign: f < flip ? "left" : "right", opacity: head } as React.CSSProperties}>
-              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 34, letterSpacing: 1, color: JX.ink, lineHeight: 1.05 }}>{r.name}</div>
-              <Tiny size={15} col={JX.mute}>{r.sub}</Tiny>
+              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, letterSpacing: 1, color: JX.ink, lineHeight: 1.05 }}>{f < flip ? "FIRST TIME PICK" : r.name}</div>
+              <Tiny size={16} col={JX.mute}>{f < flip ? "LATE IN THE DRAFT" : r.sub}</Tiny>
             </div>
           </React.Fragment>
         );
@@ -583,7 +577,7 @@ export const L19B_DUR = C19.dur + 20;
 export const NextGame: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C19;
-  const a1 = wa(0, "forty"), a2 = wa(0, "forty", 2);
+  const a1 = wa(0, "forty"), a2 = wa(0, "model");
   const on1 = f >= a1 ? 1 : 0, on2 = f >= a2 ? 1 : 0;
   const shift = interpolate(f, [a2 - 4, a2], [0, 1], { ...clamp, easing: easeOut });
   const CRM = "#EDE8D8";

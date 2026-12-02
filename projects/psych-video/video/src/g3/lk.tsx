@@ -47,13 +47,17 @@ export const Src: React.FC<{ text: string; o?: number; bottom?: number; top?: nu
  * Scratch timing for clips that run over several script lines: each line at ay's pace (3.7 words a second),
  * a short gap between lines. at(i, n) is the frame of word n (1-based) of line i; wa(i, "word") finds a word.
  */
-export const lineClock = (texts: string[], gapSec = 0.5, secs?: number[]) => {
+export const lineClock = (texts: string[], gapSec = 0.5, secs?: number[], wts?: (number[] | undefined)[]) => {
   const words = texts.map((t) => t.split(/\s+/).filter(Boolean));
   const sec = secs ?? words.map((w) => w.length / 3.7);
   const starts: number[] = [];
   let t = 0;
   sec.forEach((s) => { starts.push(Math.round(t * 30)); t += s + gapSec; });
-  const at = (i: number, n: number) => starts[i] + Math.round(((n - 1) / words[i].length) * sec[i] * 30);
+  const at = (i: number, n: number) => {
+    const w = wts?.[i];
+    if (w && w.length === words[i].length) return starts[i] + Math.round(w[n - 1] * 30);
+    return starts[i] + Math.round(((n - 1) / words[i].length) * sec[i] * 30);
+  };
   const wa = (i: number, token: string, nth = 1) => {
     let c = 0;
     const idx = words[i].findIndex((w) => w.toLowerCase().replace(/[^a-z0-9.,%+-]/g, "").startsWith(token.toLowerCase()) && ++c === nth);
@@ -72,9 +76,9 @@ const V = VO as Record<string, { text: string; sec: number }>;
 export const voClock = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V[i].text), gapSec, ids.map((i) => V[i].sec));
 /** Draft 7 voice (psych-video/draft-v7: lines-draft7.json + vo/timing.csv) */
 const V7 = VO7 as Record<string, { text: string; sec: number }>;
-const V8 = VO8 as Record<string, { text: string; sec: number }>;
+const V8 = VO8 as Record<string, { text: string; sec: number; w?: number[] }>;
 /** Draft 8: SCRIPT-DRAFT8 lines, seconds estimated at 3.4 words/s until the draft 8 voice timing exists (then rebuild vo_d8.json). */
-export const voClock8 = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V8[i].text), gapSec, ids.map((i) => V8[i].sec));
+export const voClock8 = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V8[i].text), gapSec, ids.map((i) => V8[i].sec), ids.map((i) => V8[i].w));
 export const voClock7 = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V7[i].text), gapSec, ids.map((i) => V7[i].sec));
 
 /** One scratch caption per line, each shown only during its own line */

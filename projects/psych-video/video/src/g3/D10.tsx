@@ -269,7 +269,7 @@ export const GenGvsChovy: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * [F 7:06.00]. Data: Oracle's Elixir, Worlds 2022 quarter-final, 23-24 Oct 2022: EDG won games 1 (35 min) and 2 (42),
  * DRX won 3 (42), 4 (39) and 5 (38). The 0-2 note: analysis/models-v2/m3_series_re.json comeback_from_0_2: 742 series,
  * came back 7.7%, the model (Elo updated after each game) expected 7.8%. */
-const CM54 = voClock8(["m54"]);
+const CM54 = voClock8(["m52"]); // 8.1: this series list now sits on [m52]; the 0-2 numbers moved to the m54 bars (D11)
 export const M54_DUR = CM54.dur + 24;
 const DRXG = [
   { w: "EDG", logo: "EDward_Gaming.png", note: "WON IN 35 MIN" }, { w: "EDG", logo: "EDward_Gaming.png", note: "WON IN 42 MIN" },
@@ -280,7 +280,7 @@ export const SeriesDRX: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CM54;
   const head = eo(f, 0, 10);
   const back = wa(0, "drx"), land = [0, 0, back, back + 7, back + 14];
-  const n1 = eo(f, wa(0, "come"), 14), n2 = eo(f, wa(0, "three"), 14);
+  const n2 = eo(f, wa(0, "three"), 14);
   const X = 760, Y0 = 170, RH = 160;
   const rowY = (i: number) => Y0 + i * RH + (RH - 24) / 2;
   const arrows = (sx: number, sy: number, rows: number[], tx: number, p: number) => rows.map((i) => (
@@ -302,13 +302,12 @@ export const SeriesDRX: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: 70, width: 470, top: Y0 + 20, textAlign: "center", fontFamily: "Caveat", fontWeight: 700, fontSize: 46, lineHeight: 1.1, color: JX.ink, opacity: n1 }}>teams 0-2 down come back<br />7.7% of the time.<br />the model expects 7.8%</div>
+      
       <div style={{ position: "absolute", left: 1350, width: 480, top: Y0 + 3 * RH - 20, textAlign: "center", fontFamily: "Caveat", fontWeight: 700, fontSize: 54, lineHeight: 1.1, color: JX.ink, opacity: n2 }}>3 in a row,<br />DRX win 3-2</div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        <g opacity={n1}>{arrows(545, Y0 + 110, [0, 1], X - 24, n1)}</g>
         <g opacity={n2}>{arrows(1420, Y0 + 3 * RH + 40, [2, 3, 4], X + 520, n2)}</g>
       </svg>
-      <Subs show={sub} ids={["m54"]} texts={CM54.texts} clock={CM54} />
+      <Subs show={sub} ids={["m52"]} texts={CM54.texts} clock={CM54} />
     </AbsoluteFill>
   );
 };
