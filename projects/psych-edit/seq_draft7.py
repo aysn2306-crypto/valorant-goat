@@ -71,7 +71,7 @@ talk("41b", FP("LRV", 2540))
 talk("P1", L("46_worlds2025_final_g5_t1_vs_kt"), FP("W23", 1500))
 GG("LP-peaking-lines", ["P2", "P3", "P3c"]) if have_g("LP-peaking-lines-clean") else (MISSING_ASSETS.append("graphic LP-peaking-lines") or GG("LP2-3-peaking", ["P2", "P3"]) or talk("P3c", F(12520, 0.7)))
 talk("P3b", G("LP3b-worlds-rank"), music=False)
-talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), L("46_worlds2025_final_g5_t1_vs_kt", 20))  # ay n26: the comment on screen, Karina advert, Rengar (PC)
+talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), FP("T1G5", 4000))  # ay n26: the comment on screen, Karina advert, Rengar (PC)
 
 # momentum
 talk("m50", RF("20:20"))

@@ -1,0 +1,109 @@
+# Draft 8.1 cut (overnight 2 Dec). Lines: draft-v8/lines-draft8-1.json; plan: psych-video/PLAN-CURRENT.md;
+# notes: draft-v8/AY-NOTES-SCRIPT8.md + draft-v7/AY-NOTES-DRAFT7.md (+5, 6); shot list: draft-v8/SHOT-LIST-DRAFT8-1.md.
+# Run with PSYCH_VO=draft-v8/vo. MS(): an approved PC download (ay 09:20) that hasn't landed yet; the stand-in is listed
+# as missing, so this cut is INTERNAL ONLY (R3: never deliver an incomplete draft).
+def GX(name, fb):
+    if have_g(name + "-clean") or have_g(name): return G(name)
+    MISSING_ASSETS.append("graphic " + name); return fb
+def MS(what, fb):
+    MISSING_ASSETS.append("download " + what); return fb
+def X8(key, file, start, rate=1.0, dim=0):
+    """a draft 8 download proxy (draft8-extras/proxy/KEY/FILE) from second `start` of that file"""
+    return dict(type="video", src=f"_local/x8/proxy/{key}/{file}", start=start, rate=rate, dim=dim)
+def X8P(page, n):
+    return dict(type="image", src=f"_local/x8/pages/{page}/{page}_{n:02d}.png")
+
+# cold open
+talk("1", X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 49), X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 37))  # ay n1: knight alone
+kclip("K1", [(72.5, 92.5)], tag=("knight", "on stream, a day or two after the final"))  # ay d7 n2: "I feel" to "you can't do that in pro play" (VAD 72.7-92.4)
+talk("2", GX("L02-chovy-cs-compare", G("L02-two-chovys")))  # ay d6 n8 + d7 n3 (KT photo with the photo thread)
+talk("3", MS("DL3 fan comments as cards", F(12520, 0.7)))
+talk("4", GX("L04-suspects-d7", F(12520, 0.7)))
+
+# 1. Chovy
+GG("L06-07-lane-gold-15", ["6", "7"])  # restored (REGRESSIONS-DRAFT7)
+talk("7b", G("L07b-damage-share"), music=False)  # restored
+GG("L08-41c-gold-by-game", ["8", "41c"])  # ay n5 + data c2b
+talk("E1", G("LE1-elo-explainer"), music=False)  # ay n7: right before 8c
+talk("8c", G("L08c-chovy-75-series"), music=False)
+talk("8d", G("L08d-above-expected"), music=False)  # restored, Chovy then Faker (ay d7 n6)
+talk("8m", MS("DL9 Chaofun interview", G("L08m-page-anxiety")), music=False)
+GG("L08n-own-vs-mates", ["8n", "8n2"])  # ay n8, data c1
+talk("8i", G("L08i-geng-vs-chovy"), music=False)  # ay n9
+talk("10", G("L10-page-cs"), music=False)
+talk("11", GX("L11-cones-study", G("L11-beilock-cite")), music=False)  # ay n10: short
+talk("13", (GX("L13-wave-to-map", F(3700)), 8.5), (X8("I15_F26_3730", "I15_F26_3730_3730.mp4", 0), 16.192 - 8.5))  # graphics thread: L13 ends just after "But"  # ay n11: wave, then map
+talk("15", X8("I18_F26_LONG", "I18_F26_LONG_7200.mp4", 1262))  # ay n12: knight's Annie example
+kclip("K2", [(216.6, 227.2)], tag=("knight", "solo stream after the final"))  # ay d7 n4: "I think" to "poorly"
+talk("18", (FP("KPOV", 300), 0.45), (G("L18-knight-board"), 0.55))  # ay n13
+talk("V0", F(12520, 0.7))
+talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lift"))  # Q1 on the wording
+
+# 2. Pressure
+talk("19", L("10_broll_blg_on_stage_crowd"))
+kclip("K3", [(6.7, 19.0), (48.5, 81.85)], tag=("BLG", "Xia An's stream, the night of the final"))
+kclip("K3", [(180.7, 195.45)])
+talk("19b", (F(10100, 0.7), 0.3), (G("L19b-next-game"), 0.7), music=False)  # first number lands ~9.5 s
+talk("8j", G("L08j-k-favourites-pressure"), music=False)  # restored
+talk("22", PAGE("beres-2021", G("L22-beres-cite")), music=False)
+talk("23", MS("DL8 Azir animation", F(240)))  # ay n14-15
+
+# 3. Nothing to lose
+talk("25", RF("1:43"), RF("2:10"))
+rclip("04:16", "04:33", tag=("DRX: The Rise", "2022"))
+talk("26", RF("28:30"))
+rclip("28:34", "28:48", tag=("Deft", "DRX AD carry"))
+talk("28", RF("37:30"))
+rclip("37:35", "37:52", tag=("T1", "before the 2022 final"))  # ay n16: Gumayusi whole (speech_end snaps past the pause)
+talk("29", MS("DL10 Jordet PDF", G("L29-jordet-cite")), G("L30-penalty-goal"), music=False)  # ay n13
+talk("28b", G("L28b-drx-odds"), music=False)  # restored, ay n17
+talk("32", RF("46:50"))
+rclip("47:03.5", "47:16.9", tag=("Ssong", "DRX coach, 2022"))
+rclip("50:57", "51:04", fade=1.2)  # ay n18: "He had been doubted" to "DRX are your World Champions"
+talk("U1", G("LU1-underdog-counter"), music=False)
+talk("U2", G("LU2-ahead-columns"), music=False)
+talk("34", FP("TRL", 67), FP("LRH", 2190))
+GG("L35-40-los-ratones", ["35", "36", "37", "38", "39", "40"])  # ay n19-20: no calendar, win chance row
+talk("41b", FP("LRV", 2540))
+talk("8k", G("L08j-k-favourites-pressure", 12), music=False)  # Q2
+talk("S1", F(3160))
+talk("S2", G("LS2-debut-count"), music=False)
+talk("S3", G("LS3-host-spikes"), music=False)
+talk("S4", G("LS4-pace-tracks"), music=False)
+
+# 4. Draft mind games
+talk("D1", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 36), X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 130))
+talk("D2", G("D2-t1-hle-series"), music=False)
+talk("D3", G("D3-surprise-picks"), music=False)
+talk("D4", G("D4-blue-side"), music=False)
+talk("43", F(3300))
+GG("L45-46b-first-time-flip", ["45", "46b"])
+talk("48", MS("DL16 MachineLoLing clip", F(3340)))
+talk("EX1", MS("DL5 Deft Ezreal lock-in", F(3300)))
+talk("EX2", MS("DL20 Oner Sylas vs DK", F(3300)))
+talk("53", G("L45-46b-first-time-flip", 20), music=False)
+talk("54", MS("DL7 Baus Vi top", dict(type="video", src="_local/x6/clips/baus-face.mp4", start=0)))  # ay n31: no AP Irelia
+
+# 5. Peaking
+talk("P1", MS("DL14 T1 lift 2024", X8("I14_T1_LIFT_2023", "I14_T1_LIFT_2023_full.mp4", 20)), X8("I14_T1_LIFT_2025", "I14_T1_LIFT_2025_full.mp4", 10))
+GG("LP2-3-peaking-one", ["P2", "P3"])  # restored + Gen.G (ay n23-24)
+talk("P3b", G("LP3b-worlds-rank"), music=False)
+talk("P3c", F(12520, 0.7))
+talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), MS("DL4 Rengar stream", FP("W23", 1200)))
+
+# 6. Tilt
+talk("m50", RF("20:20"))
+talk("m51", X8("I05_DRX_EDG_G2_END", "I05_DRX_EDG_G2_LAST3MIN_5645-5952.mp4", 38))  # ay n27
+talk("m52", G("Lm52-drx-series"), music=False)
+GG("Lm54-55-tilt-bars", ["m54", "m55"])
+talk("m55b", G("Lm55b-streak-line"), music=False)
+talk("m56", RF("51:05"))
+talk("m58", G("Lm58-streak-grid"), music=False)
+talk("m60", X8P("I17_deng2024_streaks_hkbu", 0))
+
+# ending
+talk("V1", (F(12520, 0.7), 1.5), (G("LV1-recap-grid", 1.5), 15.061 - 1.5))  # LV1 is black for its first 1.5 s
+talk("V4", F(240))
+talk("68", RF("50:24"))
+rclip("50:29", "50:45", tag=("Deft", "DRX AD carry"))
+talk("69", dict(type="outro", lines=["HAVE A BLESSED DAY", "Not endorsed by Riot Games. League of Legends footage © Riot Games."]))
