@@ -182,3 +182,55 @@ export const CommentCard: React.FC<{ text: string; from: number; avatar?: string
     </AbsoluteFill>
   );
 };
+
+/* ---------------------------------------- peaking, one graph (ay draft 6 notes 23-24, 28) ----------------------------------------
+ * Ref: Jxmy "NKrTSqZXOI8" g08 line-chart offense-years-add-series, 6:41-7:27 (video-research/jxmy-graphs/videos/NKrTSqZXOI8/
+ * graphs/g08_line-chart_offense-years-add-series-annotations/): black ground, bold italic title top left, thin axes with small
+ * tick numbers, a thin line that draws left to right, the series name in light italic caps at the top of the plot; the
+ * second series comes in coloured with "X" between the names while the first steps back to grey. Logos at the line ends
+ * instead of arrows (ay n23). Data: analysis/models-v2/n3_graph_t1_geng_worlds_vs_korea_tpr.csv (Worlds performance rating
+ * minus Korea performance rating, Elo points, each year's games only). TIMING IS A PLACEHOLDER until the line is scripted. */
+const PKY = [2022, 2023, 2024, 2025, 2026];
+const PK = { t1: [56, 350, 295, 60, 20], gen: [-90, -5, -138, -42, 55] };
+export const PEAK_DUR = 300;
+export const PeakingLines: React.FC<{ sub?: boolean; cues?: { t1: number; gen: number } }> = ({ cues = { t1: 20, gen: 140 } }) => {
+  const f = useCurrentFrame();
+  const X0 = 260, X1 = 1560, Y0 = 210, Y1 = 900, VMIN = -200, VMAX = 400;
+  const xv = (i: number) => X0 + 60 + (i * (X1 - X0 - 120)) / 4, yv = (v: number) => Y1 - ((v - VMIN) / (VMAX - VMIN)) * (Y1 - Y0);
+  const SANS = "Liberation Sans, Arial, Helvetica, sans-serif";
+  const head = interpolate(f, [0, 10], [0, 1], clamp);
+  const d1 = interpolate(f, [cues.t1, cues.t1 + 60], [0, 4], clamp), d2 = interpolate(f, [cues.gen, cues.gen + 60], [0, 4], clamp);
+  const back = interpolate(f, [cues.gen, cues.gen + 12], [0, 1], clamp);
+  const path = (vals: number[], d: number) => {
+    const pts: string[] = [];
+    for (let i = 0; i <= Math.floor(d); i++) pts.push(`${xv(i)},${yv(vals[i])}`);
+    const fr = d - Math.floor(d), i = Math.floor(d);
+    if (fr > 0 && i < 4) pts.push(`${xv(i) + (xv(i + 1) - xv(i)) * fr},${yv(vals[i] + (vals[i + 1] - vals[i]) * fr)}`);
+    return pts.join(" ");
+  };
+  const T1C = "#F2EEE4", GC = "#E2AE3A";
+  const t1col = back > 0.5 ? "#6B6B6B" : T1C;
+  const endO = (d: number) => interpolate(d, [3.8, 4], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ background: "#0B0B0B" }}>
+      <div style={{ position: "absolute", left: 300, top: 50, color: "#F2EEE4", fontFamily: SANS, fontWeight: 700, fontStyle: "italic", fontSize: 50, opacity: head }}>T1 AND GEN.G AT WORLDS</div>
+      <div style={{ position: "absolute", left: X0, width: X1 - X0, top: 150, textAlign: "center", fontFamily: SANS, fontStyle: "italic", fontSize: 26, opacity: head }}>
+        <span style={{ color: back > 0.5 ? "#9A9A9A" : T1C }}>HOW MUCH STRONGER THAN IN KOREA (ELO POINTS)</span>
+      </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: head }}>
+        <line x1={X0} x2={X0} y1={Y0} y2={Y1} stroke="#DADADA" strokeWidth={2} />
+        <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#DADADA" strokeWidth={2} />
+        {[-200, -100, 0, 100, 200, 300, 400].map((v) => (
+          <text key={v} x={X0 - 14} y={yv(v) + 7} textAnchor="end" fontFamily={SANS} fontSize={20} fill="#BDBDBD">{v > 0 ? `+${v}` : v}</text>))}
+        <line x1={X0} x2={X1} y1={yv(0)} y2={yv(0)} stroke="#DADADA" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="8 8" />
+        <text x={X0 + 16} y={yv(0) - 12} textAnchor="start" fontFamily={SANS} fontStyle="italic" fontSize={22} fill="#BDBDBD">SAME AS IN KOREA</text>
+        {PKY.map((y, i) => <text key={y} x={xv(i)} y={Y1 + 34} textAnchor="middle" fontFamily={SANS} fontSize={22} fill="#BDBDBD">{y}</text>)}
+        <text x={(X0 + X1) / 2} y={Y1 + 76} textAnchor="middle" fontFamily={SANS} fontSize={22} fill="#DADADA">WORLDS</text>
+        {d1 > 0 && <polyline points={path(PK.t1, d1)} fill="none" stroke={t1col} strokeWidth={4} strokeLinejoin="round" />}
+        {d2 > 0 && <polyline points={path(PK.gen, d2)} fill="none" stroke={GC} strokeWidth={4} strokeLinejoin="round" />}
+      </svg>
+      <Img src={staticFile("logos/T1.png")} style={{ position: "absolute", left: xv(4) + 28, top: yv(PK.t1[4]) - 34 + 30, width: 68, height: 68, objectFit: "contain", opacity: endO(d1) }} />
+      <Img src={staticFile("logos/GenG.png")} style={{ position: "absolute", left: xv(4) + 28, top: yv(PK.gen[4]) - 34 - 30, width: 68, height: 68, objectFit: "contain", opacity: endO(d2) }} />
+    </AbsoluteFill>
+  );
+};
