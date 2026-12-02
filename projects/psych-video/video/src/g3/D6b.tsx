@@ -757,7 +757,7 @@ export const FreezeRings: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 };
 
 /** [8k] beat: big games widen the lane gap. One zero line, the favourite's bar up, the underdog's down. */
-const GapBars: React.FC<{ o: number; fav: number; dog: number }> = ({ o, fav, dog }) => {
+export const GapBars: React.FC<{ o: number; fav: number; dog: number }> = ({ o, fav, dog }) => {
   const Z = 600, S = 4.2, W = 260;
   const bars = [
     { t: "FAVOURITE'S LANERS", v: 49, x: 960 - 330, t0: fav, col: JX.ink },

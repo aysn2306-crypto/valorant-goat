@@ -59,7 +59,7 @@ export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <Concrete />
       <Panel side="l" o={ko(lIn)} title="CHOVY VS KT" sub="LCK PLAYOFFS · 1 SEP 2026" photo={PHOTO_L} />
       <Panel side="r" o={ko(rIn)} title="CHOVY VS BLG" sub="WORLDS FINAL · 14 NOV 2026" photo={PHOTO_R} />
-      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>TWO MONTHS APART</div>
+      <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>A COUPLE OF MONTHS APART</div>
       {ROWS.map((r, i) => {
         const la = r.big ? lVal + 4 : lIn + 6 + i * 5, ra = r.big ? rVal : rIn + 6 + i * 5;
         const lo = pop(la), ro = pop(ra), labelO = pop(Math.min(la, ra));

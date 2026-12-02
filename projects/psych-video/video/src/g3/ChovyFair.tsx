@@ -67,17 +67,17 @@ export const ChovySeries: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 /* ------------------------------------------------ 8d ------------------------------------------------ */
 const C8D = voClock(["8d"]);
 export const L8D_DUR = C8D.dur + 24;
+// ay draft 7 n6 (4:00): knight left out; Chovy first, then Faker is added. Nothing else changed.
 const P8D = [
-  { name: "FAKER", src: "faker.png", col: JX.red, won: 84, ex: 71.1, n: 126, v: 12.9 },
-  { name: "KNIGHT", src: "knight.png", col: JX.blue, won: 66, ex: 58.6, n: 89, v: 7.4 },
   { name: "CHOVY", src: "chovy.png", col: JX.gold, won: 50, ex: 50.7, n: 75, v: -0.7 },
+  { name: "FAKER", src: "faker.png", col: JX.red, won: 84, ex: 71.1, n: 126, v: 12.9 },
 ];
-const ZY = 770, PPD = 18, CX = [470, 960, 1450], BWD = 170;
+const ZY = 770, PPD = 18, CX = [700, 1220], BWD = 170;
 export const ChovyVsGreats: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C8D;
   const head = k(f, 0, 10);
-  const cue = [wa(0, "faker"), wa(0, "faker") + 12, wa(0, "chovy")];
+  const cue = [Math.max(6, wa(0, "chovy") - 4), wa(0, "faker")];
   const lit = k(f, wa(0, "opposite"));
   return (
     <AbsoluteFill>
@@ -150,18 +150,19 @@ export const ChovyLosses: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         const x = a.x + (b.x - a.x) * split, y = a.y + (b.y - a.y) * split;
         const five = s.s === "2-3";
         return (
-          <div key={idx} style={{ position: "absolute", left: x, top: y, width: SQ, height: SQ, borderRadius: 14, opacity: all, background: sq(RED),
+          <div key={idx} style={{ position: "absolute", left: x, top: y, width: SQ, height: SQ, borderRadius: 14, opacity: all, background: sq(grp === 1 && split > 0.5 ? GREEN : RED),
             boxShadow: five ? `0 0 0 ${5 * g5}px ${JX.gold}` : "none", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "#fff" }}>
             <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 34, lineHeight: 1 }}>{s.s}</div>
             <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 15, opacity: 0.9 }}>{Math.round(s.p * 100)}%</div>
           </div>
         );
       })}
-      {[{ x: 250, n: DOG.length, t: "EXPECTED TO LOSE", s: "THEIR ELO CHANCE WAS 50% OR LESS" }, { x: 1110, n: FAV.length, t: "EXPECTED TO WIN", s: "THEIR ELO CHANCE WAS OVER 50%" }].map((g, i) => (
+      {/* ay draft 7 n9: expected to lose in red, expected to win in green */}
+      {[{ x: 250, n: DOG.length, t: "EXPECTED TO LOSE", s: "THEIR ELO CHANCE WAS 50% OR LESS", c: RED }, { x: 1110, n: FAV.length, t: "EXPECTED TO WIN", s: "THEIR ELO CHANCE WAS OVER 50%", c: GREEN }].map((g, i) => (
         <div key={i} style={{ position: "absolute", left: g.x, top: 230, opacity: split, display: "flex", alignItems: "center", gap: 22 }}>
           <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 1, color: JX.ink }}>{g.n}</div>
           <div>
-            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1.05 }}>{g.t}</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: g.c, lineHeight: 1.05 }}>{g.t}</div>
             <Tiny col={JX.mute} size={16}>{g.s}</Tiny>
           </div>
         </div>

@@ -9,7 +9,7 @@
 //         Ref: Jxmy 3hZ6Su5PVnI g02 head-to-head (two sides facing, a sign between).
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
-import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock, voClock7 } from "./lk";
 import { Badge, Face, INTER, JX, OSW, Tiny } from "./jx";
 import TP from "../data/trait_points.json";
 
@@ -86,7 +86,9 @@ export const TraitScatter: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 };
 
 /* ------------------------------------------------ 8j-8k ------------------------------------------------ */
-const CJ = voClock(["8j", "8k"]);
+// Draft 8 (ay 2 Dec 08:05, R1/R2): the draft 6 graph restored. [8k] is longer now; its new words ("in big games the gaps
+// get bigger") get the +49 / -44 beat so the screen matches the line (R4). Nothing else changed.
+const CJ = voClock7(["8j", "8k"]);
 export const L8JK_DUR = CJ.dur + 24;
 const GRP = [
   { name: "REGULAR SEASON", n: "19,066 GAMES", elo: 65.0, won: 64.4, ci: [-1.2, 0.1] },
@@ -104,9 +106,12 @@ export const PressureBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { elo: wa(1, "even"), won: wa(1, "even") + 12 },
   ];
   const ci = k(f, wa(1, "couple"), 12);
+  const gapIn = k(f, wa(1, "gaps"), 14), out = 1 - gapIn;
+  const favT = k(f, wa(1, "favourite"), 20), dogT = k(f, wa(1, "underdog"), 20);
   return (
     <AbsoluteFill>
       <Concrete />
+      <AbsoluteFill style={{ opacity: out }}>
       <TitleTag title="DO FAVOURITES FREEZE IN BIG GAMES?" sub="HOW OFTEN THE FAVOURITE WON VS WHAT ELO SAID BEFORE THE GAME · 2014-2026" o={head} x={470} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {[0, 10, 20, 30, 40, 50, 60, 70].map((v) => (
@@ -148,6 +153,24 @@ export const PressureBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </React.Fragment>
         );
       })}
+      </AbsoluteFill>
+      {gapIn > 0 && (
+        <AbsoluteFill style={{ opacity: gapIn }}>
+          <TitleTag title="IN BIG GAMES, THE GAPS GET BIGGER" sub="LANE GOLD AT 15 MINUTES, COMPARED WITH THEIR NORMAL GAMES" o={1} x={470} />
+          <div style={{ position: "absolute", left: 560, width: 800, top: 600, height: 3, background: "rgba(255,255,255,0.55)" }} />
+          {[{ t: "FAVOURITE'S LANERS", v: 49, x: 700, g: favT, col: JX.blue }, { t: "UNDERDOG'S LANERS", v: -44, x: 1090, g: dogT, col: JX.grey }].map((b) => {
+            const h = Math.abs(b.v) * 5 * b.g, up = b.v > 0;
+            return (
+              <React.Fragment key={b.t}>
+                <div style={{ position: "absolute", left: b.x, width: PBW, top: up ? 600 - h : 603, height: h, borderRadius: up ? `${PBW / 2}px ${PBW / 2}px 0 0` : `0 0 ${PBW / 2}px ${PBW / 2}px`,
+                  background: `linear-gradient(${up ? 180 : 0}deg, ${b.col}, ${b.col}c8 40%, ${b.col}30 100%)` }} />
+                <div style={{ position: "absolute", left: b.x - 60, width: PBW + 120, textAlign: "center", top: up ? 600 - h - 90 : 603 + h + 10, opacity: b.g, fontFamily: OSW, fontWeight: 700, fontSize: 72, color: JX.ink }}>{up ? "+" : "−"}{Math.abs(Math.round(b.v * b.g))}</div>
+                <div style={{ position: "absolute", left: b.x - 80, width: PBW + 160, textAlign: "center", top: up ? 620 : 550, opacity: b.g, fontFamily: OSW, fontWeight: 700, fontSize: 30, color: JX.ink }}>{b.t}</div>
+              </React.Fragment>
+            );
+          })}
+        </AbsoluteFill>
+      )}
       <Subs show={sub} ids={["8j", "8k"]} texts={CJ.texts} clock={CJ} />
     </AbsoluteFill>
   );
