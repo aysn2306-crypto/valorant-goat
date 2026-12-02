@@ -662,3 +662,43 @@ export const Ranking6: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     </AbsoluteFill>
   );
 };
+
+/* ================================================= [2] two Chovys =================================================
+ * ay draft-5 note 9: two DIFFERENT real photos, like two different people. Ref: Jxmy head-to-head board, "The Greatest
+ * MVP Race of Our Time" (GPH4nK5sQ-8) g01 (two players side by side, a big number under each).
+ * Left: Chovy in the Worlds 2026 knockout trailer (lol-second-goat/footage/27_chovy_alone_in_arena.mp4 0:00.2), a
+ * stand-in until a frame of the Sept 2026 KT series is downloaded on ay's PC. Right: Chovy at his desk in the final,
+ * the player cam straight after his Syndra lock-in (F26 G1 draft, F26_110 1:57 = broadcast 3:47).
+ * Numbers: 10.6 CS/min vs KT (LCK playoffs, Sept 2026), 7.7 in the final (script [2]). */
+const C2 = voClock(["2"]);
+export const L2_DUR = C2.dur + 24;
+export const TwoChovys: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C2;
+  const P = [
+    { img: "chovy_2026_trailer.jpg", pos: "22% 35%", at: wa(0, "chovy"), num: "10.6", numAt: wa(0, "ten"), tag: "VS KT, TWO MONTHS BEFORE", col: UP },
+    { img: "chovy_final_desk.jpg", pos: "50% 30%", at: wa(0, "biggest"), num: "7.7", numAt: wa(0, "seven"), tag: "THE WORLDS FINAL", col: DOWN },
+  ];
+  const PW = 780, PH = 560, X = [150, 990], TOP = 110;
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      {P.map((p, i) => {
+        const o = ease(f, p.at - 4, 14), n = k(f, p.numAt, 10);
+        return (
+          <React.Fragment key={i}>
+            <div style={{ position: "absolute", left: X[i], top: TOP, width: PW, height: PH, borderRadius: 18, overflow: "hidden", opacity: o,
+              transform: `translateY(${(1 - o) * 30}px)`, border: `6px solid ${n > 0.5 ? p.col : JX.box}`, boxSizing: "border-box" }}>
+              <Img src={staticFile(`cards/${p.img}`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: p.pos }} />
+            </div>
+            <div style={{ position: "absolute", left: X[i], width: PW, top: TOP + PH + 30, textAlign: "center", opacity: n, transform: `scale(${0.9 + 0.1 * n})` }}>
+              <Big size={150} col={p.col}>{p.num}<span style={{ fontSize: 60, color: JX.ink, marginLeft: 16 }}>CS/MIN</span></Big>
+              <Tiny col={JX.mute} size={22} style={{ marginTop: 10 }}>{p.tag}</Tiny>
+            </div>
+          </React.Fragment>
+        );
+      })}
+      <Subs show={sub} ids={["2"]} texts={C2.texts} clock={C2} />
+    </AbsoluteFill>
+  );
+};

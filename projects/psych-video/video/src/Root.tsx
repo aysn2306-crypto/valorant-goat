@@ -30,7 +30,7 @@ import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
 import { Momentum, M54_55_DUR } from "./g3/Momentum";
 import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
 import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
-  Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6 } from "./g3/D6";
+  Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR } from "./g3/D6";
 
 loadFonts();
 
@@ -64,6 +64,7 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L08j-k-favourites-pressure", PressureBars, L8JK_DUR],
   ["L28b-drx-odds", DrxOdds, L28B_DUR],
   // draft 6 (2 Dec)
+  ["L02-two-chovys", TwoChovys, L2_DUR],
   ["L04-six-reasons", SixCards, L4_DUR],
   ["L06-07-lane-gold-15", LaneBars, L6_7_DUR],
   ["L07b-damage-share", DamageShare, L7B_DUR],
