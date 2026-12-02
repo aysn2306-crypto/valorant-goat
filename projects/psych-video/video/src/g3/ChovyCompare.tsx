@@ -34,12 +34,16 @@ const Check: React.FC<{ on: boolean; o: number }> = ({ on, o }) => (
   </svg>
 );
 
-const Panel: React.FC<{ side: "l" | "r"; o: number; title: string; sub: string }> = ({ side, o, title, sub }) => (
+// 2 Dec 05:00 (ay's draft 6 note 8-9): this old layout is back; only the photos change. Each side gets its own real,
+// labelled broadcast photo (public/cards/, never pushed): left = Chovy after beating KT, right = Chovy in the Worlds final.
+const PHOTO_L = { src: "cards/chovy_after_kt.jpg", pos: "50% 30%" };
+const PHOTO_R = { src: "cards/chovy_final_clear.jpg", pos: "50% 30%" };
+const Panel: React.FC<{ side: "l" | "r"; o: number; title: string; sub: string; photo: { src: string; pos: string } }> = ({ side, o, title, sub, photo }) => (
   <div style={{ position: "absolute", top: 0, bottom: 0, width: 470, [side === "l" ? "left" : "right"]: 0, background: "#262A33",
     transform: `translateX(${(1 - o) * (side === "l" ? -470 : 470)}px)`, overflow: "hidden" }}>
     <div style={{ position: "absolute", top: 64, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 70, color: INK, letterSpacing: 1, lineHeight: 1, whiteSpace: "nowrap" }}>{title}</div>
     <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 26, color: MUTE, letterSpacing: 1, whiteSpace: "nowrap" }}>{sub}</div>
-    <Img src={staticFile("players/chovy.png")} style={{ position: "absolute", bottom: 0, left: -40, width: 550, height: 550, objectFit: "cover", objectPosition: "50% 0%", filter: side === "r" ? "grayscale(0.6)" : undefined }} />
+    <Img src={staticFile(photo.src)} style={{ position: "absolute", top: 210, bottom: 0, left: 0, width: 470, objectFit: "cover", objectPosition: photo.pos }} />
   </div>
 );
 
@@ -53,8 +57,8 @@ export const ChovyCompare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Concrete />
-      <Panel side="l" o={ko(lIn)} title="CHOVY VS KT" sub="LCK PLAYOFFS · 1 SEP 2026" />
-      <Panel side="r" o={ko(rIn)} title="CHOVY VS BLG" sub="WORLDS FINAL · 14 NOV 2026" />
+      <Panel side="l" o={ko(lIn)} title="CHOVY VS KT" sub="LCK PLAYOFFS · 1 SEP 2026" photo={PHOTO_L} />
+      <Panel side="r" o={ko(rIn)} title="CHOVY VS BLG" sub="WORLDS FINAL · 14 NOV 2026" photo={PHOTO_R} />
       <div style={{ position: "absolute", left: x0, width: x1 - x0, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 2, color: INK, opacity: ko(lIn) }}>TWO MONTHS APART</div>
       {ROWS.map((r, i) => {
         const la = r.big ? lVal + 4 : lIn + 6 + i * 5, ra = r.big ? rVal : rIn + 6 + i * 5;

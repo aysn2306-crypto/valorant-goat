@@ -311,11 +311,14 @@ export const PenaltyGoal: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * team wins 2.8, five or more about 1 in 9 (11%); VIT +2,994 -> 86%. */
 const CR = voClock(["35", "36", "37", "38", "39", "40"]);
 export const L35_40_DUR6 = CR.dur + 24;
-const RG: { opp: string; logo?: string; w: boolean; gd: number }[] = [
-  { opp: "FNC", w: false, gd: -320 }, { opp: "KCB", w: false, gd: -2741 }, { opp: "KC", w: false, gd: -2628 }, { opp: "GX", w: false, gd: -3119 },
+// Logos (ay draft 6 note 20): Leaguepedia square logos; KC Blue uses Karmine Corp's logo, so it carries a small "BLUE" tag.
+const RG: { opp: string; logo?: string; inv?: boolean; tag?: string; w: boolean; gd: number }[] = [
+  { opp: "FNC", logo: "Fnatic.png", w: false, gd: -320 }, { opp: "KCB", logo: "Karmine_Corp_Blue.png", tag: "BLUE", w: false, gd: -2741 },
+  { opp: "KC", logo: "Karmine_Corp.png", w: false, gd: -2628 }, { opp: "GX", logo: "GIANTX.png", inv: true, w: false, gd: -3119 },
   { opp: "TH", logo: "Team_Heretics.png", w: true, gd: -2898 }, { opp: "SHF", logo: "Shifters.png", w: true, gd: -2431 },
   { opp: "MKOI", logo: "Movistar_KOI.png", w: true, gd: -1362 }, { opp: "G2", logo: "G2_Esports.png", w: true, gd: -1018 },
-  { opp: "NAVI", w: false, gd: -1127 }, { opp: "SK", w: true, gd: -2069 }, { opp: "VIT", logo: "Team_Vitality.png", w: false, gd: 2994 },
+  { opp: "NAVI", logo: "Natus_Vincere.png", w: false, gd: -1127 }, { opp: "SK", logo: "SK_Gaming.png", inv: true, w: true, gd: -2069 },
+  { opp: "VIT", logo: "Team_Vitality.png", w: false, gd: 2994 },
 ];
 const RX0 = 330, RSL = 128, RBW = 88, RZY = 590, RPPG = 0.072, RFIX = 120;
 const CR37 = voClock(["37", "38", "39", "40"]);
@@ -385,7 +388,14 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
               borderRadius: hv >= 0 ? `${RBW / 2}px ${RBW / 2}px 0 0` : `0 0 ${RBW / 2}px ${RBW / 2}px`,
               background: `linear-gradient(${hv >= 0 ? 180 : 0}deg, ${col}, ${col}c8 45%, ${col}50)`,
               outline: lit > 0.05 || (last && vit > 0.05) ? `${5 * Math.max(lit, last ? vit : 0)}px solid ${JX.ink}` : undefined, outlineOffset: 3 }} />
-            {r.logo ? <Logo src={r.logo} x={x + RBW / 2} y={880} s={70} o={t} /> :
+            {/* ay draft 6 note 22: the result is written in the bar, not only its colour */}
+            {(!last || lostV > 0.5) && (() => {
+              const inside = hh >= 64, ly = hv >= 0 ? (inside ? RZY - hh + 10 : RZY - hh - 52) : (inside ? RZY + hh - 54 : RZY + hh + 8);
+              return <div style={{ position: "absolute", left: x, width: RBW, top: ly, textAlign: "center", opacity: t }}>
+                <Big size={44} col={inside ? "#101114" : col}>{last ? "L" : r.w ? "W" : "L"}</Big></div>;
+            })()}
+            {r.tag && <div style={{ position: "absolute", left: x - 20, width: RBW + 40, top: 918, textAlign: "center", opacity: t }}><Tiny col={JX.mute} size={16}>{r.tag}</Tiny></div>}
+            {r.logo ? <Logo src={r.logo} x={x + RBW / 2} y={880} s={70} o={t} invert={r.inv} /> :
               <div style={{ position: "absolute", left: x - 20, width: RBW + 40, top: 866, textAlign: "center", opacity: t }}><Tiny col={JX.mute} size={20}>{r.opp}</Tiny></div>}
           </React.Fragment>
         );
@@ -482,30 +492,39 @@ export const Peaking: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * logos at their rank). Data: analysis/draft6/favourite.json (rank by our Elo on the day each Worlds started). */
 const CB = voClock(["P3b"]);
 export const LP3B_DUR = CB.dur + 24;
-const WR = [{ y: 2022, g: 1, t: 6, won: false }, { y: 2023, g: 2, t: 8, won: true }, { y: 2024, g: 1, t: 10, won: true }, { y: 2025, g: 1, t: 5, won: true }, { y: 2026, g: 1, t: 6, won: false }];
+// pl = where they finished at that Worlds (Leaguepedia TournamentResults; 3.5 = 3rd-4th, 6.5 = 5th-8th).
+// ay draft 6 note 25: the graphic is liked; after "still" it flips from the Elo rank to where they placed, title with it.
+const WR = [{ y: 2022, g: 1, t: 6, gp: 3.5, tp: 2, won: false }, { y: 2023, g: 2, t: 8, gp: 6.5, tp: 1, won: true }, { y: 2024, g: 1, t: 10, gp: 3.5, tp: 1, won: true },
+  { y: 2025, g: 1, t: 5, gp: 3.5, tp: 1, won: true }, { y: 2026, g: 1, t: 6, gp: 2, tp: 3.5, won: false }];
+const PLACE_COLS = [{ p: 1, t: "1ST" }, { p: 2, t: "2ND" }, { p: 3.5, t: "3RD-4TH" }, { p: 6.5, t: "5TH-8TH" }];
 export const WorldsRank: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = CB;
   const head = k(f, 0, 10);
   const RX = (r: number) => 420 + (r - 1) * 140, Y0 = 270, RH = 128;
-  const gAt = wa(0, "number"), tAt = wa(0, "fifth"), wonAt = wa(0, "three");
+  const gAt = wa(0, "number"), tAt = wa(0, "fifth"), flipAt = wa(0, "still");
+  const flip = k(f, flipAt, 12);
+  const mv = (i: number) => ease(f, flipAt + 6 + i * 5, 22);
   return (
     <AbsoluteFill>
       <Concrete />
-      <TitleTag title="RANK GOING INTO WORLDS" sub="BY OUR MODEL, ON THE DAY EACH WORLDS STARTED" o={head} x={110} />
+      <TitleTag title="RANK GOING INTO WORLDS" sub="BY OUR MODEL'S ELO, ON THE DAY EACH WORLDS STARTED" o={head * (1 - flip)} x={110} />
+      <TitleTag title="WHERE THEY PLACED AT WORLDS" sub="FINAL STANDINGS" o={flip} x={110} />
       {Array.from({ length: 10 }, (_, i) => (
-        <div key={i} style={{ position: "absolute", left: RX(i + 1) - 50, width: 100, top: 200, textAlign: "center", opacity: head }}><Big size={40} col={JX.mute}>#{i + 1}</Big></div>
+        <div key={i} style={{ position: "absolute", left: RX(i + 1) - 50, width: 100, top: 200, textAlign: "center", opacity: head * (1 - flip) }}><Big size={40} col={JX.mute}>#{i + 1}</Big></div>
+      ))}
+      {PLACE_COLS.map((c) => (
+        <div key={c.t} style={{ position: "absolute", left: RX(c.p) - 90, width: 180, top: 200, textAlign: "center", opacity: flip }}><Big size={40} col={JX.mute}>{c.t}</Big></div>
       ))}
       {WR.map((r, i) => {
-        const y = Y0 + i * RH;
-        const lit = r.won ? k(f, wonAt + (i - 1) * 4, 10) : 0;
+        const y = Y0 + i * RH, m = mv(i);
+        const lit = r.won ? flip * m : 0;
         return (
           <React.Fragment key={r.y}>
             <div style={{ position: "absolute", left: 120, top: y, width: 1700, height: RH - 18, borderRadius: 16, background: `rgba(255,255,255,${0.03 + 0.07 * lit})`, border: `3px solid rgba(226,174,58,${lit})`, opacity: head }} />
             <div style={{ position: "absolute", left: 150, top: y + 24, opacity: head }}><Big size={58}>{r.y}</Big></div>
-            <Logo src="GenG.png" x={RX(r.g)} y={y + (RH - 18) / 2} s={84} o={k(f, gAt + i * 4, 8)} />
-            <Logo src="T1.png" x={RX(r.t)} y={y + (RH - 18) / 2} s={90} o={k(f, tAt + i * 4, 8)} />
-            {r.won && <div style={{ position: "absolute", left: 1500, top: y - 14, opacity: lit }}><span style={{ background: JX.gold, color: JX.dark, fontFamily: OSW, fontWeight: 700, fontSize: 24, letterSpacing: 1, padding: "2px 14px", borderRadius: 20 }}>T1 WON IT</span></div>}
+            <Logo src="GenG.png" x={RX(r.g + (r.gp - r.g) * m)} y={y + (RH - 18) / 2} s={84} o={k(f, gAt + i * 4, 8)} />
+            <Logo src="T1.png" x={RX(r.t + (r.tp - r.t) * m)} y={y + (RH - 18) / 2} s={90} o={k(f, tAt + i * 4, 8)} />
           </React.Fragment>
         );
       })}

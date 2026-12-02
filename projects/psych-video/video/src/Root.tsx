@@ -31,6 +31,8 @@ import { Momentum, M54_55_DUR } from "./g3/Momentum";
 import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
 import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
   Peaking, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR, L37_40_DUR6 } from "./g3/D6";
+import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
+import { PageAnxiety, L8M_DUR7, PageCs, L10_DUR7, RankingJx, LV_DUR8 } from "./g3/D7";
 import { RatonesCalendar, L35_36_DUR, WorldsPath, L41C_DUR, FinalsUnits, L41D_DUR, DrxOneInThree, L28B_DUR6, DamageStack, L7B_DUR6, AfterWinCards, LM56_DUR6, ComfortOptions, L48_DUR7, AboveExpectedLine, L8D_DUR6, LaneTraitScatter, L8GH_DUR6, HotHandFlat, LM56_DUR7, RankingList, LV_DUR7, LaneTable, L6_7_DUR7, FreezeRings, L8JK_DUR7 } from "./g3/D6b";
 const Ratones37: React.FC<{ sub?: boolean }> = (p) => <RatonesStrip {...p} from37 />;
 
@@ -70,6 +72,10 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L28b-drx-one-in-three", DrxOneInThree, L28B_DUR6],
   // draft 6 (2 Dec)
   ["L02-two-chovys", TwoChovys, L2_DUR],
+  ["L02-chovy-cs-compare", ChovyCompare, L02_DUR],
+  ["L08m-page-anxiety", PageAnxiety, L8M_DUR7],
+  ["L10-page-cs", PageCs, L10_DUR7],
+  ["LV1-3b-ranking-jx", RankingJx, LV_DUR8],
   ["L04-six-reasons", SixCards, L4_DUR],
   ["L06-07-lane-gold-15", LaneBars, L6_7_DUR],
   ["L06-07-lane-table", LaneTable, L6_7_DUR7],
