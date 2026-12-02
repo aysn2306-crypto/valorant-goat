@@ -37,6 +37,7 @@ import { SeeryPage, L41D_SEERY_DUR } from "./g3/D9";
 import { BlueSide, D4_DUR, SurprisePicks, D3_DUR, SeriesHLE, D2_DUR, GenGvsChovy, L8I_DUR, SeriesDRX, M54_DUR, StreakGrid, M58_DUR } from "./g3/D10";
 import { WaveMap, L13_DUR, ConesStudy, L11_DUR, RecapGrid, LV1R_DUR } from "./g3/D12";
 import { AzirPromo, L23_DUR, DraftHead, L43_DUR } from "./g3/D13";
+import { YearToYear, LP3C_DUR } from "./g3/D14";
 import { TiltBars, M54C5_DUR, GoldByGame, L8C2_DUR, OwnVsMates, L8N_C1_DUR, KnightBoard, L18C18_DUR, UnderdogCounter, LU1_DUR, AheadColumns, LU2_DUR, FirstTimeFlip, L45C3_DUR, NextGame, L19B_DUR, HostSpikes, LS3_DUR, PaceTracks, LS4_DUR, StreakLine, LM55B_DUR, DebutCount, LS2_DUR } from "./g3/D11";
 import { PageAnxiety, L8M_DUR7, PageCs, L10_DUR7, RankingJx, LV_DUR8, PeakingLines, PEAK_DUR, RankingJx7, LV_DUR_D7, PeakingLines7, PEAK_DUR7 } from "./g3/D7";
 import { RatonesCalendar, L35_36_DUR, WorldsPath, L41C_DUR, FinalsUnits, L41D_DUR, DrxOneInThree, L28B_DUR6, DamageStack, L7B_DUR6, AfterWinCards, LM56_DUR6, ComfortOptions, L48_DUR7, AboveExpectedLine, L8D_DUR6, LaneTraitScatter, L8GH_DUR6, HotHandFlat, LM56_DUR7, RankingList, LV_DUR7, LaneTable, L6_7_DUR7, FreezeRings, L8JK_DUR7 } from "./g3/D6b";
@@ -112,6 +113,7 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["LV1-recap-grid", RecapGrid, LV1R_DUR],
   ["L23-azir-promo", AzirPromo, L23_DUR],
   ["L43-draft-head", DraftHead, L43_DUR],
+  ["LP3c-year-to-year", YearToYear, LP3C_DUR],
   ["LS3-host-spikes", HostSpikes, LS3_DUR],
   ["LS4-pace-tracks", PaceTracks, LS4_DUR],
   ["Lm55b-streak-line", StreakLine, LM55B_DUR],
