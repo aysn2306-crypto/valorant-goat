@@ -103,7 +103,7 @@ talk("m60", X8P("I17_deng2024_streaks_hkbu", 0))
 
 # ending
 talk("V1", (F(12520, 0.7), 1.5), (G("LV1-recap-grid", 1.5), 15.061 - 1.5))  # LV1 is black for its first 1.5 s
-talk("V4", F(240))
+talk("V4", (X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330), 9.0), (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=9), 13.952 - 9.0))  # shot list: a solo queue game, then the autopilot (farming) shot on "autopilot"
 talk("68", RF("50:24"))
 rclip("50:29", "50:45", tag=("Deft", "DRX AD carry"))
 talk("69", dict(type="outro", lines=["HAVE A BLESSED DAY", "Not endorsed by Riot Games. League of Legends footage © Riot Games."]))
