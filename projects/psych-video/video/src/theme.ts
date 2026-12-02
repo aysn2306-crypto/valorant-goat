@@ -55,6 +55,7 @@ export const loadFonts = () => {
   loadFont({ family: "Barlow Condensed", url: staticFile("fonts/BarlowCondensed-Bold.ttf"), weight: "700" });
   loadFont({ family: "Archivo Black", url: staticFile("fonts/ArchivoBlack.ttf") });
   loadFont({ family: "Orbitron", url: staticFile("fonts/Orbitron.ttf"), weight: "400 900" });
+  loadFont({ family: "Caveat", url: staticFile("fonts/Caveat.ttf"), weight: "400 700" }); // OFL, Google Fonts: the hand-written notes in Jxmy GPH4nK5sQ-8 g09
   loadFont({ family: "IBM Plex Mono", url: staticFile("fonts/IBMPlexMono-Medium.ttf"), weight: "500" });
   loadFont({ family: "IBM Plex Mono", url: staticFile("fonts/IBMPlexMono-SemiBold.ttf"), weight: "600" });
   loadFont({ family: "Inter", url: staticFile("fonts/Inter-Variable.ttf"), weight: "100 900" });

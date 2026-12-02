@@ -1,0 +1,562 @@
+{
+ "1": {
+  "text": "A day or two after BLG won the World Championship, their mid laner, knight, went live on stream, and a lot of what he wanted to talk about wasn't his own trophy. It was the guy he beat.",
+  "sec": 11.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "2": {
+  "text": "And honestly, you can see why. Chovy is the guy who farms like a robot, and a couple of months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it was seven point seven.",
+  "sec": 13.53,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "3": {
+  "text": "So did Chovy actually choke? Pretty much everyone in the comments thinks so, and I get why, but the more I dug into it, the more I realised it's a question that isn't really about Chovy. It's about everything that goes on in a pro's head.",
+  "sec": 13.53,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "4": {
+  "text": "So I went back through the data from every big league and international event, and I tested all the things people say about the mental side of League of Legends, like the pressure, having nothing to lose, the mind games in the draft, peaking at the right time and tilt. Some of them turned out to be true, and some of them are complete myths.",
+  "sec": 19.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "6": {
+  "text": "So instead of just looking at KDA, I looked at what really shows a laner's level, which is how far ahead or behind he is of the player opposite him at fifteen minutes. All year, Chovy was nearly three hundred gold up on his lane opponent at fifteen. In the final he was five hundred down, and it wasn't just him: Canyon and Kiin went from ahead to behind as well. The only Gen.G player who actually won his lane was Ruler, by seven hundred gold.",
+  "sec": 25.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "7": {
+  "text": "And knight? He was about five hundred up on his lane all year, and in the final he was five hundred up again. So BLG didn't play some crazy, perfect final. They just played like they'd played all year, and Gen.G didn't.",
+  "sec": 12.35,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "7b": {
+  "text": "But here's the weird part. Chovy's share of Gen.G's damage in the final was actually about the same as always. So he was still doing his job in fights. It was the lane, the part that's normally on autopilot for him, that went.",
+  "sec": 12.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8": {
+  "text": "And the funny thing is, Chovy was already losing his lane before the final. At that Worlds he was behind on gold at fifteen minutes in seven of Gen.G's eleven games, but Gen.G won six of those seven anyway, because they were so much better than everyone they played that it didn't matter. They hadn't lost a single series, so nobody ever had to notice.",
+  "sec": 19.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "41c": {
+  "text": "BLG had a very different Worlds. They'd already lost twice, to Movistar KOI and to Top Esports, so they'd had time to work out what was going wrong. And in the final, Chovy was behind in three of the four games, and this time Gen.G lost all three, because for the first time they were playing a team as good as them. So his lane had been losing all tournament, and the final was just the first time it actually cost them.",
+  "sec": 24.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "E1": {
+  "text": "So did Gen.G just get unlucky? To answer that, I'm bringing back the Elo system I built in my last video. Every team has a rating that goes up when they win and down when they lose, and the gap between two ratings tells you how likely each team is to win before the game even starts. So if a team loses when it had a sixty percent chance, that's not on its own a collapse, that's just the forty percent.",
+  "sec": 23.82,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8c": {
+  "text": "So let's go through every best of five Chovy has ever played on stage, all seventy five of them, and use Elo to work out how likely his team was to win each one. He was expected to win about fifty one of them, and he won fifty.",
+  "sec": 14.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8d": {
+  "text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win. It's just that Faker wins about thirteen more than he should, which honestly isn't fair on anyone, and obviously that's who everyone compares him to.",
+  "sec": 12.94,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8m": {
+  "text": "But Chovy has actually said the pressure gets to him. After Gen.G lost to KT at Worlds last year, he said that when the game isn't going their way he gets anxious, and that the anxiety gets to him and he starts making misplays.",
+  "sec": 12.94,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8n": {
+  "text": "So is he right about himself? I took the twelve best of fives Gen.G lost when they were the favourite, and compared every player with his own normal level. When you lose, everyone drops a bit, but Chovy fell about twice as far below his normal as his teammates did, which is the biggest gap of any of the sixteen mids I checked. And Faker, in the same spot, dropped exactly as much as his teammates and no more.",
+  "sec": 23.24,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8n2": {
+  "text": "So he's kind of right, though with twelve series it's a hint, not proof. And it's his farm that drops, about half a CS a minute below his normal, not his nerve, because in those games he doesn't die more than his teammates and he actually takes on more of the damage.",
+  "sec": 15.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8i": {
+  "text": "And this year it really was his own. Over his career, when Gen.G dropped in big games, it was usually the whole team dropping together, but in 2026 Gen.G as a team held up in big games and Chovy didn't, in the same year he was learning to play a different way.",
+  "sec": 15.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "10": {
+  "text": "Back in April, Chovy actually said that it's fine to fall a bit behind in CS if your team can make use of it. So this year, the guy famous for farming was learning to leave his wave.",
+  "sec": 11.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "11": {
+  "text": "And in 2002, a psychologist had experienced footballers dribble through cones, and when they focused on their foot, they did worse than when they were distracted.",
+  "sec": 7.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "13": {
+  "text": "For Chovy, farming a wave was autopilot, and that's a good thing, because when your hands run it on their own, your brain is free for the map. But this year he had to start thinking about when to drop the wave to help his team, and the second you start thinking about your hands, you take the autopilot away.",
+  "sec": 17.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "15": {
+  "text": "And that's exactly what knight was talking about. In game three, Chovy was on Annie, and knight said he could see him with no mana in the bot half, still walking over to help his team because his muscle memory told him to.",
+  "sec": 12.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "18": {
+  "text": "But the bigger thing knight talked about wasn't the waves, it was the lane. If you guys have watched knight's POV from the final, you'll see how free it felt for him. In game four Chovy was on Akali, an assassin, where he should have been putting so much pressure on knight, and instead knight's Twisted Fate had all the agency in the game and was making way more impactful plays than Chovy. knight was twelve hundred gold up at fifteen minutes with the same CS, so it all came from plays, and he was in ninety one percent of BLG's kills, when Chovy was in fifty five percent of Gen.G's.",
+  "sec": 32.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "V0": {
+  "text": "So overall, Chovy isn't a particularly clutch player, but he's nowhere near the choker the community makes him out to be.",
+  "sec": 6.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8b": {
+  "text": "He's already proved himself by winning titles that are almost as hard as Worlds, like MSI, and a lot of great players never win the biggest prize in their game. Chovy just hasn't got there yet.  **** The data busts \"almost as hard as Worlds\": with the League video's method, Gen.G's MSI 2024 was a 29% chance and MSI 2025 a 33% chance, easier than every Worlds except 2015 and 2020 (a typical Worlds is about 1 in 9) (data c8b). Your line stays for now. **Recommended:** \"He's already won MSI twice in a row, and a lot of great players never win the biggest prize in their game. Chovy just hasn't got there yet.\" This keeps your point without a claim the data says is wrong.",
+  "sec": 37.35,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "19": {
+  "text": "So if it's not really Chovy's nerves, is it the pressure of the stage itself? Because BLG weren't fearless robots either. On their stream that night, they admitted how scared they were.",
+  "sec": 9.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "19b": {
+  "text": "But what I really like is how they got through it: you just have to win one game at a time. And the numbers actually back them on that. After a pro team loses a game in a series, it wins the next one forty three and a half percent of the time, and the model, which only knows how good the two teams are, expects forty three and a half. So the game you just lost really is gone, and the only one that matters is the next one.",
+  "sec": 26.47,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8j": {
+  "text": "And it's the same for the favourite under all that pressure in a final. The favourite won fifty nine and a half percent of finals games, when Elo said they'd win about sixty, so the better team doesn't freeze.",
+  "sec": 11.47,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "22": {
+  "text": "But that doesn't mean pressure does nothing to you, especially in your own games. A study of two hundred and ten competitive gamers found the ones who crack most are the ones who turn inward and worry about how everyone else sees them.",
+  "sec": 12.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "23": {
+  "text": "So imagine it's your promotion game, and you've decided to first time Azir in the mid lane, but before the minions have even spawned you're already thinking about how your teammates are going to flame you if you get first blooded. And then you get first blooded.",
+  "sec": 13.82,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "25": {
+  "text": "So is it true that the team with nothing to lose is the dangerous one? In 2022, DRX went to Worlds as Korea's fourth seed, and nobody expected anything from them, including the players.",
+  "sec": 10.0,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "26": {
+  "text": "Deft hadn't been past a quarter final since 2014, and his goal for that Worlds wasn't even to win it.",
+  "sec": 5.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "28": {
+  "text": "And the other side of the final had all the expectation, with T1's own players saying it would be three nil.",
+  "sec": 6.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "29": {
+  "text": "And football has the perfect example of what that kind of expectation does to you, which is the penalty shootout. A Norwegian researcher, Geir Jordet, split every kick at the biggest tournaments by what was riding on it. When scoring would win the shootout, players scored about ninety two percent of the time, but when missing would lose it, that dropped to about sixty two.",
+  "sec": 19.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "28b": {
+  "text": "But by my Elo, DRX actually had about a one in three chance in that final, so it's an upset, but it's the kind of upset that happens one time in three.",
+  "sec": 9.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "32": {
+  "text": "And DRX's coach Ssong knew it, because before game five of the final, he did something every coach should copy.",
+  "sec": 5.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "U1": {
+  "text": "So I checked whether underdogs really do better when they've got nothing to lose. In finals, underdogs win forty and a half percent of games, and Elo says forty. In knockouts at Worlds and MSI, it's thirty eight percent, exactly what Elo says, and in game fives, forty three, also exactly what Elo says.",
+  "sec": 15.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "U2": {
+  "text": "So having nothing to lose doesn't actually make you play better. But I found something that goes the other way. When an underdog gets ahead at fifteen minutes in a big game, it wins about five percent less often than with the same lead in a normal game. Favourites don't have that problem at all. So the danger shows up when an underdog suddenly has something to lose, right when it finally gets ahead.",
+  "sec": 21.76,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "34": {
+  "text": "And the perfect example of that is probably some of you guys' favourite team, Los Ratones. Caedrel's team got invited into the LEC with a lot of fans and even other team owners saying they didn't deserve it.",
+  "sec": 11.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "41b": {
+  "text": "So the team with nothing to lose isn't secretly better, but the moment it finally has something to lose, that's when it gets hard, and that's exactly what happened to Los Ratones.",
+  "sec": 9.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8k": {
+  "text": "And that also explains the favourites from earlier. In big games their laners win their lanes by even more than usual, about fifty five gold instead of twenty three, but the favourite still wins as often as Elo says, because favourites are used to being ahead.",
+  "sec": 13.53,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "D1": {
+  "text": "But what about the mind games that happen before the game even starts? In the LCK playoffs this year, T1 put Keria on Blitzcrank in game two against Hanwha Life, a pick the Korean press called a bold call that landed perfectly, and it put T1 two nil up.",
+  "sec": 14.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "D2": {
+  "text": "And then Hanwha Life won the next three games, and the series. So I wanted to know if surprise picks actually work, and I checked every champion that nobody had played in a major league or at an international event in the last two months.",
+  "sec": 13.24,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "D3": {
+  "text": "In the regular season they do basically nothing. In playoffs and international events, teams with a surprise pick win about four percent more than they should, which is a small edge, and honestly it could still be nothing.",
+  "sec": 11.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "D4": {
+  "text": "And then there's picking your side. After every game the loser gets to choose blue or red for the next one, and back in 2017 the losing team took blue about half the time, but in 2025 it was ninety two percent. And choosing your side is worth exactly the normal blue side edge and nothing more, so everyone's basically learned to just take blue.",
+  "sec": 19.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "43": {
+  "text": "But the biggest mind game in the draft is the one in your own head, and it's the rule we've all been told: in a big game, last pick something you're comfortable on, never something new. So I tested it on the pros.",
+  "sec": 12.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "45": {
+  "text": "If you just compare players, it looks like the rule is right: in clutch games, a first time pick in the last rounds of the draft wins about three percent less than a comfort pick. But that's mostly because the players who first time a lot are weaker players.",
+  "sec": 14.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "46b": {
+  "text": "So I compared every pro with himself, in the same month. And in clutch games, a late first time pick on a high spread champion, one that's only good in the right matchup, wins no less than his comfort pick, and if anything slightly more, and the same goes for a first time safe pick. It's called Simpson's paradox, where a pattern flips once you compare like with like.",
+  "sec": 20.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "48": {
+  "text": "And I think it makes sense when you think about the mental side. A pro doesn't first time something in a playoff game on a whim. It's been scrimmed, it's a counter, and they trust it. But in normal games, a late first time safe pick actually costs you about four percent, so if you're going to first time something late, it should be a counter.",
+  "sec": 19.41,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "48b": {
+  "text": "And MachineLoLing talks about this too, champions you can blind pick versus ones with a high spread that are only good in the right matchup, and the data backs him.",
+  "sec": 8.82,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "EX1": {
+  "text": "You can see both sides in real game fives. Deft last picked Ezreal, a champion he'd played over a hundred times on stage, in game five of that quarter final against EDG, and won it.",
+  "sec": 10.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "EX2": {
+  "text": "And Oner last picked Sylas for the first time ever in a pro game, in game four of the LCK playoffs against DK in 2025, and was thirteen hundred gold up by fifteen minutes.",
+  "sec": 10.0,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "53": {
+  "text": "So comfort isn't the safe choice people think it is. A prepared counter is fine, and in the biggest games it's been at least as good a bet.",
+  "sec": 8.24,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "54": {
+  "text": "Just maybe don't first time something weird in your promos because you watched Baus do it. He took Vi top in the LEC this year, and that one didn't go great. We don't want you getting banned.",
+  "sec": 10.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P1": {
+  "text": "But there's one thing that does seem to follow certain teams around, and it's when they peak. Every T1 fan will tell you T1 just turn up at Worlds, and honestly, the numbers agree.",
+  "sec": 10.0,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P2": {
+  "text": "So I took the same Elo system and compared how every team did in the regular season in Korea with how it did at Worlds. In the regular season, T1 are basically where they should be, about one win under per hundred games. At Worlds they're seventeen above, and even against the other Korean teams at the same Worlds, they're eight above.",
+  "sec": 18.24,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P3": {
+  "text": "And Gen.G are the opposite. In the regular season they're about four above, and at Worlds against the other Korean teams they're six below, and their lanes were worse at Worlds every single year.",
+  "sec": 10.0,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P3b": {
+  "text": "And here's the funny part. Going into Worlds, Gen.G are basically always the favourite. By our model's Elo they were the number one team coming into four of the last five Worlds, and number two in the other. T1 were somewhere between fifth and tenth every single time, and they still won it three years in a row. So at Worlds, the pressure is actually flipped. T1 get to play like the underdog, and Gen.G are the ones with everything to lose.",
+  "sec": 24.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P3c": {
+  "text": "But it's not a law. Across every team, a good Worlds one year only tells you a little about the next one, and in 2026 both T1 and Gen.G played about to their level. So some teams really do peak, it's just rare.",
+  "sec": 12.65,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "P4": {
+  "text": "And I actually found a comment saying Faker probably plays better at Worlds because he doesn't have to do all the promo he does back in Korea. And to be fair, he's everywhere in Korea, he's even in an advert with Karina. But once T1 got to North America for Worlds in 2022, he was playing Rengar jungle in solo queue and just having fun, and I feel like that's exactly how you take the pressure off before a big tournament.",
+  "sec": 23.82,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m50": {
+  "text": "And the last one is tilt. In DRX's quarter final against EDG in 2022, something happened that would make any of us alt F4.",
+  "sec": 7.06,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m51": {
+  "text": "In game two, Deft teleported into EDG's base and was hitting the Nexus, the inhibitors respawned just before his last hit landed, he died, and DRX lost. That put them down oh and two against the world champions.",
+  "sec": 11.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m52": {
+  "text": "And then DRX won the next three games, and Deft last picked his comfort Ezreal to close out game five.",
+  "sec": 5.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m54": {
+  "text": "So do pros tilt after something like that? Out of seven hundred and forty two best of fives where a team went down oh and two, they came back seven point seven percent of the time. If you just use Elo, you'd expect eleven, which looks like tilt. But a team that's two nil down was probably weaker than its rating said, and once the model learns from the games already played, it expects seven point eight. So they come back exactly as often as they should.",
+  "sec": 25.59,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m55": {
+  "text": "And the series that feels completely lost, two nil up and pegged back to two all? The team that blew the lead still wins game five about half the time, which is exactly what their level says.",
+  "sec": 10.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m56": {
+  "text": "So pros really don't tilt, at least not in a way the numbers can see. After a lost game, a blown lead or going oh and two down, they win exactly as often as their level says, and I think that's honestly one of the biggest things that separates them from us.",
+  "sec": 15.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m58": {
+  "text": "Because in solo queue, if you win exactly half your games, the chance you hit a five game losing streak somewhere in a hundred games is about eighty one percent. So that losing streak you're tilting about is mostly just maths, and the tilt is the part that actually costs you.",
+  "sec": 15.0,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m60": {
+  "text": "And that's where we're different. A study of almost six hundred thousand ranked matches from top players found that losing streaks did make them play a bit worse, but taking a longer break after a loss helped.",
+  "sec": 10.88,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "V1": {
+  "text": "So this was never really about Chovy. It's about what's going on in a pro's head, and what the numbers say about it. The pressure doesn't make the better team freeze, having nothing to lose doesn't make you better, and pros don't tilt. But having something to lose right when you get ahead, peaking at the right time, and new habits that aren't on autopilot yet, those are real.",
+  "sec": 20.29,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "V4": {
+  "text": "And it's honestly the exact same in your games. Most of your lost promos are just the odds. The part you can actually change is worrying about what you could lose instead of what you can do, and the new habits you haven't played enough yet to put on autopilot.",
+  "sec": 14.71,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "68": {
+  "text": "Deft said something in that documentary that I keep thinking about.",
+  "sec": 3.24,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "69": {
+  "text": "So try something new in normals this week, then bring it into ranked, and let me know in the comments what it was. And as always, have a blessed day.",
+  "sec": 8.82,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "8e": {
+  "text": "And of the twenty five best of fives he's lost, most were ones his team was expected to lose anyway, or ones that went all the way to game five, which is basically a coin flip.",
+  "sec": 10.588,
+  "est": true
+ },
+ "8gh": {
+  "text": "So is choking just something some players are? I compared every big name's lane in big games with their own normal games. Faker is one of the few stars who's clearly better on the big stage, about eighty gold more up at fifteen than he normally is, and players like Perkz and Jankos drop the most. And over Chovy's whole time at Gen.G, when he dropped in big games, it was nearly always the whole team dropping with him.",
+  "sec": 23.235,
+  "est": true
+ },
+ "15b": {
+  "text": "In game two, about six minutes in, Chovy leaves his wave to help his team in the bot river, Xun kills him, and BLG take the dragon, and in that one minute knight farms thirteen CS to Chovy's four. And in game one it happens again: for a whole minute around eighteen minutes, Chovy's in the jungle with his team and doesn't take a single minion, while knight farms seventeen.",
+  "sec": 20.588,
+  "est": true
+ },
+ "20": {
+  "text": "Sports psychologists actually have names for those two feelings. A threat is when all you can think about is what you could lose, and a challenge is when you feel like you've got what it takes for what's in front of you. And if you start thinking you're going to lose, you probably will.",
+  "sec": 15.882,
+  "est": true
+ },
+ "23b": {
+  "text": "That's the threat feeling, and every one of us has had it. So pressure doesn't make the better team lose on its own, but it does make whoever cracks crack harder.",
+  "sec": 9.118,
+  "est": true
+ },
+ "30": {
+  "text": "And when scoring would win the shootout, players scored about ninety two percent of the time, but when missing would lose it, that dropped to about sixty two. It's the same kick from the same spot, and the big difference is whether you're thinking about winning or about losing. And T1 were the penalty taker who had to score just to not lose.",
+  "sec": 18.529,
+  "est": true
+ },
+ "35": {
+  "text": "And at first, it looked like they were right. Los Ratones lost their first four games.",
+  "sec": 4.706,
+  "est": true
+ },
+ "36": {
+  "text": "And then they won four in a row, including G2, which was the joint-longest win streak of the whole event.",
+  "sec": 5.882,
+  "est": true
+ },
+ "37": {
+  "text": "But here's the part I didn't expect when I went through their games. Los Ratones were behind in gold at fifteen minutes in ten of their eleven games, and that includes every single win.",
+  "sec": 10.0,
+  "est": true
+ },
+ "38": {
+  "text": "So I used our model to check how often a team wins from those positions, which is basically your win chance at fifteen minutes from how much gold you're up or down. From the ten games they were behind, a normal team wins about three, and winning five happens about one time in nine. Los Ratones won five, from behind, and with nothing to lose.",
+  "sec": 19.118,
+  "est": true
+ },
+ "39": {
+  "text": "And the one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. They were three thousand gold up, and teams that far ahead win about eighty five percent of the time.",
+  "sec": 14.412,
+  "est": true
+ },
+ "40": {
+  "text": "They lost it, and missed playoffs on the last day. And it's kind of ironic: the one game they were actually up gold at fifteen minutes is the one they lost. So the team that kept coming back when nobody believed in them lost the one game where they finally had something to lose.",
+  "sec": 15.882,
+  "est": true
+ },
+ "46": {
+  "text": "So once you use Elo to take team strength out, that eight percent turns into about two. But that's still comparing different players, and the players who first time a lot are usually just weaker players.",
+  "sec": 10.588,
+  "est": true
+ },
+ "49": {
+  "text": "Knight's actually the perfect example. In last year's LPL playoffs, BLG were taken to a game five by JDG after losing the first two, and knight last picked Mel for the first time ever in a pro game. They won, and went on to win the whole thing.",
+  "sec": 14.118,
+  "est": true
+ },
+ "51": {
+  "text": "And funnily enough, so has Chovy. In the LCK playoffs last year, he last picked Cassiopeia into Faker's Twisted Fate, a champion he'd played once on stage, back in 2018, and he was a thousand gold up on Faker by fifteen minutes.",
+  "sec": 12.353,
+  "est": true
+ },
+ "T1": {
+  "text": "And then there's the oldest mind game of all, talking trash. Before the MSI 2016 final, CLG's motto was respect all, fear none, and T1's coach kkOma said he would let them experience that fear through their whole body and mind. T1 won three nil.",
+  "sec": 13.235,
+  "est": true
+ },
+ "T2": {
+  "text": "At Worlds 2019, Doinb said G2 had only got to the final on luck, and that he wasn't sure they'd dare let his Kled through. FPX won three nil. And before Worlds 2020, the LPL teams spent a whole press day roasting Doublelift, and TSM went oh and six in their group.",
+  "sec": 15.294,
+  "est": true
+ },
+ "T3": {
+  "text": "There's actually a study on this. Researchers in 2018 found that people who got trash talked tried harder, because they started seeing the talker as a rival. So trash talk can fire the other team up. And in all three of those cases, the team doing the talking was simply the better or more confident team that day, so I don't think the talk itself won anything.",
+  "sec": 19.706,
+  "est": true
+ },
+ "T4": {
+  "text": "And the one time it really backfired? That was T1 saying three nil before the 2022 final.",
+  "sec": 5.0,
+  "est": true
+ },
+ "V2": {
+  "text": "At the top, by a mile, is just being the weaker team. The favourite wins about six finals games in ten, so when a famous player loses a final he was expected to lose, we call it a choke when it's really just the odds.",
+  "sec": 13.235,
+  "est": true
+ },
+ "V3": {
+  "text": "Second is peaking at the right time. T1 at Worlds are about eight wins per hundred games better than the other Korean teams at the same event, which is massive.",
+  "sec": 8.824,
+  "est": true
+ },
+ "V3b": {
+  "text": "Then the pick, which is worth a couple of percent and only when it's prepared, and having nothing to lose, which is about the same, and surprise picks, which might be worth a few in big games. And right at the bottom, pressure as a whole team and momentum, which once you know who the better team is, aren't really there at all. Trash talk doesn't even make the list, because three press conferences isn't something I can measure.",
+  "sec": 23.235,
+  "est": true
+ },
+ "S1": {
+  "text": "And while we're on the big stage, there are a few things everyone just assumes about it, so I tested those too.",
+  "sec": 6.47,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "S2": {
+  "text": "The first is debut nerves, the idea that a player at his first Worlds or MSI freezes up. But across two hundred and ninety six players at their first international event, they actually played their lane about forty gold better than their own form going in, and teams full of debutants win exactly as often as Elo says.",
+  "sec": 17.06,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "S3": {
+  "text": "The second is the home crowd. You'd think playing a Worlds or MSI in your own region would help, but host region teams actually do about two and a half percent worse than Elo expects, which is basically nothing, and LCS teams at home have done even worse.",
+  "sec": 14.12,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "S4": {
+  "text": "And the last one is that finals are cagey, that teams get scared and play slow when it matters. It's actually the opposite: the same team in the playoffs gets about three percent more kills a minute than in its own regular season, and games are slightly shorter. So big games are bloodier, not scared.",
+  "sec": 16.18,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ },
+ "m55b": {
+  "text": "And it's the same across matches. Teams on three, four, or even five straight losses still win exactly what Elo says their next game.",
+  "sec": 7.06,
+  "est": true,
+  "src": "SCRIPT-DRAFT8-1"
+ }
+}

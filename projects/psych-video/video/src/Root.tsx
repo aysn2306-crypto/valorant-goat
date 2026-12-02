@@ -32,8 +32,10 @@ import { FirstTimers, L67_DUR } from "./g3/FirstTimers";
 import { SixCards, L4_DUR, LaneBars, L6_7_DUR, DamageShare, L7B_DUR, EloExplainer, LE1_DUR, PenaltyGoal, L30_DUR, RatonesStrip, L35_40_DUR6,
   Peaking, PeakingOne, LP2_3_DUR, WorldsRank, LP3B_DUR, AfterWin, LM56_DUR, PickBars, L45_46_DUR6, BigGameComfort, L48_DUR6, Ranking6, LV_DUR6, TwoChovys, L2_DUR, L37_40_DUR6 } from "./g3/D6";
 import { ChovyCompare, L02_DUR } from "./g3/ChovyCompare";
-import { ComebackRate, L8N_DUR, WhoHolds, L8GH_D7, SimpsonBars, L46B_DUR, LaneDots, L47_D7, SpreadTable, L48B_D7, CiteBeilock, CiteBeres, CiteJordet, L11_D7, L22_D7, L29_D7, KnightCallback, L15_D7, Suspects, L4_D7 } from "./g3/D8";
+import { ComebackRate, L8N_DUR, WhoHolds, L8GH_D7, SimpsonBars, L46B_DUR, LaneDots, L47_D7, SpreadTable, L48B_D7, CiteBeilock, CiteBeres, CiteJordet, L11_D7, L22_D7, L29_D7, KnightCallback, L15_D7, Suspects, L4_D7, WhoHolds8, L8GH_D8 } from "./g3/D8";
 import { SeeryPage, L41D_SEERY_DUR } from "./g3/D9";
+import { BlueSide, D4_DUR, SurprisePicks, D3_DUR, SeriesHLE, D2_DUR, GenGvsChovy, L8I_DUR, SeriesDRX, M54_DUR, StreakGrid, M58_DUR } from "./g3/D10";
+import { TiltBars, M54C5_DUR, GoldByGame, L8C2_DUR, OwnVsMates, L8N_C1_DUR, KnightBoard, L18C18_DUR, UnderdogCounter, LU1_DUR, AheadColumns, LU2_DUR, FirstTimeFlip, L45C3_DUR, NextGame, L19B_DUR, HostSpikes, LS3_DUR, PaceTracks, LS4_DUR, StreakLine, LM55B_DUR, DebutCount, LS2_DUR } from "./g3/D11";
 import { PageAnxiety, L8M_DUR7, PageCs, L10_DUR7, RankingJx, LV_DUR8, PeakingLines, PEAK_DUR, RankingJx7, LV_DUR_D7, PeakingLines7, PEAK_DUR7 } from "./g3/D7";
 import { RatonesCalendar, L35_36_DUR, WorldsPath, L41C_DUR, FinalsUnits, L41D_DUR, DrxOneInThree, L28B_DUR6, DamageStack, L7B_DUR6, AfterWinCards, LM56_DUR6, ComfortOptions, L48_DUR7, AboveExpectedLine, L8D_DUR6, LaneTraitScatter, L8GH_DUR6, HotHandFlat, LM56_DUR7, RankingList, LV_DUR7, LaneTable, L6_7_DUR7, FreezeRings, L8JK_DUR7 } from "./g3/D6b";
 const Ratones37: React.FC<{ sub?: boolean }> = (p) => <RatonesStrip {...p} from37 />;
@@ -88,6 +90,25 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L48b-spread-early-late", SpreadTable, L48B_D7],
   ["L41d-seery-page", SeeryPage, L41D_SEERY_DUR],
   ["LP2-3-peaking-one", PeakingOne, LP2_3_DUR],
+  ["D4-blue-side", BlueSide, D4_DUR],
+  ["D3-surprise-picks", SurprisePicks, D3_DUR],
+  ["D2-t1-hle-series", SeriesHLE, D2_DUR],
+  ["L08i-geng-vs-chovy", GenGvsChovy, L8I_DUR],
+  ["Lm54-drx-comeback", SeriesDRX, M54_DUR],
+  ["Lm58-streak-grid", StreakGrid, M58_DUR],
+  ["Lm54-55-tilt-bars", TiltBars, M54C5_DUR],
+  ["L08-41c-gold-by-game", GoldByGame, L8C2_DUR],
+  ["L08n-own-vs-mates", OwnVsMates, L8N_C1_DUR],
+  ["L18-knight-board", KnightBoard, L18C18_DUR],
+  ["LU1-underdog-counter", UnderdogCounter, LU1_DUR],
+  ["LU2-ahead-columns", AheadColumns, LU2_DUR],
+  ["L45-46b-first-time-flip", FirstTimeFlip, L45C3_DUR],
+  ["L19b-next-game", NextGame, L19B_DUR],
+  ["LS2-debut-count", DebutCount, LS2_DUR],
+  ["LS3-host-spikes", HostSpikes, LS3_DUR],
+  ["LS4-pace-tracks", PaceTracks, LS4_DUR],
+  ["Lm55b-streak-line", StreakLine, LM55B_DUR],
+  ["L08gh-who-holds-d8", WhoHolds8, L8GH_D8],
   ["L11-beilock-cite", CiteBeilock, L11_D7],
   ["L15-knight-callback", KnightCallback, L15_D7],
   ["L04-suspects-d7", Suspects, L4_D7],

@@ -3,7 +3,7 @@
 // (public/players/lr-*.png, not pushed). Logos: Leaguepedia square logos (public/logos, not pushed).
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Concrete, Subs, clamp, easeOut, k, voClock, voClock7 } from "./lk";
+import { Concrete, Subs, clamp, easeOut, k, voClock, voClock7, voClock8 } from "./lk";
 import { Face, INTER, JX, OSW, Tiny } from "./jx";
 import LANE from "../data/lane_scatter.json";
 
@@ -115,17 +115,23 @@ const BLG: S[] = [
   { logo: "Hanwha_Life_Esports.png", sc: "2-0", w: true }, { logo: "Dplus_KIA.png", sc: "3-0", w: true }, { logo: "T1.png", sc: "3-1", w: true },
 ];
 const LX0 = 360, LSTEP = 156, CHIP = 112, FX = 1650, FY = 540;
-export const WorldsPath: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+// Draft 8 (ay draft 7 notes 5/21, SHOT-LIST-DRAFT8 [8] and [41c]): the same graph, split over two lines. [8] shows the
+// Gen.G lane only, with Chovy's CS a minute under the semi-final (7.65 vs IG, 3-0) and the final (7.75): FACTS-LOG line 115.
+// [41c] starts with the Gen.G lane already there, BLG's lane builds on "BLG", the final box on "finally".
+type PathMode = { C: ReturnType<typeof voClock>; mode: "d7" | "gen" | "both"; ids: string[] };
+export const WorldsPath: React.FC<{ sub?: boolean; P?: PathMode }> = ({ sub = true, P = { C: C41c, mode: "d7", ids: ["41c"] } }) => {
   const f = useCurrentFrame();
-  const { wa } = C41c;
+  const { wa } = P.C;
   const head = k(f, 0, 10);
-  const fin = ease(f, wa(0, "final"), 16);
-  const gAt = wa(0, "gen.g"), bAt = wa(0, "blg");
+  const fin = P.mode === "gen" ? 0 : ease(f, wa(0, "final"), 16);
+  const gAt = P.mode === "d7" ? wa(0, "gen.g") : P.mode === "gen" ? wa(0, "gen.g") : -60, bAt = P.mode === "gen" ? 1e9 : wa(0, "blg");
   const lanes = [
     { team: "GenG.png", y: 300, s: GEN, at: (i: number) => gAt + i * 5 },
-    { team: "Bilibili_Gaming.png", y: 780, s: BLG, at: (i: number) => bAt + i * 5 },
+    ...(P.mode === "gen" ? [] : [{ team: "Bilibili_Gaming.png", y: 780, s: BLG, at: (i: number) => bAt + i * 5 }]),
   ];
-  const noLoss = interpolate(f, [wa(0, "single"), wa(0, "single") + 8], [0, 1], clamp);
+  const noLossAt = P.mode === "both" ? -30 : wa(0, "single");
+  const noLoss = interpolate(f, [noLossAt, noLossAt + 8], [0, 1], clamp);
+  const semi = P.mode === "gen" ? ease(f, wa(0, "semi"), 12) : 0, csFin = P.mode === "gen" ? ease(f, wa(0, "punishing"), 12) : 0;
   return (
     <AbsoluteFill>
       <Concrete />
@@ -173,10 +179,22 @@ export const WorldsPath: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         display: "flex", alignItems: "center", justifyContent: "center", opacity: fin, transform: `scale(${0.85 + 0.15 * fin})` }}>
         <Big size={64} style={{ letterSpacing: 3 }}>FINAL</Big>
       </div>
-      <Subs show={sub} ids={["41c"]} texts={C41c.texts} clock={C41c} />
+      {P.mode === "gen" && (
+        <div style={{ position: "absolute", left: LX0 + 4 * LSTEP - 170, width: 340, top: 300 + CHIP / 2 + 70, textAlign: "center", opacity: semi }}>
+          <Tiny col={JX.mute} size={22}>SEMI-FINAL · CHOVY</Tiny><Big size={64}>7.65 CS A MIN</Big>
+        </div>)}
+      {P.mode === "gen" && (
+        <div style={{ position: "absolute", left: FX - 200, width: 360, top: 300 + CHIP / 2 + 70, textAlign: "center", opacity: csFin }}>
+          <Tiny col={JX.mute} size={22}>FINAL · CHOVY</Tiny><Big size={64}>7.75</Big>
+        </div>)}
+      <Subs show={sub} ids={P.ids} texts={P.C.texts} clock={P.C} />
     </AbsoluteFill>
   );
 };
+const C8P = voClock8(["8"]), C41c8 = voClock8(["41c"]);
+export const L8_PATH_DUR = C8P.dur + 20, L41C_D8_DUR = C41c8.dur + 24;
+export const WorldsPathGen8: React.FC<{ sub?: boolean }> = ({ sub = true }) => <WorldsPath sub={sub} P={{ C: C8P, mode: "gen", ids: ["8"] }} />;
+export const WorldsPathBoth8: React.FC<{ sub?: boolean }> = ({ sub = true }) => <WorldsPath sub={sub} P={{ C: C41c8, mode: "both", ids: ["41c"] }} />;
 
 /* ================================================= [41d] knockouts after an earlier loss =================================================
  * Ref: Jxmy stacked columns by year, "Rlyp8PLqFS0" g09 (one block per event stacked into a column per season, the blocks

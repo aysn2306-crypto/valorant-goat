@@ -4,7 +4,7 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, Loop, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { QuoteOverFootage } from "./D7";
 import { JX, OSW, INTER } from "./jx";
-import { Subs, clamp, voClock7 } from "./lk";
+import { Subs, clamp, voClock7, voClock8 } from "./lk";
 import CBALL from "../data/comeback_mids.json";
 import SPIRAL from "../data/spiral_mids.json";
 
@@ -124,16 +124,18 @@ const WH = [
 const C8GH = voClock7(["8gh"]);
 export const L8GH_D7 = C8GH.dur + 24;
 const GREEN = "#3E9B57", RED = "#B83A45";
-export const WhoHolds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+type Clk = ReturnType<typeof voClock7>;
+// draft 8 ([8gh] council F2): the voice names Perkz and Jankos, and the Chovy split is cued on "whole team" and "him"
+export const WhoHolds: React.FC<{ sub?: boolean; C?: Clk; bad?: string[]; cues?: { team: [string, number]; own: [string, number] } }> = ({ sub = true, C = C8GH, bad = ["Perkz", "Peanut"], cues = { team: ["whole", 1], own: ["own", 2] } }) => {
   const f = useCurrentFrame();
-  const { wa } = C8GH;
+  const { wa } = C;
   const split = wa(0, "chovy") - 4;
   const head = eo(f, 0, 10);
   const r0 = wa(0, "compared"), Z = 960, PY = 60, Y0 = 250, SC = 4.2;
   // Faker on "Faker", then Inspired and Oner join him on "few stars" (also clearly above zero), then Perkz and Peanut
   const hiF = f >= wa(0, "faker"), hiS = f >= wa(0, "few"), hiP = f >= wa(0, "perkz");
-  const focus = (p: string) => (!hiF ? 1 : hiP ? (p === "Perkz" || p === "Peanut" ? 1 : 0.35) : p === "Faker" || (hiS && (p === "Inspired" || p === "Oner")) ? 1 : 0.35);
-  if (f >= split) return <ChovySplit f={f - split} sub={sub} />;
+  const focus = (p: string) => (!hiF ? 1 : hiP ? (bad.includes(p) ? 1 : 0.35) : p === "Faker" || (hiS && (p === "Inspired" || p === "Oner")) ? 1 : 0.35);
+  if (f >= split) return <ChovySplit f={f - split} sub={sub} C={C} cues={cues} />;
   return (
     <AbsoluteFill style={{ background: "#1B1D1C" }}>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
@@ -157,18 +159,22 @@ export const WhoHolds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
           </div>
         );
       })}
-      <Subs show={sub} ids={["8gh"]} texts={C8GH.texts} clock={C8GH} />
+      <Subs show={sub} ids={["8gh"]} texts={C.texts} clock={C} />
     </AbsoluteFill>
   );
 };
 
-const ChovySplit: React.FC<{ f: number; sub: boolean }> = ({ f, sub }) => {
-  const { wa } = C8GH, off = wa(0, "chovy") - 4;
+const C8GH8 = voClock8(["8gh"]);
+export const L8GH_D8 = C8GH8.dur + 24;
+export const WhoHolds8: React.FC<{ sub?: boolean }> = ({ sub = true }) => <WhoHolds sub={sub} C={C8GH8} bad={["Perkz", "Jankos"]} cues={{ team: ["whole", 2], own: ["him", 1] }} />;
+
+const ChovySplit: React.FC<{ f: number; sub: boolean; C: Clk; cues: { team: [string, number]; own: [string, number] } }> = ({ f, sub, C, cues }) => {
+  const { wa } = C, off = wa(0, "chovy") - 4;
   const at = (w: string, n = 1) => wa(0, w, n) - off;
   const B = [
     { t: "CHOVY AT GEN.G", v: -104, col: GOLD, at: 4, img: "chovy.png" },
-    { t: "GEN.G AS A TEAM", v: -87, col: "#9DA3AA", at: at("whole"), logo: "logos/GenG.png" },
-    { t: "HIS OWN PART", v: -18, col: GOLD, at: at("own", 2) },
+    { t: "GEN.G AS A TEAM", v: -87, col: "#9DA3AA", at: at(...cues.team), logo: "logos/GenG.png" },
+    { t: "HIS OWN PART", v: -18, col: GOLD, at: at(...cues.own) },
   ];
   const Z = 330, SC = 5.2, BW = 150;
   return (
@@ -194,9 +200,9 @@ const ChovySplit: React.FC<{ f: number; sub: boolean }> = ({ f, sub }) => {
           </React.Fragment>
         );
       })}
-      <div style={{ position: "absolute", left: 560 + 330 - 95, top: Z - 110, fontFamily: OSWF, fontSize: 64, color: "#9A9D9B", opacity: eo(f, at("whole"), 10) }}>=</div>
-      <div style={{ position: "absolute", left: 560 + 660 - 95, top: Z - 110, fontFamily: OSWF, fontSize: 64, color: "#9A9D9B", opacity: eo(f, at("own", 2), 10) }}>+</div>
-      <Subs show={sub} ids={["8gh"]} texts={C8GH.texts} clock={C8GH} />
+      <div style={{ position: "absolute", left: 560 + 330 - 95, top: Z - 110, fontFamily: OSWF, fontSize: 64, color: "#9A9D9B", opacity: eo(f, at(...cues.team), 10) }}>=</div>
+      <div style={{ position: "absolute", left: 560 + 660 - 95, top: Z - 110, fontFamily: OSWF, fontSize: 64, color: "#9A9D9B", opacity: eo(f, at(...cues.own), 10) }}>+</div>
+      <Subs show={sub} ids={["8gh"]} texts={C.texts} clock={C} />
     </AbsoluteFill>
   );
 };
