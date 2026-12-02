@@ -31,9 +31,7 @@ talk("10", PAGE("inven-chovy-cs", FP("DNS1", 1300)), music=False)
 talk("11", PAGE("beilock-2002", F(10255)), music=False)
 talk("13", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=3), 0.5),
      (NUM("AUTOPILOT", "YOUR HANDS RUN IT · YOUR EYES ARE ON THE MAP", bg=dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=8)), 0.5))
-MISSING_ASSETS.append("clip [15]: Chovy leaving a wave while knight pushes his (game 1 drake)")
-talk("15", F(1536))
-talk("17", F(1545))
+talk("15", FP("K1", 82), F(3480))  # ay 02:21: the wave moment was never verified, cut; knight's own words only
 talk("18", FP("KPOV", 200), FP("KPOV", 330))
 kclip("K1", [(104, 114.5)], tag=("knight", "on laning against Chovy"))
 talk("19", L("10_broll_blg_on_stage_crowd"))
