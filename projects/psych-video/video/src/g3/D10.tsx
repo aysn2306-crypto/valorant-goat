@@ -90,9 +90,10 @@ export const BlueSide: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * Data: research/mind-games/mg_tests.json surprise_picks (a champion no one had picked in LCK/LPL/LEC/LCS/MSI/Worlds in the
  * previous 60 days, 2017-2026): regular season 1,210 team-games, won 50.0%, expected 50.3%; playoffs + MSI/Worlds 309,
  * won 52.1%, expected 48.2%, +3.9 (95% range -1.4 to +9.2). Expected = Elo plus the normal blue-side edge. */
-// The panel's title box says what was checked, so the clip starts at "surprise picks" inside [D2]; [D3] is line 1.
-const CD23 = voClock8(["D2", "D3"]);
-const D3_S0 = CD23.wa(0, "surprise") - 6;
+// Draft 8.1 cut (2 Dec): [D3] plays on its own line, so the clip is clocked to D3.mp3 alone and starts at its first word;
+// the title box is on from frame 0 (D2 has just said "surprise picks").
+const CD23 = voClock8(["D3"]);
+const D3_S0 = 0;
 export const D3_DUR = CD23.dur - D3_S0 + 20;
 const CREAM = "#ECE7D8";
 export const SurprisePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => (
@@ -100,7 +101,7 @@ export const SurprisePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => (
 );
 const SurprisePicksIn: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
-  const wa = (i: number, t: string, n?: number) => CD23.wa(i + 1, t, n);
+  const wa = (i: number, t: string, n?: number) => CD23.wa(i, t, n);
   const head = eo(f, D3_S0, 10);
   const rows = [
     { t: "REGULAR SEASON", n: "1,210 GAMES", ex: "50.3%", won: "50.0%", d: "−0.3%", col: JX.grey, a: wa(0, "regular"), b: wa(0, "nothing") },
@@ -134,7 +135,7 @@ const SurprisePicksIn: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: 0, width: 1920, top: 942, textAlign: "center", opacity: maybe, fontFamily: INTER, fontWeight: 800, fontSize: 26, letterSpacing: 1, color: JX.mute }}>
         THE REAL EDGE COULD BE ANYWHERE FROM −1.4% TO +9.2%, SO IT COULD STILL BE ZERO
       </div>
-      <Subs show={sub} ids={["D2", "D3"]} texts={CD23.texts} clock={CD23} />
+      <Subs show={sub} ids={["D3"]} texts={CD23.texts} clock={CD23} />
     </AbsoluteFill>
   );
 };
@@ -149,7 +150,7 @@ const SurprisePicksIn: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * T1 won games 1 (29.7 min) and 2 (29.3), Hanwha Life won 3 (25.6), 4 (27.4) and 5 (27.9). Keria's Blitzcrank in game 2:
  * Sports Kyunghyang via research/MIND-GAMES.md. */
 const CD2 = voClock8(["D2"]);
-export const D2_DUR = D3_S0 + 8;
+export const D2_DUR = voClock8(["D2", "D3"]).wa(0, "surprise") - 6 + 8; // unchanged: D2 runs to "surprise picks"
 const WARM = "#1A1814", GOLDI = "#E9B949";
 const GAMES = [
   { w: "T1", logo: "T1.png", note: "WON IN 30 MIN" }, { w: "T1", logo: "T1.png", note: "KERIA ON BLITZCRANK | WON IN 29 MIN" },
