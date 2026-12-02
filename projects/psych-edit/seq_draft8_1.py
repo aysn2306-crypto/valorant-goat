@@ -79,17 +79,17 @@ talk("D4", G("D4-blue-side"), music=False)
 talk("43", F(3300))
 GG("L45-46b-first-time-flip", ["45", "46b"])
 talk("48", (F(3340), 0.6), (X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), 0.15), (X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 425), 0.25))  # MachineLoLing: blindability definition, then Ahri vs Yasuo spread; credit tag to add
-talk("EX1", MS("DL5 Deft Ezreal lock-in", F(3300)))
+talk("EX1", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
 talk("EX2", MS("DL20 Oner Sylas vs DK", F(3300)))
 talk("53", G("L45-46b-first-time-flip", 20), music=False)
-talk("54", MS("DL7 Baus Vi top", dict(type="video", src="_local/x6/clips/baus-face.mp4", start=0)))  # ay n31: no AP Irelia
+talk("54", X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 8), X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 64))  # ay n31: no AP Irelia
 
 # 5. Peaking
-talk("P1", MS("DL14 T1 lift 2024", X8("I14_T1_LIFT_2023", "I14_T1_LIFT_2023_full.mp4", 20)), X8("I14_T1_LIFT_2025", "I14_T1_LIFT_2025_full.mp4", 10))
+talk("P1", X8("I14_T1_LIFT_2023", "I14_T1_LIFT_2023_full.mp4", 20), X8("I14_T1_LIFT_2024", "I14_T1_LIFT_2024_full.mp4", 19), X8("I14_T1_LIFT_2025", "I14_T1_LIFT_2025_full.mp4", 10))
 GG("LP2-3-peaking-one", ["P2", "P3"])  # restored + Gen.G (ay n23-24)
 talk("P3b", G("LP3b-worlds-rank"), music=False)
 talk("P3c", F(12520, 0.7))
-talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), MS("DL4 Rengar stream", FP("W23", 1200)))
+talk("P4", PAGE("faker-promo-comment", FP("W23", 1200)), X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 160))
 
 # 6. Tilt
 talk("m50", RF("20:20"))
