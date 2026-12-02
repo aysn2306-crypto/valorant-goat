@@ -278,9 +278,14 @@ for it in SEQ:
                 if dur > avail > 0:
                     hold = dur - avail
                     if v["type"] == "video": FROZEN.append(f"{it['id']}: {v['src']} runs out {hold / FPS:.1f}s early")
+            quote = v.pop("quote", None)
             tag = v.pop("tag", None)  # a name tag on a shot of someone else's video (credit, Jxmy style)
             seg = dict(from_=t, dur=dur - hold, kind="talk", id=it["id"], visual=v)
             if tag: seg["tag"] = dict(name=tag[0], detail=tag[1])
+            # quote: a player's own words as a subtitle over footage of him (ay 2 Dec: quotes the YouTube way, not article pages)
+            if quote:  # one string, or a list shown one after another (two lines max each)
+                qs = quote if isinstance(quote, list) else [quote]; L = (dur - hold) / FPS - 0.3
+                seg["subs"] = [dict(t0=0.3 + L * k / len(qs), t1=0.3 + L * (k + 1) / len(qs), text=q) for k, q in enumerate(qs)]
             if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; seg["voDur"] = fr(d) + 15; first = False  # the voice plays over every shot of its line
             segs.append(seg); music_on.append((t, dur - hold, it["music"])); t += dur - hold
             if hold:

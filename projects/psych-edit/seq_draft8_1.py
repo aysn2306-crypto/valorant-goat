@@ -27,10 +27,10 @@ GG("L08-41c-gold-by-game", ["8", "41c"])  # ay n5 + data c2b
 talk("E1", G("LE1-elo-explainer"), music=False)  # ay n7: right before 8c
 talk("8c", G("L08c-chovy-75-series"), music=False)
 talk("8d", G("L08d-above-expected"), music=False)  # restored, Chovy then Faker (ay d7 n6)
-talk("8m", G("L08m-page-anxiety"), music=False)  # DL9 NOT FOUND on the PC (only Doublelift reading the post): the real page, quote lit, as in draft 7
+talk("8m", dict(FP("KT25", 2290), tag=("Chovy", "to Chaofun, after losing to KT at Worlds 2025"), quote=["\u201cI tend to get anxious when we lack late-game value or when the game is not going our way.", "This anxiety gets to me, I think, and I start making misplays.\u201d"]), music=False)  # DL9 NOT FOUND on the PC (only Doublelift reading the post): the real page, quote lit, as in draft 7
 GG("L08n-own-vs-mates", ["8n", "8n2"])  # ay n8, data c1
 talk("8i", G("L08i-geng-vs-chovy"), music=False)  # ay n9
-talk("10", G("L10-page-cs"), music=False)
+talk("10", dict(type="video", src="_local/x6/chovy_lck2026/CHOVY_LCK2026_PO_walkout_2732-2742.mp4", start=1.0, rate=0.8, tag=("Chovy", "after an LCK game, April 2026"), quote="\u201cI think in the current mid-lane meta, it\u2019s fine to fall a bit behind in CS if you can leverage your team composition\u2019s strengths.\u201d"), music=False)  # ay rule: quotes on footage of the player, not article pages
 talk("11", GX("L11-cones-study", G("L11-beilock-cite")), music=False)  # ay n10: short
 talk("13", (GX("L13-wave-to-map", F(3700)), 8.5), (X8("I15_F26_3730", "I15_F26_3730_3730.mp4", 0), 16.192 - 8.5))  # graphics thread: L13 ends just after "But"  # ay n11: wave, then map
 talk("15", X8("I18_F26_LONG", "I18_F26_LONG_7200.mp4", 1262))  # ay n12: knight's Annie example
