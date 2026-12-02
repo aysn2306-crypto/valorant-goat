@@ -6,6 +6,7 @@ import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Corners, JTitle } from "./jx";
 import { ScratchSub } from "../kit";
 import VO from "../data/vo_d6.json";
+import VO7 from "../data/vo_d7.json";
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
@@ -68,6 +69,9 @@ export const lineClock = (texts: string[], gapSec = 0.5, secs?: number[]) => {
  */
 const V = VO as Record<string, { text: string; sec: number }>;
 export const voClock = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V[i].text), gapSec, ids.map((i) => V[i].sec));
+/** Draft 7 voice (psych-video/draft-v7: lines-draft7.json + vo/timing.csv) */
+const V7 = VO7 as Record<string, { text: string; sec: number }>;
+export const voClock7 = (ids: string[], gapSec = 0.25) => lineClock(ids.map((i) => V7[i].text), gapSec, ids.map((i) => V7[i].sec));
 
 /** One scratch caption per line, each shown only during its own line */
 export const Subs: React.FC<{ show: boolean; ids: string[]; texts: string[]; clock: ReturnType<typeof lineClock> }> = ({ show, ids, texts, clock }) => (

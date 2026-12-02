@@ -3,7 +3,7 @@
 // (public/players/lr-*.png, not pushed). Logos: Leaguepedia square logos (public/logos, not pushed).
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Concrete, Subs, clamp, easeOut, k, voClock } from "./lk";
+import { Concrete, Subs, clamp, easeOut, k, voClock, voClock7 } from "./lk";
 import { Face, INTER, JX, OSW, Tiny } from "./jx";
 import LANE from "../data/lane_scatter.json";
 
@@ -693,7 +693,7 @@ export const LaneTable: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * small chart repeated in panels side by side under one title, each panel filling in as it's talked about). Here the
  * repeated chart is a ring: how often the favourite won, with a tick where it was expected to land. Regular season and
  * finals: Elo (models-v2 M1, 65.0 vs 64.4; REPORT row 8j, 59.8 vs 59.5). Game 5s: the learning model (M2, 56.4 vs 55.6). */
-const CJ7 = voClock(["8j", "8k"]);
+const CJ7 = voClock7(["8j", "8k"]); // draft 7: [8k] 17.26 s with the "gaps get bigger" beat
 export const L8JK_DUR7 = CJ7.dur + 24;
 const RINGS = [
   { t: "REGULAR SEASON", n: "19,029 GAMES", won: 64.4, ex: 65.0 },
@@ -710,6 +710,10 @@ export const FreezeRings: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { p: wa(1, "fives"), arc: wa(1, "fives") + 8, tick: wa(1, "couple") },
   ];
   const CXS = [400, 960, 1520], CY = 600, R = 165, SW = 36;
+  // [8k] "in big games the gaps get bigger": rings step out, two bars from one zero line (models-v2 REPORT-2 N2 "Why":
+  // favourites' laners +49 gold at 15 vs their normal games, underdogs' -44)
+  const gapIn = ease(f, wa(1, "gaps"), 14), out = 1 - gapIn;
+  const favT = ease(f, wa(1, "favourite"), 20), dogT = ease(f, wa(1, "underdog"), 20);
   const pt = (pct: number, rr: number, cx: number) => {
     const a = (pct / 100) * 2 * Math.PI - Math.PI / 2;
     return [cx + rr * Math.cos(a), CY + rr * Math.sin(a)];
@@ -717,7 +721,7 @@ export const FreezeRings: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Concrete />
-      <div style={{ position: "absolute", left: 0, width: 1920, top: 80, textAlign: "center", opacity: head }}>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 80, textAlign: "center", opacity: head * out }}>
         <Big size={64}>HOW OFTEN THE FAVOURITE WON</Big>
       </div>
       {RINGS.map((g, i) => {
@@ -725,7 +729,7 @@ export const FreezeRings: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         const v = g.won * at, [ex, ey] = pt(v, R, cx), large = v > 50 ? 1 : 0;
         const [t1x, t1y] = pt(g.ex, R - SW / 2 - 14, cx), [t2x, t2y] = pt(g.ex, R + SW / 2 + 14, cx);
         return (
-          <React.Fragment key={g.t}>
+          <AbsoluteFill key={g.t} style={{ opacity: out }}>
             <div style={{ position: "absolute", left: cx - 260, width: 520, top: 250, height: 700, borderRadius: 20, background: "#1D2025", opacity: po }} />
             <div style={{ position: "absolute", left: cx - 260, width: 520, top: 280, textAlign: "center", opacity: po }}>
               <Big size={46}>{g.t}</Big>
@@ -743,10 +747,43 @@ export const FreezeRings: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             <div style={{ position: "absolute", left: cx - 220, width: 440, top: CY + R + 50, textAlign: "center", opacity: to }}>
               <Big size={40} col={JX.gold}>EXPECTED {g.ex.toFixed(1)}%</Big>
             </div>
+          </AbsoluteFill>
+        );
+      })}
+      {gapIn > 0 && <GapBars o={gapIn} fav={favT} dog={dogT} />}
+      <Subs show={sub} ids={["8j", "8k"]} texts={CJ7.texts} clock={CJ7} />
+    </AbsoluteFill>
+  );
+};
+
+/** [8k] beat: big games widen the lane gap. One zero line, the favourite's bar up, the underdog's down. */
+const GapBars: React.FC<{ o: number; fav: number; dog: number }> = ({ o, fav, dog }) => {
+  const Z = 600, S = 4.2, W = 260;
+  const bars = [
+    { t: "FAVOURITE'S LANERS", v: 49, x: 960 - 330, t0: fav, col: JX.ink },
+    { t: "UNDERDOG'S LANERS", v: -44, x: 960 + 70, t0: dog, col: JX.gold },
+  ];
+  return (
+    <AbsoluteFill style={{ opacity: o }}>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 80, textAlign: "center" }}>
+        <Big size={64}>IN BIG GAMES, THE GAPS GET BIGGER</Big>
+        <Tiny col={JX.mute} size={22} style={{ marginTop: 14 }}>LANE GOLD AT 15 MINUTES, COMPARED WITH THEIR NORMAL GAMES</Tiny>
+      </div>
+      <div style={{ position: "absolute", left: 960 - 520, width: 1040, top: Z - 1, height: 3, background: "#8E97A3" }} />
+      {bars.map((b) => {
+        const h = Math.abs(b.v) * S * b.t0, up = b.v > 0;
+        return (
+          <React.Fragment key={b.t}>
+            <div style={{ position: "absolute", left: b.x, width: W, top: up ? Z - h : Z + 2, height: h, background: b.col, borderRadius: up ? "6px 6px 0 0" : "0 0 6px 6px", opacity: b.t0 > 0 ? 1 : 0 }} />
+            <div style={{ position: "absolute", left: b.x - 40, width: W + 80, textAlign: "center", top: up ? Z - h - 92 : Z + h + 14, opacity: b.t0 }}>
+              <Big size={60} col={b.col}>{up ? "+" : ""}{Math.round(b.v * b.t0)}</Big>
+            </div>
+            <div style={{ position: "absolute", left: b.x - 40, width: W + 80, textAlign: "center", top: up ? Z + 22 : Z - 62, opacity: b.t0 }}>
+              <Tiny col={JX.mute} size={24}>{b.t}</Tiny>
+            </div>
           </React.Fragment>
         );
       })}
-      <Subs show={sub} ids={["8j", "8k"]} texts={CJ7.texts} clock={CJ7} />
     </AbsoluteFill>
   );
 };

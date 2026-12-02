@@ -7,8 +7,8 @@
 // quote rows are darkened because the paywall fades them) and Inven Global "'Chovy' on the 'Modern Mid-Laner'" (frames of
 // draft6-extras/pages/inven-chovy-cs.mp4).
 import React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Subs, clamp, easeOut, voClock } from "./lk";
+import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Subs, clamp, easeOut, voClock, voClock7 } from "./lk";
 
 const MARK = "#5FE07E";
 type Cam = { f: number; cx: number; cy: number; s: number };
@@ -102,8 +102,46 @@ const CV = voClock(["V1", "V2", "V3", "V3b"]);
 export const LV_DUR8 = CV.dur + 24;
 const SANS = "Liberation Sans, Arial, Helvetica, sans-serif";
 const GOLD = "#E2AE3A";
-export const RankingJx: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+type RRow = { t: string; at: number; v: string; vAt: number };
+const RankingBody: React.FC<{ sub: boolean; C: ReturnType<typeof voClock>; ids: string[]; R: RRow[] }> = ({ sub, C, ids, R }) => {
   const f = useCurrentFrame();
+  const { wa } = C;
+  
+  const cur = R.reduce((acc, r, i) => (f >= r.at ? i : acc), -1);
+  const head = interpolate(f, [0, 10], [0, 1], clamp);
+  const note = interpolate(f, [wa(0, "wasn"), wa(0, "wasn") + 8, wa(1, "second") - 6, wa(1, "second")], [0, 1, 1, 0], clamp);
+  const Y0 = 330, PY = 112, XN = 360, XL = 410, XV = 1130, FS = 46;
+  const light: React.CSSProperties = { fontFamily: SANS, fontStyle: "italic", fontWeight: 400, letterSpacing: 0.5 };
+  const heavy: React.CSSProperties = { fontFamily: SANS, fontWeight: 700, letterSpacing: 0.5 };
+  return (
+    <AbsoluteFill style={{ background: "#0E1414" }}>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 160, textAlign: "center", opacity: head, color: "#F2EEE4", whiteSpace: "nowrap" }}>
+        <span style={{ ...heavy, fontSize: 64 }}>WHY PROS "CHOKE"</span>
+        <span style={{ ...light, fontSize: 44, marginLeft: 18 }}>THE REASONS, RANKED</span>
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 244, textAlign: "center", opacity: note, color: "#D8D3C8", ...light, fontSize: 52, letterSpacing: 0 }}>
+        The 2026 final wasn't one of these. Gen.G were clear favourites.
+      </div>
+      {R.map((r, i) => {
+        // [F f_10m43.75s-f_10m44.25s] the list rises from below the frame and settles in about 0.5 s, decelerating
+        const t = interpolate(f, [r.at, r.at + 15], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+        if (t <= 0) return null;
+        const lit = i === cur, col = lit ? GOLD : "#F2EEE4", y = Y0 + i * PY;
+        const vo = interpolate(f, [r.vAt, r.vAt + 8], [0, 1], clamp);
+        return (
+          <div key={i} style={{ position: "absolute", left: 0, top: y + (1 - t) * 300, width: 1920, height: 70, opacity: Math.min(1, t * 2) }}>
+            <div style={{ position: "absolute", left: XN - 120, width: 120, textAlign: "right", color: col, ...light, fontSize: FS }}>{i + 1}.</div>
+            <div style={{ position: "absolute", left: XL, color: col, ...heavy, fontStyle: lit ? "italic" : "normal", fontSize: FS, whiteSpace: "nowrap" }}>{r.t}</div>
+            <div style={{ position: "absolute", left: XV, color: lit ? GOLD : "#B9B4AA", ...light, fontSize: FS, whiteSpace: "nowrap", opacity: vo }}>{r.v}</div>
+          </div>
+        );
+      })}
+      <Subs show={sub} ids={ids} texts={C.texts} clock={C} />
+    </AbsoluteFill>
+  );
+};
+
+export const RankingJx: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CV;
   const R = [
     { t: "EXPECTED TO LOSE ANYWAY", at: wa(0, "biggest"), v: "FAVOURITE LOSES 4 IN 10", vAt: wa(0, "four") },
@@ -113,37 +151,23 @@ export const RankingJx: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     { t: "PRESSURE", at: wa(3, "pressure"), v: "HITS SINGLE PLAYERS", vAt: wa(3, "single") },
     { t: "MOMENTUM", at: wa(3, "momentum"), v: "NOT REALLY THERE", vAt: wa(3, "isn") },
   ];
-  const cur = R.reduce((acc, r, i) => (f >= r.at ? i : acc), -1);
-  const head = interpolate(f, [0, 10], [0, 1], clamp);
-  const note = interpolate(f, [wa(0, "wasn"), wa(0, "wasn") + 8, wa(1, "second") - 6, wa(1, "second")], [0, 1, 1, 0], clamp);
-  const Y0 = 340, PY = 100, XN = 300, XL = 350, XV = 1090, FS = 46;
-  const light: React.CSSProperties = { fontFamily: SANS, fontStyle: "italic", fontWeight: 400, letterSpacing: 0.5 };
-  const heavy: React.CSSProperties = { fontFamily: SANS, fontWeight: 700, letterSpacing: 0.5 };
-  return (
-    <AbsoluteFill style={{ background: "#0E1414" }}>
-      <div style={{ position: "absolute", left: 0, width: 1920, top: 160, textAlign: "center", opacity: head, color: "#F2EEE4", whiteSpace: "nowrap" }}>
-        <span style={{ ...heavy, fontSize: 64 }}>WHY PROS "CHOKE"</span>
-        <span style={{ ...light, fontSize: 44, marginLeft: 18 }}>THE REASONS, RANKED</span>
-      </div>
-      <div style={{ position: "absolute", left: 0, width: 1920, top: 244, textAlign: "center", opacity: note, color: "#B9B4AA", ...light, fontSize: 40, letterSpacing: 0 }}>
-        The 2026 final wasn't one of these. Gen.G were clear favourites.
-      </div>
-      {R.map((r, i) => {
-        const t = interpolate(f, [r.at, r.at + 12], [0, 1], { ...clamp, easing: easeOut });
-        if (t <= 0) return null;
-        const lit = i === cur, col = lit ? GOLD : "#F2EEE4", y = Y0 + i * PY;
-        const vo = interpolate(f, [r.vAt, r.vAt + 8], [0, 1], clamp);
-        return (
-          <div key={i} style={{ position: "absolute", left: 0, top: y + (1 - t) * 70, width: 1920, height: 70, opacity: t }}>
-            <div style={{ position: "absolute", left: XN - 120, width: 120, textAlign: "right", color: col, ...light, fontSize: FS }}>{i + 1}.</div>
-            <div style={{ position: "absolute", left: XL, color: col, ...heavy, fontStyle: lit ? "italic" : "normal", fontSize: FS, whiteSpace: "nowrap" }}>{r.t}</div>
-            <div style={{ position: "absolute", left: XV, color: lit ? GOLD : "#B9B4AA", ...light, fontSize: FS, whiteSpace: "nowrap", opacity: vo }}>{r.v}</div>
-          </div>
-        );
-      })}
-      <Subs show={sub} ids={["V1", "V2", "V3", "V3b"]} texts={CV.texts} clock={CV} />
-    </AbsoluteFill>
-  );
+  return <RankingBody sub={sub} C={CV} ids={["V1", "V2", "V3", "V3b"]} R={R} />;
+};
+
+/* Draft 7 order (editing thread 05:29, models-v2 REPORT-2): expected to lose, peaking, expectations, pressure, the pick, momentum */
+const CV7 = voClock7(["V1", "V2", "V3", "V3b"]);
+export const LV_DUR_D7 = CV7.dur + 24;
+export const RankingJx7: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const { wa } = CV7;
+  const R = [
+    { t: "EXPECTED TO LOSE ANYWAY", at: wa(0, "biggest"), v: "FAVOURITE LOSES 4 IN 10", vAt: wa(0, "four") },
+    { t: "PEAKING AT THE RIGHT TIME", at: wa(1, "second"), v: "HUNDREDS OF ELO", vAt: wa(1, "hundreds") },
+    { t: "EXPECTATIONS", at: wa(2, "third"), v: "A FEW %", vAt: wa(2, "few") },
+    { t: "PRESSURE", at: wa(2, "fourth"), v: "WHOLE TEAMS", vAt: wa(2, "whole") },
+    { t: "THE PICK", at: wa(3, "pick"), v: "ONLY LOOKS LIKE IT", vAt: wa(3, "looks") },
+    { t: "MOMENTUM", at: wa(3, "momentum"), v: "NOT REALLY THERE", vAt: wa(3, "isn") },
+  ];
+  return <RankingBody sub={sub} C={CV7} ids={["V1", "V2", "V3", "V3b"]} R={R} />;
 };
 
 /* ---------------------------------------- quote styles (ay draft 6 note 12) ----------------------------------------
@@ -193,10 +217,11 @@ export const CommentCard: React.FC<{ text: string; from: number; avatar?: string
 const PKY = [2022, 2023, 2024, 2025, 2026];
 const PK = { t1: [56, 350, 295, 60, 20], gen: [-90, -5, -138, -42, 55] };
 export const PEAK_DUR = 300;
-export const PeakingLines: React.FC<{ sub?: boolean; cues?: { t1: number; gen: number } }> = ({ cues = { t1: 20, gen: 140 } }) => {
+export const PeakingLines: React.FC<{ sub?: boolean; cues?: { t1: number; gen: number; ring?: number } }> = ({ cues = { t1: 20, gen: 140 } }) => {
   const f = useCurrentFrame();
-  const X0 = 260, X1 = 1560, Y0 = 210, Y1 = 900, VMIN = -200, VMAX = 400;
-  const xv = (i: number) => X0 + 60 + (i * (X1 - X0 - 120)) / 4, yv = (v: number) => Y1 - ((v - VMIN) / (VMAX - VMIN)) * (Y1 - Y0);
+  // [F NKrTSqZXOI8 g08 7:11] plot spans most of the width, title centred, 2 px lines, tiny ticks, series label centred in the plot top with "X" and the second name in its colour
+  const X0 = 200, X1 = 1700, Y0 = 190, Y1 = 930, VMIN = -200, VMAX = 400;
+  const xv = (i: number) => X0 + 40 + (i * (X1 - X0 - 80)) / 4, yv = (v: number) => Y1 - ((v - VMIN) / (VMAX - VMIN)) * (Y1 - Y0);
   const SANS = "Liberation Sans, Arial, Helvetica, sans-serif";
   const head = interpolate(f, [0, 10], [0, 1], clamp);
   const d1 = interpolate(f, [cues.t1, cues.t1 + 60], [0, 4], clamp), d2 = interpolate(f, [cues.gen, cues.gen + 60], [0, 4], clamp);
@@ -211,26 +236,53 @@ export const PeakingLines: React.FC<{ sub?: boolean; cues?: { t1: number; gen: n
   const T1C = "#F2EEE4", GC = "#E2AE3A";
   const t1col = back > 0.5 ? "#6B6B6B" : T1C;
   const endO = (d: number) => interpolate(d, [3.8, 4], [0, 1], clamp);
+  const genO = interpolate(f, [cues.gen - 6, cues.gen + 4], [0, 1], clamp);
+  const ticks: number[] = []; for (let v = VMIN; v <= VMAX; v += 25) ticks.push(v);
   return (
     <AbsoluteFill style={{ background: "#0B0B0B" }}>
-      <div style={{ position: "absolute", left: 300, top: 50, color: "#F2EEE4", fontFamily: SANS, fontWeight: 700, fontStyle: "italic", fontSize: 50, opacity: head }}>T1 AND GEN.G AT WORLDS</div>
-      <div style={{ position: "absolute", left: X0, width: X1 - X0, top: 150, textAlign: "center", fontFamily: SANS, fontStyle: "italic", fontSize: 26, opacity: head }}>
-        <span style={{ color: back > 0.5 ? "#9A9A9A" : T1C }}>HOW MUCH STRONGER THAN IN KOREA (ELO POINTS)</span>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: 0.07 }}>
+        <filter id="pkn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix type="saturate" values="0" /></filter>
+        <rect width={1920} height={1080} filter="url(#pkn)" />
+      </svg>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 48, textAlign: "center", color: "#F2EEE4", fontFamily: SANS, fontWeight: 700, fontStyle: "italic", fontSize: 54, opacity: head }}>T1 AND GEN.G AT WORLDS</div>
+      <div style={{ position: "absolute", left: xv(3.1) - 200, width: 400, top: 230, textAlign: "center", fontFamily: SANS, fontStyle: "italic", fontSize: 26, lineHeight: 1.25, opacity: head }}>
+        <div style={{ color: T1C, opacity: back > 0.5 ? 0.55 : 1 }}>T1</div>
+        <div style={{ color: T1C, opacity: genO }}>X</div>
+        <div style={{ color: GC, opacity: genO }}>GEN.G</div>
       </div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: head }}>
-        <line x1={X0} x2={X0} y1={Y0} y2={Y1} stroke="#DADADA" strokeWidth={2} />
-        <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#DADADA" strokeWidth={2} />
-        {[-200, -100, 0, 100, 200, 300, 400].map((v) => (
-          <text key={v} x={X0 - 14} y={yv(v) + 7} textAnchor="end" fontFamily={SANS} fontSize={20} fill="#BDBDBD">{v > 0 ? `+${v}` : v}</text>))}
-        <line x1={X0} x2={X1} y1={yv(0)} y2={yv(0)} stroke="#DADADA" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="8 8" />
-        <text x={X0 + 16} y={yv(0) - 12} textAnchor="start" fontFamily={SANS} fontStyle="italic" fontSize={22} fill="#BDBDBD">SAME AS IN KOREA</text>
-        {PKY.map((y, i) => <text key={y} x={xv(i)} y={Y1 + 34} textAnchor="middle" fontFamily={SANS} fontSize={22} fill="#BDBDBD">{y}</text>)}
-        <text x={(X0 + X1) / 2} y={Y1 + 76} textAnchor="middle" fontFamily={SANS} fontSize={22} fill="#DADADA">WORLDS</text>
-        {d1 > 0 && <polyline points={path(PK.t1, d1)} fill="none" stroke={t1col} strokeWidth={4} strokeLinejoin="round" />}
-        {d2 > 0 && <polyline points={path(PK.gen, d2)} fill="none" stroke={GC} strokeWidth={4} strokeLinejoin="round" />}
+        <line x1={X0} x2={X0} y1={Y0} y2={Y1} stroke="#DADADA" strokeWidth={1.5} />
+        <line x1={X0} x2={X1} y1={Y1} y2={Y1} stroke="#DADADA" strokeWidth={1.5} />
+        {ticks.map((v) => (
+          <text key={v} x={X0 - 10} y={yv(v) + 5} textAnchor="end" fontFamily={SANS} fontSize={14} fill="#BDBDBD">{v > 0 ? `+${v}` : v}</text>))}
+        <text x={X0 - 10} y={Y0 - 22} textAnchor="start" fontFamily={SANS} fontStyle="italic" fontSize={16} fill="#BDBDBD">ELO AT WORLDS MINUS ELO IN KOREA</text>
+        <line x1={X0} x2={X1} y1={yv(0)} y2={yv(0)} stroke="#DADADA" strokeOpacity={0.45} strokeWidth={1.5} strokeDasharray="6 6" />
+        <text x={X0 + 14} y={yv(0) - 10} textAnchor="start" fontFamily={SANS} fontStyle="italic" fontSize={18} fill="#BDBDBD">SAME AS IN KOREA</text>
+        {PKY.map((y, i) => <text key={y} x={xv(i)} y={Y1 + 26} textAnchor="middle" fontFamily={SANS} fontSize={16} fill="#BDBDBD">{y}</text>)}
+        <text x={(X0 + X1) / 2} y={Y1 + 62} textAnchor="middle" fontFamily={SANS} fontSize={22} fill="#DADADA">WORLDS</text>
+        {d1 > 0 && <polyline points={path(PK.t1, d1)} fill="none" stroke={t1col} strokeWidth={2.5} strokeLinejoin="round" />}
+        {d2 > 0 && <polyline points={path(PK.gen, d2)} fill="none" stroke={GC} strokeWidth={2.5} strokeLinejoin="round" />}
+        {cues.ring !== undefined && (() => {
+          const r = interpolate(f, [cues.ring, cues.ring + 12], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          const cy = (yv(PK.t1[4]) + yv(PK.gen[4])) / 2;
+          return r > 0 ? <ellipse cx={xv(4)} cy={cy} rx={48} ry={70} fill="none" stroke="#F2EEE4" strokeWidth={2.5} pathLength={1} strokeDasharray={`${r} 1`} transform={`rotate(-90 ${xv(4)} ${cy})`} /> : null;
+        })()}
       </svg>
-      <Img src={staticFile("logos/T1.png")} style={{ position: "absolute", left: xv(4) + 28, top: yv(PK.t1[4]) - 34 + 30, width: 68, height: 68, objectFit: "contain", opacity: endO(d1) }} />
-      <Img src={staticFile("logos/GenG.png")} style={{ position: "absolute", left: xv(4) + 28, top: yv(PK.gen[4]) - 34 - 30, width: 68, height: 68, objectFit: "contain", opacity: endO(d2) }} />
+      <Img src={staticFile("logos/T1.png")} style={{ position: "absolute", left: xv(4) + 62, top: yv(PK.t1[4]) - 28 + 28, width: 56, height: 56, objectFit: "contain", opacity: endO(d1) }} />
+      <Img src={staticFile("logos/GenG.png")} style={{ position: "absolute", left: xv(4) + 62, top: yv(PK.gen[4]) - 28 - 28, width: 56, height: 56, objectFit: "contain", opacity: endO(d2) }} />
+    </AbsoluteFill>
+  );
+};
+
+/* Draft 7 timing: [P2] T1 line from "2023", [P3] Gen.G from "opposite", [P3c] ring on 2026 at "2026" (unit Elo, decided) */
+const CPK7 = voClock7(["P2", "P3", "P3c"]);
+export const PEAK_DUR7 = CPK7.dur + 15;
+export const PeakingLines7: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const { wa } = CPK7;
+  return (
+    <AbsoluteFill>
+      <PeakingLines cues={{ t1: wa(0, "2023") - 20, gen: wa(1, "opposite") - 8, ring: wa(2, "2026") }} />
+      <Subs show={sub} ids={["P2", "P3", "P3c"]} texts={CPK7.texts} clock={CPK7} />
     </AbsoluteFill>
   );
 };

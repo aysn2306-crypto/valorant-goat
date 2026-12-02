@@ -7,7 +7,7 @@
 // (public/cards, not pushed).
 import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock } from "./lk";
+import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock, voClock7 } from "./lk";
 import { Face, INTER, JTitle, JX, OSW, SidePanel, Tiny } from "./jx";
 
 const COMFORT = JX.blue, FIRST = JX.bad, UP = JX.good, DOWN = JX.red;
@@ -591,7 +591,7 @@ export const AfterWin: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 
 /* [45]-[46] Data: analysis/lastpick/results.json: comfort 50.5%, first time 42.4% (+8.1%); with Elo taking out team
  * strength the gap is +2.3% (comfort -2.6, first time -4.8 vs expected). No bubbles (ay n33), % never "points" (n34). */
-const CPK = voClock(["45", "46"]);
+const CPK = voClock7(["45", "46"]); // draft 7: [46] is 11.01 s
 export const L45_46_DUR6 = CPK.dur + 24;
 export const PickBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
