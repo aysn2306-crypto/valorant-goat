@@ -23,7 +23,7 @@ type Visual =
   | { type: "image"; src: string; dim?: number }
   | { type: "rows"; title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }
   | { type: "outro"; lines: string[] };
-type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number }; fadeIn?: number };
+type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number }; fadeIn?: number; fadeOut?: number };
 
 const s2f = (s: number) => Math.round(s * 30);
 
@@ -143,9 +143,11 @@ const Tag: React.FC<{ name: string; detail: string }> = ({ name, detail }) => {
   );
 };
 
-const FadeIn: React.FC<{ n: number; children: React.ReactNode }> = ({ n, children }) => {
+const FadeIn: React.FC<{ n: number; out?: number; dur?: number; children: React.ReactNode }> = ({ n, out = 0, dur = 0, children }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: interpolate(f, [0, n], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{children}</AbsoluteFill>;
+  const a = n ? interpolate(f, [0, n], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const b = out ? interpolate(f, [dur - out, dur], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  return <AbsoluteFill style={{ opacity: Math.min(a, b) }}>{children}</AbsoluteFill>;
 };
 
 export const PSYCH_TOTAL = (T as any).total as number;
@@ -155,10 +157,10 @@ export const PsychDraft: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       {segs.map((s, i) => (
         <Sequence key={i} from={s.from} durationInFrames={s.dur}>
-          {s.fadeIn ? <FadeIn n={s.fadeIn}><V v={s.visual} dur={s.dur} /></FadeIn> : <V v={s.visual} dur={s.dur} />}
+          {s.fadeIn || s.fadeOut ? <FadeIn n={s.fadeIn ?? 0} out={s.fadeOut ?? 0} dur={s.dur}><V v={s.visual} dur={s.dur} /></FadeIn> : <V v={s.visual} dur={s.dur} />}
           {s.tag && <Tag {...s.tag} />}
           {s.subs && <Subs subs={s.subs} />}
-          {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={(fr) => s.clipAudio!.vol * (s.fadeIn ? Math.min(1, fr / s.fadeIn) : 1)} />}
+          {s.clipAudio && <Audio src={staticFile(s.clipAudio.src)} startFrom={s2f(s.clipAudio.start)} volume={(fr) => s.clipAudio!.vol * (s.fadeIn ? Math.min(1, fr / s.fadeIn) : 1) * (s.fadeOut ? Math.max(0, Math.min(1, (s.dur - fr) / s.fadeOut)) : 1)} />}
         </Sequence>
       ))}
       {segs.filter((s) => s.vo).map((s, i) => (

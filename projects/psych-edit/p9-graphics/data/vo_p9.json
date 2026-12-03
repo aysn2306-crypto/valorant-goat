@@ -52,24 +52,20 @@
 "sec": 17.643
 },
 "T1": {
-"text": "So why did it go so wrong? I feel like chess is the best way to explain it, because League is a game of trade-offs just like chess. Every time you move a piece to help one side of the board, you leave the other side a little more open.",
-"sec": 13.077
+"text": "So why did it go so wrong? I feel like chess explains it best, because League is a game of trade-offs too, and every time you move a piece to help one side of the board, you leave something open on the other.",
+"sec": 10.987
 },
 "T1b": {
-"text": "That might have been Chovy's mistake in the final. He kept moving to help his team on one side of the board, and never put enough pressure on the piece right in front of him.",
-"sec": 8.96
+"text": "In the final, Chovy kept moving to help his team on one side, and left the square right in front of him wide open.",
+"sec": 6.379
 },
 "T1c": {
-"text": "That piece was, of course, the knight. In chess, the knight is the only piece that can jump over everything else on the board. On Twisted Fate, with an ultimate that lets him teleport almost anywhere, that's kind of what knight could do.",
-"sec": 12.843
+"text": "That piece was, of course, the knight, the only piece in chess that can jump over everything, and on Twisted Fate, that's pretty much what knight could do.",
+"sec": 8.192
 },
 "T1d": {
-"text": "So once Chovy left him free, knight could sit on one square, like a knight nobody bothers to chase away, and control the whole board from there.",
-"sec": 8.021
-},
-"T1e": {
-"text": "In game four, that square was a twelve hundred gold lead at fifteen minutes, and once knight got there, nobody came to take it off him.",
-"sec": 7.125
+"text": "So once Chovy left him free, knight took that square, took the lead, and from there he could reach the whole board.",
+"sec": 6.251
 },
 "T2": {
 "text": "The numbers back this up too. Against a roaming mid like Twisted Fate, Galio or Ryze, the rest of your map does about two percent worse, whatever's happening in mid. It's only part of the story though, because Canyon's rough final was way bigger than anything knight's freedom can explain.",
@@ -80,8 +76,8 @@
 "sec": 3.115
 },
 "19n": {
-"text": "knight's right about the farm as well. Chovy's CS at fifteen minutes was basically even, but over the whole game he only took twenty two and a half percent of Gen.G's CS, when he normally takes over twenty six. So the farm went missing after laning.",
-"sec": 14.357
+"text": "It wasn't just game four either. Across the whole final, Chovy died seventeen times to knight's six, and he was behind in gold at fifteen minutes in three of the four games. He was in on about two thirds of Gen.G's kills, which is normal for him, but knight was in on eighty four percent of BLG's, way above his own normal.",
+"sec": 17.365
 },
 "20n": {
 "text": "So what was going on? knight has a theory.",
@@ -104,8 +100,8 @@
 "sec": 13.205
 },
 "8n": {
-"text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen mids I checked. Faker dropped about as much as his teammates.",
-"sec": 19.392
+"text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Then I did the same for every mid with at least eight of those losses, which is fifteen players, including Faker, Caps, ShowMaker, Rookie and knight himself. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen, though Xiaohu and knight were right behind him. Faker dropped about as much as his teammates.",
+"sec": 30.501
 },
 "V0n": {
 "text": "So overall, Chovy isn't a particularly clutch player, but he's nowhere near the choker the community makes him out to be. The data can show how much worse he played, but it can't see inside his head. For a player this good to drop this far, I feel like something was going on, whether that's nerves or something behind the scenes.",
@@ -116,16 +112,16 @@
 "sec": 9.259
 },
 "M1": {
-"text": "I think Chovy might be in the middle of a metamorphosis as a player, and we're seeing it happen in real time. He's gone from the ten CS a minute robot to someone who's willing to drop waves to help his team, and maybe once he's done making that change, he becomes the player who finally wins a world title.",
-"sec": 16.512
+"text": "I think Chovy might be in the middle of a change as a player. In lane he's been the scariest mid in the LCK for years, he wins his trades, he never gives the enemy mid a break, and he loses his lane badly in about two games out of every hundred. But for that one series he wasn't himself, and it cost them.",
+"sec": 16.981
 },
 "M2": {
 "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team, when a lot of what knight said makes me think being more selfish, and trusting his own talent to win the game, would actually bring Gen.G more success.",
 "sec": 14.592
 },
 "M4": {
-"text": "So do you think Chovy should go back to being the mechanical robot in lane that everyone feared for his consistency, or is this new version of him the one that finally gets him the title he's been chasing his whole career? Let me know in the comments.",
-"sec": 13.227
+"text": "So which Chovy do you think wins Gen.G a world title, the robot in lane that everyone feared, or this new version who's happy to drop waves for his team?",
+"sec": 9.045
 },
 "R1": {
 "text": "But it's not just Chovy that people say shrinks at Worlds. Whole regions get that reputation too, so I wanted to see which ones actually play better or worse on the big stage than they should.",
@@ -192,8 +188,8 @@
 "sec": 18.069
 },
 "U2": {
-"text": "So having nothing to lose doesn't make you play better. But it works the other way round: when an underdog gets ahead at fifteen minutes in a big game, it wins about five percent less often than with the same lead in a normal game, and favourites don't have that problem at all.",
-"sec": 14.656
+"text": "So having nothing to lose doesn't make you play better. Most of the time an underdog isn't ahead anyway, it's behind, so that's where I looked next. In big games, an underdog that's behind in gold at fifteen minutes comes back about one time in five, which is basically the same as in a normal game, so being behind with nothing to lose doesn't help you come back either.",
+"sec": 19.776
 },
 "D1": {
 "text": "But what about the mind games that happen before the game even starts? In the LCK playoffs this year, T1 put Keria on Blitzcrank in game two against Hanwha Life, and it put T1 two nil up.",
@@ -274,5 +270,17 @@
 "69": {
 "text": "Let me know in the comments who you think is the most clutch player right now, and as always, have a blessed day.",
 "sec": 5.675
+},
+"34": {
+"text": "That's what makes some of you guys' favourite team, Los Ratones, so interesting. Caedrel's team got invited into the LEC with a lot of fans saying they didn't deserve it.",
+"sec": 9.792
+},
+"38": {
+"text": "So I ran those games through the same lane model from earlier, and this is where the maths actually matters. It's what's called a logistic regression: every lead a team has at fifteen minutes, in gold, XP, CS and kills in every lane, plus the first dragon and both teams' Elo, gets turned into points, and some leads count for more than others. A thousand gold in bot lane is worth more than a thousand gold in mid, and the first dragon is worth more than either. Then it adds the points up and squeezes the total onto an S-curve between zero and a hundred percent, and that's the team's chance to win. From the ten games Los Ratones were behind, the model expected them to win about two, and winning five or more happens about one time in thirty. Los Ratones won five, from behind, and with nothing to lose.",
+"sec": 42.426
+},
+"39": {
+"text": "The one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. The model gave them an eighty eight percent chance to win, but that's exactly the spot where underdogs struggle, because an underdog that gets ahead at fifteen minutes in a big game wins about five percent less often than with the same lead in a normal game.",
+"sec": 20.48
 }
 }
