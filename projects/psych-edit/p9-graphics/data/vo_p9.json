@@ -112,8 +112,8 @@
   "sec": 9.259
  },
  "M1": {
-  "text": "I think Chovy might be in the middle of a change as a player. In lane he's been the scariest mid in the LCK for years, he wins his trades, he never gives the enemy mid a break, and he loses his lane badly in about two games out of every hundred. But for that one series he wasn't himself, and it cost them.",
-  "sec": 16.981
+  "text": "I think Chovy might be in the middle of a change as a player. In lane he's been the scariest mid in the LCK for years, he wins his trades, he never gives the enemy mid a break, and he loses his lane badly in about two games out of every hundred. Even Faker rates his laning.",
+  "sec": 15.808
  },
  "M2": {
   "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team, when a lot of what knight said makes me think being more selfish, and trusting his own talent to win the game, would actually bring Gen.G more success.",
@@ -294,5 +294,41 @@
  "C6b": {
   "text": "369 hadn't even played a pro game since March, but he still played better than his own season, and in the do-or-die series against BLG, he beat Bin.",
   "sec": 10.027
+ },
+ "M1b": {
+  "text": "But for that one series he wasn't himself, and it cost them.",
+  "sec": 3.285
+ },
+ "8c0": {
+  "text": "In my last video I went over how I built an Elo system, so I brought it here. Every team has a rating, you take points off the team you beat, and the stronger they are, the more you take, so the gap between two teams tells you how likely each one is to win.",
+  "sec": 14.144
+ },
+ "R6a": {
+  "text": "You can see it in where they ranked going into Worlds. By our model's Elo, Gen.G were the number one team coming into four of the last five Worlds, and number two in the other, while T1 were somewhere between fifth and tenth every time, and they still won it three years in a row.",
+  "sec": 15.04
+ },
+ "53w": {
+  "text": "So why do pros still go comfort? Kahneman and Tversky, two psychologists, asked people about two investors who lost the same money, one who'd stuck with his shares and one who'd switched, and almost everyone said the one who switched would feel worse. A loss on your comfort pick is just a loss, but a loss on something new feels like your fault, so players go comfort to avoid that regret, not because it wins more.",
+  "sec": 21.12
+ },
+ "C2n": {
+  "text": "To answer that, I built a model on every Worlds and MSI game since 2021 that reads the gold, kills, towers and objectives every minute and turns them into a win chance, and it picks the winner about three times in four. Everyone remembers Faker's Sylas from the 2024 final, but by the numbers, his biggest play was on Galio in game five, at two games each.",
+  "sec": 21.44
+ },
+ "C2o": {
+  "text": "At twenty eight minutes T1 were only slightly ahead, about sixty one percent. BLG got first blood, but Faker was in four of T1's five kills as they won the fight five for two, took Baron, and went to ninety one percent, the biggest swing of the whole final.",
+  "sec": 15.253
+ },
+ "C3n": {
+  "text": "Bin did the same thing this year. In the semifinal against T1, at one game each, BLG were behind on about thirty nine percent. Viper's Ezreal caught Faker, BLG took the dragon, and then Bin, the number one player on my clutch list, opened the next fight. BLG won it three for nothing, took Baron, and went from thirty nine percent to seventy in ninety seconds.",
+  "sec": 20.565
+ },
+ "C3w": {
+  "text": "It was the only game in BLG's whole title run where one fight turned it around like that, and in both games the clutch play was the same thing: winning one fight while the game was close, and turning it straight into Baron.",
+  "sec": 12.352
+ },
+ "B1": {
+  "text": "That doesn't mean you should first pick Vi top in your promos and run it down, though. Baus is about the only one who gets away with that kind of thing. He took Gragas top into Shifters this year, a pick nobody else played top all split, and Los Ratones came back from nine thousand gold down to win it.",
+  "sec": 16.277
  }
 }

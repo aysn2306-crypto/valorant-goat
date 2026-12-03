@@ -68,13 +68,15 @@ talk("19n", P9("P9-19n-series-board"), music=False)
 talk("20n", FP("K2", 200))
 kclip("K2", [(216.6, 227.2)], tag=("knight", "solo stream after the final"))
 talk("21n", MS("graph: 21n Chovy abroad vs home by year (ref WyY g06 in the PC batch)", F(10300)))
+talk("8c0", dict(P9("LG-last-video-elo", 2.5), tag=("Mr Poppins", "from my last video")), music=False)  # ay 06:48: brief Elo explanation before its first use
 talk("8c", G("L08c-chovy-75-series"), music=False)
 talk("8d", P9("P9-8d-above-expected-line"), music=False)
 talk("8m", dict(FP("KT25", 2290), tag=("Chovy", "to Chaofun, after losing to KT at Worlds 2025"), quote=["“I tend to get anxious when we lack late-game value or when the game is not going our way.", "This anxiety gets to me, I think, and I start making misplays.”"]), music=False)
 talk("8n", P9("P9-8n-mids-gap"), music=False)
 talk("V0n", MS("footage: V0n Chovy walking off stage (PC batch)", F(12530, 0.7)))
 talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lift"))
-talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=0), 0.55), (F(12520, 0.7), 0.45))
+talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=0), 0.5), (F(12520, 0.7), 0.38), (MS("footage: Faker praising Chovy's laning in the T1 lie detector test video (ay 06:48; PC batch #9)", FP("W23", 1200)), 0.12))
+talk("M1b", F(12600, 0.8))
 MISSING_ASSETS.append("footage: M1-M2 Chovy winning trades in lane, then leaving a wave (PC batch)")
 talk("M2", X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 30))
 talk("M4", dict(type="video", src="_local/x6/chovy_lck2026/CHOVY_LCK2026_PO_walkout_2732-2742.mp4", start=0.0, rate=0.8))
@@ -85,6 +87,7 @@ talk("R2", G("LE1-elo-explainer"), music=False)
 talk("R3", P9("P9-R3-regions"), music=False)
 talk("R4", G("LS3-host-spikes"), music=False)
 P9G("P9-R5-t1-geng-worlds", ["R5", "R6"])
+talk("R6a", G("LP3b-worlds-rank"), music=False)  # ay 06:48: the rank-into-Worlds graphic ay liked (draft 6 n25)
 talk("R6b", (PAGE("faker-promo-comment", FP("W23", 1200)), 0.7), (X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), 0.3))  # ay 05:25: Karina back, end of peaking
 
 # 3. Nothing to lose
@@ -123,6 +126,8 @@ talk("H2", P9("P9-H2-late-picks"), music=False)
 talk("EX1n", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
 talk("EX2n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 395))
 talk("53n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 1405))
+talk("53w", MS("graphic: study source scroll, Kahneman & Tversky 1982 investor regret (Jxmy source-scroll style; ay 06:48 why players go comfort)", F(12520, 0.7)), music=False)
+talk("B1", (X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 0), 0.35), (MS("footage: Baus Gragas top vs Shifters, LEC 2026 Versus wk 2 (26 Jan), 36:31 first kill in the 5-0 (PC batch #10)", FP("LRV", 2558)), 0.65), music=False)
 
 # 5. Fearless
 talk("F1", G("L49g-fearless-grid", v=2), music=False)
@@ -131,6 +136,11 @@ talk("F3", (P9("P9-F3n-scaling"), 0.62), (MS("footage: Zeus last-pick Mundo, gam
 
 # 6. Clutch
 talk("C1", G("L18-clutch-list", v=1), music=False)
+# ay 06:40 + 06:48: answer C1 with measured clutch plays (PLAN9-DATA section 16)
+talk("C2n", MS("graphic: minute-by-minute win-chance model explainer (inputs, 75% accuracy), Jxmy/MachineLoLing style", G("LE1-elo-explainer")), music=False)
+talk("C2o", (MS("footage: Worlds 2024 final game 5, T1 vs BLG, Faker Galio fight 28:51 to Baron 30:00 (PC batch #11)", X8("I14_T1_LIFT_2024", "I14_T1_LIFT_2024_full.mp4", 5)), 0.7), (MS("graphic: T1 win chance 61% to 91% line", F(12520, 0.7)), 0.3), music=False)
+talk("C3n", MS("footage: Worlds 2026 semifinal game 3, BLG vs T1, Viper catch on Faker 26:48, Bin opens 27:43, Baron 28:17 (PC batch #12) + win-chance 39% to 70% graphic", FP("W23", 1320)))
+talk("C3w", MS("footage: same semifinal Baron 28:17 then BLG lifting the trophy", X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 0)))
 # C2 cut (ay 06:40)
 talk("C4", X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 160), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330))
 # ay 06:41: Faker beat finishes (C4, C6) before the 369 beat (C5, C6b)
