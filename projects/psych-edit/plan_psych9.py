@@ -237,6 +237,11 @@ def speech_end(key, e):
     return e
 
 
+def pclip(v, dur, tag=None, vol=1.0):
+    """a plan 9 download played with its own sound (v: a visual dict whose src carries audio)"""
+    SEQ.append(dict(kind="pclip", id="clip", v=v, dur=dur, tag=tag, vol=vol, music=False))
+
+
 def fclip(pieces, tag=None):
     """the final's broadcast with its own audio (casters)"""
     SEQ.append(dict(kind="fclip", id="clip", pieces=pieces, tag=tag, music=False))
@@ -309,6 +314,11 @@ for it in SEQ:
             if j == len(it["pieces"]) - 1 and it.get("fadeOut"): seg["fadeOut"] = fr(it["fadeOut"])
             if j == 0 and it.get("vol") is not None and "clipAudio" in seg: seg["clipAudio"]["vol"] = it["vol"]
             segs.append(seg); music_on.append((t, dur, False)); t += dur
+    elif it["kind"] == "pclip":
+        v = it["v"]; dur = fr(it["dur"])
+        seg = dict(from_=t, dur=dur, kind="clip", id="pclip", visual=v, clipAudio=dict(src=v["src"], start=v["start"], vol=it["vol"]))
+        if it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
+        segs.append(seg); music_on.append((t, dur, False)); t += dur
     elif it["kind"] == "rise":
         s, e = it["s"], it["e"]
         # never cut a speaker mid-sentence (ay 2 Dec): run on to just before the next caption, unless that's far away

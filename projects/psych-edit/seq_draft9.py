@@ -14,6 +14,12 @@ def MS(what, fb):
     MISSING_ASSETS.append(what); return fb
 def X8(key, file, start, rate=1.0, dim=0):
     return dict(type="video", src=f"_local/x8/proxy/{key}/{file}", start=start, rate=rate, dim=dim)
+def PF9(folder, file, start, rate=1.0, dim=0):
+    """a plan 9 download (footage/plan9, ay's PC batch 3 Dec)"""
+    return dict(type="video", src=f"_local/p9f/{folder}/{file}", start=start, rate=rate, dim=dim)
+def LAB(name, start=0.0):
+    """graph lab rebuild (graphics thread, overnight 3 Dec), same voClock9 slot as the P9 clip it replaces"""
+    return dict(type="graphic", src=f"_local/lab/{name}-clean.mp4", start=start)
 def P9(name, start=0.0):
     return dict(type="graphic", src=f"_local/p9/{name}-clean.mp4", start=start)
 def P9G(name, ids):
@@ -74,8 +80,7 @@ _c = 0
 for _i in ["T1", "T1b", "T1c", "T1d"]:  # chess v7 is clocked to this scratch voice (CHESS-BEATS-9.md), so it plays straight through
     talk(_i, dict(type="video", src=CHESS, start=_c, rate=1.0), music=False); _c += VO[_i] + 0.25
 SEQ.append(dict(kind="card", id="card", shots=[(dict(type="video", src=CHESS, start=_c, rate=1.0), 1.0)], dur=max(0.1, 33.8 - _c), music=False))  # to the lens hit at 33.8 s
-kclip("KPOV", [(1578.5, 1588.5)], tag=("knight", "game 4 of the Worlds 2026 final, his own POV"))
-MISSING_ASSETS.append("footage: knight's gold card onto Chovy's Akali WITH casters (F26 VOD about 3:11:30-3:15:30, game clock 26:15-26:30) + 6pek-style map zoom edit; stand-in is knight's POV")
+pclip(PF9("07_F26_game4_goldcard", "F26_G4_goldcard_clock26m06-27m41_3m12m20-3m13m55.mp4", 12.0), 16.0, tag=("knight", "game 4 of the Worlds 2026 final"))  # plan 9 #7: the gold card fight to Chovy's death, casters on
 talk("T2", P9("P9-T2-roaming-mid"), music=False)
 talk("K0", FP("K1", 60))
 kclip("K1", [(72.5, 92.5)])  # K-style
@@ -90,7 +95,8 @@ talk("8m", dict(FP("KT25", 2290), tag=("Chovy", "to Chaofun, after losing to KT 
 PRE("8n", FP("KT25", 2300), "then", P9("P9-8n-mids-gap"))
 talk("V0n", MS("footage: V0n Chovy walking off stage (PC batch)", F(10300, 0.7)))
 talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lift"))
-talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=9), 0.4), (F(3600, 0.7), 0.45), (MS("footage: Faker praising Chovy's laning in the T1 lie detector test video (ay 06:48; PC batch #9)", FP("W23", 1500)), 0.15))
+talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=9), 0.4), (F(3600, 0.7), 0.45), (F(3700, 0.7), 0.15))
+pclip(PF9("09_faker_lie_detector", "EWC_SettleInParis_ep2_1m45-2m10.mp4", 2.0), 12.6, tag=("Faker", "lie detector test with Chovy, Esports World Cup 2026"))  # plan 9 #9, ay 06:48
 talk("M1b", F(12600, 0.8))
 MISSING_ASSETS.append("footage: M1-M2 Chovy winning trades in lane, then leaving a wave (PC batch)")
 PRE("M2", X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 30), "in", P9("P9-M2-team-first"))  # council 9 6.1 (ay OK 09:43): 81 vs 71 on screen
@@ -125,24 +131,23 @@ for k, i in enumerate(["35", "36", "37"]):
     talk(i, OLD("L35-40-los-ratones", LRT, i, k), music=False)
 talk("38", (FP("LRG2", 1200), 6.0), (P9("P9-38-model-maths", 6.0), VO["38"] - 6.0), music=False)
 talk("39", (OLD("L35-40-los-ratones", LRT, "39", 4), 0.55), (P9("P9-39-ahead-big", 0.55 * (VO["39"] + 0.25)), 0.45), music=False)  # 9.1 council 4a6: the -5 points on screen
-talk("40", (OLD("L35-40-los-ratones", LRT, "40", 5), 0.5), (FP("LRV", 2558), 0.5))  # ay 05:13: B-roll from "So the team that kept coming back"
+talk("40", (OLD("L35-40-los-ratones", LRT, "40", 5), 0.5), (PF9("08_LRV_after", "LR_voicecomms_last_game_facecams_26m30-27m11.mp4", 20), 0.5))  # ay 05:13: B-roll from "So the team that kept coming back"
 SEQ.append(dict(kind="clip", id="clip", src="LRV", pieces=[(2558 + (VO["40"] + 0.25) * 0.5, 2558 + (VO["40"] + 0.25) * 0.5 + 3.0)], bg=None, tag=None, music=False, fadeOut=2.5, vol=0.5))
-MISSING_ASSETS.append("footage: Los Ratones after losing to Vitality on the last day (bowing out / handshakes), for 40 and the fade; stand-in is the end of the game")
 
 # 4. Draft mind games
 talk("D1", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 36), X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 130))
-talk("D1b", MS("footage: D1b 5v5 draft frame then Keria's hooks (PC batch)", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 200)))
-PRE("D2n", FP("W23", 2600), "for", P9("P9-D2n-surprise-def"))
+talk("D1b", PF9("14_keria_blitz", "T1_HLE_G2_HL_keria_hook_4m08-4m30.mp4", 0))
+PRE("D2n", FP("W23", 2600), "for", LAB("LAB-D2n-surprise-def"))
 talk("D3n", P9("P9-D3n-surprise-slope"), music=False)
 talk("43", GX("L43-draft-head", F(3300)), music=False)
 _pre = VO["H1"] - 17.685  # ay 05:25: credit MachineLoLing first, over his own video with our tag; then the board (clocked to the old H1 line)
-talk("H1", (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 70), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube", 900)), _pre), (P9("P9-H1-blindable-def"), VO["H1"] - _pre), music=False)
+talk("H1", (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 70), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube", 900)), _pre), (LAB("LAB-H1-blindable", _pre), VO["H1"] - _pre), music=False)
 PRE("H2", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 150), "if", P9("P9-H2-late-picks"))
 talk("EX1n", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
 talk("EX2n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 395))
 talk("53n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 1405))
 talk("53w", MS("graphic: study source scroll, Kahneman & Tversky 1982 investor regret (Jxmy source-scroll style; ay 06:48 why players go comfort)", F(1600, 0.7)), music=False)
-talk("B1", (X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 25), 0.35), (MS("footage: Baus Gragas top vs Shifters, LEC 2026 Versus wk 2 (26 Jan), 36:31 first kill in the 5-0 (PC batch #10)", FP("LRH", 1500)), 0.65), music=False)
+talk("B1", (X8("I07_BAUS_VI_LR_KC_HL", "I07_BAUS_VI_LR_KC_HL_full.mp4", 25), 0.35), (PF9("10_baus_gragas", "LR_SHFT_W2D3_38m33-43m03.mp4", 208), 0.65), music=False)
 
 # 5. Fearless
 talk("F1", G("L49g-fearless-grid", v=2), music=False)
@@ -156,9 +161,9 @@ talk("C1w", G("L18-clutch-list-c1", VO["C1"] + 0.25, v=1), music=False)  # counc
 # ay 06:40 + 06:48: answer C1 with measured clutch plays (PLAN9-DATA section 16)
 talk("C2n", P9("P9-C2n-minute-model"), music=False)
 _c2o = VO["C2o"]; _c3n = VO["C3n"]
-talk("C2o", (P9("P9-C2o-swing-galio"), 0.26), (MS("footage: Worlds 2024 final game 5, T1 vs BLG, Faker Galio fight 28:51 to Baron 30:00 (PC batch #11)", X8("I14_T1_LIFT_2024", "I14_T1_LIFT_2024_full.mp4", 5)), 0.44), (P9("P9-C2o-swing-galio", 0.70 * _c2o), 0.30), music=False)
-talk("C3n", (P9("P9-C3n-swing-bin"), 0.38), (MS("footage: Worlds 2026 semifinal game 3, BLG vs T1, Viper catch on Faker 26:48, dragon 27:23, Bin opens 27:43, Baron 28:17 (PC batch #12)", FP("W23", 2350)), 0.38), (P9("P9-C3n-swing-bin", 0.76 * _c3n), 0.24), music=False)
-talk("C3w", MS("footage: same semifinal Baron 28:17 then BLG lifting the trophy", X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 0)))
+talk("C2o", (P9("P9-C2o-swing-galio"), 0.26), (PF9("11_faker_galio_2024", "W24F_G5_44m09-46m04.mp4", 21), 0.44), (P9("P9-C2o-swing-galio", 0.70 * _c2o), 0.30), music=False)
+talk("C3n", (P9("P9-C3n-swing-bin"), 0.38), (PF9("12_blg_t1_sf_g3", "W26SF_G3_clock26m35-28m30_1m57m31-1m59m26.mp4", 13), 0.38), (P9("P9-C3n-swing-bin", 0.76 * _c3n), 0.24), music=False)
+talk("C3w", (PF9("12_blg_t1_sf_g3", "W26SF_G3_clock26m35-28m30_1m57m31-1m59m26.mp4", 99), 0.5), (X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 0), 0.5))
 # C2 cut (ay 06:40)
 talk("C4", X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 180), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330))
 # ay 06:41: Faker beat finishes (C4, C6) before the 369 beat (C5, C6b)
