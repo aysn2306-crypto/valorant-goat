@@ -6,6 +6,7 @@ import { AbsoluteFill, Easing, Img, interpolate, Sequence, staticFile, useCurren
 import { JX, OSW, INTER } from "./jx";
 import { Concrete, Subs, clamp } from "./lk";
 import { voClock9, BoxTitle } from "./P9";
+import SER8C from "../data/chovy_series.json";
 
 const eo = (f: number, a: number, n: number) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 const io = (f: number, a: number, n: number) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
@@ -1009,6 +1010,431 @@ export const RegretLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.mute, opacity: eo(f, tWins, 8) }}>NOT BECAUSE IT WINS MORE</span>
       </div>
       <Subs show={sub} ids={["53w"]} texts={C53L.texts} clock={C53L} />
+    </AbsoluteFill>
+  );
+};
+
+/* ======================================= batch 4: the empty openings =======================================
+ * QA-REPORT T4 (draft 9) flagged these clips for a title over an empty graph for 3.5-5.5 s while ay talks. Each lab
+ * version puts something said on screen from the first word. */
+
+/* [F2] the deciders myth. Refs (frames opened): jxmy-graphs/videos/NKrTSqZXOI8/graphs/g02_text-explainer_how-to-win-a-game-
+ * options (a heading with a colon, the answer written under it, the options in a row below) and
+ * Rlyp8PLqFS0/graphs/g08_unit-chart_silhouettes-filter-to-two-way-players (a row of white silhouettes, some filtered out).
+ * Before (draft 9): a four-row table, title and two headers alone for 3.5 s, then one row for 20 s (graph-lab/before/F2.jpg).
+ * Ours: THE MYTH heading, the three claims written on their words, the third ticked TRUE SINCE FEARLESS; then ten
+ * players per game as silhouettes, three lit in game 5 and 1.8 in game 1; then three bar pairs, game 1 vs game 5.
+ * Data: analysis/models-v3/c18_deciders.json, a_game1_vs_decider_same_series, "best of five, fearless 2025-26" (85 series):
+ *  players on a champion they'd played 0-4 times 1.847 -> 3.0; minutes 32.9 -> 33.0; kills a minute 0.839 -> 0.822;
+ *  gold gap at 15 (size) 1,396 -> 1,889. */
+const CF2L = voClock9(["F2"]);
+export const LAB_F2_DUR = CF2L.dur + 20;
+const Person: React.FC<{ x: number; y: number; h: number; fill: number; col: string; o?: number }> = ({ x, y, h, fill, col, o = 1 }) => {
+  const id = `p${Math.round(x)}_${Math.round(y)}`;
+  const s = h / 150;
+  return (
+    <svg width={90 * s} height={h} viewBox="0 0 90 150" style={{ position: "absolute", left: x, top: y, opacity: o, overflow: "visible" }}>
+      <defs><clipPath id={id}><rect x={0} y={0} width={90 * fill} height={150} /></clipPath></defs>
+      <g fill="#3C4148"><circle cx={45} cy={26} r={22} /><path d="M8 150 L8 92 Q8 56 45 56 Q82 56 82 92 L82 150 Z" /></g>
+      <g fill={col} clipPath={`url(#${id})`}><circle cx={45} cy={26} r={22} /><path d="M8 150 L8 92 Q8 56 45 56 Q82 56 82 92 L82 150 Z" /></g>
+    </svg>);
+};
+export const DecidersLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CF2L;
+  const tDec = wa(0, "deciding"), tThree = wa(0, "three"), tFive = wa(0, "five"), tSafer = wa(0, "safer"), tLonger = wa(0, "longer"),
+    tChamp = wa(0, "champions"), tTrue = wa(0, "true"), tIn = wa(0, "in", 1), tThree2 = wa(0, "three", 2), tFour = wa(0, "four"), tTwo = wa(0, "two"),
+    tComp = wa(0, "compared"), tOne = wa(0, "one", 2), tSame = wa(0, "same"), tNoLonger = wa(0, "longer", 2), tKills = wa(0, "kills"), tGold = wa(0, "gold"), tBig = wa(0, "bigger");
+  if (f < tIn) {
+    const Claim: React.FC<{ t: string; at: number; x: number; y: number; size?: number }> = ({ t, at, x, y, size = 130 }) => (
+      <div style={{ position: "absolute", left: x, top: y, fontFamily: OSW, fontWeight: 700, fontSize: size, lineHeight: 1, color: JX.ink, opacity: eo(f, at, 6), transform: `translateX(${(1 - eo(f, at, 8)) * -24}px)` }}>{t}</div>);
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <div style={{ position: "absolute", left: 160, top: 70, fontFamily: OSW, fontWeight: 700, fontSize: 90, letterSpacing: 2, color: JX.mute, opacity: back(f, 0, 10) }}>THE MYTH ABOUT</div>
+        <div style={{ position: "absolute", left: 160, top: 170, fontFamily: OSW, fontWeight: 700, fontSize: 150, lineHeight: 1, color: JX.ink, opacity: back(f, tDec, 10) }}>DECIDING GAMES</div>
+        <div style={{ position: "absolute", left: 160, top: 345, display: "flex", gap: 20 }}>
+          {[["GAME 3 OF 3", tThree], ["GAME 5 OF 5", tFive]].map(([t, a]) => (
+            <div key={t as string} style={{ opacity: eo(f, a as number, 6), border: "3px solid #6A7078", padding: "6px 24px", fontFamily: OSW, fontWeight: 600, fontSize: 46, color: JX.ink }}>{t}</div>))}
+        </div>
+        <Claim t="SAFER" at={tSafer} x={160} y={480} />
+        <Claim t="LONGER" at={tLonger} x={620} y={480} />
+        <Claim t="PLAYERS ON CHAMPIONS THEY BARELY KNOW" at={tChamp} x={160} y={660} size={86} />
+        <div style={{ position: "absolute", left: 160, top: 800, display: "flex", alignItems: "center", gap: 20, opacity: back(f, tTrue, 10) }}>
+          <svg width={70} height={70}><circle cx={35} cy={35} r={33} fill={JX.gold} /><path d="M19 36 L31 48 L53 23" fill="none" stroke={JX.dark} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 70, color: JX.gold }}>TRUE SINCE FEARLESS</span></div>
+        <Subs show={sub} ids={["F2"]} texts={CF2L.texts} clock={CF2L} />
+      </AbsoluteFill>);
+  }
+  if (f < tComp) {
+    const row = (y: number, label: string, at: number, lit: number, litAt: number, col: string, val: string) => (
+      <>
+        <div style={{ position: "absolute", left: 100, top: y + 60, width: 260, fontFamily: OSW, fontWeight: 700, fontSize: 64, color: col === JX.gold ? JX.gold : JX.ink, opacity: eo(f, at, 6) }}>{label}</div>
+        {Array.from({ length: 10 }, (_, i) => {
+          const x = 380 + i * 116 + (i >= 5 ? 50 : 0);
+          const fill = Math.max(0, Math.min(1, lit - i)) * io(f, litAt + i * 4, 10);
+          return <Person key={i} x={x} y={y} h={200} fill={fill} col={col} o={eo(f, at + i, 6)} />;
+        })}
+        <div style={{ position: "absolute", left: 1610, top: y + 30, fontFamily: OSW, fontWeight: 700, fontSize: 130, lineHeight: 1, color: col, opacity: back(f, litAt + 10, 10) }}>{val}</div>
+      </>);
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <BoxTitle t="ON A CHAMPION THEY'VE PLAYED 4 TIMES OR FEWER" o={eo(f, tFour - 4, 8)} cx={960} y={36} />
+        {row(230, "GAME 5", tIn, 3.0, tThree2, JX.gold, "3.0")}
+        {row(620, "GAME 1", tTwo - 8, 1.85, tTwo, "#D8DCE0", "1.8")}
+        <div style={{ position: "absolute", left: 380, top: 470, width: 1210, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 36, color: JX.mute, opacity: eo(f, tThree2 + 12, 8) }}>OF THE TEN PLAYERS IN THE GAME</div>
+        <Subs show={sub} ids={["F2"]} texts={CF2L.texts} clock={CF2L} />
+      </AbsoluteFill>);
+  }
+  const ROWS: { s: string; a: number; b: number; la: string; lb: string; at: number; hot: boolean }[] = [
+    { s: "MINUTES", a: 32.9, b: 33.0, la: "32.9", lb: "33.0", at: tNoLonger, hot: false },
+    { s: "KILLS A MINUTE", a: 0.839, b: 0.822, la: "0.84", lb: "0.82", at: tKills, hot: false },
+    { s: "GOLD GAP AT 15", a: 1396, b: 1889, la: "1,396", lb: "1,889", at: tGold, hot: true },
+  ];
+  const X0 = 560, W = 900;
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <BoxTitle t="GAME 1 VS GAME 5, SAME SERIES" o={eo(f, tComp, 8)} cx={960} y={36} />
+      <div style={{ position: "absolute", left: X0, top: 190, display: "flex", gap: 40, opacity: eo(f, tSame, 8), fontFamily: INTER, fontWeight: 800, fontSize: 30 }}>
+        <span style={{ color: "#8A9099" }}>■ GAME 1</span><span style={{ color: "#E6E8EA" }}>■ GAME 5</span></div>
+      {ROWS.map((r, i) => {
+        const y = 290 + i * 240, m = Math.max(r.a, r.b), t1 = tOne + 8 + i * 6, g1 = io(f, t1, 16), g = io(f, r.at, 16), hot = r.hot ? eo(f, tBig, 8) : 0;
+        return (
+          <div key={r.s} style={{ opacity: eo(f, t1, 6) }}>
+            <div style={{ position: "absolute", left: 100, top: y + 30, width: 430, textAlign: "right", fontFamily: OSW, fontWeight: 700, fontSize: 52, lineHeight: 1.05, color: JX.ink }}>{r.s}</div>
+            <div style={{ position: "absolute", left: X0, top: y, width: (r.a / m) * W * g1, height: 70, background: "#5A6068" }} />
+            <div style={{ position: "absolute", left: X0 + (r.a / m) * W * g1 + 16, top: y + 6, opacity: g1, fontFamily: OSW, fontWeight: 700, fontSize: 50, color: JX.ink }}>{r.la}</div>
+            <div style={{ position: "absolute", left: X0, top: y + 84, width: (r.b / m) * W * g, height: 70, background: hot > 0.5 ? JX.gold : "#E6E8EA" }} />
+            <div style={{ position: "absolute", left: X0 + (r.b / m) * W * g + 16, top: y + 90, opacity: g, fontFamily: OSW, fontWeight: 700, fontSize: 50, color: hot > 0.5 ? JX.gold : JX.ink }}>{r.lb}</div>
+          </div>);
+      })}
+      <Subs show={sub} ids={["F2"]} texts={CF2L.texts} clock={CF2L} />
+    </AbsoluteFill>
+  );
+};
+
+/* [8c] every best of five Chovy has played. Ref (frames opened): jxmy-graphs/videos/E-F0qcmdWRA/graphs/g08_unit-chart_7-
+ * footers-faces-grid-greyout-to-icons (10:55 the whole grid is on screen at once under a one-line title; 11:05 the units
+ * that fail the test grey out, the rest stay lit).
+ * Before (draft 9): title over an empty frame for 5.2 s, then green and red squares with a score in each (84 text blocks,
+ * four labels under 28 px; graph-lab/before/8c.jpg).
+ * Ours: A CHOKER? beside his face on "choker"; on "every" all 75 cells pop in; on "Elo" each fills to its Elo chance; on
+ * "won" the wins turn solid and the losses grey out (the ref's greyout); EXPECTED 50.7 and WON 50 (gold) on their words.
+ * Data: src/data/chovy_series.json (75 series, 50 won, Elo chances sum to 50.66). */
+const S8C = SER8C as { w: number; p: number }[];
+const C8CL = voClock9(["8c"]);
+export const LAB_8C_DUR = C8CL.dur + 20;
+export const ChovyUnitLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C8CL;
+  const tCh = wa(0, "choker"), tEvery = wa(0, "every"), tSev = wa(0, "seventy"), tElo = wa(0, "elo"), tLikely = wa(0, "likely"), tExp = wa(0, "expected"), tWon = wa(0, "won"), tFifty = wa(0, "fifty", 2);
+  const mv = io(f, tEvery - 6, 16); // face moves from centre to the panel
+  const fx = interpolate(mv, [0, 1], [760, 1620]), fy = interpolate(mv, [0, 1], [470, 300]), fd = interpolate(mv, [0, 1], [320, 190]);
+  const COLS = 15, CELL = 66, GAPX = 12, GX = 110, GY = 260, RP = 104;
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 980, top: 390, fontFamily: OSW, fontWeight: 700, fontSize: 150, color: JX.ink, opacity: back(f, tCh, 10) * (1 - mv) }}>A CHOKER?</div>
+      <BoxTitle t="EVERY BEST OF FIVE CHOVY HAS PLAYED ON STAGE" o={eo(f, tEvery, 8)} cx={960} y={36} />
+      {S8C.map((s, i) => {
+        const c = i % COLS, r = Math.floor(i / COLS);
+        const pop = back(f, tEvery + i * 0.5, 8), fillT = io(f, tElo + i * 0.5, 12), res = io(f, tWon + c * 1.2, 8);
+        const lvl = interpolate(fillT, [0, 1], [io(f, tEvery + 10 + i * 0.4, 10), s.p]);
+        const x = GX + c * (CELL + GAPX), y = GY + r * RP;
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: y, width: CELL, height: CELL, transform: `scale(${pop})`, borderRadius: 8, overflow: "hidden",
+            border: `3px solid ${s.w || res < 0.5 ? "#6A7078" : "#3A3E45"}`, boxSizing: "border-box", background: "#1E2024" }}>
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: `${100 * (lvl + (s.w ? 1 - lvl : -lvl) * res)}%`, background: s.w ? (res > 0.5 ? "#E6E8EA" : "#7C8590") : "#7C8590" }} />
+          </div>);
+      })}
+      <div style={{ position: "absolute", left: GX, top: GY + 5 * RP + 10, display: "flex", gap: 40, fontFamily: INTER, fontWeight: 800, fontSize: 30 }}>
+        <span style={{ color: JX.ink, opacity: eo(f, tLikely, 8) * (1 - eo(f, tWon, 6)) }}>FILL = HOW LIKELY HIS TEAM WAS TO WIN, BY ELO</span>
+      </div>
+      <div style={{ position: "absolute", left: GX, top: GY + 5 * RP + 10, display: "flex", gap: 40, fontFamily: INTER, fontWeight: 800, fontSize: 30, opacity: eo(f, tWon, 8) }}>
+        <span style={{ color: "#E6E8EA" }}>■ WON</span><span style={{ color: "#6A7078" }}>□ LOST</span></div>
+      <FaceDisc x={fx} y={fy} d={fd} src="chovy" name="Chovy" ring={JX.gold} />
+      <div style={{ position: "absolute", left: 1420, width: 400, top: 410, textAlign: "center", opacity: eo(f, tSev, 8) }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.ink }}>75 SERIES</div></div>
+      <div style={{ position: "absolute", left: 1420, width: 400, top: 530, textAlign: "center", opacity: eo(f, tExp, 8) }}>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>ELO EXPECTED</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 1.05, color: JX.ink }}>50.7</div></div>
+      <div style={{ position: "absolute", left: 1420, width: 400, top: 740, textAlign: "center", opacity: eo(f, tFifty, 8) }}>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>HE WON</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 1.05, color: JX.gold }}>50</div></div>
+      <Subs show={sub} ids={["8c"]} texts={C8CL.texts} clock={C8CL} />
+    </AbsoluteFill>
+  );
+};
+
+/* [U1] underdogs with nothing to lose. Ref (frames opened): jxmy-graphs/videos/eatF7QHwga4/graphs/g09_dot-plot_teams-with-
+ * without-star-build (8:53.75 every dot sits on one flat line under the title; 8:56-8:58 the dots slide to their values).
+ * Before (draft 9): the title alone for 5 s, then three rows of typed numbers (graph-lab/before/U1.jpg).
+ * Ours: the question in big type from "underdogs"; then one 30-50% scale, a row per situation: the underdog dot starts on
+ * the flat line at the left and slides to its value on the number, Elo's ring lands on "Elo says". Rings sit on the dots.
+ * Data: analysis/models-v3/c4_underdogs.json: finals won 40.5%, Elo 40.2%; Worlds and MSI knockouts 38.1 vs 38.1; game
+ * fives 43.2 vs 43.2 (labels as spoken: 40, 38, 43). */
+const CU1L = voClock9(["U1"]);
+export const LAB_U1_DUR = CU1L.dur + 20;
+export const UnderdogDotLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CU1L;
+  const tNoth = wa(0, "nothing"), tIn = wa(0, "in", 1);
+  const q = io(f, tIn - 4, 14);
+  const X0 = 700, X1 = 1760, vx = (v: number) => X0 + ((v - 30) / 20) * (X1 - X0);
+  const R = [
+    { n: "FINALS", won: 40.5, elo: 40.2, lw: "40.5%", le: "40%", tn: wa(0, "finals"), tw: wa(0, "forty"), te: wa(0, "says") },
+    { n: "WORLDS AND MSI KNOCKOUTS", won: 38.1, elo: 38.1, lw: "38%", le: "38%", tn: wa(0, "knockouts"), tw: wa(0, "thirty"), te: wa(0, "exactly") },
+    { n: "GAME FIVES", won: 43.2, elo: 43.2, lw: "43%", le: "43%", tn: wa(0, "fives"), tw: wa(0, "forty", 3), te: wa(0, "exactly", 2) },
+  ];
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: interpolate(q, [0, 1], [300, 40]), textAlign: "center", transform: `scale(${1 - 0.55 * q})`, transformOrigin: "50% 0" }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: JX.ink, opacity: back(f, wa(0, "checked"), 10) }}>DO UNDERDOGS PLAY BETTER</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 130, lineHeight: 1.05, color: JX.gold, opacity: back(f, tNoth, 10) }}>WITH NOTHING TO LOSE?</div>
+      </div>
+      <div style={{ position: "absolute", left: X0, top: 240, display: "flex", gap: 44, opacity: q, fontFamily: INTER, fontWeight: 800, fontSize: 30, alignItems: "center" }}>
+        <span style={{ display: "flex", alignItems: "center", gap: 12, color: JX.ink }}><span style={{ width: 30, height: 30, borderRadius: "50%", background: JX.gold, display: "inline-block" }} />UNDERDOGS WON</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 12, color: JX.ink }}><span style={{ width: 38, height: 38, borderRadius: "50%", border: "5px solid #E6E8EA", boxSizing: "border-box", display: "inline-block" }} />ELO SAID</span>
+      </div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: q }}>
+        {[30, 35, 40, 45, 50].map((v) => (<g key={v}><line x1={vx(v)} x2={vx(v)} y1={320} y2={930} stroke="rgba(255,255,255,0.12)" strokeWidth={2} />
+          <text x={vx(v)} y={980} textAnchor="middle" fontFamily={INTER} fontWeight={700} fontSize={30} fill={JX.mute}>{v}%</text></g>))}
+      </svg>
+      {R.map((r, i) => {
+        const y = 400 + i * 220, slide = io(f, r.tw, 18), x = interpolate(slide, [0, 1], [X0, vx(r.won)]), ring = back(f, r.te, 10);
+        return (
+          <div key={r.n} style={{ opacity: q }}>
+            <div style={{ position: "absolute", left: X0, top: y - 2, width: X1 - X0, height: 4, background: "rgba(255,255,255,0.25)" }} />
+            <div style={{ position: "absolute", left: 60, top: y - 38, width: 600, textAlign: "right", fontFamily: OSW, fontWeight: 700, fontSize: 52, lineHeight: 1.05, color: JX.ink, opacity: eo(f, r.tn, 8) }}>{r.n}</div>
+            <div style={{ position: "absolute", left: x - 26, top: y - 26, width: 52, height: 52, borderRadius: "50%", background: JX.gold, opacity: eo(f, r.tn, 8) }} />
+            <div style={{ position: "absolute", left: x - 100, width: 200, top: y - 118, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.gold, opacity: eo(f, r.tw + 12, 8) }}>{r.lw}</div>
+            <div style={{ position: "absolute", left: vx(r.elo) - 42, top: y - 42, width: 84, height: 84, borderRadius: "50%", border: "7px solid #E6E8EA", boxSizing: "border-box", transform: `scale(${ring})` }} />
+            <div style={{ position: "absolute", left: vx(r.elo) - 160, width: 320, top: y + 50, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 32, color: JX.ink, opacity: eo(f, r.te, 8) }}>ELO SAID {r.le}</div>
+          </div>);
+      })}
+      <Subs show={sub} ids={["U1"]} texts={CU1L.texts} clock={CU1L} />
+    </AbsoluteFill>
+  );
+};
+
+/* [R6a] rank going into Worlds, then where they placed. Ref: same as draft 9 (jxmy-graphs/videos/eatF7QHwga4 g14 bump chart,
+ * a row per period, logos at their rank); the flip to the placings is ay's liked idea (draft 6 note 25).
+ * Before (draft 9, clocked to the draft 6 voice): the empty rank grid for 5.5 s (graph-lab/before/R6a.jpg).
+ * Ours: on voClock9. "they" (T1 and Gen.G, from R6) are on screen big at frame 0; on "ranked" they shrink away as the
+ * five Worlds rows sweep in; Gen.G lands on "Gen.G", T1 on "fifth"; on "still" every logo slides to where the team
+ * placed and T1's three titles light gold. No subtitle line (ay 1 Dec: no method lines).
+ * Data: analysis/draft6/favourite.json (Elo rank on the day each Worlds started) + Leaguepedia final standings. */
+const CR6L = voClock9(["R6a"]);
+export const LAB_R6A_DUR = CR6L.dur + 20;
+const WR9 = [{ y: 2022, g: 1, t: 6, gp: 3.5, tp: 2, won: false }, { y: 2023, g: 2, t: 8, gp: 6.5, tp: 1, won: true }, { y: 2024, g: 1, t: 10, gp: 3.5, tp: 1, won: true },
+  { y: 2025, g: 1, t: 5, gp: 3.5, tp: 1, won: true }, { y: 2026, g: 1, t: 6, gp: 2, tp: 3.5, won: false }];
+export const WorldsRankLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CR6L;
+  const tRank = wa(0, "ranked"), tG = wa(0, "gen.g"), tT = wa(0, "fifth"), tStill = wa(0, "still"), tWon = wa(0, "three");
+  const big = io(f, tRank - 2, 14);
+  const flip = eo(f, tStill, 12);
+  const RX = (r: number) => 420 + (r - 1) * 140, Y0 = 250, RH = 140;
+  const L = (src: string, x: number, y: number, s: number, o: number) => (
+    <Img src={staticFile(`logos/${src}`)} style={{ position: "absolute", left: x - s / 2, top: y - s / 2, width: s, height: s, objectFit: "contain", opacity: o }} />);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      {L("T1.png", interpolate(big, [0, 1], [640, 300]), interpolate(big, [0, 1], [500, 900]), 300 * (1 - 0.7 * big), (1 - big) * eo(f, 0, 6))}
+      {L("GenG.png", interpolate(big, [0, 1], [1280, 300]), interpolate(big, [0, 1], [500, 900]), 300 * (1 - 0.7 * big), (1 - big) * eo(f, 0, 6))}
+      <BoxTitle t="RANK GOING INTO WORLDS" o={eo(f, tRank, 8) * (1 - flip)} cx={960} y={36} />
+      <BoxTitle t="WHERE THEY PLACED AT WORLDS" o={flip} cx={960} y={36} />
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} style={{ position: "absolute", left: RX(i + 1) - 60, width: 120, top: 170, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.mute, opacity: eo(f, tRank + 4, 8) * (1 - flip) }}>#{i + 1}</div>))}
+      {[{ p: 1, t: "1ST" }, { p: 2, t: "2ND" }, { p: 3.5, t: "3RD-4TH" }, { p: 6.5, t: "5TH-8TH" }].map((c) => (
+        <div key={c.t} style={{ position: "absolute", left: RX(c.p) - 100, width: 200, top: 170, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.mute, opacity: flip }}>{c.t}</div>))}
+      {WR9.map((r, i) => {
+        const y = Y0 + i * RH, sw = io(f, tRank + 2 + i * 3, 12), m = io(f, tStill + 6 + i * 5, 22), lit = r.won ? eo(f, tWon + i * 3, 8) : 0;
+        return (
+          <React.Fragment key={r.y}>
+            <div style={{ position: "absolute", left: 120, top: y, width: 1700 * sw, height: RH - 20, borderRadius: 14, background: "rgba(255,255,255,0.05)", border: `3px solid rgba(226,174,58,${lit})`, boxSizing: "border-box" }} />
+            <div style={{ position: "absolute", left: 150, top: y + 22, fontFamily: OSW, fontWeight: 700, fontSize: 60, color: JX.ink, opacity: sw }}>{r.y}</div>
+            {L("GenG.png", RX(r.g + (r.gp - r.g) * m), y + (RH - 20) / 2, 88, back(f, tG + i * 3, 8))}
+            {L("T1.png", RX(r.t + (r.tp - r.t) * m), y + (RH - 20) / 2, 96, back(f, tT + i * 3, 8))}
+          </React.Fragment>);
+      })}
+      <Subs show={sub} ids={["R6a"]} texts={CR6L.texts} clock={CR6L} />
+    </AbsoluteFill>
+  );
+};
+
+/* [18n3] and [19n] the Worlds final head to head. Ref (frames opened): jxmy-graphs/videos/GPH4nK5sQ-8/graphs/g01_head-to-
+ * head_box-score-stats-two-player-board (strip_p01, f_02m29.25s: team strip at each edge, a player per side, "value STAT
+ * value" rows in the middle, a check on the better side).
+ * Before (draft 9): both boards held the portraits and the title alone for 4.5 s (graph-lab/before/18n3.jpg, 19n.jpg).
+ * Ours: the same boards plus a row of the four games under the title (who won each): 18n3 lights GAME 4 on "four", 19n
+ * lights all four on "whole final"; 18n3's first row label lands on "fifteen", its values on "eleven".
+ * Data: c18_final_chovy_knight_by_game.csv (game 1 Gen.G, games 2-4 BLG) + the rows as in P9 (PLAN9-DATA section 1). */
+type H2HRow = { l: string; s: string; r: string; ts: number; tl: number; tr: number; nl?: string; nr?: string; tnl?: number; tnr?: number };
+const H2HBoard: React.FC<{ f: number; title: string; lName: string; rName: string; rows: H2HRow[]; chipLit: (g: number) => number }> = ({ f, title, lName, rName, rows, chipLit }) => {
+  const head = eo(f, 0, 6);
+  const Side: React.FC<{ left: boolean }> = ({ left }) => (
+    <div style={{ position: "absolute", left: left ? 0 : 1440, top: 0, width: 480, height: 1080, overflow: "hidden", opacity: head }}>
+      <div style={{ position: "absolute", [left ? "left" : "right"]: 0, top: 0, width: 150, height: 1080, background: left ? "#C9962B" : "#1E5FA8" } as React.CSSProperties} />
+      <div style={{ position: "absolute", left: left ? 60 : 20, top: 200, width: 400, height: 880, overflow: "hidden" }}>
+        <Img src={staticFile(`players/${left ? "chovy" : "knight"}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 10%" }} />
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 480, top: 40, textAlign: "center", fontFamily: INTER, fontWeight: 700, fontSize: 30, letterSpacing: 1, color: JX.ink }}>{left ? lName : rName}</div>
+      <div style={{ position: "absolute", left: 0, width: 480, top: 84, textAlign: "center", fontFamily: INTER, fontWeight: 600, fontSize: 26, color: JX.mute }}>{left ? "GEN.G" : "BILIBILI GAMING"}</div>
+    </div>);
+  const WIN = ["GEN.G", "BLG", "BLG", "BLG"];
+  return (
+    <AbsoluteFill style={{ background: "#121314" }}>
+      <Side left /><Side left={false} />
+      <div style={{ position: "absolute", left: 480, width: 960, top: 0, height: 1080, background: "#0D0E0F" }} />
+      <div style={{ position: "absolute", left: 480, width: 960, top: 40, textAlign: "center", fontFamily: OSW, fontWeight: 400, fontSize: 70, color: JX.ink, opacity: head }}>{title}</div>
+      <div style={{ position: "absolute", left: 560, width: 800, top: 150, display: "flex", justifyContent: "center", gap: 18 }}>
+        {WIN.map((w, g) => {
+          const lt = chipLit(g + 1);
+          return (
+            <div key={g} style={{ width: 180, height: 84, boxSizing: "border-box", border: `4px solid ${lt > 0.5 ? JX.gold : "#3A3E45"}`, background: lt > 0.5 ? "#2A2620" : "#17181A", textAlign: "center", opacity: head * (0.5 + 0.5 * lt), transform: `scale(${1 + 0.06 * Math.sin(Math.PI * lt)})` }}>
+              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 30, color: lt > 0.5 ? JX.gold : JX.mute, lineHeight: 1.2, marginTop: 4 }}>GAME {g + 1}</div>
+              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 26, color: JX.ink }}>{w} WON</div>
+            </div>);
+        })}
+      </div>
+      {rows.map((r, i) => {
+        const ol = eo(f, r.tl, 8), or = eo(f, r.tr, 8), os = eo(f, r.ts, 8), y = 290 + i * (rows.length > 3 ? 175 : 220);
+        const Check = <div style={{ width: 54, height: 54, borderRadius: "50%", background: "#3BB54A", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.6 + 0.4 * or})` }}>
+          <svg width={30} height={30}><path d="M5 16 L12 23 L25 8" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /></svg></div>;
+        return (
+          <div key={i} style={{ position: "absolute", left: 480, width: 960, top: y, height: 170 }}>
+            <div style={{ position: "absolute", left: 0, width: 320, top: 6, textAlign: "right", fontFamily: INTER, fontWeight: 900, fontSize: 72, color: JX.ink, opacity: ol }}>{r.l}</div>
+            {r.nl && <div style={{ position: "absolute", left: 0, width: 320, top: 96, textAlign: "right", fontFamily: INTER, fontWeight: 700, fontSize: 28, color: JX.mute, opacity: eo(f, r.tnl!, 8) }}>{r.nl}</div>}
+            <div style={{ position: "absolute", left: 340, width: 280, top: 20, textAlign: "center", fontFamily: OSW, fontWeight: 500, fontSize: 34, lineHeight: 1.1, color: JX.ink, opacity: os }}>{r.s}</div>
+            <div style={{ position: "absolute", left: 640, width: 320, top: 0, display: "flex", alignItems: "center", gap: 18, opacity: or }}>
+              <span style={{ fontFamily: INTER, fontWeight: 900, fontSize: 72, color: JX.ink }}>{r.r}</span>{Check}</div>
+            {r.nr && <div style={{ position: "absolute", left: 640, width: 320, top: 96, fontFamily: INTER, fontWeight: 700, fontSize: 28, color: JX.mute, opacity: eo(f, r.tnr!, 8) }}>{r.nr}</div>}
+          </div>);
+      })}
+    </AbsoluteFill>
+  );
+};
+const C183L = voClock9(["18n3"]);
+export const LAB_18N3_DUR = C183L.dur + 20;
+export const Game4Lab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C183L;
+  const t15 = wa(0, "fifteen"), t11 = wa(0, "eleven"), tSingle = wa(0, "single"), tKnight = wa(0, "knight"), t91 = wa(0, "ninety"), tHalf = wa(0, "half");
+  const rows: H2HRow[] = [
+    { l: "−10.7", s: "LANE WIN CHANCE AT 15", r: "+10.7", ts: t15, tl: t11, tr: t11 },
+    { l: "−1,209", s: "GOLD VS EACH OTHER AT 15", r: "+1,209", ts: t11 + 16, tl: t11 + 20, tr: t11 + 20 },
+    { l: "0", s: "KILLS + ASSISTS AT 15", r: "1", ts: tSingle - 6, tl: tSingle, tr: tSingle + 6 },
+    { l: "54.5%", s: "KILL PARTICIPATION", r: "90.5%", ts: tKnight, tl: tHalf, tr: t91 },
+  ];
+  return (
+    <>
+      <H2HBoard f={f} title="WORLDS FINAL · GAME 4" lName="CHOVY · AKALI" rName="KNIGHT · TWISTED FATE" rows={rows} chipLit={(g) => (g === 4 ? eo(f, wa(0, "four"), 8) : 0)} />
+      <Subs show={sub} ids={["18n3"]} texts={C183L.texts} clock={C183L} />
+    </>);
+};
+const C19L = voClock9(["19n"]);
+export const LAB_19N_DUR = C19L.dur + 20;
+export const SeriesLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C19L;
+  const tWhole = wa(0, "whole");
+  const rows: H2HRow[] = [
+    { l: "17", s: "DEATHS", r: "6", ts: wa(0, "died"), tl: wa(0, "seventeen"), tr: wa(0, "six") },
+    { l: "3 OF 4", s: "GAMES BEHIND IN GOLD AT 15", r: "1 OF 4", ts: wa(0, "behind"), tl: wa(0, "three"), tr: wa(0, "three") + 12 },
+    { l: "67%", s: "KILL PARTICIPATION", r: "84%", ts: wa(0, "two") - 4, tl: wa(0, "two"), tr: wa(0, "eighty"), nl: "NORMAL 66%", nr: "NORMAL 70%", tnl: wa(0, "normal"), tnr: wa(0, "normal", 2) },
+  ];
+  return (
+    <>
+      <H2HBoard f={f} title="WORLDS FINAL · ALL 4 GAMES" lName="CHOVY" rName="KNIGHT" rows={rows} chipLit={(g) => Math.max(g === 4 ? eo(f, wa(0, "four"), 8) : 0, eo(f, tWhole + (g - 1) * 4, 8))} />
+      <Subs show={sub} ids={["19n"]} texts={C19L.texts} clock={C19L} />
+    </>);
+};
+
+/* [F3] scaling in deciders. Refs (frames opened): jxmy-graphs/videos/eatF7QHwga4/graphs/g07_line-chart_expectation-vs-
+ * performance (two values joined by a line, the drop read along it) and Rlyp8PLqFS0/graphs/g06_callout-cards_with-without-
+ * photo-cards (a player photo card with the stat lines stacked beside it).
+ * Before (draft 9): pill bars, the empty axes for 4 s, and a source line on screen (QA S1; graph-lab/before/F3.jpg).
+ * Ours: SCALING CHAMPIONS over a late-rising power curve; then two points joined by a line, OTHER GAMES +1.6 down to
+ * DECIDERS −3.5, the 5 point drop bracketed in gold; then the Mundo card: Zeus, LAST PICK, GAME 5 · MSI FINAL 2026,
+ * HANWHA WON AS THE UNDERDOG.
+ * Data: c18_deciders.json b_scaling_in_deciders "fearless 2025-26": +1.6 points per 1 SD more scaling in other games, −5.1
+ * extra in deciders (so −3.5); c18_examples_late_scaler_won_decider.csv 2026-07-12 MSI final game 5, Zeus Dr. Mundo, pick
+ * slot 10, Hanwha Life expected 0.43, won. */
+const CF3L = voClock9(["F3"]);
+export const LAB_F3_DUR = CF3L.dur + 20;
+export const ScalingLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CF3L;
+  const tDec = wa(0, "decider"), tFives = wa(0, "fives"), tOut = wa(0, "out-scaling"), tFive = wa(0, "five", 2), tLess = wa(0, "less"), tOther = wa(0, "other"),
+    tMore = wa(0, "more"), tZeus = wa(0, "zeus"), tLast = wa(0, "last"), tFinal = wa(0, "final"), tWon = wa(0, "won"), tUnder = wa(0, "underdog");
+  if (f < tFives) {
+    const d = io(f, 2, 40);
+    const pts = Array.from({ length: 41 }, (_, i) => { const x = i / 40; return [260 + x * 1400, 820 - 520 * (x * x * x * 0.85 + x * 0.1)]; });
+    const path = pts.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <div style={{ position: "absolute", left: 160, top: 90, fontFamily: OSW, fontWeight: 700, fontSize: 110, color: JX.ink, opacity: back(f, 0, 10) }}>SCALING CHAMPIONS</div>
+        <div style={{ position: "absolute", left: 160, top: 220, fontFamily: OSW, fontWeight: 700, fontSize: 80, color: JX.gold, opacity: back(f, tDec, 10) }}>IN A DECIDER?</div>
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          <line x1={260} x2={1680} y1={840} y2={840} stroke="#8A9099" strokeWidth={3} />
+          <path d={path} fill="none" stroke="#E6E8EA" strokeWidth={10} strokeLinecap="round" strokeDasharray={2200} strokeDashoffset={2200 * (1 - d)} />
+        </svg>
+        <div style={{ position: "absolute", left: 260, top: 860, fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>EARLY</div>
+        <div style={{ position: "absolute", left: 1480, width: 200, top: 860, textAlign: "right", fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>LATE</div>
+        <Subs show={sub} ids={["F3"]} texts={CF3L.texts} clock={CF3L} />
+      </AbsoluteFill>);
+  }
+  const card = eo(f, tZeus - 4, 10);
+  const XL = 520, XR = 1180, vy = (v: number) => 600 - v * 64;
+  const dl = io(f, tOut, 14), dr = io(f, tFive - 6, 16);
+  const ry = interpolate(dr, [0, 1], [vy(1.6), vy(-3.5)]), rx = interpolate(dr, [0, 1], [XL, XR]);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", inset: 0, opacity: 1 - 0.75 * card, transform: `translateX(${-260 * card}px)` }}>
+        <BoxTitle t="WHAT OUT-SCALING THE ENEMY IS WORTH" sub="POINTS OF WIN CHANCE · FEARLESS" o={eo(f, tOut, 8)} cx={960} y={36} />
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          {[2, 0, -2, -4].map((v) => (<g key={v}><line x1={360} x2={1400} y1={vy(v)} y2={vy(v)} stroke={v === 0 ? "#BFC3C9" : "rgba(255,255,255,0.1)"} strokeWidth={v === 0 ? 3 : 2} />
+            <text x={340} y={vy(v) + 10} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={30} fill={JX.mute}>{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0"}</text></g>))}
+          <line x1={XL} y1={vy(1.6)} x2={rx} y2={ry} stroke="#E6E8EA" strokeWidth={8} opacity={dr > 0 ? 1 : 0} />
+          <circle cx={XL} cy={vy(1.6)} r={22} fill="#E6E8EA" opacity={dl} />
+          <circle cx={rx} cy={ry} r={22} fill={JX.gold} opacity={dr > 0 ? 1 : 0} />
+          <g opacity={eo(f, tLess, 8)}>
+            <line x1={XR + 80} x2={XR + 80} y1={vy(1.6)} y2={vy(-3.5)} stroke={JX.gold} strokeWidth={6} />
+            <line x1={XR + 60} x2={XR + 100} y1={vy(1.6)} y2={vy(1.6)} stroke={JX.gold} strokeWidth={6} strokeDasharray="0" />
+            <line x1={XR + 60} x2={XR + 100} y1={vy(-3.5)} y2={vy(-3.5)} stroke={JX.gold} strokeWidth={6} />
+            <line x1={XL} x2={XR + 100} y1={vy(1.6)} y2={vy(1.6)} stroke="#BFC3C9" strokeWidth={2} strokeDasharray="10 10" />
+          </g>
+        </svg>
+        <div style={{ position: "absolute", left: XR + 120, top: vy(-1) - 50, fontFamily: OSW, fontWeight: 700, fontSize: 90, color: JX.gold, opacity: back(f, tLess, 10) }}>−5</div>
+        <div style={{ position: "absolute", left: XR - 160, width: 320, top: 230, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 48, color: JX.gold, opacity: eo(f, tFives - 2, 8) }}>DECIDERS</div>
+        <div style={{ position: "absolute", left: XR - 160, width: 320, top: 290, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 28, color: JX.mute, opacity: eo(f, tFives + 4, 8) }}>GAME 5 · GAME 3 OF 3</div>
+        <div style={{ position: "absolute", left: XL - 180, width: 360, top: 230, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 48, color: JX.ink, opacity: eo(f, tOther, 8) }}>OTHER GAMES</div>
+        <div style={{ position: "absolute", left: XL - 120, width: 240, top: vy(1.6) - 90, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: JX.ink, opacity: eo(f, tOther + 4, 8) }}>+1.6</div>
+        <div style={{ position: "absolute", left: XR - 120, width: 240, top: vy(-3.5) + 34, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: JX.gold, opacity: eo(f, tLess, 8) }}>−3.5</div>
+        <div style={{ position: "absolute", left: XR + 120, top: vy(-1) + 74, fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.ink, opacity: back(f, tMore, 10) }}>LESS, NOT MORE</div>
+      </div>
+      {/* the Mundo card (g06 photo card) */}
+      <div style={{ position: "absolute", left: 1000, top: 170, width: 820, height: 760, opacity: card, transform: `translateX(${(1 - card) * 80}px)` }}>
+        <div style={{ position: "absolute", left: 40, top: 40, width: 300, height: 380, overflow: "hidden", background: "#2A2D33", borderRadius: 28 }}>
+          <Img src={staticFile("players/zeus.png")} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 10%" }} />
+        </div>
+        <div style={{ position: "absolute", left: 370, top: 50, width: 420 }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 80, color: JX.ink, lineHeight: 1 }}>ZEUS</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.gold, lineHeight: 1.1, marginTop: 20, opacity: back(f, tLast, 10) }}>LAST PICK<br />DR. MUNDO</div>
+        </div>
+        <div style={{ position: "absolute", left: 40, top: 460, width: 740, fontFamily: OSW, fontWeight: 700, fontSize: 56, color: JX.ink, opacity: eo(f, tFinal - 6, 8) }}>GAME 5 · MSI FINAL 2026</div>
+        <div style={{ position: "absolute", left: 40, top: 560, width: 740, display: "flex", alignItems: "center", gap: 22, opacity: back(f, tWon, 10) }}>
+          <Img src={staticFile("logos/Hanwha_Life_Esports.png")} style={{ width: 90, height: 90, objectFit: "contain" }} />
+          <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 60, color: JX.gold }}>HANWHA WON</span></div>
+        <div style={{ position: "absolute", left: 40, top: 670, width: 740, fontFamily: INTER, fontWeight: 800, fontSize: 36, color: JX.ink, opacity: eo(f, tUnder, 8) }}>AS THE UNDERDOG</div>
+      </div>
+      <Subs show={sub} ids={["F3"]} texts={CF3L.texts} clock={CF3L} />
     </AbsoluteFill>
   );
 };
