@@ -24,7 +24,7 @@ import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
 import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
 // graphics v3 (1 Dec 2026, draft 3): the League video's look
-import { LaneModelLab, LAB_4N_DUR, SurpriseDefLab, LAB_D2N_DUR, BlindableLab, LAB_H1_DUR, MidsGapLab, LAB_8N_DUR, LatePicksLab, LAB_H2_DUR, TeamFirstLab, LAB_M2_DUR, UnderdogBehindLab, LAB_U2_DUR, ThreeSixNineLab, LAB_C6B_DUR } from "./g3/LAB";
+import { LaneModelLab, LAB_4N_DUR, SurpriseDefLab, LAB_D2N_DUR, BlindableLab, LAB_H1_DUR, MidsGapLab, LAB_8N_DUR, LatePicksLab, LAB_H2_DUR, TeamFirstLab, LAB_M2_DUR, UnderdogBehindLab, LAB_U2_DUR, ThreeSixNineLab, LAB_C6B_DUR, ModelMathsLab, LAB_38_DUR, GamesWallLab, LAB_O3_DUR, PenaltyCiteLab, LAB_29_DUR } from "./g3/LAB";
 import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR, GapsD8, L8K_D8_DUR } from "./g3/Suspects";
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
@@ -85,6 +85,9 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["LAB-M2-record", TeamFirstLab, LAB_M2_DUR],
   ["LAB-U2-one-in-five", UnderdogBehindLab, LAB_U2_DUR],
   ["LAB-C6b-369-vs-bin", ThreeSixNineLab, LAB_C6B_DUR],
+  ["LAB-38-model-maths", ModelMathsLab, LAB_38_DUR],
+  ["LAB-O3-games-wall", GamesWallLab, LAB_O3_DUR],
+  ["LAB-29-penalty-cite", PenaltyCiteLab, LAB_29_DUR],
   ["L28b-drx-odds", DrxOdds, L28B_DUR],
   ["L28b-drx-one-in-three", DrxOneInThree, L28B_DUR6],
   // draft 6 (2 Dec)

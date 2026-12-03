@@ -668,3 +668,201 @@ export const ThreeSixNineLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => 
     </AbsoluteFill>
   );
 };
+
+/* ============================== [38] the lane model's maths, in three beats ==============================
+ * Refs (frames opened): video-research/machineloling-frames/01m08-definition-card.png (the named method big, its parts
+ * appearing as said) for beats A and B; jxmy-graphs/videos/E-F0qcmdWRA g05 line chart (one line on real axes, dots
+ * riding it) for beat C.
+ * Before (draft 9): 10 s of title over nothing, then small chips, bars and a small S-curve all on one screen (QA T4 9.8 s).
+ * Ours: (A) Los Ratones' ten games behind feed the lane model, LOGISTIC REGRESSION types on its words; (B) cut on "Every":
+ * the inputs as big chips that add up to POINTS, then three weight bars (dragon in gold); (C) cut on "squeezes": the
+ * S-curve full frame, the ten games ride it, about 2 expected, 1 in 30 for five, five won.
+ * Data: as P9 ModelMaths: c10_lane_wp_full.json coefficients per 1,000 gold (bot 0.511, mid 0.334, first dragon 0.565);
+ * c17_los_ratones_games_at_15.csv chances at 15 and results; expected 2.1 wins, P(5+) = 0.034. */
+const C38L = voClock9(["38"]);
+export const LAB_38_DUR = C38L.dur + 20;
+const LR10L: [number, number][] = [[9.3, 0], [20.9, 1], [24.8, 1], [25.2, 1], [23.2, 0], [15.9, 1], [33.5, 1], [7.3, 0], [39.7, 0], [10.2, 0]];
+export const ModelMathsLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C38L;
+  const tModel = wa(0, "model"), tLog = wa(0, "logistic"), tEvery = wa(0, "every"), tPoints = wa(0, "points"), tSome = wa(0, "some"),
+    tSq = wa(0, "squeezes"), tTen = wa(0, "ten"), tTwo = wa(0, "two"), tThirty = wa(0, "thirty"), tWon = wa(0, "won");
+  const ITL: React.CSSProperties = { fontFamily: INTER, fontStyle: "italic", fontWeight: 800 };
+  if (f < tEvery + 12) {
+    const typed = "LOGISTIC REGRESSION", tCalled = wa(0, "called");
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <div style={{ position: "absolute", left: 140, top: 180, opacity: eo(f, 0, 8) }}>
+          <Img src={staticFile("logos/Los_Ratones.png")} style={{ width: 200, height: 200, objectFit: "contain" }} />
+          <div style={{ ...ITL, fontSize: 40, color: JX.ink, marginTop: 20 }}>LOS RATONES</div>
+          <div style={{ ...ITL, fontSize: 30, color: JX.mute }}>10 GAMES BEHIND AT 15</div>
+        </div>
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+          {LR10L.map((_, i) => {
+            const o = eo(f, 4 + i * 2, 8), into = io(f, tModel - 6 + i * 2, 16);
+            const x0 = 160 + (i % 5) * 70, y0 = 620 + Math.floor(i / 5) * 70, x1 = 820, y1 = 470;
+            return <circle key={i} cx={x0 + (x1 - x0) * into} cy={y0 + (y1 - y0) * into} r={24 * (1 - 0.6 * into)} fill={STEEL} opacity={o * (1 - into)} />;
+          })}
+          <path d="M 640 470 H 800" stroke={JX.mute} strokeWidth={6} opacity={eo(f, tModel, 8)} />
+          <path d="M 784 456 L 806 470 L 784 484" stroke={JX.mute} strokeWidth={6} fill="none" opacity={eo(f, tModel, 8)} />
+        </svg>
+        <div style={{ position: "absolute", left: 840, top: 330, width: 960, height: 290, border: `6px solid ${JX.ink}`, display: "flex", flexDirection: "column", justifyContent: "center", paddingLeft: 50, opacity: back(f, tModel, 10) }}>
+          <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 34, letterSpacing: 3, color: JX.mute }}>THE LANE MODEL</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 104, color: JX.gold, lineHeight: 1.05, minHeight: 110, opacity: back(f, Math.min(tCalled, tLog - 6), 10), transform: `translateX(${(1 - eo(f, Math.min(tCalled, tLog - 6), 10)) * -30}px)` }}>{typed}</div>
+        </div>
+        <Subs show={sub} ids={["38"]} texts={C38L.texts} clock={C38L} />
+      </AbsoluteFill>);
+  }
+  if (f < tSq) {
+    const inputs: [string, number][] = [["GOLD", wa(0, "gold")], ["XP", wa(0, "xp")], ["CS", wa(0, "cs")], ["KILLS", wa(0, "kills")], ["FIRST DRAGON", wa(0, "dragon")], ["BOTH TEAMS' ELO", wa(0, "elo")]];
+    const weights: [string, number, number, string][] = [["1,000 GOLD IN BOT LANE", 0.511, wa(0, "thousand"), JX.ink], ["1,000 GOLD IN MID", 0.334, wa(0, "mid"), STEEL], ["FIRST DRAGON", 0.565, wa(0, "dragon", 2), JX.gold]];
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <div style={{ position: "absolute", left: 120, top: 70, fontFamily: INTER, fontWeight: 800, fontSize: 40, letterSpacing: 3, color: JX.mute, opacity: eo(f, tEvery, 8) }}>EVERY LEAD AT 15 MINUTES</div>
+        <div style={{ position: "absolute", left: 120, top: 140, width: 1300, display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center" }}>
+          {inputs.map(([t, at]) => (
+            <div key={t} style={{ opacity: 0.4 + 0.6 * eo(f, at, 8), transform: `scale(${0.9 + 0.1 * back(f, at, 10)})`, background: "#24272C", border: `3px solid ${f >= at ? "#8A9099" : "#3A3E45"}`, borderRadius: 10, padding: "6px 22px", fontFamily: OSW, fontWeight: 700, fontSize: 64, color: f >= at ? JX.ink : "#5A5F66" }}>{t}</div>))}
+        </div>
+        <div style={{ position: "absolute", left: 1460, top: 150, fontFamily: OSW, fontWeight: 700, fontSize: 110, color: JX.ink, lineHeight: 1, opacity: back(f, tPoints, 10) }}>→ POINTS</div>
+        <div style={{ position: "absolute", left: 120, top: 470, fontFamily: INTER, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: JX.mute, opacity: eo(f, tSome, 8) }}>SOME LEADS COUNT FOR MORE</div>
+        {weights.map(([t, v, at, col], i) => (
+          <div key={t} style={{ position: "absolute", left: 120, top: 550 + i * 150, opacity: eo(f, at, 8) }}>
+            <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 34, color: col }}>{t}</div>
+            <div style={{ marginTop: 10, height: 64, width: 2600 * v * io(f, at, 20), background: col, borderRadius: 6 }} />
+          </div>))}
+        <Subs show={sub} ids={["38"]} texts={C38L.texts} clock={C38L} />
+      </AbsoluteFill>);
+  }
+  const X0 = 300, X1 = 1600, Y0 = 900, Y1 = 230, LO = -4, HI = 4;
+  const px = (z: number) => X0 + ((z - LO) / (HI - LO)) * (X1 - X0), py = (p: number) => Y0 - p * (Y0 - Y1);
+  const sig = (z: number) => 1 / (1 + Math.exp(-z));
+  const draw = io(f, tSq, 30);
+  const pts: string[] = []; for (let i = 0; i <= 100 * draw; i++) { const z = LO + (i / 100) * (HI - LO); pts.push(`${px(z)},${py(sig(z))}`); }
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: X0, top: 60, fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.ink }}>POINTS → CHANCE TO WIN</div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        {[0, 0.5, 1].map((p) => (<g key={p}><line x1={X0} x2={X1} y1={py(p)} y2={py(p)} stroke={p === 0 ? "#BFC3C9" : "rgba(255,255,255,0.12)"} strokeWidth={p === 0 ? 4 : 2} />
+          <text x={X0 - 18} y={py(p) + 9} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={28} fill={JX.mute}>{Math.round(p * 100)}%</text></g>))}
+        <text x={(X0 + X1) / 2} y={Y0 + 56} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={28} letterSpacing={2} fill={JX.mute}>TOTAL POINTS →</text>
+        <polyline points={pts.join(" ")} fill="none" stroke={JX.ink} strokeWidth={7} strokeLinecap="round" />
+        {LR10L.map(([p, w], i) => {
+          const z = Math.log(p / (100 - p)), o = back(f, tTen + i * 3, 10), lit = w ? eo(f, tWon + i * 2, 8) : 0;
+          return <circle key={i} cx={px(z)} cy={py(p / 100)} r={20 * Math.min(1, o)} fill={lit > 0.5 ? JX.gold : STEEL} stroke="#15171A" strokeWidth={4} opacity={Math.min(1, o * 1.3)} />;
+        })}
+      </svg>
+      <div style={{ position: "absolute", left: X0 + 20, top: 260, fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute, opacity: eo(f, tTen, 8) }}>LOS RATONES, 10 GAMES BEHIND AT 15</div>
+      <div style={{ position: "absolute", left: 1180, top: 560, opacity: 1 }}>
+        <div style={{ opacity: eo(f, tTwo, 8) }}><span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 84, color: JX.ink }}>≈ 2</span><span style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>  WINS EXPECTED</span></div>
+        <div style={{ opacity: eo(f, tThirty, 8) }}><span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 84, color: JX.ink }}>1 IN 30</span><span style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute }}>  TO WIN 5+</span></div>
+        <div style={{ opacity: eo(f, tWon, 8) }}><span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 84, color: JX.gold }}>5</span><span style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.gold }}>  WON</span></div>
+      </div>
+      <Subs show={sub} ids={["38"]} texts={C38L.texts} clock={C38L} />
+    </AbsoluteFill>
+  );
+};
+
+/* ============================== [O3] is any of it real? a wall of games ==============================
+ * Ref (frames opened): jxmy-graphs/videos/l38FEWdJnhg/graphs/g04_big-number_1-in-millions-odds-count-up (8:05-8:15):
+ * the big number counts up while the picture behind it splits into a wall of small tiles, one per case, filling the frame.
+ * Before (draft 9): 7.2 s of plain ground, then a counter in a box (clocked to the old voice; QA T4).
+ * Ours: CLUTCH? and CHOKER? (the two labels from the line before) on "real", then on "went" a wall of 24,455 small tiles
+ * fills row by row behind the count, and on "stakes" the question it is for.
+ * Data: the 24,455 games of the L03 counter (major leagues, Worlds and MSI, Oracle's Elixir). */
+const CO3L = voClock9(["O3"]);
+export const LAB_O3_DUR = CO3L.dur + 20;
+export const GamesWallLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CO3L;
+  const tReal = wa(0, "real"), tWent = wa(0, "went"), tThou = wa(0, "thousands"), tStakes = wa(0, "stakes");
+  const N = 24455, CELL = 9, COLS = 213, rowsAll = Math.ceil(N / COLS);
+  const t = interpolate(f, [tWent, Math.max(tThou + 18, tStakes - 6)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const n = Math.round(N * t), rows = (n / COLS);
+  const qOut = 1 - eo(f, tWent, 8);
+  return (
+    <AbsoluteFill style={{ background: "#0E1013" }}>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="o3cell" width={CELL} height={CELL} patternUnits="userSpaceOnUse"><rect x={0} y={0} width={CELL - 2} height={CELL - 2} fill="#535A64" /></pattern>
+          <clipPath id="o3clip">
+            <rect x={0} y={(1080 - rowsAll * CELL) / 2} width={1920} height={Math.floor(rows) * CELL} />
+            <rect x={(1920 - COLS * CELL) / 2} y={(1080 - rowsAll * CELL) / 2 + Math.floor(rows) * CELL} width={(rows % 1) * COLS * CELL} height={CELL} />
+          </clipPath>
+        </defs>
+        <rect x={(1920 - COLS * CELL) / 2} y={(1080 - rowsAll * CELL) / 2} width={COLS * CELL} height={rowsAll * CELL} fill="url(#o3cell)" clipPath="url(#o3clip)" opacity={1 - 0.45 * eo(f, tStakes, 10)} />
+      </svg>
+      {/* the two labels, questioned */}
+      <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 120, opacity: qOut }}>
+        {["CLUTCH", "CHOKER"].map((w, i) => (
+          <div key={w} style={{ fontFamily: OSW, fontWeight: 700, fontSize: 190, color: i === 0 ? JX.ink : STEEL, opacity: back(f, i * 8, 10), transform: `rotate(${i ? 3 : -3}deg)` }}>
+            {w}<span style={{ color: JX.gold, opacity: eo(f, tReal - 4, 6) }}>?</span>
+          </div>))}
+      </div>
+      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: eo(f, tWent, 6) }}>
+        <div style={{ background: "#0E1013", padding: "10px 60px 18px", textAlign: "center", boxShadow: "0 0 0 2px #2A2E35" }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 220, lineHeight: 1, color: JX.ink, fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString("en-GB")}</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 4, color: JX.gold, lineHeight: 1.1 }}>PRO GAMES</div>
+          <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 34, color: JX.ink, marginTop: 12, opacity: eo(f, tStakes, 8) }}>WHAT CHANGES WHEN THE STAKES GO UP?</div>
+        </div>
+      </div>
+      <Subs show={sub} ids={["O3"]} texts={CO3L.texts} clock={CO3L} />
+    </AbsoluteFill>
+  );
+};
+
+/* ============================== [29] the penalty shootout, then the paper ==============================
+ * Refs (frames opened): jxmy-graphs/style-sheets/court-diagram_p1.jpg (WyYOm44eQyI g08: the playing area drawn in thin
+ * white lines on black, one object placed on it) for beat A; the paper card keeps the draft's own reference
+ * (E-F0qcmdWRA x02: a citation page, then a push in on the key line while a marker sweeps it).
+ * Before (draft 9): the paper sat 6 s before the researcher was named, and the push in cut its title off (QA T4, S1).
+ * Ours: (A) a goal drawn from the penalty spot on "penalty shootout"; (B) on "Norwegian" the paper slides up over it, and
+ * on "split" a gentler push that keeps the title on screen while the key line is marked. Ends on "When" (the L30 goal
+ * graph takes the numbers). Paper: Jordet and Hartman 2008, Journal of Sport & Exercise Psychology. */
+const C29L = voClock9(["29"]);
+const L29_END = C29L.wa(0, "when");
+export const LAB_29_DUR = L29_END + 6;
+export const PenaltyCiteLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C29L;
+  const tPen = wa(0, "penalty"), tLose = wa(0, "losing"), tNor = wa(0, "norwegian"), tSplit = wa(0, "split");
+  const draw = io(f, 0, 30);
+  const GX = 560, GY = 300, GW = 800, GH = 270;
+  const up = io(f, tNor, 16);
+  const push = io(f, tSplit - 6, 24), s = 1 + 0.14 * push, cy = 540 + 20 * push;
+  const sweep = interpolate(f, [tSplit + 6, tSplit + 30], [0, 100], clamp);
+  const SERIF = "Liberation Serif, Georgia, Times New Roman, serif", SANS = "Liberation Sans, Arial, Helvetica, sans-serif";
+  return (
+    <AbsoluteFill style={{ background: "#0E1013" }}>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: 1 - 0.7 * up }}>
+        {/* goal, net lines, six-yard box, spot */}
+        <path d={`M ${GX} ${GY + GH} V ${GY} H ${GX + GW} V ${GY + GH}`} fill="none" stroke="#E6E8EA" strokeWidth={10} strokeDasharray={2 * GH + GW} strokeDashoffset={(2 * GH + GW) * (1 - draw)} />
+        {Array.from({ length: 13 }, (_, i) => <line key={"n" + i} x1={GX + (i + 1) * (GW / 14)} x2={GX + (i + 1) * (GW / 14)} y1={GY} y2={GY + GH} stroke="#4A4F57" strokeWidth={2} opacity={eo(f, 14, 12)} />)}
+        {Array.from({ length: 4 }, (_, i) => <line key={"h" + i} x1={GX} x2={GX + GW} y1={GY + (i + 1) * (GH / 5)} y2={GY + (i + 1) * (GH / 5)} stroke="#4A4F57" strokeWidth={2} opacity={eo(f, 14, 12)} />)}
+        <line x1={120} x2={1800} y1={GY + GH} y2={GY + GH} stroke="#8A9099" strokeWidth={4} opacity={draw} />
+        <path d={`M ${GX - 260} ${GY + GH} L ${GX - 380} ${GY + GH + 200} H ${GX + GW + 380} L ${GX + GW + 260} ${GY + GH}`} fill="none" stroke="#8A9099" strokeWidth={4} opacity={eo(f, 10, 12)} />
+        <ellipse cx={960} cy={GY + GH + 330} rx={16} ry={8} fill="#E6E8EA" opacity={eo(f, 16, 8)} />
+        <circle cx={960} cy={GY + GH + 312} r={22} fill="#FFFFFF" stroke="#0E1013" strokeWidth={3} opacity={back(f, tPen, 10)} />
+      </svg>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 90, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 110, color: JX.ink, opacity: back(f, tPen, 10) * (1 - up) }}>THE PENALTY SHOOTOUT</div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 960, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 40, color: JX.mute, opacity: eo(f, tLose, 8) * (1 - up) }}>WHAT THINKING ABOUT LOSING DOES TO YOU</div>
+      {/* the paper */}
+      <AbsoluteFill style={{ opacity: up, transform: `translateY(${(1 - up) * 300}px)` }}>
+        <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0", transform: `translate(${960 - 960 * s}px, ${540 - cy * s}px) scale(${s})` }}>
+          <div style={{ position: "absolute", left: 360, top: 60, width: 1200, height: 1100, background: "#FFFFFF" }}>
+            <div style={{ position: "absolute", left: 90, right: 90, top: 80, fontFamily: SANS, fontSize: 26, color: "#6B6B66" }}>Journal of Sport &amp; Exercise Psychology, 2008</div>
+            <div style={{ position: "absolute", left: 90, right: 90, top: 140, fontFamily: SERIF, fontWeight: 700, fontSize: 54, lineHeight: 1.18, color: "#151515" }}>Avoidance motivation and choking under pressure in soccer penalty shootouts</div>
+            <div style={{ position: "absolute", left: 90, right: 90, top: 330, fontFamily: SERIF, fontStyle: "italic", fontSize: 34, color: "#33332F" }}>Geir Jordet, Esther Hartman</div>
+            <div style={{ position: "absolute", left: 90, right: 90, top: 400, height: 2, background: "#D5D5D0" }} />
+            <div style={{ position: "absolute", left: 90, right: 90, top: 440, fontFamily: SERIF, fontSize: 44, lineHeight: 1.45, color: "#1E1E1C" }}>
+              <span style={{ backgroundImage: `linear-gradient(90deg, ${JX.gold} ${sweep}%, transparent ${sweep}%)`, padding: "2px 4px" }}>“36 penalty shootouts and 359 kicks from 291 players”</span>
+            </div>
+          </div>
+        </div>
+      </AbsoluteFill>
+      <Subs show={sub} ids={["29"]} texts={C29L.texts} clock={C29L} />
+    </AbsoluteFill>
+  );
+};
