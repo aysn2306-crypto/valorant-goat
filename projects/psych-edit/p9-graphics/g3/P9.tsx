@@ -292,10 +292,11 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CH2;
   const X0 = 300, X1 = 1500, Y0 = 860, Y1 = 220, lo = -4, hi = 14;
   const y = (v: number) => Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1);
-  const G = [
-    { t: "HIGH SPREAD", s: "", raw: -2.1, fair: 2.4, l: -0.4, h: 5.3 },
-    { t: "BLINDABLE", s: "", raw: -2.3, fair: 3.0, l: -0.7, h: 6.8 },
-    { t: "DECIDERS, HIGH SPREAD", s: "", raw: -1.6, fair: 5.9, l: -1.1, h: 12.8 },
+  // ay 05:25 + models thread 14c (c19 grid, 24 versions): big games +2.9 (versions +0.6 to +7.4); fearless 2025-26 +7.8 (+6.5 to +9.2).
+  // The fearless dot has no raw view, so it only appears on "eight".
+  const G: { t: string; s: string; raw: number | null; fair: number; l: number; h: number; at?: number }[] = [
+    { t: "BIG GAMES", s: "LOW-PLAYED HIGH SPREAD", raw: -2.1, fair: 2.9, l: 0.6, h: 7.4 },
+    { t: "FEARLESS 2025-26", s: "LOW-PLAYED HIGH SPREAD", raw: null, fair: 7.8, l: 6.5, h: 9.2, at: wa(0, "eight") },
   ];
   const rawT = wa(0, "raw"), fairT = wa(0, "compared"), shift = io(f, fairT, 30);
   const head = eo(f, 0, 10);
@@ -312,12 +313,12 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             <text x={X0 - 16} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
         <text x={X1 + 14} y={y(0) + 7} textAnchor="start" fontFamily={INTER} fontWeight={700} fontSize={24} fill={JX.mute}>= HIS COMFORT PICKS</text>
         {G.map((g, i) => {
-          const x = X0 + 200 + i * 400, o = eo(f, rawT + i * 6, 10);
-          const v = g.raw + (g.fair - g.raw) * shift;
+          const x = X0 + 350 + i * 500, o = g.raw === null ? eo(f, g.at!, 10) : eo(f, rawT + i * 6, 10);
+          const v = g.raw === null ? g.fair : g.raw + (g.fair - g.raw) * shift;
           const col = v >= 0 ? JX.good : JX.bad;
           return (
             <g key={i} opacity={o}>
-              {shift > 0.05 && <g opacity={shift}><line x1={x} x2={x} y1={y(g.l)} y2={y(g.h)} stroke="#CFD6DC" strokeWidth={3} />
+              {shift > 0.05 && <g opacity={g.raw === null ? o : shift}><line x1={x} x2={x} y1={y(g.l)} y2={y(g.h)} stroke="#CFD6DC" strokeWidth={3} />
                 <line x1={x - 14} x2={x + 14} y1={y(g.l)} y2={y(g.l)} stroke="#CFD6DC" strokeWidth={3} /><line x1={x - 14} x2={x + 14} y1={y(g.h)} y2={y(g.h)} stroke="#CFD6DC" strokeWidth={3} /></g>}
               <circle cx={x} cy={y(v)} r={16} fill={col} stroke="#0E1013" strokeWidth={4} />
               <text x={x + 28} y={y(v) + 12} fontFamily={INTER} fontWeight={800} fontSize={34} fill={col}>{fmt(v)}</text>
@@ -329,7 +330,7 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: X1 + 40, top: Y1, width: 330, padding: "18px 22px", background: "#171A1F", border: "1px solid #2A2E35", opacity: eo(f, rawT, 10) }}>
         <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift < 0.5 ? JX.ink : JX.mute }}>● RAW NUMBERS</div>
         <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift >= 0.5 ? JX.ink : JX.mute, marginTop: 10 }}>● SAME PLAYER, SAME MONTH</div>
-        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute, marginTop: 10, opacity: shift }}>bars: 95% range</div>
+        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute, marginTop: 10, opacity: shift }}>bars: range across 24 ways of measuring it</div>
       </div>
       <Subs show={sub} ids={["H2"]} texts={CH2.texts} clock={CH2} />
     </AbsoluteFill>
@@ -690,10 +691,17 @@ export const BlindableDef: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * Data: analysis/models-v3/c16_graph_worlds2026_skill_vs_normal.csv (GOAT Skill rating, 8+ games): Faker 0.75, normal −0.08. */
 const CC6 = voClock9(["C6"]);
 export const P9_C6_DUR = CC6.dur + 15;
-export const WorldsSwarm: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+const CC6b = voClock9(["C6b"]);
+export const P9_C6B_DUR = CC6b.dur + 15;
+/* ay 06:41: the Faker beat (C6) finishes before the 369 beat (C5, C6b). C6 lights Faker only; C6b opens on the
+   finished Faker state and lights 369. */
+export const WorldsSwarm: React.FC<{ sub?: boolean }> = (p) => <WorldsSwarmPart {...p} part="faker" />;
+export const WorldsSwarm369: React.FC<{ sub?: boolean }> = (p) => <WorldsSwarmPart {...p} part="369" />;
+const WorldsSwarmPart: React.FC<{ sub?: boolean; part: "faker" | "369" }> = ({ sub = true, part }) => {
   const f = useCurrentFrame();
-  const { wa } = CC6;
-  const lo = -1.25, hi = 1.25, Y0 = 930, Y1 = 230, CX = 960, R = 15;
+  const CK = part === "faker" ? CC6 : CC6b;
+  const { wa } = CK;
+  const lo = -0.4, hi = 0.8, Y0 = 930, Y1 = 230, CX = 960, R = 13;
   const y = (v: number) => Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1);
   // simple beeswarm: place each ring at its y, nudge sideways until it doesn't overlap a placed one
   const pts: { x: number; y: number; p: string; v: number }[] = [];
@@ -704,31 +712,33 @@ export const WorldsSwarm: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       if (pts.every((q) => (q.x - x) ** 2 + (q.y - yy) ** 2 >= (2 * R + 3) ** 2)) { pts.push({ x, y: yy, p: d.p, v: d.v }); break; }
     }
   });
-  const rain = (i: number) => eo(f, 6 + i * 0.8, 8);
+  const rain = (i: number) => part === "369" ? 1 : eo(f, 6 + i * 0.8, 8);
   const fk = pts.find((q) => q.p === "Faker")!;
-  const lit = eo(f, wa(0, "sixth"), 10), up = io(f, wa(0, "normal"), 24);
+  const lit = part === "369" ? 1 : eo(f, wa(0, "eighth"), 10), lit369 = part === "369" ? eo(f, 8, 12) : 0;
+  const t69 = pts.find((q) => q.p === "369")!;
   return (
     <AbsoluteFill style={{ background: "#1A1816" }}>
-      <div style={{ position: "absolute", left: 0, width: 1920, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 60, letterSpacing: 2, color: JX.ink, opacity: eo(f, 0, 8) }}>SKILL RATING AT WORLDS 2026</div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 60, letterSpacing: 2, color: JX.ink, opacity: part === "369" ? 1 : eo(f, 0, 8) }}>SKILL RATING AT WORLDS 2026</div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        {[-1, -0.5, 0, 0.5, 1].map((v) => (<g key={v}><line x1={620} x2={1300} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
-          <text x={600} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{fmt(v, 1)}</text></g>))}
+        {[-0.25, 0, 0.25, 0.5, 0.75].map((v) => (<g key={v}><line x1={620} x2={1300} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
+          <text x={600} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{fmt(v, 2)}</text></g>))}
         <line x1={620} x2={1300} y1={Y0 + 30} y2={Y0 + 30} stroke="rgba(255,255,255,0.7)" strokeWidth={3} />
-        {pts.map((q, i) => q.p === "Faker" ? null : <circle key={i} cx={q.x} cy={q.y} r={R - 2} fill="none" stroke="#EDEBE6" strokeWidth={3} opacity={rain(i) * (1 - 0.5 * lit)} />)}
+        {pts.map((q, i) => q.p === "Faker" ? null : <circle key={i} cx={q.x} cy={q.y} r={R - 2} fill={q.p === "369" ? `rgba(237,235,230,${lit369})` : "none"} stroke="#EDEBE6" strokeWidth={3} opacity={q.p === "369" ? Math.max(rain(i) * (1 - 0.5 * lit), lit369) : rain(i) * (1 - 0.5 * lit)} />)}
+        <line x1={t69.x - 20} x2={440} y1={t69.y} y2={t69.y} stroke={JX.ink} strokeWidth={2} opacity={lit369 * 0.7} />
         {/* leader from the label to Faker */}
         <line x1={fk.x + 34} x2={1370} y1={fk.y} y2={fk.y} stroke={JX.ink} strokeWidth={2} opacity={lit * 0.7} />
-        {/* Faker's normal level */}
-        <circle cx={1340} cy={y(-0.08)} r={R - 2} fill="none" stroke={JX.grey} strokeWidth={3} strokeDasharray="5 4" opacity={eo(f, wa(0, "normal") - 10, 8)} />
-        {up > 0 && <line x1={1340} x2={1340} y1={y(-0.08) - 20} y2={y(-0.08) - 20 - (y(-0.08) - y(0.75) - 40) * up} stroke={JX.good} strokeWidth={4} />}
       </svg>
-      <div style={{ position: "absolute", left: 1362, top: y(-0.08) - 14, fontFamily: INTER, fontWeight: 700, fontSize: 24, color: JX.mute, opacity: eo(f, wa(0, "normal") - 10, 8) }}>HIS NORMAL −0.08</div>
+      <div style={{ position: "absolute", left: 40, width: 380, top: t69.y - 32, textAlign: "right", opacity: lit369 }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1 }}>369</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.mute }}>TOP ESPORTS</div>
+      </div>
       <div style={{ opacity: Math.max(rain(40), lit) }}><Disc x={fk.x} y={fk.y} r={28} col={JX.red} img="faker.png" /></div>
       <div style={{ position: "absolute", left: 1385, width: 400, top: fk.y - 32, textAlign: "left", opacity: lit }}>
-        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1 }}>FAKER +0.75</div>
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.good }}>6TH OF 60</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1 }}>FAKER</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.good }}>8TH OF 96 · 2ND MID</div>
       </div>
-      <div style={{ position: "absolute", left: 0, width: 1920, top: Y0 + 50, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 300, fontSize: 34, color: JX.ink, opacity: eo(f, 0, 8) }}>EVERY PLAYER AT WORLDS 2026 (8+ GAMES)</div>
-      <Subs show={sub} ids={["C6"]} texts={CC6.texts} clock={CC6} />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: Y0 + 50, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 300, fontSize: 34, color: JX.ink, opacity: part === "369" ? 1 : eo(f, 0, 8) }}>EVERY PLAYER AT WORLDS 2026, ON THEIR WORLDS GAMES ONLY</div>
+      <Subs show={sub} ids={[part === "faker" ? "C6" : "C6b"]} texts={CK.texts} clock={CK} />
     </AbsoluteFill>
   );
 };
@@ -921,5 +931,59 @@ export const ModelMaths: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: X0, top: 250, width: 800, ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, tDots - 6, 8) }}>LOS RATONES, 10 GAMES BEHIND AT 15</div>
       <Subs show={sub} ids={["38"]} texts={C38.texts} clock={C38} />
     </Ground>
+  );
+};
+
+/* ============================ [F2] deciding games: game 1 vs game 5 of the same fearless series (ay 05:25) ============================
+ * Ref: Jxmy GPH4nK5sQ-8 g01 head-to-head board grammar ("value  STAT  value", the narrated side marked), here with the two
+ *  games as the sides instead of two players. Data: analysis/models-v3/PLAN9-DATA.md 14b (c18_deciders.py), fearless
+ *  best of fives 2025-26: players on a champion they'd played 0-4 times 1.8 → 3.0; minutes 32.9 → 33.0; kills a minute
+ *  0.84 → 0.82; gold gap at 15 (size) 1,396 → 1,889. */
+const CF2N = voClock9(["F2"]);
+export const P9_F2N_DUR = CF2N.dur + 15;
+export const DeciderBoard: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CF2N;
+  const rows = [
+    { l: "1.8", s: "PLAYERS ON A CHAMPION THEY'D PLAYED 0-4 TIMES", r: "3.0", t: wa(0, "three"), hot: true },
+    { l: "32.9", s: "MINUTES", r: "33.0", t: wa(0, "longer", 2), hot: false },
+    { l: "0.84", s: "KILLS A MINUTE", r: "0.82", t: wa(0, "kills"), hot: false },
+    { l: "1,396", s: "GOLD GAP AT 15", r: "1,889", t: wa(0, "bigger"), hot: true },
+  ];
+  const head = eo(f, 0, 8);
+  return (
+    <Ground>
+      <BoxTitle t="FEARLESS BEST OF FIVES, SAME SERIES" sub="2025-2026 · 85 SERIES THAT WENT TO GAME 5" o={head} cx={960} />
+      <div style={{ position: "absolute", left: 360, width: 360, top: 220, textAlign: "center", fontFamily: OSW, fontWeight: 600, fontSize: 52, color: JX.mute, opacity: head }}>GAME 1</div>
+      <div style={{ position: "absolute", left: 1200, width: 360, top: 220, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.gold, opacity: head }}>GAME 5</div>
+      {rows.map((r, i) => {
+        const o = eo(f, r.t, 8), y = 330 + i * 165;
+        return (
+          <div key={i} style={{ position: "absolute", left: 0, width: 1920, top: y, height: 140, opacity: o }}>
+            <div style={{ position: "absolute", left: 360, width: 360, top: 10, textAlign: "center", fontFamily: INTER, fontWeight: 900, fontSize: 72, color: JX.ink }}>{r.l}</div>
+            <div style={{ position: "absolute", left: 760, width: 400, top: 22, textAlign: "center", fontFamily: OSW, fontWeight: 500, fontSize: 32, lineHeight: 1.1, color: JX.ink }}>{r.s}</div>
+            <div style={{ position: "absolute", left: 1200, width: 360, top: 10, textAlign: "center", fontFamily: INTER, fontWeight: 900, fontSize: 72, color: r.hot ? JX.gold : JX.ink }}>{r.r}</div>
+            <div style={{ position: "absolute", left: 360, width: 1200, top: 128, height: 2, background: GRID }} />
+          </div>);
+      })}
+      <Subs show={sub} ids={["F2"]} texts={CF2N.texts} clock={CF2N} />
+    </Ground>
+  );
+};
+
+/* [F3] scaling in deciders. Ref: Jxmy eatF7QHwga4 g08 pill bars (signed, negatives hang down). Data: PLAN9-DATA 14b
+ * (c18): out-scaling the enemy is worth +1.6 points in other fearless games and 5.1 less in fearless deciders (−3.5). */
+const CF3N = voClock9(["F3"]);
+export const P9_F3N_DUR = CF3N.dur + 15;
+export const ScalingDeciders: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CF3N;
+  return (
+    <AbsoluteFill>
+      <Pills f={f} title="OUT-SCALING THE ENEMY" sub="POINTS OF WIN CHANCE · FEARLESS 2025-2026" ax="POINTS" max={3} min={-5} step={1} unit="" signed
+        bars={[{ v: 1.6, label: "OTHER GAMES", sub: "GAME 1 TO GAME 4", col: "#8E97A3", t: wa(0, "other") },
+               { v: -3.5, label: "DECIDERS", sub: "GAME 5 OR GAME 3 OF 3", col: JX.bad, t: wa(0, "five") }]} foot="CHAMPION SCALING SCORE FROM NON-DECIDER GAMES (C18)" />
+      <Subs show={sub} ids={["F3"]} texts={CF3N.texts} clock={CF3N} />
+    </AbsoluteFill>
   );
 };

@@ -85,6 +85,7 @@ talk("R2", G("LE1-elo-explainer"), music=False)
 talk("R3", P9("P9-R3-regions"), music=False)
 talk("R4", G("LS3-host-spikes"), music=False)
 P9G("P9-R5-t1-geng-worlds", ["R5", "R6"])
+talk("R6b", (PAGE("faker-promo-comment", FP("W23", 1200)), 0.7), (X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), 0.3))  # ay 05:25: Karina back, end of peaking
 
 # 3. Nothing to lose
 talk("25", RF("1:43"), RF("2:10"))
@@ -116,7 +117,8 @@ talk("D1b", MS("footage: D1b 5v5 draft frame then Keria's hooks (PC batch)", X8(
 talk("D2n", P9("P9-D2n-surprise-def"), music=False)
 talk("D3n", P9("P9-D3n-surprise-slope"), music=False)
 talk("43", GX("L43-draft-head", F(3300)), music=False)
-talk("H1", P9("P9-H1-blindable-def"), music=False)
+_pre = VO["H1"] - 17.685  # ay 05:25: credit MachineLoLing first, over his own video with our tag; then the board (clocked to the old H1 line)
+talk("H1", (dict(X8("I16_MACHINE_BLINDABILITY", "I16_MACHINE_BLINDABILITY_full.mp4", 52), tag=("MachineLoLing", "\"What is Blindability?\" on YouTube")), _pre), (P9("P9-H1-blindable-def"), VO["H1"] - _pre), music=False)
 talk("H2", P9("P9-H2-late-picks"), music=False)
 talk("EX1n", X8("I05_DRX_EDG_G5_DRAFT", "I05_DRX_EDG_G5_DRAFT_120.mp4", 312))
 talk("EX2n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 395))
@@ -124,17 +126,19 @@ talk("53n", X8("I20_ONER_SYLAS_T1_DK_G4", "I20_ONER_SYLAS_T1_DK_G4_12525.mp4", 1
 
 # 5. Fearless
 talk("F1", G("L49g-fearless-grid", v=2), music=False)
-talk("F2", P9("P9-F2-fearless-length"), music=False)
-talk("F3", MS("graph: F3 kills a minute vs game length (ref Xyih g11 in the PC batch)", F(3300)))
+talk("F2", P9("P9-F2n-deciders"), music=False)  # ay 05:25: deciders, not games 2-4 (models 14b)
+talk("F3", (P9("P9-F3n-scaling"), 0.62), (MS("footage: Zeus last-pick Mundo, game 5 of the MSI 2026 final (HLE vs BLG), PC batch", F(3300)), 0.38), music=False)
 
 # 6. Clutch
 talk("C1", G("L18-clutch-list", v=1), music=False)
-talk("C2", G("L08g-h-choking-trait"), music=False)
+# C2 cut (ay 06:40)
 talk("C4", X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 160), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330))
+# ay 06:41: Faker beat finishes (C4, C6) before the 369 beat (C5, C6b)
 talk("C6", P9("P9-C6-worlds-swarm"), music=False)
+talk("C5", MS("footage + source: 369 playing Valorant before Worlds 2026 (ay's idea; quote/clip not found from the cloud)", FP("W23", 1320)))
+talk("C6b", P9("P9-C6b-worlds-swarm-369"), music=False)
 
 # ending
-talk("E1", G("LV1-recap-grid"))
 talk("68", RF("50:24"))
 rclip("50:29", "50:45", tag=("Deft", "DRX AD carry"))
-talk("69", dict(type="outro", lines=["HAVE A BLESSED DAY", "Not endorsed by Riot Games. League of Legends footage © Riot Games."]))
+SEQ.append(dict(kind="card", id="card", shots=[(dict(type="outro", lines=["", "Not endorsed by Riot Games. League of Legends footage \u00a9 Riot Games."]), 1.0)], dur=3.0, music=False))  # ay 05:25: no recap or sign-off (ay records a personal outro later); the Riot line stays (standing rule)
