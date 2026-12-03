@@ -27,10 +27,11 @@ def P9G(name, ids):
     cum = 0
     for i in ids:
         talk(i, dict(P9(name, cum), span=VO[i] + 0.25), music=False); cum += VO[i] + 0.25
-def OLD(name, ids_old, i, k, extra=()):
-    """a graphics-v3 clip clocked to draft 8.2's voice: line i plays the part that old line ids_old[k] had"""
-    cum = sum(VO8[x] + 0.25 for x in ids_old[:k])
-    return dict(G(name, cum), span=VO8[ids_old[k]] + 0.25)
+def OLD(name, ids_old, i, k, extra=(), vo=None):
+    """a graphics-v3 clip clocked to a voice (draft 8.2's by default): line i plays the part that old line ids_old[k] had"""
+    vo = vo or VO8
+    cum = sum(vo[x] + 0.25 for x in ids_old[:k])
+    return dict(G(name, cum), span=vo[ids_old[k]] + 0.25)
 import json as _json, re as _re
 _TXT = {x["id"]: x["text"] for x in _json.load(open(PV + "/draft-v9/scratch-vo/lines-plan9.json"))}
 def AT(i, word, nth=1):
@@ -99,7 +100,7 @@ talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoo
 pclip(PF9("09_faker_lie_detector", "EWC_SettleInParis_ep2_1m45-2m10.mp4", 2.0), 12.6, tag=("Faker", "lie detector test with Chovy, Esports World Cup 2026"))  # plan 9 #9, ay 06:48
 talk("M1b", F(12600, 0.8))
 MISSING_ASSETS.append("footage: M1-M2 Chovy winning trades in lane, then leaving a wave (PC batch)")
-_m2 = AT("M2", "in"); talk("M2", (X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 30), _m2), (LAB("LAB-M2-record"), VO["M2"] - _m2), music=False)  # graph lab record counter, its frame 0 is "In the games"  # council 9 6.1 (ay OK 09:43): 81 vs 71 on screen
+_m2 = AT("M2", "in"); talk("M2", (X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 47), _m2), (LAB("LAB-M2-record"), VO["M2"] - _m2), music=False)  # 9.1 stills: from 30 s showed Faker, 47 s is Chovy on the draft cam  # graph lab record counter, its frame 0 is "In the games"  # council 9 6.1 (ay OK 09:43): 81 vs 71 on screen
 talk("M4", dict(type="video", src="_local/x6/chovy_lck2026/CHOVY_LCK2026_PO_walkout_2732-2742.mp4", start=0.0, rate=0.8))
 
 # 2. Regions
@@ -108,7 +109,7 @@ talk("R2", P9("P9-R2-elo-regions"), music=False)  # 9.1 council 4a5: LCK vs LEC,
 talk("R3", P9("P9-R3-regions"), music=False)
 talk("R4", G("LS3-host-spikes"), music=False)
 P9G("P9-R5-t1-geng-worlds", ["R5", "R6"])
-PRE("R6a", FP("W23", 2150), "by", dict(G("LP3b-worlds-rank"), rate=0.75))  # ay 06:48: the rank-into-Worlds graphic ay liked (draft 6 n25)
+talk("R6a", LAB("LAB-R6a-worlds-rank"), music=False)  # same graphic ay liked (LP3b), re-clocked to this voice by the graph lab; old: PRE('R6a', FP('W23', 2150), 'by', dict(G('LP3b-worlds-rank'), rate=0.75))  # ay 06:48: the rank-into-Worlds graphic ay liked (draft 6 n25)
 talk("R6b", (PAGE("faker-promo-comment", FP("W23", 1700)), 0.7), (X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), 0.3))  # ay 05:25: Karina back, end of peaking
 
 # 3. Nothing to lose
@@ -123,15 +124,17 @@ talk("29", (LAB("LAB-29-penalty-cite"), 11.3), (G("L30-penalty-goal"), VO["29"] 
 talk("28b", G("L28b-drx-odds"), music=False)
 talk("32", RF("46:50"))
 rclip("47:03.5", "47:16.9", tag=("Ssong", "DRX coach, 2022"))
-talk("32b", RF("51:04.4"))
+talk("32b", RF("51:02.0"))  # 9.1 stills: 51:04.4 ended dark
 talk("U1", LAB("LAB-U1-underdog-dots"), music=False)  # graph lab (was LU1)
 talk("U2", LAB("LAB-U2-one-in-five"), music=False)  # graph lab: ahead vs behind, then 1 in 5
 talk("34", FP("TRL", 67), FP("LRH", 2190))
-for k, i in enumerate(["35", "36", "37"]):
-    talk(i, OLD("L35-40-los-ratones", LRT, i, k), music=False)
+_g35 = OLD("L35-40-los-ratones", LRT, "35", 0, vo=VO); _g35.pop("span", None); _g35["start"] += 1.6
+talk("35", (FP("LRH", 1500), 1.6), (_g35, VO["35"] - 1.6), music=False)  # 9.1 gate T4: Los Ratones footage before the strip fills
+for k, i in enumerate(["36", "37"], start=1):
+    talk(i, OLD("L35-40-los-ratones", LRT, i, k, vo=VO), music=False)
 talk("38", LAB("LAB-38-model-maths"), music=False)  # graph lab: no empty opening (council 6.5)
-talk("39", (OLD("L35-40-los-ratones", LRT, "39", 4), 0.55), (P9("P9-39-ahead-big", 0.55 * (VO["39"] + 0.25)), 0.45), music=False)  # 9.1 council 4a6: the -5 points on screen
-talk("40", (OLD("L35-40-los-ratones", LRT, "40", 5), 0.5), (PF9("08_LRV_after", "LR_voicecomms_last_game_facecams_26m30-27m11.mp4", 20), 0.5))  # ay 05:13: B-roll from "So the team that kept coming back"
+talk("39", (dict(OLD("L35-40-los-ratones", LRT, "39", 4, vo=VO), span=0.55 * (VO["39"] + 0.25)), 0.55), (P9("P9-39-ahead-big", 0.55 * (VO["39"] + 0.25)), 0.45), music=False)  # 9.1 council 4a6: the -5 points on screen
+talk("40", (dict(OLD("L35-40-los-ratones", LRT, "40", 5, vo=VO), span=0.5 * (VO["40"] + 0.25)), 0.5), (PF9("08_LRV_after", "LR_voicecomms_last_game_facecams_26m30-27m11.mp4", 20), 0.5))  # ay 05:13: B-roll from "So the team that kept coming back"
 SEQ.append(dict(kind="clip", id="clip", src="LRV", pieces=[(2558 + (VO["40"] + 0.25) * 0.5, 2558 + (VO["40"] + 0.25) * 0.5 + 3.0)], bg=None, tag=None, music=False, fadeOut=2.5, vol=0.5))
 
 # 4. Draft mind games

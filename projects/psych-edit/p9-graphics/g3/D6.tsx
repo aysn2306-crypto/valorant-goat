@@ -9,6 +9,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Concrete, Subs, TitleTag, clamp, easeOut, k, voClock, voClock7 } from "./lk";
 import { Face, INTER, JTitle, JX, OSW, SidePanel, Tiny } from "./jx";
+import { voClock9 } from "./P9";
 
 const COMFORT = JX.blue, FIRST = JX.bad, UP = JX.good, DOWN = JX.red;
 const ease = (f: number, a: number, n = 18) => interpolate(f, [a, a + n], [0, 1], { ...clamp, easing: easeOut });
@@ -311,7 +312,8 @@ export const PenaltyGoal: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
  * team wins 2.8, five or more about 1 in 9 (11%); VIT +2,994 -> 86%. */
 // ay draft 7 notes 19/20 (R1/R2): no calendar, this graph from line 35, with the win chance under every bar back (draft 5's
 // row, never asked to change). Clocked on the draft 7 lines; m6 win chance per game (models-v2/m6_winprob15.json).
-const CR = voClock7(["35", "36", "37", "38", "39", "40"]);
+// 9.1: clocked to the draft 9 voice (vo_p9.json) so the bars land on the current words
+const CR = voClock9(["35", "36", "37", "38", "39", "40"]);
 // council 9 (3 Dec): one baseline, the lane model (c17_los_ratones_games_at_15.csv), same as lines 38-39
 const WINP = [40, 7, 10, 9, 21, 25, 16, 25, 23, 34, 88];
 export const L35_40_DUR6 = CR.dur + 24;
@@ -332,25 +334,26 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
   // from37: the calendar (L35-36) has already shown the first 8 games, so those bars stand from frame 0
   const C = from37 ? CR37 : CR, o = from37 ? 2 : 0;
   const wa = (i: number, t: string, n?: number) => C.wa(i - o, t, n);
+  const sw = (i: number, t: string, n?: number) => { try { return wa(i, t, n); } catch { return 99999; } };
   const starts = [0, 0, ...C.starts.slice(from37 ? 0 : 2)];
   const end = (i: number) => C.end(i - o);
   const head = from37 ? 1 : k(f, 0, 10);
-  const land = (from37 ? [0, 1, 2, 3, 4, 5, 6, 7].map(() => -30) : [0, 1, 2, 3].map((i) => wa(0, "lost") + 2 + i * 6)
-    .concat([0, 1, 2, 3].map((i) => wa(1, "won") + 2 + i * 6)))
+  const land = (from37 ? [0, 1, 2, 3, 4, 5, 6, 7].map(() => -30) : [0, 1, 2, 3].map((i) => sw(0, "lost") + 2 + i * 6)
+    .concat([0, 1, 2, 3].map((i) => sw(1, "won") + 2 + i * 6)))
     .concat([0, 6, 12].map((d) => starts[2] + (from37 ? 12 : 2) + d));
-  const goldAt = wa(2, "gold");
+  const goldAt = sw(2, "gold");
   const g = (i: number) => ease(f, goldAt + i * 3, 18);
-  const tenOf = interpolate(f, [wa(2, "ten"), wa(2, "ten") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
-  const every = interpolate(f, [wa(2, "every"), wa(2, "every") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
-  const exp = interpolate(f, [wa(3, "three"), wa(3, "three") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
-  const act = interpolate(f, [wa(3, "five"), wa(3, "five") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
-  const nine = interpolate(f, [wa(3, "nine"), wa(3, "nine") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
-  const vit = k(f, wa(4, "ahead"), 10), eighty = k(f, wa(4, "eighty"), 10);
-  const lostV = k(f, wa(5, "lost"), 10), ninth = k(f, wa(5, "missed"), 10);
+  const tenOf = interpolate(f, [sw(2, "ten"), sw(2, "ten") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
+  const every = interpolate(f, [sw(2, "every"), sw(2, "every") + 8, end(2), end(2) + 8], [0, 1, 1, 0], clamp);
+  const exp = interpolate(f, [sw(3, "two"), sw(3, "two") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
+  const act = interpolate(f, [sw(3, "five", 2), sw(3, "five", 2) + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
+  const nine = interpolate(f, [sw(3, "thirty"), sw(3, "thirty") + 10, starts[4], starts[4] + 8], [0, 1, 1, 0], clamp);
+  const vit = k(f, sw(4, "ahead"), 10), eighty = k(f, sw(4, "eighty"), 10);
+  const lostV = k(f, sw(5, "lost"), 10), ninth = k(f, sw(5, "missed"), 10);
   const gk = g(5);
   let w = 0, l = 0;
   RG.forEach((r, i) => { if (f >= land[i] && i < 10) { if (r.w) w++; else l++; } });
-  if (f >= wa(5, "lost")) l++;
+  if (f >= sw(5, "lost")) l++;
   return (
     <AbsoluteFill>
       <Concrete />
@@ -405,9 +408,9 @@ export const RatonesStrip: React.FC<{ sub?: boolean; from37?: boolean }> = ({ su
         );
       })}
       {/* ay draft 7 note 20: the model's win chance at 15 under each game (draft 5 row), on "chance" in line 38 */}
-      <div style={{ position: "absolute", left: 0, width: RX0 - 30, top: 962, textAlign: "right", opacity: k(f, wa(3, "chance"), 8) }}><Tiny col={JX.mute} size={18}>WIN CHANCE<br />AT 15 MIN</Tiny></div>
+      <div style={{ position: "absolute", left: 0, width: RX0 - 30, top: 962, textAlign: "right", opacity: k(f, sw(3, "chance"), 8) }}><Tiny col={JX.mute} size={18}>WIN CHANCE<br />AT 15 MIN</Tiny></div>
       {RG.map((r, i) => {
-        const s = k(f, wa(3, "chance") + i * 3, 8);
+        const s = k(f, sw(3, "chance") + i * 3, 8);
         const hot = i === 10 ? eighty : 0;
         return <div key={"wc" + i} style={{ position: "absolute", left: RX0 + i * RSL - 20, width: RBW + 40, top: 952, textAlign: "center", opacity: s }}>
           <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 38, color: hot > 0.5 ? "#101114" : JX.ink, background: hot > 0.5 ? UP : "rgba(242,242,238,0.10)", padding: "2px 12px" }}>{WINP[i]}%</span>

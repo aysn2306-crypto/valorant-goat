@@ -1016,9 +1016,9 @@ export const MinuteModel: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     </div>);
   return (
     <Ground>
-      <BoxTitle t="THE WIN-CHANCE MODEL" sub="EVERY MINUTE OF 1,034 WORLDS AND MSI GAMES · 2021-2026" o={eo(f, 0, 10)} cx={960} />
+      <BoxTitle t="THE WIN-CHANCE MODEL" sub="A WIN CHANCE FOR EVERY MINUTE OF EVERY GAME" o={eo(f, 0, 10)} cx={960} />
       <div style={{ position: "absolute", left: 110, top: 260, width: 820 }}>
-        <div style={{ ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, chips[0][1] - 6, 8) }}>READS, EVERY MINUTE</div>
+        <div style={{ ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, wa(0, "built"), 8) }}>READS, EVERY MINUTE</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 14 }}>
           {chips.map(([t, at]) => (
             <div key={t} style={{ opacity: eo(f, at, 8), transform: `translateY(${(1 - eo(f, at, 8)) * 10}px)`, background: "#2A2C28", border: "2px solid rgba(255,255,255,0.25)", borderRadius: 8, padding: "8px 16px", fontFamily: OSW, fontWeight: 600, fontSize: 34, color: CREAM }}>{t}</div>))}
@@ -1029,6 +1029,10 @@ export const MinuteModel: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         </div>
       </div>
       <div style={{ position: "absolute", left: 1080, top: 260, width: 720, ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, tSy - 6, 8) }}>FAKER'S FIGHTS · T1 WIN CHANCE ADDED</div>
+      <div style={{ position: "absolute", left: 1080, top: 680, width: 720, opacity: eo(f, wa(0, "built"), 10) }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 110, color: CREAM, lineHeight: 1 }}>1,034 GAMES</div>
+        <div style={{ ...ITAL, fontSize: 26, color: "#CFCBC0", marginTop: 8 }}>EVERY WORLDS AND MSI GAME SINCE 2021</div>
+      </div>
       <Play at={tSy} champ="SYLAS" game="GAME 4 · 20:18" pts="+8" y={330} />
       <Play at={tGa} champ="GALIO" game="GAME 5 · 28:51 · 2-2" pts="+30" hi y={480} />
       <Subs show={sub} ids={["C2n"]} texts={CC2N.texts} clock={CC2N} />
@@ -1037,15 +1041,16 @@ export const MinuteModel: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 };
 
 /** a win-chance meter: one bar, team colours, the number moving on the narrated word */
-const SwingMeter: React.FC<{ f: number; title: string; sub: string; left: string; right: string; lcol: string; rcol: string; steps: [number, number][]; note?: [string, number]; ids: string[]; clock: ReturnType<typeof voClock9>; sub2: boolean }> = ({ f, title, sub, left, right, lcol, rcol, steps, note, ids, clock, sub2 }) => {
+const SwingMeter: React.FC<{ f: number; title: string; sub: string; left: string; right: string; lcol: string; rcol: string; steps: [number, number][]; note?: [string, number]; ids: string[]; clock: ReturnType<typeof voClock9>; sub2: boolean; t0?: number }> = ({ f, title, sub, left, right, lcol, rcol, steps, note, ids, clock, sub2, t0 = 0 }) => {
   let v = steps[0][0];
   for (let i = 1; i < steps.length; i++) v = interpolate(f, [steps[i][1], steps[i][1] + 18], [v, steps[i][0]], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const W = 1400, X = 260, show = eo(f, steps[0][1], 10);
   return (
     <Ground>
       <BoxTitle t={title} sub={sub} o={eo(f, 0, 10)} cx={960} y={70} />
-      <div style={{ position: "absolute", left: X, top: 400, width: W, display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: CREAM }}>
+      <div style={{ position: "absolute", left: X, top: 400, width: W, display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: CREAM, opacity: eo(f, t0, 10) }}>
         <span style={{ color: lcol }}>{left}</span><span style={{ color: rcol }}>{right}</span></div>
+      <div style={{ position: "absolute", left: X, top: 490, width: W, height: 90, background: "rgba(255,255,255,0.22)", border: "3px solid rgba(255,255,255,0.45)", borderRadius: 8, opacity: eo(f, t0, 10) }} />
       <div style={{ position: "absolute", left: X, top: 490, width: W, height: 90, background: rcol, opacity: show, borderRadius: 8, overflow: "hidden" }}>
         <div style={{ width: `${v}%`, height: "100%", background: lcol }} /></div>
       <div style={{ position: "absolute", left: X, top: 600, width: W, display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 96, color: CREAM, opacity: show }}>
@@ -1068,7 +1073,7 @@ export const P9_C3N_DUR = CC3N.dur + 15;
 export const SwingBin: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame(); const { wa } = CC3N;
   return <SwingMeter f={f} title="WORLDS 2026 SEMIFINAL · GAME 3" sub="BLG VS T1 · 1-1 · 26:48 TO 28:17" left="BLG" right="T1" lcol="#3A8FD6" rcol="#E4002B"
-    steps={[[39, wa(0, "thirty")], [58, wa(0, "dragon")], [70, wa(0, "seventy")]]} note={["IN 90 SECONDS", wa(0, "ninety")]} ids={["C3n"]} clock={CC3N} sub2={sub} />;
+    steps={[[39, wa(0, "thirty")], [58, wa(0, "dragon")], [70, wa(0, "seventy")]]} note={["IN 90 SECONDS", wa(0, "ninety")]} ids={["C3n"]} clock={CC3N} sub2={sub} t0={wa(0, "semifinal")} />;
 };
 
 /* ---- draft 9.1 (council 9 + quality gate, 3 Dec): three graphs where the screen didn't match the line.
