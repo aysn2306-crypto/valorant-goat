@@ -12,8 +12,8 @@
   "sec": 7.126
  },
  "O4": {
-  "text": "Whole regions turned out to play differently on the big stage, and comebacks don't work the way most people think. At this year's Worlds, the player who looked like he cared the least even ended up playing some of the best League there. But first, Chovy.",
-  "sec": 13.312
+  "text": "Whole regions turned out to play differently on the big stage, and comebacks don't work the way most people think. At this year's Worlds, the player who looked like he cared the least played better than anyone expected. But first, Chovy.",
+  "sec": 12.523
  },
  "1": {
   "text": "A day or two after BLG won the World Championship, their mid laner, knight, went live on stream. A lot of what he wanted to talk about wasn't his own trophy. It was the guy he beat.",
@@ -116,8 +116,8 @@
   "sec": 15.766
  },
  "M2": {
-  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team. A lot of what knight said makes me think being more selfish would actually bring Gen.G more success, trusting his own talent to win the game.",
-  "sec": 14.47
+  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team. You'd think that means Gen.G need the old robot back, but they don't. In the games where Chovy helped his team the most, Gen.G won eighty one percent of the time, when Elo expected seventy one.",
+  "sec": 17.237
  },
  "M4": {
   "text": "So which Chovy do you think wins Gen.G a world title, the robot in lane that everyone feared, or this new version who's happy to drop waves for his team?",
@@ -136,8 +136,8 @@
   "sec": 20.59
  },
  "R4": {
-  "text": "You'd think playing at home would help too. But host region teams actually win about two and a half percent less than Elo expects, which is a real drop, and LCS teams at home have done even worse.",
-  "sec": 11.52
+  "text": "You'd think playing at home would help too, but the home crowd doesn't help. If anything, host region teams do slightly worse, about two and a half percent below what Elo expects, and LCS teams at home have done even worse.",
+  "sec": 12.8
  },
  "R5": {
   "text": "It even shows up with single teams. In the regular season T1 win almost exactly what Elo says, but at Worlds they win about seventeen more games per hundred. About half of that is just being Korean, because the other Korean teams at those Worlds were about ten above against foreign teams. T1 were twenty two above, so the other half really is T1. Gen.G are the opposite, above Elo in the regular season and below it at Worlds since 2018.",
@@ -204,8 +204,8 @@
   "sec": 14.4
  },
  "D3n": {
-  "text": "In the regular season they don't change anything, but in playoffs and internationals, teams with a surprise pick win about four percent more than they should. Maybe a small edge, but it isn't steady enough to prove.",
-  "sec": 11.52
+  "text": "In the regular season they don't change anything, but in playoffs and internationals, teams with a surprise pick win about four percent more than they should. That's a decent amount, but the range runs from about one percent worse to nine percent better, so it isn't steady enough to prove.",
+  "sec": 15.488
  },
  "43": {
   "text": "But the biggest mind game in the draft is the one in your own head. It's the rule we've all been told: in a big game, last pick something you're comfortable on, never something new.",
@@ -334,5 +334,9 @@
  "36": {
   "text": "Then they won four in a row, including G2.",
   "sec": 2.71
+ },
+ "C1w": {
+  "text": "One warning though: this clutch score doesn't carry over from one year to the next. It shows what they did, not a superpower.",
+  "sec": 6.763
  }
 }

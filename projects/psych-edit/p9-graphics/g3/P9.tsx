@@ -154,7 +154,7 @@ export const SurpriseSlope: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Slope f={f} title="SURPRISE PICKS" sub="A CHAMPION NOBODY HAD PLAYED IN TWO MONTHS · HOW OFTEN THEIR TEAM WON" axL="ELO EXPECTED (%)" axR="ACTUALLY WON (%)"
-        lo={46} hi={54} step={1} signed={false} unit="%" rows={rows.map((r) => ({ ...r, label: r.label }))} foot="RANGE FOR THE PLAYOFF EDGE: −1.4 TO +9.2 POINTS" footAt={wa(0, "maybe")} />
+        lo={46} hi={54} step={1} signed={false} unit="%" rows={rows.map((r) => ({ ...r, label: r.label }))} foot="RANGE FOR THE PLAYOFF EDGE: −1.4 TO +9.2 POINTS" footAt={wa(0, "range")} />
       <Subs show={sub} ids={["D3n"]} texts={CD3.texts} clock={CD3} />
     </AbsoluteFill>
   );
@@ -1099,4 +1099,22 @@ export const AheadBig: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     bars={[{ v: -5.0, label: "UNDERDOGS", sub: "7,254 GAMES", col: JX.bad, t: Math.max(t, wa(0, "five") - 6) },
            { v: -0.3, label: "FAVOURITES", sub: "10,558 GAMES", col: "#8E97A3", t: wa(0, "five") + 18 }]} />
     <Subs show={sub} ids={["39"]} texts={C39.texts} clock={C39} /></>);
+};
+
+/* ============================ [M2] council 9 §6.1 (ay OK 09:43): Gen.G in Chovy's most team-first games ============================
+ * Ref: same Jxmy eatF7QHwga4 g08 pill bars as U2 (two values on one axis, the narrated one in the accent).
+ * Data: analysis/models-v3/PLAN9-DATA.md §6 table: help-first third, 207 games, won 81.2%, Elo expected 71.0%. */
+const CM2 = voClock9(["M2"]);
+export const P9_M2_DUR = CM2.dur + 15;
+export const TeamFirst: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CM2;
+  return (
+    <AbsoluteFill>
+      <Pills f={f} title="GEN.G WHEN CHOVY HELPED HIS TEAM MOST" sub="HIS MOST TEAM-FIRST THIRD OF GAMES, 2022-26" ax="WON (%)" max={100} step={20} unit="%"
+        bars={[{ v: 81.2, label: "GEN.G WON", sub: "207 GAMES", col: JX.gold, t: wa(0, "eighty") },
+               { v: 71.0, label: "ELO EXPECTED", sub: "SAME GAMES", col: "#8E97A3", t: wa(0, "expected") }]} />
+      <Subs show={sub} ids={["M2"]} texts={CM2.texts} clock={CM2} />
+    </AbsoluteFill>
+  );
 };

@@ -93,7 +93,7 @@ talk("8b", L("51_spare_geng_msi2024_trophy_lift"), L("43_geng_msi2025_trophy_lif
 talk("M1", (dict(type="video", src="_local/lg/clips-2009/chovy2_lane-spacing-zoomed.mp4", start=9), 0.4), (F(3600, 0.7), 0.45), (MS("footage: Faker praising Chovy's laning in the T1 lie detector test video (ay 06:48; PC batch #9)", FP("W23", 1500)), 0.15))
 talk("M1b", F(12600, 0.8))
 MISSING_ASSETS.append("footage: M1-M2 Chovy winning trades in lane, then leaving a wave (PC batch)")
-talk("M2", X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 30))
+PRE("M2", X8("I06_CHOVY_CASS_T1_G4", "I06_CHOVY_CASS_T1_G4_0.mp4", 30), "in", P9("P9-M2-team-first"))  # council 9 6.1 (ay OK 09:43): 81 vs 71 on screen
 talk("M4", dict(type="video", src="_local/x6/chovy_lck2026/CHOVY_LCK2026_PO_walkout_2732-2742.mp4", start=0.0, rate=0.8))
 
 # 2. Regions
@@ -102,7 +102,7 @@ talk("R2", P9("P9-R2-elo-regions"), music=False)  # 9.1 council 4a5: LCK vs LEC,
 talk("R3", P9("P9-R3-regions"), music=False)
 talk("R4", G("LS3-host-spikes"), music=False)
 P9G("P9-R5-t1-geng-worlds", ["R5", "R6"])
-PRE("R6a", FP("W23", 300), "by", dict(G("LP3b-worlds-rank"), rate=0.75))  # ay 06:48: the rank-into-Worlds graphic ay liked (draft 6 n25)
+PRE("R6a", FP("W23", 2150), "by", dict(G("LP3b-worlds-rank"), rate=0.75))  # ay 06:48: the rank-into-Worlds graphic ay liked (draft 6 n25)
 talk("R6b", (PAGE("faker-promo-comment", FP("W23", 1700)), 0.7), (X8("I02_FAKER_KARINA_SPOT", "I02_FAKER_KARINA_SPOT_full.mp4", 3), 0.3))  # ay 05:25: Karina back, end of peaking
 
 # 3. Nothing to lose
@@ -152,11 +152,12 @@ talk("F3", (F(10100), _f3a), (P9("P9-F3n-scaling", _f3a), _f3b - _f3a), (MS("foo
 
 # 6. Clutch
 talk("C1", G("L18-clutch-list-c1", v=1), music=False)  # 9.1: lights Bin and Faker as C1 names them
+talk("C1w", G("L18-clutch-list-c1", VO["C1"] + 0.25, v=1), music=False)  # council 9 6.4 (ay OK 09:43): the score does not carry over
 # ay 06:40 + 06:48: answer C1 with measured clutch plays (PLAN9-DATA section 16)
 talk("C2n", P9("P9-C2n-minute-model"), music=False)
 _c2o = VO["C2o"]; _c3n = VO["C3n"]
 talk("C2o", (P9("P9-C2o-swing-galio"), 0.26), (MS("footage: Worlds 2024 final game 5, T1 vs BLG, Faker Galio fight 28:51 to Baron 30:00 (PC batch #11)", X8("I14_T1_LIFT_2024", "I14_T1_LIFT_2024_full.mp4", 5)), 0.44), (P9("P9-C2o-swing-galio", 0.70 * _c2o), 0.30), music=False)
-talk("C3n", (P9("P9-C3n-swing-bin"), 0.38), (MS("footage: Worlds 2026 semifinal game 3, BLG vs T1, Viper catch on Faker 26:48, dragon 27:23, Bin opens 27:43, Baron 28:17 (PC batch #12)", FP("W23", 400)), 0.38), (P9("P9-C3n-swing-bin", 0.76 * _c3n), 0.24), music=False)
+talk("C3n", (P9("P9-C3n-swing-bin"), 0.38), (MS("footage: Worlds 2026 semifinal game 3, BLG vs T1, Viper catch on Faker 26:48, dragon 27:23, Bin opens 27:43, Baron 28:17 (PC batch #12)", FP("W23", 2350)), 0.38), (P9("P9-C3n-swing-bin", 0.76 * _c3n), 0.24), music=False)
 talk("C3w", MS("footage: same semifinal Baron 28:17 then BLG lifting the trophy", X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 0)))
 # C2 cut (ay 06:40)
 talk("C4", X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 180), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330))

@@ -99,7 +99,9 @@ export const ClutchList: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 // Bin (1st) lights on "Bin", Faker (7th) on "Faker". No source line (council 9: no source codes on screen).
 const C1_TEXT = "In my last video, I ranked how clutch every pro is, and at the top were players like Bin and Faker. They win more big series than their teams should, so what do they actually do differently?";
 const C1_SEC = 10.581, C1_N = C1_TEXT.split(/\s+/).length;
-export const C1_DUR = Math.round(C1_SEC * 30) + 15;
+// C1w (council 9 §6.4, ay OK 09:43) plays on the same list: "this clutch score doesn't carry over from one year to the next".
+const C1W_SEC = 6.763, C1W_T0 = Math.round((C1_SEC + 0.25) * 30);
+export const C1_DUR = C1W_T0 + Math.round(C1W_SEC * 30) + 15;
 export const ClutchListC1: React.FC<{ sub?: boolean }> = () => {
   const f = useCurrentFrame();
   const tBin = wordAt(C1_SEC, C1_N, 19), tFaker = wordAt(C1_SEC, C1_N, 21);
@@ -125,6 +127,11 @@ export const ClutchListC1: React.FC<{ sub?: boolean }> = () => {
           );
         })}
       </AbsoluteFill>
+      <div style={{ position: "absolute", left: 1400, top: 360, width: 440, opacity: prog(f, C1W_T0 + 10, C1W_T0 + 22), fontFamily: F.cond, color: C.ink }}>
+        <div style={{ fontSize: 30, color: "#AEB3BA" }}>ONE YEAR'S SCORE VS THE NEXT</div>
+        <div style={{ fontSize: 120, lineHeight: 1, color: C.jxGold }}>NO LINK</div>
+        <div style={{ fontSize: 30, color: "#AEB3BA", marginTop: 8 }}>IT SHOWS WHAT THEY DID, NOT A SUPERPOWER</div>
+      </div>
     </AbsoluteFill>
   );
 };
