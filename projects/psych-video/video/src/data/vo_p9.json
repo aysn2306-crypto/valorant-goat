@@ -20,24 +20,24 @@
   "sec": 10.582
  },
  "2": {
-  "text": "You can kind of see why. Chovy is the guy who farms like a robot, and a couple of months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it dropped to seven point seven. knight did eight and a half in the same games.",
-  "sec": 15.526
+  "text": "You can kind of see why. Chovy is the guy who farms like a robot, and all year he averaged about nine and a half CS a minute. In the biggest series of his life, it dropped to seven point seven. knight did eight and a half in the same games.",
+  "sec": 13.461
  },
  "3n": {
   "text": "So was knight right? On that one, he is. Out of every LCK mid with a hundred and fifty games since 2022, Chovy has the best laning. He loses his lane by a thousand gold or more in only two percent of his games. The next best mid is at six.",
   "sec": 15.166
  },
  "4n": {
-  "text": "But gold at fifteen minutes on its own is a pretty basic way to judge a lane. So I built a lane model. It looks at every lane's gold, XP, CS and kills at fifteen, plus first blood, the first dragon and how strong both teams are. Then it turns all of that into a chance to win. I tested it on almost three thousand games it had never seen, and it got seventy three percent of them right.",
-  "sec": 20.158
+  "text": "Gold alone already calls most games, but it can't tell you which lead mattered, so I built a lane model. It looks at every lane's gold, XP, CS and kills at fifteen, plus first blood, the first dragon and how strong both teams are. Then it turns all of that into a chance to win. I tested it on almost three thousand games it had never seen, and it got seventy three percent of them right.",
+  "sec": 20.117
  },
  "5n": {
   "text": "The model has knight and Chovy as the two best mid laners of the last two years, so that lane should have been close. Instead, Chovy's lane cost Gen.G about five and a half percent win chance every game. Normally it adds about three, and knight's lane added the same five and a half.",
   "sec": 16.318
  },
  "6n": {
-  "text": "To be fair to Chovy, he wasn't the only one struggling. Canyon's early game actually cost Gen.G slightly more, but compared with their own normal level, Chovy dropped the furthest of anyone on the team.",
-  "sec": 11.861
+  "text": "To be fair to Chovy, he wasn't the only one struggling. Canyon's early game cost Gen.G slightly more, but compared with their own normal level, Chovy dropped the furthest of anyone on the team.",
+  "sec": 11.072
  },
  "18n": {
   "text": "LoL Esports did something really cool when they released the players' POVs from the final, and if you guys watched knight's, you could see how easy everything looked for him. He farmed his waves, got his power spikes and his resets whenever he wanted, and built a big gold lead on Chovy without ever looking pressured.",
@@ -100,8 +100,8 @@
   "sec": 13.342
  },
  "8n": {
-  "text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Then I did the same for every mid with at least eight of those losses. That's fifteen players, including Faker, Caps, ShowMaker, Rookie and knight himself. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen. Xiaohu and knight were right behind him, and on ten series that's a hint, not proof. Faker dropped about as much as his teammates.",
-  "sec": 32.542
+  "text": "So is he right about himself? I took the ten best of fives Chovy's team lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Then I did the same for every mid with at least eight of those losses. That's fifteen players, including Faker, Caps, ShowMaker, Rookie and knight himself. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen. Xiaohu and knight were right behind him, and on ten series that's a hint, not proof. Faker dropped about as much as his teammates.",
+  "sec": 32.591
  },
  "V0n": {
   "text": "So overall, Chovy isn't a particularly clutch player, but he's nowhere near the choker the community makes him out to be. The data can show how much worse he played, but it can't see inside his head. For a player this good to drop this far, I feel like something was going on, whether that's nerves or something behind the scenes.",
@@ -116,8 +116,8 @@
   "sec": 15.766
  },
  "M2": {
-  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team. You'd think that means Gen.G need the old robot back, but they don't. In the games where Chovy helped his team the most, Gen.G won eighty one percent of the time, when Elo expected seventy one.",
-  "sec": 17.237
+  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team. You'd think that means Gen.G need the old robot back, but they don't. In the games where Chovy helped his team the most, Gen.G won eighty one percent of the time, when Elo expected seventy one. Part of that is he helps more when Gen.G are already winning, so it's a lean, not proof.",
+  "sec": 20.587
  },
  "M4": {
   "text": "So which Chovy do you think wins Gen.G a world title, the robot in lane that everyone feared, or this new version who's happy to drop waves for his team?",
@@ -140,8 +140,8 @@
   "sec": 12.8
  },
  "R5": {
-  "text": "It even shows up with single teams. In the regular season T1 win almost exactly what Elo says, but at Worlds they win about seventeen more games per hundred. About half of that is just being Korean, because the other Korean teams at those Worlds were about ten above against foreign teams. T1 were twenty two above, so the other half really is T1. Gen.G are the opposite, above Elo in the regular season and below it at Worlds since 2018.",
-  "sec": 27.642
+  "text": "It even shows up with single teams. In the regular season T1 win almost exactly what Elo says, but at Worlds they win about seventeen more games per hundred. About half of that is just being Korean, because the other Korean teams at those Worlds were about ten above against foreign teams. T1 were twenty two above, so the other half really is T1. Gen.G are the opposite, above Elo in the regular season and below it at Worlds since 2018, though that part could be luck.",
+  "sec": 28.922
  },
  "R6": {
   "text": "So T1 come in without the favourite tag and Gen.G with it, and it's Gen.G who drop, even though favourites in general don't.",
@@ -216,8 +216,8 @@
   "sec": 22.27
  },
  "H2": {
-  "text": "So I compared every pro's late comfort picks, champions he'd played ten or more times on stage, with his late picks on champions he'd played fewer than five times. If you just look at the raw numbers, comfort wins, but that's because better players have more comfort picks. Compared with himself in the same month, a player's low played high spread late picks actually won about three percent more often, and since fearless it's closer to eight.",
-  "sec": 22.187
+  "text": "So I compared every pro's late comfort picks, champions he'd played ten or more times on stage, with his late picks on champions he'd played fewer than five times. If you just look at the raw numbers, comfort wins, but that's because better players have more comfort picks. Compared with himself in the same month, a player's low played high spread late picks actually won about three percent more often, and since fearless it's even bigger.",
+  "sec": 22.144
  },
  "EX1n": {
   "text": "Deft last picked Ezreal, a champion he'd played a hundred and five times on stage, in game five against EDG. But Ezreal is actually one of the most blindable champions in the game. Its results barely change with the matchup, and it does just as well picked first as picked last. So by the theory it should have gone early, and last picking it was really about comfort. From the draft alone, the two sides were about even.",
@@ -312,12 +312,12 @@
   "sec": 20.926
  },
  "C2n": {
-  "text": "To answer that, I built another model, on every Worlds and MSI game since 2021. Every minute, it reads the gold, kills, towers and objectives and turns them into a win chance, and it picks the winner about three times in four. Everyone remembers Faker's Sylas from the 2024 final, but by the numbers, his biggest play was on Galio in game five, at two games each.",
-  "sec": 21.55
+  "text": "To answer that, I built another model, on every Worlds and MSI game since 2021. Every minute, it reads the gold, kills, towers and objectives and turns them into a win chance, and it picks the winner about three times in four. Everyone remembers Faker's Sylas from the 2024 final, but by the numbers, the biggest fight he was part of was on Galio in game five, at two games each.",
+  "sec": 21.888
  },
  "C2o": {
-  "text": "At twenty eight minutes T1 were only slightly ahead, about sixty one percent. BLG got the first kill of that fight, but Faker was in four of T1's five kills as they won it five for two. They took Baron and went to ninety one percent, the biggest swing of the whole final.",
-  "sec": 15.742
+  "text": "At twenty eight minutes T1 were only slightly ahead, about sixty one percent. BLG got the first kill of that fight, but Faker was in four of T1's five kills as they won it five for two. They took Baron and went to ninety one percent, the biggest swing of the deciding game.",
+  "sec": 16.0
  },
  "C3n": {
   "text": "Bin did the same thing this year. In the semifinal against T1, at one game each, BLG were behind on about thirty nine percent. Viper's Ezreal caught Faker, BLG took the dragon, and then Bin, the number one player on my clutch list, opened the next fight. BLG won it three for nothing and took Baron. In ninety seconds they went from thirty nine percent to seventy.",
