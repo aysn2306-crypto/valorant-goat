@@ -1,0 +1,278 @@
+{
+"O1": {
+"text": "What do you call a mid laner who's been the best laner in Korea for five years, won MSI twice, and still hasn't won Worlds?",
+"sec": 7.531
+},
+"O2": {
+"text": "If you ask the comments, a choker. Every Worlds there's someone like him, one guy gets called clutch, another one gets called a choker, and by next year everyone's moved on to someone else.",
+"sec": 10.645
+},
+"O3": {
+"text": "But is any of that actually real? I went through every pro game since 2016 to find out what really changes when the stakes go up.",
+"sec": 8.363
+},
+"O4": {
+"text": "Whole regions turned out to play differently on the big stage, and comebacks don't work the way most people think. At this year's Worlds, the player who looked like he cared the least even ended up playing some of the best League there. But first, Chovy.",
+"sec": 13.312
+},
+"1": {
+"text": "A day or two after BLG won the World Championship, their mid laner, knight, went live on stream, and a lot of what he wanted to talk about wasn't his own trophy. It was the guy he beat.",
+"sec": 10.731
+},
+"2": {
+"text": "You can kind of see why. Chovy is the guy who farms like a robot, and a couple of months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it was seven point seven, and knight did eight and a half in the same games.",
+"sec": 15.445
+},
+"3n": {
+"text": "So was knight right? On that one, he is. Out of every LCK mid with a hundred and fifty games since 2022, Chovy has the best laning, and he loses his lane by a thousand gold or more in only two percent of games, when the next best mid is at six.",
+"sec": 15.296
+},
+"4n": {
+"text": "But gold at fifteen minutes on its own is a pretty basic way to judge a lane. So I built a lane model that looks at every lane's gold, XP, CS and kills at fifteen, plus first blood, the first dragon and how strong both teams are, and turns it into a chance to win. I tested it on almost three thousand games it had never seen, and it got seventy three percent of them right.",
+"sec": 19.947
+},
+"5n": {
+"text": "The model has knight and Chovy tied as the two best mid laners of the last two years, so that lane should have been even. Instead, Chovy's lane cost Gen.G about five and a half percent win chance every game. Normally it adds about three, and knight's lane added the same five and a half.",
+"sec": 16.725
+},
+"6n": {
+"text": "To be fair to Chovy, he wasn't the only one struggling. Canyon's early game actually cost Gen.G slightly more, but compared with their own normal level, Chovy dropped the furthest of anyone on the team.",
+"sec": 11.861
+},
+"18n": {
+"text": "LoL Esports did something really cool when they released the players' POVs from the final, and if you guys watched knight's, you could see how easy everything looked for him. He farmed his waves, got his power spikes and his resets whenever he wanted, and built a big gold lead on Chovy without ever looking pressured.",
+"sec": 17.259
+},
+"18n2": {
+"text": "He also had the freedom to roam and make plays all over the map, which is exactly what you don't want to give a Twisted Fate. He can impact the map in ways Akali just can't. So if Chovy isn't going to be aggressive in lane and put the pressure on knight, knight's just going to snowball and win his team the game.",
+"sec": 16.619
+},
+"18n3": {
+"text": "Game four is the perfect example. By fifteen minutes, Chovy's lane had cost Gen.G about eleven percent win chance on its own, and he hadn't been part of a single one of Gen.G's kills. By the end of the game, knight had a hand in ninety one percent of BLG's kills, and Chovy in about half of Gen.G's.",
+"sec": 17.643
+},
+"T1": {
+"text": "So why did it go so wrong? I feel like chess is the best way to explain it, because League is a game of trade-offs just like chess. Every time you move a piece to help one side of the board, you leave the other side a little more open.",
+"sec": 13.077
+},
+"T1b": {
+"text": "That might have been Chovy's mistake in the final. He kept moving to help his team on one side of the board, and never put enough pressure on the piece right in front of him.",
+"sec": 8.96
+},
+"T1c": {
+"text": "That piece was, of course, the knight. In chess, the knight is the only piece that can jump over everything else on the board. On Twisted Fate, with an ultimate that lets him teleport almost anywhere, that's kind of what knight could do.",
+"sec": 12.843
+},
+"T1d": {
+"text": "So once Chovy left him free, knight could sit on one square, like a knight nobody bothers to chase away, and control the whole board from there.",
+"sec": 8.021
+},
+"T1e": {
+"text": "In game four, that square was a twelve hundred gold lead at fifteen minutes, and once knight got there, nobody came to take it off him.",
+"sec": 7.125
+},
+"T2": {
+"text": "The numbers back this up too. Against a roaming mid like Twisted Fate, Galio or Ryze, the rest of your map does about two percent worse, whatever's happening in mid. It's only part of the story though, because Canyon's rough final was way bigger than anything knight's freedom can explain.",
+"sec": 15.744
+},
+"K0": {
+"text": "knight had his own take on what Chovy was doing differently.",
+"sec": 3.115
+},
+"19n": {
+"text": "knight's right about the farm as well. Chovy's CS at fifteen minutes was basically even, but over the whole game he only took twenty two and a half percent of Gen.G's CS, when he normally takes over twenty six. So the farm went missing after laning.",
+"sec": 14.357
+},
+"20n": {
+"text": "So what was going on? knight has a theory.",
+"sec": 2.475
+},
+"21n": {
+"text": "We obviously can't hear Gen.G's comms, but we can test the other thing knight said, that Chovy has changed way too much. In Korea he really hasn't, because he's still the best laner in the LCK. At internationals it's different. His lane is worth almost two percent less win chance than at home, while Faker, ShowMaker and Bdd are all worth more abroad, and it's got worse every year since 2023.",
+"sec": 21.909
+},
+"8c": {
+"text": "But is he actually a choker? Let's go through every best of five Chovy has ever played on stage, all seventy five of them, and use Elo to work out how likely his team was to win each one. He was expected to win about fifty one of them, and he won fifty.",
+"sec": 14.421
+},
+"8d": {
+"text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win. It's just that Faker wins about thirteen more than he should, which is kind of unfair on everyone, and obviously that's who everyone compares him to. Even Faker's thirteen is about what the luckiest player out of two hundred would look like, so some of that could be luck too.",
+"sec": 19.669
+},
+"8m": {
+"text": "But Chovy has actually said the pressure gets to him. After Gen.G lost to KT at Worlds last year, he said that when the game isn't going their way he gets anxious, and that the anxiety gets to him and he starts making misplays.",
+"sec": 13.205
+},
+"8n": {
+"text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen mids I checked. Faker dropped about as much as his teammates.",
+"sec": 19.392
+},
+"V0n": {
+"text": "So overall, Chovy isn't a particularly clutch player, but he's nowhere near the choker the community makes him out to be. The data can show how much worse he played, but it can't see inside his head. For a player this good to drop this far, I feel like something was going on, whether that's nerves or something behind the scenes.",
+"sec": 17.429
+},
+"8b": {
+"text": "Gen.G were so good they won MSI twice in a row, and a lot of great players never win the biggest prize in their game. Chovy just hasn't got there yet.",
+"sec": 9.259
+},
+"M1": {
+"text": "I think Chovy might be in the middle of a metamorphosis as a player, and we're seeing it happen in real time. He's gone from the ten CS a minute robot to someone who's willing to drop waves to help his team, and maybe once he's done making that change, he becomes the player who finally wins a world title.",
+"sec": 16.512
+},
+"M2": {
+"text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team, when a lot of what knight said makes me think being more selfish, and trusting his own talent to win the game, would actually bring Gen.G more success.",
+"sec": 14.592
+},
+"M4": {
+"text": "So do you think Chovy should go back to being the mechanical robot in lane that everyone feared for his consistency, or is this new version of him the one that finally gets him the title he's been chasing his whole career? Let me know in the comments.",
+"sec": 13.227
+},
+"R1": {
+"text": "But it's not just Chovy that people say shrinks at Worlds. Whole regions get that reputation too, so I wanted to see which ones actually play better or worse on the big stage than they should.",
+"sec": 10.795
+},
+"R2": {
+"text": "Just counting wins doesn't work, because an LEC team at Worlds was never expected to beat an LCK team anyway. So I used Elo again, since it already knows how strong every team is from its own league. Then I checked if each region wins more or less than Elo expects once it gets to Worlds or MSI.",
+"sec": 18.091
+},
+"R3": {
+"text": "The LCK comes out way on top, winning about ten more games per hundred than Elo expects. China wins about four and a half more, and Europe and North America win about three and five fewer. So even once you account for how good the teams are, Korea plays bigger on the big stage and the West shrinks.",
+"sec": 16.768
+},
+"R4": {
+"text": "You'd think playing at home would help too. But host region teams actually win about two and a half percent less than Elo expects, which is a real drop, and LCS teams at home have done even worse.",
+"sec": 11.52
+},
+"R5": {
+"text": "It even shows up with single teams. In the regular season T1 win almost exactly what Elo says, but at Worlds they win about seventeen more games per hundred. About half of that is just being Korean, because the other Korean teams at those Worlds were about ten above against foreign teams. T1 were twenty two above, so the other half really is T1. Gen.G are the opposite, above Elo in the regular season and below it at Worlds since 2018.",
+"sec": 27.642
+},
+"R6": {
+"text": "So T1 come in without the favourite tag and Gen.G with it, and it's Gen.G who drop, even though favourites in general don't.",
+"sec": 7.68
+},
+"25": {
+"text": "So is it true that the team with nothing to lose is the dangerous one? In 2022, DRX went to Worlds as Korea's fourth seed, and nobody expected anything from them, including the players.",
+"sec": 11.989
+},
+"26": {
+"text": "Deft hadn't been past a quarter final since 2014, and his goal for that Worlds wasn't even to win it.",
+"sec": 6.571
+},
+"m51": {
+"text": "In the quarter final against EDG, the world champions, Deft teleported into their base in game two and started hitting the Nexus. The inhibitors respawned just before his last hit landed, he died, and DRX lost. That put them down oh and two.",
+"sec": 14.869
+},
+"m54n": {
+"text": "Going down oh and two in a best of five is about as bad as it gets. Out of seven hundred and forty two times it's happened in pro play, teams came back about eight percent of the time, which is exactly what their level says. DRX won the next three anyway, and Deft closed it out on his comfort Ezreal, which we'll come back to.",
+"sec": 18.069
+},
+"28": {
+"text": "Then in the final, T1 had all the expectation, with their own players saying it would be three nil.",
+"sec": 5.653
+},
+"29": {
+"text": "Football has the perfect example of what thinking about losing does to you, which is the penalty shootout. A Norwegian researcher, Geir Jordet, split every kick at the biggest tournaments by what was riding on it. When scoring would win the shootout, players scored about ninety two percent of the time, but when missing would lose it, that dropped to about sixty two.",
+"sec": 19.243
+},
+"28b": {
+"text": "But by my Elo, DRX actually had about a one in three chance in that final, so it's an upset, but it's the kind of upset that happens one time in three.",
+"sec": 9.045
+},
+"32": {
+"text": "DRX's coach Ssong knew it too, because before game five of the final, he did something I think every coach should copy.",
+"sec": 7.211
+},
+"32b": {
+"text": "And look how that ended up.",
+"sec": 1.6
+},
+"U1": {
+"text": "So I checked whether underdogs really do better when they've got nothing to lose. In finals, underdogs win forty and a half percent of games, and Elo says forty. In knockouts at Worlds and MSI, it's thirty eight percent, exactly what Elo says, and in game fives, forty three, also exactly what Elo says.",
+"sec": 18.069
+},
+"U2": {
+"text": "So having nothing to lose doesn't make you play better. But it works the other way round: when an underdog gets ahead at fifteen minutes in a big game, it wins about five percent less often than with the same lead in a normal game, and favourites don't have that problem at all.",
+"sec": 14.656
+},
+"D1": {
+"text": "But what about the mind games that happen before the game even starts? In the LCK playoffs this year, T1 put Keria on Blitzcrank in game two against Hanwha Life, and it put T1 two nil up.",
+"sec": 11.52
+},
+"D1b": {
+"text": "Blitzcrank was T1's third pick, and it worked straight away. By fifteen minutes Keria had a hand in four of T1's six kills, including first blood, and T1 were over two thousand gold up with the first dragon and all three void grubs. By the end, he'd been part of twenty one of T1's twenty six kills.",
+"sec": 16.981
+},
+"D2n": {
+"text": "So do surprise picks actually work? For this video, a surprise pick is a champion nobody had played in a major league or at Worlds or MSI in the last two months. Since 2017 there have been eighteen hundred and twenty four of them.",
+"sec": 14.4
+},
+"D3n": {
+"text": "In the regular season they don't change anything, but in playoffs and internationals, teams with a surprise pick win about four percent more than they should. Maybe a small edge, but it isn't steady enough to prove.",
+"sec": 11.52
+},
+"43": {
+"text": "But the biggest mind game in the draft is the one in your own head, and it's the rule we've all been told: in a big game, last pick something you're comfortable on, never something new.",
+"sec": 9.792
+},
+"H1": {
+"text": "Before testing it, you need to know the difference between a blindable champion and a high spread one. A blindable champion is fine into almost anything, so you can pick it early. A high spread champion is great in the right matchup and terrible in the wrong one, which is why you save it for last, when you can see what it's going into.",
+"sec": 17.685
+},
+"H2": {
+"text": "So I compared every pro's late comfort picks, champions he'd played ten or more times on stage, with his late picks on champions he'd played fewer than five times. If you just look at the raw numbers, comfort wins, but that's because better players have more comfort picks. Compared with himself in the same month, a player's low played late picks did no worse, and if anything a couple of percent better.",
+"sec": 20.992
+},
+"EX1n": {
+"text": "Deft last picked Ezreal, a champion he'd played a hundred and five times on stage, in game five against EDG. But Ezreal is actually one of the most blindable champions in the game, because it's fine into almost anything. So by the theory it should have gone early, and last picking it was really about comfort. From the draft alone, the two sides were about even.",
+"sec": 19.605
+},
+"EX2n": {
+"text": "Oner, on the other hand, last picked his first Sylas on stage, in game four of the LCK playoffs against DK in 2025. From the draft alone, it was about even again. So he gave up comfort for a pick that suited the draft, and was thirteen hundred gold up by fifteen minutes.",
+"sec": 17.067
+},
+"53n": {
+"text": "So comfort isn't the safe choice everyone says it is. Even on a high spread pick he's barely played, a pro does no worse late in the draft than on his comfort pick, so if the matchup calls for it, take it.",
+"sec": 11.285
+},
+"F1": {
+"text": "The draft changed completely when fearless came in. In fearless, once your team plays a champion in a series, you can't pick it again. Since 2025, every major league and every international event has been fearless.",
+"sec": 13.141
+},
+"F2": {
+"text": "There's a myth that goes with it, that later games in a series go longer because everyone's nervous and teams are left with late game champions. Across every best of five since 2017, later games aren't longer at all. With fearless, games two to four actually run about a minute shorter than game one.",
+"sec": 17.195
+},
+"F3": {
+"text": "Big games aren't the cagey ones either. The same team in the playoffs gets about three percent more kills a minute than in its own regular season, and teams that fight more finish their games faster.",
+"sec": 11.072
+},
+"C1": {
+"text": "In my last video, I ranked how clutch every pro is, and at the top were players like Bin and Faker. They win more big series than their teams should, so what do they actually do differently?",
+"sec": 10.581
+},
+"C2": {
+"text": "There's a catch though, because when I checked whether being clutch carries over from one year to the next, it doesn't at all, while normal skill does. So being clutch seems to be something you do in the moment, more than something you have.",
+"sec": 12.075
+},
+"C4": {
+"text": "Funny enough, Faker spent this year's Worlds bootcamp playing Rengar jungle in solo queue, a champion he'll never play on stage, and just having fun.",
+"sec": 8.597
+},
+"C6": {
+"text": "Then at Worlds, he played some of the best League of anyone there. He was sixth of sixty players by the skill rating from my last video, way above his own normal level. So the guy messing around on Rengar was the one who turned up when it mattered.",
+"sec": 13.205
+},
+"E1": {
+"text": "So is Chovy a choker? He didn't play like himself in the biggest series of his life, but that's one series. The data says being clutch isn't something any player keeps forever, not even the ones at the top.",
+"sec": 11.52
+},
+"68": {
+"text": "Deft said something in that documentary that I keep thinking about.",
+"sec": 3.691
+},
+"69": {
+"text": "Let me know in the comments who you think is the most clutch player right now, and as always, have a blessed day.",
+"sec": 5.675
+}
+}
