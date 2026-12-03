@@ -866,3 +866,149 @@ export const PenaltyCiteLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     </AbsoluteFill>
   );
 };
+
+/* ============================== [21n] has Chovy changed? home vs abroad ==============================
+ * Refs (frames opened): jxmy-graphs/videos/WyYOm44eQyI/graphs/g06_line-chart_pace-by-year (a line by year on real axes,
+ * the narrated stretch thick and in the accent, the last point labelled with its year and value) for the by-year line;
+ * Rlyp8PLqFS0 g07 diverging bars with faces for the four mids.
+ * Before (draft 9.1): no graph, a stand-in (GRAPH-DATA-AUDIT-9 F6).
+ * Ours: (A) Chovy, knight's claim on "changed"; (B) on "Korea" two columns, IN THE LCK (still the best laner) and AT WORLDS
+ * AND MSI (−1.8% on "two"); (C) on "Faker" the four mids' gold at 15 abroad minus home, Chovy the only one below, and the
+ * by-year line of his lane abroad minus home, 2023 to 2026 thick on "worse".
+ * Data: c8_graph_k2b_chovy_lane_abroad_vs_home_by_year.csv (lane_wpa abroad minus home: 2022 −1.5, 2023 +1.2, 2024 −1.8,
+ * 2025 −2.9, 2026 −5.4; 14-32 games abroad a year); c8_graph_k2b_mids_lane_abroad_vs_home.csv (gold at 15, abroad minus
+ * home: Faker +183, ShowMaker +171, Bdd +199, Chovy −192); overall −1.8 (−3.4 to 0.0) from GRAPH-DATA-AUDIT-9. */
+const C21L = voClock9(["21n"]);
+export const LAB_21N_DUR = C21L.dur + 20;
+export const ChangedLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C21L;
+  const tKnight = wa(0, "knight"), tChanged = wa(0, "changed"), tKorea = wa(0, "korea"), tBest = wa(0, "best"), tIntl = wa(0, "internationals"),
+    tTwo = wa(0, "two"), tFaker = wa(0, "faker"), tGap = wa(0, "gap"), tWorse = wa(0, "worse"), tSince = wa(0, "since");
+  if (f < tKorea) {
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <FaceDisc x={1150} y={500} d={420} src="chovy" name="Chovy" ring={JX.gold} o={eo(f, 0, 10)} />
+        <FaceDisc x={520} y={500} d={240} src="knight-zhuo-ding" name="knight" o={back(f, tKnight, 10)} />
+        <div style={{ position: "absolute", left: 420, width: 200, top: 650, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 48, color: JX.ink, opacity: eo(f, tKnight, 8) }}>KNIGHT</div>
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: eo(f, tChanged - 4, 8) }}>
+          <path d="M 660 500 H 900" stroke={JX.ink} strokeWidth={6} /><path d="M 880 484 L 906 500 L 880 516" stroke={JX.ink} strokeWidth={6} fill="none" />
+        </svg>
+        <div style={{ position: "absolute", left: 0, width: 1920, top: 800, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 110, color: JX.ink, opacity: back(f, tChanged, 10) }}>"CHANGED TOO MUCH"?</div>
+        <Subs show={sub} ids={["21n"]} texts={C21L.texts} clock={C21L} />
+      </AbsoluteFill>);
+  }
+  if (f < tFaker) {
+    const R = eo(f, tIntl, 8);
+    return (
+      <AbsoluteFill>
+        <Concrete />
+        <BoxTitle t="HAS CHOVY CHANGED?" sub="HIS LANE, AT HOME AND ABROAD" o={1} cx={960} y={36} />
+        <div style={{ position: "absolute", left: 960, top: 230, width: 4, height: 720, background: "#3A3E45" }} />
+        <div style={{ position: "absolute", left: 120, width: 760, top: 240, textAlign: "center" }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 80, color: JX.ink }}>IN THE LCK</div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}><Img src={staticFile("players/chovy.png")} style={{ width: 300, height: 300, borderRadius: "50%", objectFit: "cover", objectPosition: "50% 12%", border: `6px solid ${JX.gold}` }} /></div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.gold, marginTop: 30, opacity: back(f, tBest, 10) }}>STILL THE BEST LANER</div>
+        </div>
+        <div style={{ position: "absolute", left: 1040, width: 760, top: 240, textAlign: "center", opacity: R }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 80, color: JX.ink }}>AT WORLDS AND MSI</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 260, color: JX.gold, lineHeight: 1.1, marginTop: 20, opacity: back(f, tTwo, 10) }}>−1.8%</div>
+          <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 34, color: JX.ink, opacity: eo(f, tTwo + 6, 8) }}>WIN CHANCE FROM HIS LANE,<br />COMPARED WITH AT HOME</div>
+        </div>
+        <Subs show={sub} ids={["21n"]} texts={C21L.texts} clock={C21L} />
+      </AbsoluteFill>);
+  }
+  const MIDS: [string, string, number, number][] = [["FAKER", "faker", 183, tFaker], ["SHOWMAKER", "showmaker", 171, wa(0, "showmaker")], ["BDD", "bdd", 199, wa(0, "bdd")], ["CHOVY", "chovy", -192, wa(0, "abroad") + 4]];
+  const ZX = 560, SC = 1.6;
+  const Y: [number, number][] = [[2022, -1.5], [2023, 1.2], [2024, -1.8], [2025, -2.9], [2026, -5.4]];
+  const LX0 = 1060, LX1 = 1780, LY0 = 300, LY1 = 860, lo = -6, hi = 2;
+  const lx = (yr: number) => LX0 + ((yr - 2022) / 4) * (LX1 - LX0), ly = (v: number) => LY0 + ((hi - v) / (hi - lo)) * (LY1 - LY0);
+  const lineO = eo(f, tGap - 4, 8), draw = io(f, tGap, 24), thick = io(f, tWorse, 24);
+  const pts = Y.map(([yr, v]) => `${lx(yr)},${ly(v)}`).join(" ");
+  const len = Y.slice(1).reduce((a, [yr, v], i) => a + Math.hypot(lx(yr) - lx(Y[i][0]), ly(v) - ly(Y[i][1])), 0);
+  const hiPts = Y.slice(1).map(([yr, v]) => `${lx(yr)},${ly(v)}`).join(" ");
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 100, top: 70, fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.ink }}>GOLD AT 15, ABROAD VS HOME</div>
+      <div style={{ position: "absolute", left: 100, top: 135, fontFamily: INTER, fontWeight: 700, fontSize: 26, color: JX.mute }}>WORLDS AND MSI MINUS THEIR OWN LEAGUE</div>
+      <div style={{ position: "absolute", left: ZX - 2, top: 230, width: 4, height: 640, background: "#8A9099" }} />
+      {MIDS.map(([n, src, v, t], i) => {
+        const o = eo(f, t, 8), g = io(f, t, 16), y = 260 + i * 150, w = Math.abs(v) * SC * g, isC = n === "CHOVY";
+        return (
+          <div key={n} style={{ opacity: o }}>
+            <div style={{ position: "absolute", left: v >= 0 ? ZX : ZX - w, top: y + 20, width: w, height: 70, background: isC ? JX.gold : "#5A6068" }} />
+            <div style={{ position: "absolute", left: v >= 0 ? ZX + w + 14 : ZX - w - 150, top: y + 30, width: 136, textAlign: v >= 0 ? "left" : "right", fontFamily: OSW, fontWeight: 700, fontSize: 48, color: isC ? JX.gold : JX.ink }}>{v > 0 ? "+" : "−"}{Math.abs(v)}</div>
+            <FaceDisc x={v >= 0 ? ZX - 70 : ZX + 70} y={y + 55} d={100} src={src} name={n} ring={isC ? JX.gold : "#3A3D42"} />
+            <div style={{ position: "absolute", left: v >= 0 ? ZX - 330 : ZX + 140, top: y + 36, width: 180, textAlign: v >= 0 ? "right" : "left", fontFamily: INTER, fontWeight: 800, fontSize: 28, color: isC ? JX.gold : JX.ink }}>{n}</div>
+          </div>);
+      })}
+      {/* by-year line */}
+      <div style={{ position: "absolute", left: LX0, top: 70, opacity: lineO, fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.ink }}>CHOVY'S LANE, ABROAD VS HOME</div>
+      <div style={{ position: "absolute", left: LX0, top: 135, opacity: lineO, fontFamily: INTER, fontWeight: 700, fontSize: 26, color: JX.mute }}>WIN CHANCE, BY YEAR</div>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: lineO }}>
+        {[2, 0, -2, -4, -6].map((v) => (<g key={v}><line x1={LX0} x2={LX1} y1={ly(v)} y2={ly(v)} stroke={v === 0 ? "#BFC3C9" : "rgba(255,255,255,0.1)"} strokeWidth={v === 0 ? 3 : 2} />
+          <text x={LX0 - 14} y={ly(v) + 9} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={26} fill={JX.mute}>{v > 0 ? `+${v}%` : v < 0 ? `−${-v}%` : "0"}</text></g>))}
+        {Y.map(([yr]) => <text key={yr} x={lx(yr)} y={LY1 + 50} textAnchor="middle" fontFamily={INTER} fontWeight={700} fontSize={26} fill={JX.mute}>{yr}</text>)}
+        <polyline points={pts} fill="none" stroke="#E6E8EA" strokeWidth={5} strokeDasharray={len + 200} strokeDashoffset={(len + 200) * (1 - draw)} strokeLinejoin="round" />
+        <polyline points={hiPts} fill="none" stroke={JX.gold} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" opacity={thick} />
+        {Y.map(([yr, v], i) => <circle key={yr} cx={lx(yr)} cy={ly(v)} r={10} fill={i >= 1 && thick > 0.5 ? JX.gold : "#E6E8EA"} opacity={eo(f, tGap + i * 5, 6)} />)}
+      </svg>
+      <div style={{ position: "absolute", left: lx(2024) + 20, top: 770, width: 240, textAlign: "right", opacity: eo(f, tSince, 8) }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink }}>2026</div>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 56, color: JX.gold, lineHeight: 1 }}>−5.4%</div>
+      </div>
+      <Subs show={sub} ids={["21n"]} texts={C21L.texts} clock={C21L} />
+    </AbsoluteFill>
+  );
+};
+
+/* ============================== [53w] stayed vs switched: the regret study ==============================
+ * Ref (frames opened): jxmy-graphs/videos/GPH4nK5sQ-8/graphs/g13_head-to-head_ceiling-vs-floor-raising-bad-to-great
+ * (two sides of the frame, each a big stacked word block, the verdict word added to one side when it is said).
+ * Before (draft 9.1): no graphic for this line (missing).
+ * Ours: KAHNEMAN AND TVERSKY on their names; two investors, STAYED and SWITCHED, the same loss under each on "same";
+ * on "worse" SWITCHED gets FEELS WORSE in gold. On "comfort" the two sides become COMFORT PICK (JUST A LOSS) and NEW PICK
+ * (YOUR FAULT), and the closing line lands on "regret" and "wins".
+ * Source: Kahneman and Tversky, "The Psychology of Preferences", Scientific American, January 1982 (the two investors
+ * question; nearly all people answered the one who switched). No number is shown because none is said. */
+const C53L = voClock9(["53w"]);
+export const LAB_53W_DUR = C53L.dur + 20;
+export const RegretLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = C53L;
+  const tKah = wa(0, "kahneman"), tTwo = wa(0, "two", 2), tSame = wa(0, "same"), tStuck = wa(0, "stuck"), tSwitched = wa(0, "switched"), tWorse = wa(0, "worse"),
+    tComfort = wa(0, "comfort", 2), tNew = wa(0, "new"), tFault = wa(0, "fault"), tRegret = wa(0, "regret"), tWins = wa(0, "wins");
+  const lg = eo(f, tComfort, 10); // league mapping
+  const Side: React.FC<{ x: number; a: string; ph: string; b: string; aT: number; cap: string; capT: number; capCol: string; verdict?: string; vT?: number; lit: number }> = ({ x, a, ph, b, aT, cap, capT, capCol, verdict, vT = 0, lit }) => (
+    <div style={{ position: "absolute", left: x, width: 760, top: 250, textAlign: "center" }}>
+      <div style={{ position: "relative", height: 150 }}>
+        <div style={{ position: "absolute", inset: 0, fontFamily: OSW, fontWeight: 700, fontSize: 110, lineHeight: 1.2, color: JX.mute, opacity: eo(f, tTwo, 8) * (1 - eo(f, aT, 6)) }}>{ph}</div>
+        <div style={{ position: "absolute", inset: 0, fontFamily: OSW, fontWeight: 700, fontSize: 140, lineHeight: 1, color: lit > 0.5 ? JX.gold : JX.ink, opacity: back(f, aT, 10) * (1 - lg) }}>{a}</div>
+        <div style={{ position: "absolute", inset: 0, fontFamily: OSW, fontWeight: 700, fontSize: 120, lineHeight: 1.1, color: lit > 0.5 ? JX.gold : JX.ink, opacity: lg }}>{b}</div>
+      </div>
+      <div style={{ margin: "40px auto 0", width: 460, height: 60, background: "#5A6068", opacity: eo(f, tSame, 8) * (1 - lg), transform: `scaleX(${io(f, tSame, 16)})` }} />
+      <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 32, color: JX.mute, marginTop: 14, opacity: eo(f, tSame, 8) * (1 - lg) }}>SAME LOSS</div>
+      {verdict && <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 96, color: JX.gold, marginTop: 20, opacity: back(f, vT, 10) * (1 - lg) }}>{verdict}</div>}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 210, fontFamily: OSW, fontWeight: 700, fontSize: 150, color: capCol, opacity: back(f, capT, 10) * lg }}>{cap}</div>
+    </div>);
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 60, textAlign: "center", opacity: eo(f, tKah, 8) * (1 - lg) }}>
+        <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 72, color: JX.ink, letterSpacing: 2 }}>KAHNEMAN AND TVERSKY</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 32, color: JX.mute, opacity: eo(f, tTwo, 8) }}>TWO INVESTORS, THE SAME LOSS: WHO FEELS WORSE?</div>
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 400, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 160, color: JX.ink, opacity: back(f, 0, 10) * (1 - eo(f, tKah - 4, 8)) }}>WHY GO COMFORT?</div>
+      <div style={{ position: "absolute", left: 958, top: 250, width: 4, height: 600, background: "#3A3E45", opacity: eo(f, tTwo, 8) }} />
+      <Side x={140} ph="INVESTOR 1" a="STAYED" b="COMFORT PICK" aT={tStuck} cap="JUST A LOSS" capT={tComfort + 6} capCol={JX.ink} lit={0} />
+      <Side x={1020} ph="INVESTOR 2" a="SWITCHED" b="NEW PICK" aT={tSwitched} cap="YOUR FAULT" capT={tFault} capCol={JX.gold} verdict="FEELS WORSE" vT={tWorse} lit={eo(f, tWorse, 8) * (1 - lg) + eo(f, tNew, 8) * lg} />
+      <div style={{ position: "absolute", left: 0, width: 1920, top: 880, textAlign: "center" }}>
+        <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.ink, opacity: eo(f, tRegret, 8) }}>COMFORT TO AVOID REGRET, </span>
+        <span style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.mute, opacity: eo(f, tWins, 8) }}>NOT BECAUSE IT WINS MORE</span>
+      </div>
+      <Subs show={sub} ids={["53w"]} texts={C53L.texts} clock={C53L} />
+    </AbsoluteFill>
+  );
+};
