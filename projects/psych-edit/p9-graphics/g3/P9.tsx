@@ -32,7 +32,7 @@ export const BoxTitle: React.FC<{ t: string; sub?: string; o: number; cx?: numbe
   <div style={{ position: "absolute", left: cx - 600, width: 1200, top: y, display: "flex", justifyContent: "center", opacity: o }}>
     <div style={{ background: "#D4D5D0", padding: "10px 44px 14px", textAlign: "center" }}>
       <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 58, letterSpacing: 4, color: JX.dark, lineHeight: 1.05, whiteSpace: "nowrap" }}>{t}</div>
-      {sub && <div style={{ display: "inline-block", marginTop: 8, background: JX.dark, color: JX.ink, fontFamily: INTER, fontWeight: 800, fontSize: 16, letterSpacing: 1, padding: "6px 22px", borderRadius: 30, whiteSpace: "nowrap" }}>{sub}</div>}
+      {sub && <div style={{ display: "inline-block", marginTop: 8, background: JX.dark, color: JX.ink, fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, padding: "6px 22px", borderRadius: 30, whiteSpace: "nowrap" }}>{sub}</div>}
     </div>
   </div>
 );
@@ -74,11 +74,11 @@ const Slope: React.FC<{ f: number; title: string; sub: string; axL: string; axR:
         {ticks.map((v) => (
           <g key={v}>
             <line x1={X0} x2={X1} y1={yv(v)} y2={yv(v)} stroke={zero && v === 0 ? "rgba(255,255,255,0.3)" : GRID} strokeWidth={2} strokeDasharray={zero && v === 0 ? "10 10" : undefined} />
-            <text x={X0 - 22} y={yv(v) + 8} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={22} fill={AX}>{fm(v, 0)}{unit}</text>
-            <text x={X1 + 22} y={yv(v) + 8} textAnchor="start" fontFamily={INTER} fontWeight={700} fontSize={22} fill={AX}>{fm(v, 0)}{unit}</text>
+            <text x={X0 - 22} y={yv(v) + 8} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={24} fill={AX}>{fm(v, 0)}{unit}</text>
+            <text x={X1 + 22} y={yv(v) + 8} textAnchor="start" fontFamily={INTER} fontWeight={700} fontSize={24} fill={AX}>{fm(v, 0)}{unit}</text>
           </g>))}
-        <text transform={`translate(${X0 - 92} ${(Y0 + Y1) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={20} letterSpacing={1} fill={JX.mute}>{axL}</text>
-        <text transform={`translate(${X1 + 96} ${(Y0 + Y1) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={20} letterSpacing={1} fill={JX.mute}>{axR}</text>
+        <text transform={`translate(${X0 - 92} ${(Y0 + Y1) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} letterSpacing={1} fill={JX.mute}>{axL}</text>
+        <text transform={`translate(${X1 + 96} ${(Y0 + Y1) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} letterSpacing={1} fill={JX.mute}>{axR}</text>
         {rows.map((r, i) => {
           const d = io(f, r.tb, 40); if (d <= 0) return null;
           const xa = X0 + 40, xb = X1 - 40, ya = yv(r.a), yb = yv(r.b);
@@ -97,23 +97,23 @@ const Slope: React.FC<{ f: number; title: string; sub: string; axL: string; axR:
               <Disc x={X1 - 40} y={yv(r.b)} r={38} col={c} img={r.img} logo={r.logo} o={ob} />
             </> : <>
               <div style={{ position: "absolute", left: X0 + 26, top: yv(r.a) - 14, width: 28, height: 28, borderRadius: "50%", background: JX.grey, opacity: oa }} />
-              <div style={{ position: "absolute", left: X0 + 66, top: yv(r.a) + (r.a > r.b ? -44 : 12), fontFamily: INTER, fontWeight: 800, fontSize: 20, color: JX.ink, opacity: oa, whiteSpace: "nowrap" }}>{r.label}</div>
+              <div style={{ position: "absolute", left: X0 + 66, top: yv(r.a) + (r.a > r.b ? -44 : 12), fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.ink, opacity: oa, whiteSpace: "nowrap" }}>{r.label}</div>
               <div style={{ position: "absolute", left: X1 - 54, top: yv(r.b) - 14, width: 28, height: 28, borderRadius: "50%", background: c, opacity: ob }} />
             </>}
             {/* side panel card */}
             <div style={{ position: "absolute", left: PX, width: PW, top: 170 + i * ch, height: ch - 14, opacity: oa, background: "linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03))", border: "1px solid rgba(255,255,255,0.06)" }}>
               <div style={{ position: "absolute", left: 26, top: 18, fontFamily: OSW, fontWeight: 700, fontSize: 34, letterSpacing: 2, color: CREAM }}>{r.label}</div>
-              <div style={{ position: "absolute", left: 26, top: ch * 0.36, width: 180, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 14, letterSpacing: 1, color: JX.mute }}>{r.la}</div>
-              <div style={{ position: "absolute", left: 26, top: ch * 0.36 + 20, width: 180, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: CREAM }}>{fm(r.a)}{unit}</div>
-              <svg width={80} height={20} style={{ position: "absolute", left: 212, top: ch * 0.36 + 46 }}><line x1={4} y1={10} x2={4 + 66 * ob} y2={10} stroke={CREAM} strokeWidth={3} />{ob > 0.9 && <path d="M62 3 L74 10 L62 17" fill="none" stroke={CREAM} strokeWidth={3} />}</svg>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36, width: 200, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 14, letterSpacing: 1, color: JX.mute, opacity: ob }}>{r.lb}</div>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 20, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: c, opacity: ob }}>{fm(r.b)}{unit}</div>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 88, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 30, color: c, opacity: ob * 0.8 }}>({fmt(r.b - r.a)})</div>
+              <div style={{ position: "absolute", left: 26, top: ch * 0.36, width: 180, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute }}>{r.la}</div>
+              <div style={{ position: "absolute", left: 26, top: ch * 0.36 + 32, width: 180, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: CREAM }}>{fm(r.a)}{unit}</div>
+              <svg width={80} height={20} style={{ position: "absolute", left: 212, top: ch * 0.36 + 58 }}><line x1={4} y1={10} x2={4 + 66 * ob} y2={10} stroke={CREAM} strokeWidth={3} />{ob > 0.9 && <path d="M62 3 L74 10 L62 17" fill="none" stroke={CREAM} strokeWidth={3} />}</svg>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.36, width: 200, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute, opacity: ob }}>{r.lb}</div>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 32, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: c, opacity: ob }}>{fm(r.b)}{unit}</div>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 98, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 30, color: c, opacity: ob * 0.8 }}>({fmt(r.b - r.a)})</div>
             </div>
           </React.Fragment>
         );
       })}
-      {foot && <div style={{ position: "absolute", left: X0, width: X1 - X0, top: Y0 + 56, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: 1, color: JX.mute, opacity: eo(f, footAt, 12) }}>{foot}</div>}
+      {foot && <div style={{ position: "absolute", left: X0, width: X1 - X0, top: Y0 + 56, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute, opacity: eo(f, footAt, 12) }}>{foot}</div>}
     </Ground>
   );
 };
@@ -127,9 +127,9 @@ export const LaneSlope: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C5;
   const rows: SlopeRow[] = [
-    { label: "KNIGHT", img: "knight.png", col: JX.blue, a: 4.3, b: 5.4, ta: wa(0, "knight"), tb: wa(0, "knights"), la: "NORMAL 2026", lb: "IN THE FINAL" },
-    { label: "CHOVY", img: "chovy.png", col: JX.gold, a: 2.8, b: -5.4, ta: wa(0, "chovy"), tb: wa(0, "instead"), la: "NORMAL 2026", lb: "IN THE FINAL" },
-    { label: "CANYON", img: "canyon.png", col: JX.gold, a: 0.3, b: -6.2, ta: wa(1, "canyons"), tb: wa(1, "canyons") + 8, la: "NORMAL 2026", lb: "IN THE FINAL" },
+    { label: "KNIGHT", img: "knight.png", col: JX.blue, a: 4.3, b: 5.4, ta: wa(0, "knight"), tb: wa(0, "knights"), la: "NORMAL", lb: "FINAL" },
+    { label: "CHOVY", img: "chovy.png", col: JX.gold, a: 2.8, b: -5.4, ta: wa(0, "chovy"), tb: wa(0, "instead"), la: "NORMAL", lb: "FINAL" },
+    { label: "CANYON", img: "canyon.png", col: JX.gold, a: 0.3, b: -6.2, ta: wa(1, "canyons"), tb: wa(1, "canyons") + 8, la: "NORMAL", lb: "FINAL" },
   ];
   return (
     <AbsoluteFill>
@@ -148,8 +148,8 @@ export const SurpriseSlope: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = CD3;
   const rows: SlopeRow[] = [
-    { label: "REGULAR SEASON", col: JX.grey, a: 50.3, b: 50.0, ta: 0, tb: wa(0, "regular"), la: "EXPECTED TO WIN", lb: "ACTUALLY WON" },
-    { label: "PLAYOFFS + INTERNATIONAL", col: JX.grey, a: 48.2, b: 52.1, ta: 0, tb: wa(0, "playoffs"), la: "EXPECTED TO WIN", lb: "ACTUALLY WON" },
+    { label: "REGULAR SEASON", col: JX.grey, a: 50.3, b: 50.0, ta: 0, tb: wa(0, "regular"), la: "EXPECTED", lb: "WON" },
+    { label: "PLAYOFFS + INTERNATIONAL", col: JX.grey, a: 48.2, b: 52.1, ta: 0, tb: wa(0, "playoffs"), la: "EXPECTED", lb: "WON" },
   ];
   return (
     <AbsoluteFill>
@@ -190,19 +190,19 @@ export const RegionBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         return (
           <div key={i} style={{ position: "absolute", left: x, top: 90, width: 400, opacity: o }}>
             <div style={{ ...ITAL, fontSize: 64, color: "#F4F1E8", lineHeight: 1 }}>{r.n}</div>
-            <div style={{ ...ITAL, fontWeight: 500, fontSize: 22, color: "#CFCBC0", marginTop: 4 }}>{r.s} · {r.g} GAMES</div>
+            <div style={{ ...ITAL, fontWeight: 500, fontSize: 24, color: "#CFCBC0", marginTop: 4 }}>{r.s}</div>
             <div style={{ display: "flex", gap: 34, marginTop: 22 }}>
-              <div><div style={{ ...ITAL, fontSize: 58, color: "#F4F1E8", lineHeight: 1 }}>{r.w.toFixed(1)}%</div><div style={{ ...ITAL, fontWeight: 500, fontSize: 16, color: "#CFCBC0" }}>WON</div></div>
-              <div><div style={{ ...ITAL, fontSize: 58, color: "#9AA19E", lineHeight: 1 }}>{r.e.toFixed(1)}%</div><div style={{ ...ITAL, fontWeight: 500, fontSize: 16, color: "#CFCBC0" }}>ELO EXPECTED</div></div>
+              <div><div style={{ ...ITAL, fontSize: 58, color: "#F4F1E8", lineHeight: 1 }}>{r.w.toFixed(1)}%</div><div style={{ ...ITAL, fontWeight: 500, fontSize: 24, color: "#CFCBC0" }}>WON</div></div>
+              <div><div style={{ ...ITAL, fontSize: 58, color: "#9AA19E", lineHeight: 1 }}>{r.e.toFixed(1)}%</div><div style={{ ...ITAL, fontWeight: 500, fontSize: 24, color: "#CFCBC0" }}>ELO EXPECTED</div></div>
             </div>
           </div>);
       })}
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: eo(f, 0, 10) }}>
         {[-6, -4, -2, 0, 2, 4, 6, 8, 10, 12].map((v) => (
           <g key={v}><line x1={150} x2={1830} y1={Z - v * S} y2={Z - v * S} stroke={v === 0 ? "rgba(255,255,255,0.45)" : GRID} strokeWidth={2} />
-            <text x={136} y={Z - v * S + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={20} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
-        <text transform={`translate(70 ${Z - 130}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontStyle="italic" fontWeight={800} fontSize={22} fill="#CFCBC0">ABOVE ELO</text>
-        <text transform={`translate(70 ${Z + 95}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontStyle="italic" fontWeight={800} fontSize={22} fill="#CFCBC0">BELOW</text>
+            <text x={136} y={Z - v * S + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
+        <text transform={`translate(70 ${Z - 130}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontStyle="italic" fontWeight={800} fontSize={24} fill="#CFCBC0">ABOVE ELO</text>
+        <text transform={`translate(70 ${Z + 95}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontStyle="italic" fontWeight={800} fontSize={24} fill="#CFCBC0">BELOW</text>
         {REG.map((r, i) => {
           const g = eo(f, ts[i], 22), h = r.d * S * g, x = 110 + i * 440 + 70, col = r.d >= 0 ? "#2FB82F" : "#D6211F";
           return (
@@ -212,7 +212,7 @@ export const RegionBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             </g>);
         })}
       </svg>
-      <div style={{ position: "absolute", left: 150, width: 1680, top: 1000, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 20, color: AX }}>
+      <div style={{ position: "absolute", left: 150, width: 1680, top: 1000, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 24, color: AX }}>
         GAMES WON ABOVE ELO'S EXPECTATION, PER 100 · WORLDS AND MSI 2016-2026, GAMES AGAINST OTHER REGIONS
       </div>
       <Subs show={sub} ids={["R3"]} texts={CR3.texts} clock={CR3} />
@@ -246,11 +246,11 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
         {[-6, -4, -2, 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20].map((v) => (
           <g key={v}><line x1={260} x2={1660} y1={y(v)} y2={y(v)} stroke={v === 0 ? "rgba(255,255,255,0.3)" : GRID} strokeWidth={2} />
-            <text x={240} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={18} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
-        <text transform={`translate(170 ${Z - 60}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={20} letterSpacing={1} fill={JX.mute}>ABOVE ELO</text>
+            <text x={240} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={24} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
+        <text transform={`translate(170 ${Z - 60}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} letterSpacing={1} fill={JX.mute}>ABOVE ELO</text>
         {/* other Korean teams' band: +10.6 vs foreign teams */}
         <line x1={300} x2={1620} y1={y(10.6)} y2={y(10.6)} stroke="#8FB7FF" strokeWidth={3} strokeDasharray="14 10" opacity={kor} />
-        <text x={1620} y={y(10.6) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={20} fill="#8FB7FF" opacity={kor}>OTHER KOREAN TEAMS VS FOREIGN TEAMS +10.6</text>
+        <text x={1620} y={y(10.6) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#8FB7FF" opacity={kor}>OTHER KOREAN TEAMS VS FOREIGN TEAMS +10.6</text>
         {T.map((t, i) => {
           const d = io(f, t.tb, 24), up = t.b >= t.a, c = up ? JX.good : JX.bad;
           const yb = y(t.a) + (y(t.b) - y(t.a)) * d;
@@ -264,15 +264,15 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         return (
           <React.Fragment key={i}>
             <Disc x={t.x} y={y(t.a)} r={38} col="#6B6F73" logo={t.logo} o={oa * 0.85} />
-            <div style={{ position: "absolute", left: t.x - 260, width: 200, top: y(t.a) - 22, textAlign: "right", fontFamily: INTER, fontWeight: 800, fontSize: 20, color: JX.mute, opacity: oa }}>REGULAR SEASON {fmt(t.a)}</div>
+            <div style={{ position: "absolute", left: t.x - 260, width: 200, top: y(t.a) - 22, textAlign: "right", fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.mute, opacity: oa }}>REGULAR SEASON {fmt(t.a)}</div>
             {d > 0 && <Disc x={t.x} y={yb} r={44} col={t.col} logo={t.logo} />}
             <div style={{ position: "absolute", left: t.x + 60, top: y(t.b) - 44, opacity: ob }}>
               <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: c }}>{t.lb}</div>
-              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 18, color: c }}>AT WORLDS</div>
+              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: c }}>AT WORLDS</div>
             </div>
           </React.Fragment>);
       })}
-      <div style={{ position: "absolute", left: 260, width: 1400, top: 1000, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 20, color: AX }}>T1 2016-2026 (154 WORLDS GAMES) · GEN.G SINCE 2018 (98)</div>
+      <div style={{ position: "absolute", left: 260, width: 1400, top: 1000, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 24, color: AX }}>T1 2016-2026 · GEN.G SINCE 2018</div>
       <Subs show={sub} ids={["R5", "R6"]} texts={CR5.texts} clock={CR5} />
     </Ground>
   );
@@ -293,9 +293,9 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const X0 = 300, X1 = 1500, Y0 = 860, Y1 = 220, lo = -4, hi = 14;
   const y = (v: number) => Y0 - ((v - lo) / (hi - lo)) * (Y0 - Y1);
   const G = [
-    { t: "HIGH SPREAD", s: "2,563 PICKS", raw: -2.1, fair: 2.4, l: -0.4, h: 5.3 },
-    { t: "BLINDABLE", s: "1,511 PICKS", raw: -2.3, fair: 3.0, l: -0.7, h: 6.8 },
-    { t: "DECIDERS, HIGH SPREAD", s: "447 PICKS", raw: -1.6, fair: 5.9, l: -1.1, h: 12.8 },
+    { t: "HIGH SPREAD", s: "", raw: -2.1, fair: 2.4, l: -0.4, h: 5.3 },
+    { t: "BLINDABLE", s: "", raw: -2.3, fair: 3.0, l: -0.7, h: 6.8 },
+    { t: "DECIDERS, HIGH SPREAD", s: "", raw: -1.6, fair: 5.9, l: -1.1, h: 12.8 },
   ];
   const rawT = wa(0, "raw"), fairT = wa(0, "compared"), shift = io(f, fairT, 30);
   const head = eo(f, 0, 10);
@@ -309,8 +309,8 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: head }}>
         {[-4, -2, 0, 2, 4, 6, 8, 10, 12, 14].map((v) => (
           <g key={v}><line x1={X0} x2={X1} y1={y(v)} y2={y(v)} stroke={v === 0 ? "rgba(255,255,255,0.5)" : GRID} strokeWidth={2} strokeDasharray={v === 0 ? "10 8" : undefined} />
-            <text x={X0 - 16} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={22} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
-        <text x={X1 + 14} y={y(0) + 7} textAnchor="start" fontFamily={INTER} fontWeight={700} fontSize={18} fill={JX.mute}>= HIS COMFORT PICKS</text>
+            <text x={X0 - 16} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
+        <text x={X1 + 14} y={y(0) + 7} textAnchor="start" fontFamily={INTER} fontWeight={700} fontSize={24} fill={JX.mute}>= HIS COMFORT PICKS</text>
         {G.map((g, i) => {
           const x = X0 + 200 + i * 400, o = eo(f, rawT + i * 6, 10);
           const v = g.raw + (g.fair - g.raw) * shift;
@@ -322,14 +322,14 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
               <circle cx={x} cy={y(v)} r={16} fill={col} stroke="#0E1013" strokeWidth={4} />
               <text x={x + 28} y={y(v) + 12} fontFamily={INTER} fontWeight={800} fontSize={34} fill={col}>{fmt(v)}</text>
               <text x={x} y={Y0 + 44} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} fill={JX.ink}>{g.t}</text>
-              <text x={x} y={Y0 + 74} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={20} fill={JX.mute}>{g.s}</text>
+              <text x={x} y={Y0 + 74} textAnchor="middle" fontFamily={INTER} fontWeight={600} fontSize={24} fill={JX.mute}>{g.s}</text>
             </g>);
         })}
       </svg>
       <div style={{ position: "absolute", left: X1 + 40, top: Y1, width: 330, padding: "18px 22px", background: "#171A1F", border: "1px solid #2A2E35", opacity: eo(f, rawT, 10) }}>
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, color: shift < 0.5 ? JX.ink : JX.mute }}>● RAW NUMBERS</div>
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, color: shift >= 0.5 ? JX.ink : JX.mute, marginTop: 10 }}>● SAME PLAYER, SAME MONTH</div>
-        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 17, color: JX.mute, marginTop: 10, opacity: shift }}>bars: 95% range</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift < 0.5 ? JX.ink : JX.mute }}>● RAW NUMBERS</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift >= 0.5 ? JX.ink : JX.mute, marginTop: 10 }}>● SAME PLAYER, SAME MONTH</div>
+        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute, marginTop: 10, opacity: shift }}>bars: 95% range</div>
       </div>
       <Subs show={sub} ids={["H2"]} texts={CH2.texts} clock={CH2} />
     </AbsoluteFill>
@@ -403,8 +403,8 @@ const Pills: React.FC<{ f: number; title: string; sub: string; ax: string; max: 
       <BoxTitle t={title} sub={sub} o={eo(f, 0, 10)} cx={960} />
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: eo(f, 0, 10) }}>
         {ticks.map((v) => (<g key={v}><line x1={330} x2={1620} y1={y(v)} y2={y(v)} stroke={v === 0 ? "rgba(255,255,255,0.4)" : GRID} strokeWidth={2} />
-          <text x={312} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={20} fill={AX}>{signed ? fmt(v, step < 1 ? 1 : 0) : v}{unit}</text></g>))}
-        <text transform={`translate(240 ${(TOP + BOT) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={20} letterSpacing={1} fill={JX.mute}>{ax}</text>
+          <text x={312} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={24} fill={AX}>{signed ? fmt(v, step < 1 ? 1 : 0) : v}{unit}</text></g>))}
+        <text transform={`translate(240 ${(TOP + BOT) / 2}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} letterSpacing={1} fill={JX.mute}>{ax}</text>
       </svg>
       {bars.map((b, i) => {
         const g = eo(f, b.t, 20), x = 360 + gap * i + (gap - W) / 2, hh = Math.abs(y(b.v) - Z) * g, neg = b.v < 0;
@@ -419,12 +419,12 @@ const Pills: React.FC<{ f: number; title: string; sub: string; ax: string; max: 
               <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: JX.ink }}>{signed ? fmt(b.v) : b.v.toFixed(1)}{unit}</div>
             </div>}
             <div style={{ position: "absolute", left: x - 60, width: W + 120, top: neg ? Z - 70 : min < 0 ? Z + 16 : BOT + 16, textAlign: "center", opacity: eo(f, b.t, 10) }}>
-              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, color: JX.ink }}>{b.label}</div>
-              <div style={{ fontFamily: INTER, fontWeight: 700, fontSize: 16, color: JX.mute }}>{b.sub}</div>
+              <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.ink }}>{b.label}</div>
+              <div style={{ fontFamily: INTER, fontWeight: 700, fontSize: 24, color: JX.mute }}>{b.sub}</div>
             </div>
           </React.Fragment>);
       })}
-      {foot && <div style={{ position: "absolute", left: 0, width: 1920, top: 1020, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 18, color: AX }}>{foot}</div>}
+      {foot && <div style={{ position: "absolute", left: 0, width: 1920, top: 1020, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 24, color: AX }}>{foot}</div>}
     </Ground>
   );
 };
@@ -492,7 +492,7 @@ export const Game4Board: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <Img src={staticFile(`players/${left ? "chovy" : "knight"}.png`)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 10%" }} />
       </div>
       <div style={{ position: "absolute", left: 0, width: 480, top: 40, textAlign: "center", fontFamily: INTER, fontWeight: 700, fontSize: 30, letterSpacing: 1, color: JX.ink }}>{left ? "CHOVY · AKALI" : "KNIGHT · TWISTED FATE"}</div>
-      <div style={{ position: "absolute", left: 0, width: 480, top: 84, textAlign: "center", fontFamily: INTER, fontWeight: 600, fontSize: 20, color: JX.mute }}>{left ? "GEN.G" : "BILIBILI GAMING"}</div>
+      <div style={{ position: "absolute", left: 0, width: 480, top: 84, textAlign: "center", fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute }}>{left ? "GEN.G" : "BILIBILI GAMING"}</div>
     </div>
   );
   return (
@@ -711,21 +711,21 @@ export const WorldsSwarm: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     <AbsoluteFill style={{ background: "#1A1816" }}>
       <div style={{ position: "absolute", left: 0, width: 1920, top: 70, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 60, letterSpacing: 2, color: JX.ink, opacity: eo(f, 0, 8) }}>SKILL RATING AT WORLDS 2026</div>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        {[-1, -0.5, 0, 0.5, 1].map((v) => (<g key={v}><line x1={900} x2={1360} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
-          <text x={884} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={20} fill={AX}>{fmt(v, 1)}</text></g>))}
-        <line x1={560} x2={1360} y1={Y0 + 30} y2={Y0 + 30} stroke="rgba(255,255,255,0.7)" strokeWidth={3} />
+        {[-1, -0.5, 0, 0.5, 1].map((v) => (<g key={v}><line x1={620} x2={1300} y1={y(v)} y2={y(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
+          <text x={600} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={600} fontSize={24} fill={AX}>{fmt(v, 1)}</text></g>))}
+        <line x1={620} x2={1300} y1={Y0 + 30} y2={Y0 + 30} stroke="rgba(255,255,255,0.7)" strokeWidth={3} />
         {pts.map((q, i) => q.p === "Faker" ? null : <circle key={i} cx={q.x} cy={q.y} r={R - 2} fill="none" stroke="#EDEBE6" strokeWidth={3} opacity={rain(i) * (1 - 0.5 * lit)} />)}
         {/* leader from the label to Faker */}
-        <line x1={830} x2={fk.x - 34} y1={fk.y} y2={fk.y} stroke={JX.ink} strokeWidth={2} opacity={lit * 0.7} />
+        <line x1={fk.x + 34} x2={1370} y1={fk.y} y2={fk.y} stroke={JX.ink} strokeWidth={2} opacity={lit * 0.7} />
         {/* Faker's normal level */}
-        <circle cx={fk.x + 120} cy={y(-0.08)} r={R - 2} fill="none" stroke={JX.grey} strokeWidth={3} strokeDasharray="5 4" opacity={eo(f, wa(0, "normal") - 10, 8)} />
-        {up > 0 && <line x1={fk.x + 120} x2={fk.x + 120} y1={y(-0.08) - 20} y2={y(-0.08) - 20 - (y(-0.08) - y(0.75) - 40) * up} stroke={JX.good} strokeWidth={4} />}
+        <circle cx={1340} cy={y(-0.08)} r={R - 2} fill="none" stroke={JX.grey} strokeWidth={3} strokeDasharray="5 4" opacity={eo(f, wa(0, "normal") - 10, 8)} />
+        {up > 0 && <line x1={1340} x2={1340} y1={y(-0.08) - 20} y2={y(-0.08) - 20 - (y(-0.08) - y(0.75) - 40) * up} stroke={JX.good} strokeWidth={4} />}
       </svg>
-      <div style={{ position: "absolute", left: fk.x + 140, top: y(-0.08) - 14, fontFamily: INTER, fontWeight: 700, fontSize: 20, color: JX.mute, opacity: eo(f, wa(0, "normal") - 10, 8) }}>HIS NORMAL −0.08</div>
+      <div style={{ position: "absolute", left: 1362, top: y(-0.08) - 14, fontFamily: INTER, fontWeight: 700, fontSize: 24, color: JX.mute, opacity: eo(f, wa(0, "normal") - 10, 8) }}>HIS NORMAL −0.08</div>
       <div style={{ opacity: Math.max(rain(40), lit) }}><Disc x={fk.x} y={fk.y} r={28} col={JX.red} img="faker.png" /></div>
-      <div style={{ position: "absolute", left: 560, width: 300, top: fk.y - 32, textAlign: "left", opacity: lit }}>
+      <div style={{ position: "absolute", left: 1385, width: 400, top: fk.y - 32, textAlign: "left", opacity: lit }}>
         <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 40, color: JX.ink, lineHeight: 1 }}>FAKER +0.75</div>
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 20, color: JX.good }}>6TH OF 60</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.good }}>6TH OF 60</div>
       </div>
       <div style={{ position: "absolute", left: 0, width: 1920, top: Y0 + 50, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 300, fontSize: 34, color: JX.ink, opacity: eo(f, 0, 8) }}>EVERY PLAYER AT WORLDS 2026 (8+ GAMES)</div>
       <Subs show={sub} ids={["C6"]} texts={CC6.texts} clock={CC6} />
