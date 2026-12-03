@@ -134,7 +134,7 @@ export const LaneSlope: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Slope f={f} title="LANE WIN CHANCE" sub="WHAT EACH PLAYER'S LANE ADDED TO HIS TEAM'S WIN CHANCE, PER GAME" axL="NORMAL 2026 (POINTS)" axR="WORLDS FINAL (POINTS)"
-        lo={-8} hi={8} step={2} rows={rows} zero foot="LANE MODEL: GOLD, XP, CS AND KILLS AT 15, FIRST BLOOD, FIRST DRAGON, ELO" footAt={0} />
+        lo={-8} hi={8} step={2} rows={rows} zero footAt={0} />
       <Subs show={sub} ids={["5n", "6n"]} texts={C5.texts} clock={C5} />
     </AbsoluteFill>
   );
@@ -236,7 +236,7 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const Z = 700, S = 18;
   const y = (v: number) => Z - v * S;
   const T = [
-    { logo: "T1.png", col: "#E2012D", x: 560, a: -0.6, b: 17.5, ta: wa(0, "regular"), tb: wa(0, "seventeen"), lb: "+17.5" },
+    { logo: "T1.png", col: "#E2012D", x: 560, a: -0.6, b: 17.5, ta: Math.min(wa(0, "regular"), wa(0, "single")), tb: wa(0, "seventeen"), lb: "+17.5" },
     { logo: "GenG.png", col: JX.gold, x: 1220, a: 3.7, b: -3.2, ta: wa(0, "gen.g"), tb: wa(0, "below"), lb: "−3.2" },
   ];
   const kor = eo(f, wa(0, "korean"), 14);
@@ -440,7 +440,7 @@ export const CsShare: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     <AbsoluteFill>
       <Pills f={f} title="CHOVY'S SHARE OF GEN.G'S CS" sub="WHOLE GAME · NORMAL 2026 VS THE WORLDS FINAL" ax="SHARE OF TEAM CS (%)" max={30} step={5} unit="%"
         bars={[{ v: 26.8, label: "NORMAL 2026", sub: "LCK + INTERNATIONAL", col: "#8E97A3", img: "chovy.png", t: wa(0, "normally") - 4 },
-               { v: 22.5, label: "WORLDS FINAL", sub: "4 GAMES VS BLG", col: JX.gold, img: "chovy.png", t: wa(0, "twenty") }]} foot="DATA: ORACLE'S ELIXIR" />
+               { v: 22.5, label: "WORLDS FINAL", sub: "4 GAMES VS BLG", col: JX.gold, img: "chovy.png", t: wa(0, "twenty") }]} />
       <Subs show={sub} ids={["19n"]} texts={C19.texts} clock={C19} />
     </AbsoluteFill>
   );
@@ -457,7 +457,7 @@ export const RoamingMid: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     <AbsoluteFill>
       <Pills f={f} title="YOUR SIDE LANES AT 15 MINUTES" sub="TOP + BOT + SUPPORT, POINTS OF WIN CHANCE VS ELO · 2022-2026" ax="POINTS VS ELO" max={1} min={-3} step={0.5} unit="" signed
         bars={[{ v: 0.4, label: "ANY OTHER MID", sub: "ENEMY MID NOT ROAMING", col: "#8E97A3", t: wa(0, "against") },
-               { v: -1.8, label: "TF, GALIO, RYZE, TALIYAH", sub: "ENEMY MID ROAMING", col: JX.bad, t: wa(0, "two") - 8 }]} foot="LANE MODEL (C10), EVERY MAJOR LEAGUE AND INTERNATIONAL GAME 2022-2026" />
+               { v: -1.8, label: "TF, GALIO, RYZE, TALIYAH", sub: "ENEMY MID ROAMING", col: JX.bad, t: wa(0, "two") - 8 }]} />
       <Subs show={sub} ids={["T2"]} texts={CT2.texts} clock={CT2} />
     </AbsoluteFill>
   );
@@ -670,7 +670,7 @@ export const BlindableDef: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const { wa } = CH1;
   return (
     <AbsoluteFill>
-      <DefBoard f={f} q="Blindable vs high spread" lead="Two kinds of champion:" defT={wa(0, "blindable")}
+      <DefBoard f={f} q="Blindable vs high spread" lead="Two kinds of champion:" defT={wa(0, "know")}
         lines={[
           { text: "Blindable: fine into almost anything, so pick it early", col: G_, t: wa(0, "blindable", 2) },
           { text: "High spread: great in the right matchup, terrible in the wrong one", col: R_, t: wa(0, "high", 2) },
@@ -738,6 +738,12 @@ const WorldsSwarmPart: React.FC<{ sub?: boolean; part: "faker" | "369" }> = ({ s
         <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.good }}>8TH OF 96 · 2ND MID</div>
       </div>
       <div style={{ position: "absolute", left: 0, width: 1920, top: Y0 + 50, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 300, fontSize: 34, color: JX.ink, opacity: part === "369" ? 1 : eo(f, 0, 8) }}>EVERY PLAYER AT WORLDS 2026, ON THEIR WORLDS GAMES ONLY</div>
+      {part === "369" && (() => { const tv = eo(f, wa(0, "outplayed"), 10); return (
+        <div style={{ position: "absolute", left: 40, width: 400, top: t69.y + 40, textAlign: "right", opacity: tv, fontFamily: INTER, fontWeight: 800, fontSize: 24, color: JX.mute, lineHeight: 1.5 }}>
+          <div>VS BLG · SWISS · TES WON 2-1</div>
+          <div><span style={{ fontFamily: OSW, fontSize: 40, color: JX.ink }}>8/4/14</span>  369</div>
+          <div><span style={{ fontFamily: OSW, fontSize: 40, color: JX.ink, opacity: 0.6 }}>3/5/10</span>  BIN</div>
+        </div>); })()}
       <Subs show={sub} ids={[part === "faker" ? "C6" : "C6b"]} texts={CK.texts} clock={CK} />
     </AbsoluteFill>
   );
@@ -790,7 +796,6 @@ export const SeriesBoard: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             {r.nr && <div style={{ position: "absolute", left: 640, width: 320, top: 96, fontFamily: INTER, fontWeight: 700, fontSize: 26, color: JX.mute, opacity: eo(f, r.tnr!, 8) }}>{r.nr}</div>}
           </div>);
       })}
-      <div style={{ position: "absolute", left: 480, width: 960, top: 1010, textAlign: "center", fontFamily: INTER, fontStyle: "italic", fontWeight: 700, fontSize: 24, color: AX, opacity: head }}>DATA: ORACLE'S ELIXIR · NORMAL = 2026 BEFORE THE FINAL</div>
       <Subs show={sub} ids={["19n"]} texts={C19S.texts} clock={C19S} />
     </AbsoluteFill>
   );
@@ -811,7 +816,7 @@ export const MidsGap: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C8N;
   const Z = 1060, S = 1500, TOP = 236, RH = 50;
-  const tNames = wa(0, "fifteen"), tBars = wa(0, "chovy"), tXk = wa(0, "xiaohu"), tFaker = wa(0, "faker", 2);
+  const tNames = wa(0, "mid"), tBars = wa(0, "chovy"), tXk = wa(0, "xiaohu"), tFaker = wa(0, "faker", 2);
   const named: Record<string, number> = { Faker: wa(0, "faker"), Caps: wa(0, "caps"), ShowMaker: wa(0, "showmaker"), Rookie: wa(0, "rookie"), knight: wa(0, "knight") };
   const g = eo(f, tBars, 22);
   return (
@@ -859,8 +864,8 @@ export const UnderdogBehind: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   return (
     <AbsoluteFill>
       <Pills f={f} title="UNDERDOGS BEHIND IN GOLD AT 15" sub="HOW OFTEN THEY STILL WON THE GAME" ax="WON (%)" max={30} step={5} unit="%"
-        bars={[{ v: 21.7, label: "BIG GAMES", sub: "PLAYOFFS AND INTERNATIONALS", col: JX.gold, t: wa(0, "five") },
-               { v: 19.5, label: "NORMAL GAMES", sub: "REGULAR SEASON", col: "#8E97A3", t: wa(0, "normal") }]} foot="DATA: ORACLE'S ELIXIR, MAJOR LEAGUES AND INTERNATIONALS" />
+        bars={[{ v: 21.7, label: "BIG GAMES", sub: "PLAYOFFS AND INTERNATIONALS", col: JX.gold, t: wa(0, "big") },
+               { v: 19.5, label: "NORMAL GAMES", sub: "REGULAR SEASON", col: "#8E97A3", t: wa(0, "normal") }]} />
       <Subs show={sub} ids={["U2"]} texts={CU2.texts} clock={CU2} />
     </AbsoluteFill>
   );
@@ -982,8 +987,116 @@ export const ScalingDeciders: React.FC<{ sub?: boolean }> = ({ sub = true }) => 
     <AbsoluteFill>
       <Pills f={f} title="OUT-SCALING THE ENEMY" sub="POINTS OF WIN CHANCE · FEARLESS 2025-2026" ax="POINTS" max={3} min={-5} step={1} unit="" signed
         bars={[{ v: 1.6, label: "OTHER GAMES", sub: "GAME 1 TO GAME 4", col: "#8E97A3", t: wa(0, "other") },
-               { v: -3.5, label: "DECIDERS", sub: "GAME 5 OR GAME 3 OF 3", col: JX.bad, t: wa(0, "five") }]} foot="CHAMPION SCALING SCORE FROM NON-DECIDER GAMES (C18)" />
+               { v: -3.5, label: "DECIDERS", sub: "GAME 5 OR GAME 3 OF 3", col: JX.bad, t: wa(0, "five") }]} />
       <Subs show={sub} ids={["F3"]} texts={CF3N.texts} clock={CF3N} />
     </AbsoluteFill>
   );
+};
+
+/* ---- C2n / C2o / C3n (ay 3 Dec 06:40 + 06:48): the clutch plays, measured with the minute-by-minute win-chance model
+ * (PLAN9-DATA section 16, c21_clutch_plays.py). Grammar from our own P9 boards (ModelMaths chips, BoxTitle, Ground),
+ * which follow Jxmy g07 (ground) and MachineLoLing's method card (inputs, then the accuracy). */
+const CC2N = voClock9(["C2n"]);
+export const P9_C2N_DUR = CC2N.dur + 15;
+export const MinuteModel: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const { wa } = CC2N;
+  const chips: [string, number][] = [["GOLD", wa(0, "gold")], ["XP", wa(0, "gold") + 4], ["KILLS", wa(0, "kills")], ["TOWERS", wa(0, "towers")], ["DRAGONS", wa(0, "objectives")], ["BARON", wa(0, "objectives") + 4], ["GRUBS · HERALD", wa(0, "objectives") + 8]];
+  const tAcc = wa(0, "three"), tSy = wa(0, "Sylas"), tGa = wa(0, "Galio");
+  const ITAL: React.CSSProperties = { fontFamily: INTER, fontStyle: "italic", fontWeight: 800 };
+  const Play: React.FC<{ at: number; champ: string; game: string; pts: string; hi?: boolean; y: number }> = ({ at, champ, game, pts, hi, y }) => (
+    <div style={{ position: "absolute", left: 1080, top: y, width: 720, opacity: eo(f, at, 8), transform: `translateX(${(1 - eo(f, at, 10)) * 30}px)`,
+      display: "flex", alignItems: "baseline", justifyContent: "space-between", borderBottom: "2px solid rgba(255,255,255,0.18)", paddingBottom: 14 }}>
+      <div><div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 54, color: hi ? JX.gold : CREAM, lineHeight: 1 }}>{champ}</div>
+        <div style={{ fontFamily: INTER, fontWeight: 700, fontSize: 24, color: "#CFCBC0", marginTop: 6 }}>{game}</div></div>
+      <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 72, color: hi ? JX.gold : CREAM }}>{pts}</div>
+    </div>);
+  return (
+    <Ground>
+      <BoxTitle t="THE WIN-CHANCE MODEL" sub="EVERY MINUTE OF 1,034 WORLDS AND MSI GAMES · 2021-2026" o={eo(f, 0, 10)} cx={960} />
+      <div style={{ position: "absolute", left: 110, top: 260, width: 820 }}>
+        <div style={{ ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, chips[0][1] - 6, 8) }}>READS, EVERY MINUTE</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, marginTop: 14 }}>
+          {chips.map(([t, at]) => (
+            <div key={t} style={{ opacity: eo(f, at, 8), transform: `translateY(${(1 - eo(f, at, 8)) * 10}px)`, background: "#2A2C28", border: "2px solid rgba(255,255,255,0.25)", borderRadius: 8, padding: "8px 16px", fontFamily: OSW, fontWeight: 600, fontSize: 34, color: CREAM }}>{t}</div>))}
+        </div>
+        <div style={{ marginTop: 70, opacity: eo(f, tAcc, 10) }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 120, color: CREAM, lineHeight: 1 }}>3 IN 4</div>
+          <div style={{ ...ITAL, fontSize: 28, color: "#CFCBC0", marginTop: 8 }}>GAMES WHERE IT PICKS THE WINNER (75%)</div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 1080, top: 260, width: 720, ...ITAL, fontSize: 26, color: "#CFCBC0", opacity: eo(f, tSy - 6, 8) }}>FAKER'S FIGHTS · T1 WIN CHANCE ADDED</div>
+      <Play at={tSy} champ="SYLAS" game="GAME 4 · 20:18" pts="+8" y={330} />
+      <Play at={tGa} champ="GALIO" game="GAME 5 · 28:51 · 2-2" pts="+30" hi y={480} />
+      <Subs show={sub} ids={["C2n"]} texts={CC2N.texts} clock={CC2N} />
+    </Ground>
+  );
+};
+
+/** a win-chance meter: one bar, team colours, the number moving on the narrated word */
+const SwingMeter: React.FC<{ f: number; title: string; sub: string; left: string; right: string; lcol: string; rcol: string; steps: [number, number][]; note?: [string, number]; ids: string[]; clock: ReturnType<typeof voClock9>; sub2: boolean }> = ({ f, title, sub, left, right, lcol, rcol, steps, note, ids, clock, sub2 }) => {
+  let v = steps[0][0];
+  for (let i = 1; i < steps.length; i++) v = interpolate(f, [steps[i][1], steps[i][1] + 18], [v, steps[i][0]], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const W = 1400, X = 260, show = eo(f, steps[0][1], 10);
+  return (
+    <Ground>
+      <BoxTitle t={title} sub={sub} o={eo(f, 0, 10)} cx={960} y={70} />
+      <div style={{ position: "absolute", left: X, top: 400, width: W, display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 56, color: CREAM }}>
+        <span style={{ color: lcol }}>{left}</span><span style={{ color: rcol }}>{right}</span></div>
+      <div style={{ position: "absolute", left: X, top: 490, width: W, height: 90, background: rcol, opacity: show, borderRadius: 8, overflow: "hidden" }}>
+        <div style={{ width: `${v}%`, height: "100%", background: lcol }} /></div>
+      <div style={{ position: "absolute", left: X, top: 600, width: W, display: "flex", justifyContent: "space-between", fontFamily: OSW, fontWeight: 700, fontSize: 96, color: CREAM, opacity: show }}>
+        <span>{Math.round(v)}%</span><span style={{ opacity: 0.55 }}>{100 - Math.round(v)}%</span></div>
+      <div style={{ position: "absolute", left: X, top: 740, width: W, fontFamily: INTER, fontStyle: "italic", fontWeight: 800, fontSize: 28, color: "#CFCBC0", opacity: show }}>CHANCE TO WIN THE GAME · WIN-CHANCE MODEL</div>
+      {note && <div style={{ position: "absolute", left: X, top: 820, width: W, fontFamily: OSW, fontWeight: 700, fontSize: 52, color: JX.gold, opacity: eo(f, note[1], 10) }}>{note[0]}</div>}
+      <Subs show={sub2} ids={ids} texts={clock.texts} clock={clock} />
+    </Ground>
+  );
+};
+const CC2O = voClock9(["C2o"]);
+export const P9_C2O_DUR = CC2O.dur + 15;
+export const SwingGalio: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame(); const { wa } = CC2O;
+  return <SwingMeter f={f} title="WORLDS 2024 FINAL · GAME 5" sub="T1 VS BLG · 2-2 · 28:51" left="T1" right="BLG" lcol="#E4002B" rcol="#3A8FD6"
+    steps={[[61, wa(0, "sixty")], [91, wa(0, "ninety")]]} note={["+30 · THE BIGGEST SWING OF THE FINAL", wa(0, "biggest")]} ids={["C2o"]} clock={CC2O} sub2={sub} />;
+};
+const CC3N = voClock9(["C3n"]);
+export const P9_C3N_DUR = CC3N.dur + 15;
+export const SwingBin: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame(); const { wa } = CC3N;
+  return <SwingMeter f={f} title="WORLDS 2026 SEMIFINAL · GAME 3" sub="BLG VS T1 · 1-1 · 26:48 TO 28:17" left="BLG" right="T1" lcol="#3A8FD6" rcol="#E4002B"
+    steps={[[39, wa(0, "thirty")], [58, wa(0, "dragon")], [70, wa(0, "seventy")]]} note={["IN 90 SECONDS", wa(0, "ninety")]} ids={["C3n"]} clock={CC3N} sub2={sub} />;
+};
+
+/* ---- draft 9.1 (council 9 + quality gate, 3 Dec): three graphs where the screen didn't match the line.
+ * Same Pills grammar as U2/F3 (Jxmy g07 rounded pills). Data:
+ *  3n  CHOVY-KNIGHT-RANKED §3: LCK mids 150+ games 2022-26, lanes lost by 1,000+ gold at 15: Chovy 2.1%, next best 6.0%.
+ *  R2  c11_regions_elo.json: average Elo at Worlds/MSI cross-region games, LCK 1,756 vs LEC 1,663 -> LCK 63% (Elo formula).
+ *  39  c4b_graph_ahead_at_15_big_vs_normal.csv: ahead at 15 in a big game vs the same lead in a normal game,
+ *      underdogs −5.0 points (−7.8 to −2.3), favourites −0.3 (−2.1 to +1.5). */
+const C3N = voClock9(["3n"]);
+export const P9_3N_DUR = C3N.dur + 15;
+export const LanesLost: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame(); const { wa } = C3N;
+  return (<><Pills f={f} title="LANES LOST BY 1,000+ GOLD AT 15" sub="LCK MIDS WITH 150+ GAMES · 2022-2026" ax="% OF HIS GAMES" max={8} step={2} unit="%"
+    bars={[{ v: 2.1, label: "CHOVY", sub: "BEST IN THE LCK", col: JX.gold, img: "chovy.png", t: Math.min(wa(0, "best"), wa(0, "two")) },
+           { v: 6.0, label: "NEXT BEST MID", sub: "LCK, 150+ GAMES", col: "#8E97A3", t: wa(0, "six") }]} />
+    <Subs show={sub} ids={["3n"]} texts={C3N.texts} clock={C3N} /></>);
+};
+const CR2 = voClock9(["R2"]);
+export const P9_R2_DUR = CR2.dur + 15;
+export const EloRegions: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame(); const { wa } = CR2;
+  return <SwingMeter f={f} title="LCK VS LEC AT WORLDS AND MSI" sub="AVERAGE ELO · LCK 1,756 · LEC 1,663" left="LCK 1,756" right="LEC 1,663" lcol="#8E97A3" rcol="#3A5A7A"
+    steps={[[63, wa(0, "lec")]]} note={["THE LCK TEAM IS EXPECTED TO WIN 63 GAMES IN 100", wa(0, "expected")]} ids={["R2"]} clock={CR2} sub2={sub} />;
+};
+const C39 = voClock9(["39"]);
+export const P9_39_DUR = C39.dur + 15;
+export const AheadBig: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame(); const { wa } = C39;
+  const t = wa(0, "spot");
+  return (<><Pills f={f} title="AHEAD AT 15 IN A BIG GAME" sub="WIN CHANCE VS THE SAME LEAD IN A NORMAL GAME" ax="POINTS OF WIN CHANCE" max={2} min={-8} step={2} unit="" signed
+    bars={[{ v: -5.0, label: "UNDERDOGS", sub: "7,254 GAMES", col: JX.bad, t: Math.max(t, wa(0, "five") - 6) },
+           { v: -0.3, label: "FAVOURITES", sub: "10,558 GAMES", col: "#8E97A3", t: wa(0, "five") + 18 }]} />
+    <Subs show={sub} ids={["39"]} texts={C39.texts} clock={C39} /></>);
 };

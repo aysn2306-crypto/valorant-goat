@@ -23,7 +23,7 @@ type Visual =
   | { type: "image"; src: string; dim?: number }
   | { type: "rows"; title: string; sub: string; cols: [string, string]; rows: { name: string; a: string; b: string; note?: string; hi?: boolean; down?: boolean }[]; step?: number }
   | { type: "outro"; lines: string[] };
-type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string }; clipAudio?: { src: string; start: number; vol: number }; fadeIn?: number; fadeOut?: number };
+type Seg = { from: number; dur: number; kind: string; id: string; vo?: string; voDur?: number; visual: Visual; subs?: Sub[]; tag?: { name: string; detail: string; top?: number }; clipAudio?: { src: string; start: number; vol: number }; fadeIn?: number; fadeOut?: number };
 
 const s2f = (s: number) => Math.round(s * 30);
 
@@ -131,12 +131,12 @@ const Subs: React.FC<{ subs: Sub[] }> = ({ subs }) => {
 };
 
 /** name tag, League style (Bebas, cut in by a wipe) */
-const Tag: React.FC<{ name: string; detail: string }> = ({ name, detail }) => {
+const Tag: React.FC<{ name: string; detail: string; top?: number }> = ({ name, detail, top = 120 }) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [6, 12], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
   const o = interpolate(f, [120, 130], [1, 0], clamp);
   return (
-    <div style={{ position: "absolute", left: 120, top: 120, fontFamily: BEBAS, fontSize: 52, letterSpacing: 2, color: INK, opacity: o,
+    <div style={{ position: "absolute", left: 120, top, fontFamily: BEBAS, fontSize: 52, letterSpacing: 2, color: INK, opacity: o,
       textShadow: "0 2px 0 rgba(0,0,0,0.35)", clipPath: `inset(0 ${100 - 100 * a}% 0 0)`, whiteSpace: "nowrap" }}>
       <span style={{ color: TEAL }}>{name}</span><span style={{ opacity: 0.6, margin: "0 14px" }}>|</span>{detail}
     </div>

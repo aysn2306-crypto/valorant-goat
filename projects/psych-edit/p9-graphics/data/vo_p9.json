@@ -8,32 +8,32 @@
   "sec": 10.645
  },
  "O3": {
-  "text": "But is any of that actually real? I went through every pro game since 2016 to find out what really changes when the stakes go up.",
-  "sec": 8.363
+  "text": "But is any of that actually real? I went through thousands of pro games to find out what really changes when the stakes go up.",
+  "sec": 7.126
  },
  "O4": {
   "text": "Whole regions turned out to play differently on the big stage, and comebacks don't work the way most people think. At this year's Worlds, the player who looked like he cared the least even ended up playing some of the best League there. But first, Chovy.",
   "sec": 13.312
  },
  "1": {
-  "text": "A day or two after BLG won the World Championship, their mid laner, knight, went live on stream, and a lot of what he wanted to talk about wasn't his own trophy. It was the guy he beat.",
-  "sec": 10.731
+  "text": "A day or two after BLG won the World Championship, their mid laner, knight, went live on stream. A lot of what he wanted to talk about wasn't his own trophy. It was the guy he beat.",
+  "sec": 10.582
  },
  "2": {
-  "text": "You can kind of see why. Chovy is the guy who farms like a robot, and a couple of months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it was seven point seven, and knight did eight and a half in the same games.",
-  "sec": 15.445
+  "text": "You can kind of see why. Chovy is the guy who farms like a robot, and a couple of months before this final he was hitting ten point six CS a minute against KT. In the biggest series of his life, it dropped to seven point seven. knight did eight and a half in the same games.",
+  "sec": 15.526
  },
  "3n": {
-  "text": "So was knight right? On that one, he is. Out of every LCK mid with a hundred and fifty games since 2022, Chovy has the best laning, and he loses his lane by a thousand gold or more in only two percent of games, when the next best mid is at six.",
-  "sec": 15.296
+  "text": "So was knight right? On that one, he is. Out of every LCK mid with a hundred and fifty games since 2022, Chovy has the best laning. He loses his lane by a thousand gold or more in only two percent of his games. The next best mid is at six.",
+  "sec": 15.166
  },
  "4n": {
-  "text": "But gold at fifteen minutes on its own is a pretty basic way to judge a lane. So I built a lane model that looks at every lane's gold, XP, CS and kills at fifteen, plus first blood, the first dragon and how strong both teams are, and turns it into a chance to win. I tested it on almost three thousand games it had never seen, and it got seventy three percent of them right.",
-  "sec": 19.947
+  "text": "But gold at fifteen minutes on its own is a pretty basic way to judge a lane. So I built a lane model. It looks at every lane's gold, XP, CS and kills at fifteen, plus first blood, the first dragon and how strong both teams are. Then it turns all of that into a chance to win. I tested it on almost three thousand games it had never seen, and it got seventy three percent of them right.",
+  "sec": 20.158
  },
  "5n": {
-  "text": "The model has knight and Chovy tied as the two best mid laners of the last two years, so that lane should have been even. Instead, Chovy's lane cost Gen.G about five and a half percent win chance every game. Normally it adds about three, and knight's lane added the same five and a half.",
-  "sec": 16.725
+  "text": "The model has knight and Chovy as the two best mid laners of the last two years, so that lane should have been close. Instead, Chovy's lane cost Gen.G about five and a half percent win chance every game. Normally it adds about three, and knight's lane added the same five and a half.",
+  "sec": 16.318
  },
  "6n": {
   "text": "To be fair to Chovy, he wasn't the only one struggling. Canyon's early game actually cost Gen.G slightly more, but compared with their own normal level, Chovy dropped the furthest of anyone on the team.",
@@ -48,12 +48,12 @@
   "sec": 16.619
  },
  "18n3": {
-  "text": "Game four is the perfect example. By fifteen minutes, Chovy's lane had cost Gen.G about eleven percent win chance on its own, and he hadn't been part of a single one of Gen.G's kills. By the end of the game, knight had a hand in ninety one percent of BLG's kills, and Chovy in about half of Gen.G's.",
-  "sec": 17.643
+  "text": "Game four is the perfect example. By fifteen minutes, Chovy's lane had cost Gen.G about eleven percent win chance on its own. He hadn't been part of a single one of Gen.G's kills. By the end of the game, knight had a hand in ninety one percent of BLG's kills, and Chovy in about half of Gen.G's.",
+  "sec": 17.422
  },
  "T1": {
-  "text": "So why did it go so wrong? I feel like chess explains it best, because League is a game of trade-offs too, and every time you move a piece to help one side of the board, you leave something open on the other.",
-  "sec": 10.987
+  "text": "So why did it go so wrong? I feel like chess explains it best, because League is a game of trade-offs too. Every time you move a piece to help one side of the board, you leave something open on the other.",
+  "sec": 10.99
  },
  "T1b": {
   "text": "In the final, Chovy kept moving to help his team on one side, and left the square right in front of him wide open.",
@@ -76,32 +76,32 @@
   "sec": 3.115
  },
  "19n": {
-  "text": "It wasn't just game four either. Across the whole final, Chovy died seventeen times to knight's six, and he was behind in gold at fifteen minutes in three of the four games. He was in on about two thirds of Gen.G's kills, which is normal for him, but knight was in on eighty four percent of BLG's, way above his own normal.",
-  "sec": 17.365
+  "text": "It wasn't just game four either. Across the whole final, Chovy died seventeen times to knight's six. He was behind in gold at fifteen minutes in three of the four games. He was in on about two thirds of Gen.G's kills, which is normal for him, but knight was in on eighty four percent of BLG's, way above his own normal.",
+  "sec": 17.302
  },
  "20n": {
   "text": "So what was going on? knight has a theory.",
   "sec": 2.475
  },
  "21n": {
-  "text": "We obviously can't hear Gen.G's comms, but we can test the other thing knight said, that Chovy has changed way too much. In Korea he really hasn't, because he's still the best laner in the LCK. At internationals it's different. His lane is worth almost two percent less win chance than at home, while Faker, ShowMaker and Bdd are all worth more abroad, and it's got worse every year since 2023.",
-  "sec": 21.909
+  "text": "We obviously can't hear Gen.G's comms, but we can test the other thing knight said, that Chovy has changed way too much. In Korea he really hasn't, because he's still the best laner in the LCK. At internationals it's different. His lane is worth almost two percent less win chance than at home. Faker, ShowMaker and Bdd are all worth more abroad, and Chovy's gap has got worse every year since 2023.",
+  "sec": 22.462
  },
  "8c": {
-  "text": "But is he actually a choker? Let's go through every best of five Chovy has ever played on stage, all seventy five of them, and use Elo to work out how likely his team was to win each one. He was expected to win about fifty one of them, and he won fifty.",
-  "sec": 14.421
+  "text": "But is he actually a choker? Let's go through every best of five Chovy has ever played on stage, all seventy five of them. For each one, Elo works out how likely his team was to win. He was expected to win about fifty one of them, and he won fifty.",
+  "sec": 14.086
  },
  "8d": {
   "text": "So by results, Chovy wins basically exactly as many big series as his teams were good enough to win. It's just that Faker wins about thirteen more than he should, which is kind of unfair on everyone, and obviously that's who everyone compares him to. Even Faker's thirteen is about what the luckiest player out of two hundred would look like, so some of that could be luck too.",
   "sec": 19.669
  },
  "8m": {
-  "text": "But Chovy has actually said the pressure gets to him. After Gen.G lost to KT at Worlds last year, he said that when the game isn't going their way he gets anxious, and that the anxiety gets to him and he starts making misplays.",
-  "sec": 13.205
+  "text": "But Chovy has actually said the pressure gets to him. After Gen.G lost to KT at Worlds last year, he said that when the game isn't going their way, he gets anxious. He said the anxiety gets to him, and he starts making misplays.",
+  "sec": 13.342
  },
  "8n": {
-  "text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Then I did the same for every mid with at least eight of those losses, which is fifteen players, including Faker, Caps, ShowMaker, Rookie and knight himself. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen, though Xiaohu and knight were right behind him. Faker dropped about as much as his teammates.",
-  "sec": 30.501
+  "text": "So is he right about himself? I took the ten best of fives Gen.G lost as the favourite and compared every player with his own normal level, using the skill rating from my last video. Then I did the same for every mid with at least eight of those losses. That's fifteen players, including Faker, Caps, ShowMaker, Rookie and knight himself. Chovy fell over one and a half times as far below his normal as his teammates did, the biggest gap of the fifteen. Xiaohu and knight were right behind him, and on ten series that's a hint, not proof. Faker dropped about as much as his teammates.",
+  "sec": 32.542
  },
  "V0n": {
   "text": "So overall, Chovy isn't a particularly clutch player, but he's nowhere near the choker the community makes him out to be. The data can show how much worse he played, but it can't see inside his head. For a player this good to drop this far, I feel like something was going on, whether that's nerves or something behind the scenes.",
@@ -112,12 +112,12 @@
   "sec": 9.259
  },
  "M1": {
-  "text": "I think Chovy might be in the middle of a change as a player. In lane he's been the scariest mid in the LCK for years, he wins his trades, he never gives the enemy mid a break, and he loses his lane badly in about two games out of every hundred. Even Faker rates his laning.",
-  "sec": 15.808
+  "text": "I think Chovy might be in the middle of a change as a player. In lane he's been the scariest mid in the LCK for years. He wins his trades and he never gives the enemy mid a break. He loses his lane badly in about two games out of every hundred. Even Faker rates his laning.",
+  "sec": 15.766
  },
  "M2": {
-  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team, when a lot of what knight said makes me think being more selfish, and trusting his own talent to win the game, would actually bring Gen.G more success.",
-  "sec": 14.592
+  "text": "But you could also argue he's not himself anymore, and that he's giving up his own identity as a player to fit a team. A lot of what knight said makes me think being more selfish would actually bring Gen.G more success, trusting his own talent to win the game.",
+  "sec": 14.47
  },
  "M4": {
   "text": "So which Chovy do you think wins Gen.G a world title, the robot in lane that everyone feared, or this new version who's happy to drop waves for his team?",
@@ -132,8 +132,8 @@
   "sec": 18.091
  },
  "R3": {
-  "text": "The LCK comes out way on top, winning about ten more games per hundred than Elo expects. China wins about four and a half more, and Europe and North America win about three and five fewer. So even once you account for how good the teams are, Korea plays bigger on the big stage and the West shrinks.",
-  "sec": 16.768
+  "text": "The LCK comes out way on top, winning about ten more games per hundred than Elo expects. China wins about four and a half more per hundred. Europe and North America win about three and five fewer. Part of that is Elo's blind spot, because it only learns how strong a region is from the few games against other regions. Even so, Korea plays bigger on the big stage and the West shrinks.",
+  "sec": 20.59
  },
  "R4": {
   "text": "You'd think playing at home would help too. But host region teams actually win about two and a half percent less than Elo expects, which is a real drop, and LCS teams at home have done even worse.",
@@ -160,20 +160,20 @@
   "sec": 14.869
  },
  "m54n": {
-  "text": "Going down oh and two in a best of five is about as bad as it gets. Out of seven hundred and forty two times it's happened in pro play, teams came back about eight percent of the time, which is exactly what their level says. DRX won the next three anyway, and Deft closed it out on his comfort Ezreal, which we'll come back to.",
-  "sec": 18.069
+  "text": "Going down oh and two in a best of five is about as bad as it gets. It's happened seven hundred and forty two times in pro play, and teams came back about eight percent of the time. Plain Elo says eleven percent should, which looks like tilt. It isn't, because teams down oh and two were usually weaker than their rating, and once the model knows that, it expects about eight. DRX won the next three anyway, and Deft closed it out on his comfort Ezreal, which we'll come back to.",
+  "sec": 27.598
  },
  "28": {
   "text": "Then in the final, T1 had all the expectation, with their own players saying it would be three nil.",
   "sec": 5.653
  },
  "29": {
-  "text": "Football has the perfect example of what thinking about losing does to you, which is the penalty shootout. A Norwegian researcher, Geir Jordet, split every kick at the biggest tournaments by what was riding on it. When scoring would win the shootout, players scored about ninety two percent of the time, but when missing would lose it, that dropped to about sixty two.",
-  "sec": 19.243
+  "text": "Football has the perfect example of what thinking about losing does to you, which is the penalty shootout. A Norwegian researcher, Geir Jordet, split every kick at the biggest tournaments by what was riding on it. When scoring would win the shootout, players scored about ninety two percent of the time. When missing would lose it, that dropped to about sixty two.",
+  "sec": 19.078
  },
  "28b": {
-  "text": "But by my Elo, DRX actually had about a one in three chance in that final, so it's an upset, but it's the kind of upset that happens one time in three.",
-  "sec": 9.045
+  "text": "But by my Elo, DRX actually had about a one in three chance in that final. So it's an upset, but it's the kind of upset that happens one time in three.",
+  "sec": 9.094
  },
  "32": {
   "text": "DRX's coach Ssong knew it too, because before game five of the final, he did something I think every coach should copy.",
@@ -184,20 +184,20 @@
   "sec": 1.6
  },
  "U1": {
-  "text": "So I checked whether underdogs really do better when they've got nothing to lose. In finals, underdogs win forty and a half percent of games, and Elo says forty. In knockouts at Worlds and MSI, it's thirty eight percent, exactly what Elo says, and in game fives, forty three, also exactly what Elo says.",
-  "sec": 18.069
+  "text": "So I checked whether underdogs really do better when they've got nothing to lose. In finals, underdogs win forty and a half percent of games, and Elo says forty. In knockouts at Worlds and MSI, it's thirty eight percent, exactly what Elo says. In game fives it's forty three, also exactly what Elo says.",
+  "sec": 18.19
  },
  "U2": {
-  "text": "So having nothing to lose doesn't make you play better. Most of the time an underdog isn't ahead anyway, it's behind, so that's where I looked next. In big games, an underdog that's behind in gold at fifteen minutes comes back about one time in five, which is basically the same as in a normal game, so being behind with nothing to lose doesn't help you come back either.",
-  "sec": 19.776
+  "text": "So having nothing to lose doesn't make you play better. Most of the time an underdog isn't ahead anyway, it's behind, so that's where I looked next. In big games, an underdog that's behind in gold at fifteen minutes comes back about one time in five. That's basically the same as in a normal game, so being behind with nothing to lose doesn't help you come back either.",
+  "sec": 19.462
  },
  "D1": {
-  "text": "But what about the mind games that happen before the game even starts? In the LCK playoffs this year, T1 put Keria on Blitzcrank in game two against Hanwha Life, and it put T1 two nil up.",
-  "sec": 11.52
+  "text": "But what about the mind games that happen before the game even starts? In the LCK playoffs this year, T1 put Keria on Blitzcrank in game two against Hanwha Life. It put T1 two nil up, even if Hanwha came back and won the next three.",
+  "sec": 14.062
  },
  "D1b": {
-  "text": "Blitzcrank was T1's third pick, and it worked straight away. By fifteen minutes Keria had a hand in four of T1's six kills, including first blood, and T1 were over two thousand gold up with the first dragon and all three void grubs. By the end, he'd been part of twenty one of T1's twenty six kills.",
-  "sec": 16.981
+  "text": "Blitzcrank was T1's third pick, and it worked straight away. By fifteen minutes Keria had a hand in four of T1's six kills, including first blood. T1 were over two thousand gold up, with the first dragon and all three void grubs. By the end, he'd been part of twenty one of T1's twenty six kills.",
+  "sec": 16.918
  },
  "D2n": {
   "text": "So do surprise picks actually work? For this video, a surprise pick is a champion nobody had played in a major league or at Worlds or MSI in the last two months. Since 2017 there have been eighteen hundred and twenty four of them.",
@@ -208,36 +208,36 @@
   "sec": 11.52
  },
  "43": {
-  "text": "But the biggest mind game in the draft is the one in your own head, and it's the rule we've all been told: in a big game, last pick something you're comfortable on, never something new.",
-  "sec": 9.792
+  "text": "But the biggest mind game in the draft is the one in your own head. It's the rule we've all been told: in a big game, last pick something you're comfortable on, never something new.",
+  "sec": 9.766
  },
  "H1": {
-  "text": "I recently watched a video by MachineLoLing on blindability, and I learned a lot from it, so he deserves the credit for this part. Before testing it, you need to know the difference between a blindable champion and a high spread one. A blindable champion is fine into almost anything, so you can pick it early. A high spread champion is great in the right matchup and terrible in the wrong one, which is why you save it for last, when you can see what it's going into.",
-  "sec": 22.443
+  "text": "I recently watched a video by MachineLoLing on blindability, and I learned a lot from it, so he deserves the credit for this part. Before testing it, you need to know the difference between a blindable champion and a high spread one. A blindable champion is fine into almost anything, so you can pick it early. A high spread champion is great in the right matchup and terrible in the wrong one. That's why you save it for last, when you can see what it's going into.",
+  "sec": 22.27
  },
  "H2": {
   "text": "So I compared every pro's late comfort picks, champions he'd played ten or more times on stage, with his late picks on champions he'd played fewer than five times. If you just look at the raw numbers, comfort wins, but that's because better players have more comfort picks. Compared with himself in the same month, a player's low played high spread late picks actually won about three percent more often, and since fearless it's closer to eight.",
   "sec": 22.187
  },
  "EX1n": {
-  "text": "Deft last picked Ezreal, a champion he'd played a hundred and five times on stage, in game five against EDG. But Ezreal is actually one of the most blindable champions in the game: its results barely change with the matchup, and it does just as well picked first as picked last. So by the theory it should have gone early, and last picking it was really about comfort. From the draft alone, the two sides were about even.",
-  "sec": 21.675
+  "text": "Deft last picked Ezreal, a champion he'd played a hundred and five times on stage, in game five against EDG. But Ezreal is actually one of the most blindable champions in the game. Its results barely change with the matchup, and it does just as well picked first as picked last. So by the theory it should have gone early, and last picking it was really about comfort. From the draft alone, the two sides were about even.",
+  "sec": 21.838
  },
  "EX2n": {
   "text": "Oner, on the other hand, last picked his first Sylas on stage, in game four of the LCK playoffs against DK in 2025. From the draft alone, it was about even again. So he gave up comfort for a pick that suited the draft, and was thirteen hundred gold up by fifteen minutes.",
   "sec": 17.067
  },
  "53n": {
-  "text": "So comfort isn't the safe choice everyone says it is. Even on a high spread pick he's barely played, a pro does a bit better late in the draft than on his comfort pick, so if the matchup calls for it, take it. I even tried building a draft calculator that knows how well champions work together, how they scale and how much each player has played them, and it still couldn't beat a coin flip, which tells you how close pro drafts really are.",
-  "sec": 21.696
+  "text": "So comfort isn't the safe choice everyone says it is. Even on a high spread pick he's barely played, a pro does a bit better late in the draft than on his comfort pick. So if the matchup calls for it, take it. I even tried building a draft calculator that knows how well champions work together, how they scale and how much each player has played them. It still couldn't beat just guessing that blue side wins, which tells you how close pro drafts really are.",
+  "sec": 22.39
  },
  "F1": {
-  "text": "The draft changed completely when fearless came in. In fearless, once your team plays a champion in a series, you can't pick it again. Since 2025, every major league and every international event has been fearless.",
-  "sec": 13.141
+  "text": "The draft changed completely when fearless came in. In fearless, once a champion has been played in a series, neither team can pick it again. Since 2025, every major league and every international event has been fearless.",
+  "sec": 13.462
  },
  "F2": {
-  "text": "There's a myth that goes with it, that deciding games, a game three or a game five, are safer and go longer, because everyone's nervous and players end up on champions they barely know. The second part is true since fearless: in a game five, about three of the ten players are on a champion they've played four times or fewer, against under two in game one. But compared with game one of the same series, a fearless game five is no longer, the kills come just as fast, and the gold gap at fifteen minutes is actually bigger.",
-  "sec": 29.029
+  "text": "There's a myth that goes with it, that deciding games, a game three or a game five, are safer and go longer. The idea is that everyone's nervous, and players end up on champions they barely know. The second part is true since fearless. In a game five, about three of the ten players are on a champion they've played four times or fewer, against under two in game one. But compared with game one of the same series, a fearless game five is no longer. The kills come just as fast, and the gold gap at fifteen minutes is actually bigger.",
+  "sec": 29.878
  },
  "F3": {
   "text": "Scaling champions don't save you in a decider either. In fearless game fives and game threes, out-scaling the enemy is worth about five percent less than in other games, not more. It can still work though, like Zeus's last pick Mundo in game five of the MSI final this year, where Hanwha won as the underdog.",
@@ -276,59 +276,63 @@
   "sec": 9.792
  },
  "38": {
-  "text": "So I ran those games through the same lane model from earlier, and this is where the maths actually matters. It's what's called a logistic regression: every lead a team has at fifteen minutes, in gold, XP, CS and kills in every lane, plus the first dragon and both teams' Elo, gets turned into points, and some leads count for more than others. A thousand gold in bot lane is worth more than a thousand gold in mid, and the first dragon is worth more than either. Then it adds the points up and squeezes the total onto an S-curve between zero and a hundred percent, and that's the team's chance to win. From the ten games Los Ratones were behind, the model expected them to win about two, and winning five or more happens about one time in thirty. Los Ratones won five, from behind, and with nothing to lose.",
-  "sec": 42.426
+  "text": "So I ran those games through the same lane model from earlier, and this is where the maths actually matters. It's what's called a logistic regression. Every lead a team has at fifteen minutes gets turned into points: gold, XP, CS and kills in every lane, plus the first dragon and both teams' Elo. Some leads count for more than others. A thousand gold in bot lane is worth more than a thousand gold in mid, and the first dragon is worth more than either. Then it adds the points up and squeezes the total onto an S-curve between zero and a hundred percent, and that's the team's chance to win. From the ten games Los Ratones were behind, the model expected them to win about two. Winning five or more happens about one time in thirty. Los Ratones won five, from behind, and with nothing to lose. It's only ten games, so some of that is luck.",
+  "sec": 43.726
  },
  "39": {
-  "text": "The one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. The model gave them an eighty eight percent chance to win, but that's exactly the spot where underdogs struggle, because an underdog that gets ahead at fifteen minutes in a big game wins about five percent less often than with the same lead in a normal game.",
-  "sec": 20.48
+  "text": "The one game where they were ahead at fifteen minutes was the last game of the event, against Vitality, where a win would basically have put them into playoffs. The model gave them an eighty eight percent chance to win. That's exactly the spot where underdogs struggle, though. An underdog that gets ahead at fifteen minutes in a big game wins about five percent less often than with the same lead in a normal game.",
+  "sec": 20.134
  },
  "C5": {
   "text": "Faker wasn't the only one either, because Top Esports' top laner 369 spent the run-up to Worlds playing Valorant.",
   "sec": 7.531
  },
  "R6b": {
-  "text": "I actually found a comment saying Faker probably plays better at Worlds because he doesn't have to do all the promo he does back in Korea, and to be fair, he's everywhere in Korea, he's even in an advert with Karina.",
-  "sec": 12.203
+  "text": "I actually found a comment saying Faker probably plays better at Worlds because he doesn't have to do all the promo he does back in Korea. To be fair, he's everywhere in Korea, he's even in an advert with Karina.",
+  "sec": 12.166
  },
  "C6b": {
-  "text": "369 hadn't even played a pro game since March, but he still played better than his own season, and in the do-or-die series against BLG, he beat Bin.",
-  "sec": 10.027
+  "text": "369 hadn't even played a pro game since March, but he still played better than his own season. In the Swiss stage, Top Esports were twenty five percent underdogs against BLG, the team that went on to win it all. They won anyway, and 369 outplayed Bin.",
+  "sec": 16.894
  },
  "M1b": {
   "text": "But for that one series he wasn't himself, and it cost them.",
   "sec": 3.285
  },
  "8c0": {
-  "text": "In my last video I went over how I built an Elo system, so I brought it here. Every team has a rating, you take points off the team you beat, and the stronger they are, the more you take, so the gap between two teams tells you how likely each one is to win.",
-  "sec": 14.144
+  "text": "In my last video I went over how I built an Elo system, so I brought it here. Every team gets a rating. Beat a team and you gain points from them, and a stronger team gives you more. So the gap between two ratings tells you how likely each team is to win.",
+  "sec": 14.494
  },
  "R6a": {
-  "text": "You can see it in where they ranked going into Worlds. By our model's Elo, Gen.G were the number one team coming into four of the last five Worlds, and number two in the other, while T1 were somewhere between fifth and tenth every time, and they still won it three years in a row.",
-  "sec": 15.04
+  "text": "You can see it in where they ranked going into Worlds. By our model's Elo, Gen.G were the number one team coming into four of the last five Worlds, and number two in the other. T1 were somewhere between fifth and tenth every time, and they still won it three years in a row.",
+  "sec": 14.854
  },
  "53w": {
-  "text": "So why do pros still go comfort? Kahneman and Tversky, two psychologists, asked people about two investors who lost the same money, one who'd stuck with his shares and one who'd switched, and almost everyone said the one who switched would feel worse. A loss on your comfort pick is just a loss, but a loss on something new feels like your fault, so players go comfort to avoid that regret, not because it wins more.",
-  "sec": 21.12
+  "text": "So why do pros still go comfort? Two psychologists, Kahneman and Tversky, asked people about two investors who lost the same money. One had stuck with his shares and one had switched, and almost everyone said the one who switched would feel worse. A loss on your comfort pick is just a loss, but a loss on something new feels like your fault. So players go comfort to avoid that regret, not because it wins more.",
+  "sec": 20.926
  },
  "C2n": {
-  "text": "To answer that, I built a model on every Worlds and MSI game since 2021 that reads the gold, kills, towers and objectives every minute and turns them into a win chance, and it picks the winner about three times in four. Everyone remembers Faker's Sylas from the 2024 final, but by the numbers, his biggest play was on Galio in game five, at two games each.",
-  "sec": 21.44
+  "text": "To answer that, I built another model, on every Worlds and MSI game since 2021. Every minute, it reads the gold, kills, towers and objectives and turns them into a win chance, and it picks the winner about three times in four. Everyone remembers Faker's Sylas from the 2024 final, but by the numbers, his biggest play was on Galio in game five, at two games each.",
+  "sec": 21.55
  },
  "C2o": {
-  "text": "At twenty eight minutes T1 were only slightly ahead, about sixty one percent. BLG got first blood, but Faker was in four of T1's five kills as they won the fight five for two, took Baron, and went to ninety one percent, the biggest swing of the whole final.",
-  "sec": 15.253
+  "text": "At twenty eight minutes T1 were only slightly ahead, about sixty one percent. BLG got the first kill of that fight, but Faker was in four of T1's five kills as they won it five for two. They took Baron and went to ninety one percent, the biggest swing of the whole final.",
+  "sec": 15.742
  },
  "C3n": {
-  "text": "Bin did the same thing this year. In the semifinal against T1, at one game each, BLG were behind on about thirty nine percent. Viper's Ezreal caught Faker, BLG took the dragon, and then Bin, the number one player on my clutch list, opened the next fight. BLG won it three for nothing, took Baron, and went from thirty nine percent to seventy in ninety seconds.",
-  "sec": 20.565
+  "text": "Bin did the same thing this year. In the semifinal against T1, at one game each, BLG were behind on about thirty nine percent. Viper's Ezreal caught Faker, BLG took the dragon, and then Bin, the number one player on my clutch list, opened the next fight. BLG won it three for nothing and took Baron. In ninety seconds they went from thirty nine percent to seventy.",
+  "sec": 20.734
  },
  "C3w": {
-  "text": "It was the only game in BLG's whole title run where one fight turned it around like that, and in both games the clutch play was the same thing: winning one fight while the game was close, and turning it straight into Baron.",
-  "sec": 12.352
+  "text": "It was the only game in BLG's whole title run where one fight turned it around like that. In both games the clutch play was the same thing: winning one fight while the game was close, and turning it straight into Baron.",
+  "sec": 12.214
  },
  "B1": {
-  "text": "That doesn't mean you should first pick Vi top in your promos and run it down, though. Baus is about the only one who gets away with that kind of thing. He took Gragas top into Shifters this year, a pick nobody else played top all split, and Los Ratones came back from nine thousand gold down to win it.",
-  "sec": 16.277
+  "text": "That doesn't mean you should first pick Vi top in your promos and run it down, though. Baus is about the only one who gets away with that kind of thing. Gragas top was picked twice in the whole LEC split, both times by Baus, and he won both. One of them was against Shifters, where Los Ratones came back from nine thousand gold down.",
+  "sec": 17.662
+ },
+ "36": {
+  "text": "Then they won four in a row, including G2.",
+  "sec": 2.71
  }
 }

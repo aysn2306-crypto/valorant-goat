@@ -283,7 +283,7 @@ for it in SEQ:
             quote = v.pop("quote", None)
             tag = v.pop("tag", None)  # a name tag on a shot of someone else's video (credit, Jxmy style)
             seg = dict(from_=t, dur=dur - hold, kind="talk", id=it["id"], visual=v)
-            if tag: seg["tag"] = dict(name=tag[0], detail=tag[1])
+            if tag: seg["tag"] = dict(name=tag[0], detail=tag[1], **({"top": tag[2]} if len(tag) > 2 else {}))
             # quote: a player's own words as a subtitle over footage of him (ay 2 Dec: quotes the YouTube way, not article pages)
             if quote:  # one string, or a list shown one after another (two lines max each)
                 qs = quote if isinstance(quote, list) else [quote]; L = (dur - hold) / FPS - 0.3
