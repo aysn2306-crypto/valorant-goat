@@ -38,7 +38,7 @@ const WORDS: { t: string; x: number; y: number; s: number; c: string; w: [string
 export const LaneModelLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
   const { wa } = C4N;
-  const basic = wa(0, "basic"), built = wa(0, "model"), feed = wa(0, "chance"), test = wa(0, "tested"), right = wa(0, "seventy");
+  const basic = wa(0, "basic"), built = wa(0, "model"), feed = wa(0, "chance"), test = wa(0, "tested") + 12, right = wa(0, "seventy");
   // GOLD alone at first, big and centred; it moves into the block as the model is built
   const solo = 1 - io(f, built, 14);
   const dim = interpolate(f, [basic, basic + 8, built, built + 10], [1, 0.4, 0.4, 1], clamp);
@@ -134,8 +134,8 @@ export const SurpriseDefLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <AbsoluteFill>
         <Concrete />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 300, color: JX.ink, lineHeight: 0.95, letterSpacing: -2, opacity: eo(f, wa(0, "eighteen") - 4, 6) }}>{n.toLocaleString("en-US")}</div>
-          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 96, color: JX.gold, lineHeight: 1.1, letterSpacing: 4, opacity: eo(f, wa(0, "eighteen") - 4, 6) }}>SURPRISE PICKS</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 300, color: JX.gold, lineHeight: 0.95, letterSpacing: -2, opacity: eo(f, wa(0, "eighteen") - 4, 6) }}>{n.toLocaleString("en-US")}</div>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 96, color: JX.ink, lineHeight: 1.1, letterSpacing: 4, marginTop: 24, opacity: eo(f, wa(0, "eighteen") - 4, 6) }}>SURPRISE PICKS</div>
           <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 64, color: JX.mute, lineHeight: 1.2, letterSpacing: 4, opacity: eo(f, since, 8) }}>SINCE 2017</div>
         </div>
         <Subs show={sub} ids={["D2n"]} texts={CD2.texts} clock={CD2} />
@@ -159,15 +159,15 @@ export const SurpriseDefLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 210, color: JX.gold, lineHeight: 1 }}>?</div>
       </div>
       <div style={{ position: "absolute", left: 0, width: 1920, top: 500, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 76, letterSpacing: 4, color: JX.ink, opacity: eo(f, champ, 8) }}>
-        A CHAMPION <span style={{ color: JX.red, opacity: eo(f, nobody, 8) }}>NOBODY</span> <span style={{ opacity: eo(f, nobody, 8) }}>HAD PLAYED</span>
+        A CHAMPION <span style={{ color: JX.gold, opacity: eo(f, nobody, 8) }}>NOBODY</span> <span style={{ opacity: eo(f, nobody, 8) }}>HAD PLAYED</span>
       </div>
       {places.map((p, i) => {
         const o = back(f, p.a, 10), z = eo(f, p.a + 6, 8);
         return (
           <div key={p.t} style={{ position: "absolute", left: X0 + i * (CW + GAPX), top: 620, width: CW, height: 180, opacity: Math.min(1, o * 1.4), transform: `translateY(${(1 - o) * 20}px)`,
             background: "#22252A", border: "3px solid #3A3E45", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: p.t.length > 4 ? 58 : 70, color: JX.ink, lineHeight: 1, letterSpacing: 2 }}>{p.t}</div>
-            <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.red, marginTop: 10, opacity: z }}>0 GAMES</div>
+            <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: p.t.length > 4 ? 50 : 70, color: JX.ink, lineHeight: 1, letterSpacing: p.t.length > 4 ? 0 : 2 }}>{p.t}</div>
+            <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, color: JX.mute, marginTop: 10, opacity: z }}>0 GAMES</div>
           </div>);
       })}
       {/* the last 60 days, one cell a day */}
@@ -179,7 +179,7 @@ export const SurpriseDefLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         })}
       </svg>
       <div style={{ position: "absolute", left: X0, top: 940, fontFamily: INTER, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: JX.mute, opacity: eo(f, months, 10) }}>THE LAST 60 DAYS</div>
-      <div style={{ position: "absolute", right: X0, top: 940, fontFamily: INTER, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: JX.red, opacity: eo(f, months + 10, 8) }}>NOT ONE GAME</div>
+      <div style={{ position: "absolute", right: X0, top: 940, fontFamily: INTER, fontWeight: 800, fontSize: 36, letterSpacing: 3, color: JX.gold, opacity: eo(f, months + 10, 8) }}>NOT ONE GAME</div>
       <Subs show={sub} ids={["D2n"]} texts={CD2.texts} clock={CD2} />
     </AbsoluteFill>
   );
@@ -301,9 +301,9 @@ export const MidsGapLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         {Array.from({ length: 10 }, (_, i) => {
           const o = back(f, tTen + i * 2, 8);
           return (
-            <div key={i} style={{ position: "absolute", left: GX + i * (TW + 16), top: 390, width: TW, height: 150, background: "#3A1F22", border: `4px solid ${JX.red}`, borderRadius: 10,
+            <div key={i} style={{ position: "absolute", left: GX + i * (TW + 16), top: 390, width: TW, height: 150, background: "#24272C", border: `4px solid #6A7078`, borderRadius: 10,
               display: "flex", alignItems: "center", justifyContent: "center", opacity: Math.min(1, o * 1.3), transform: `scale(${0.6 + 0.4 * o})` }}>
-              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 96, color: JX.red, lineHeight: 1 }}>L</div>
+              <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 96, color: JX.ink, lineHeight: 1 }}>L</div>
             </div>);
         })}
         <div style={{ position: "absolute", left: 0, width: 1920, top: 560, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 56, letterSpacing: 3, color: JX.ink, opacity: eo(f, tTen + 20, 8) }}>10 SERIES</div>
@@ -382,7 +382,7 @@ export const LatePicksLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const qIn = back(f, tFive, 10);
   const drop = io(f, tRaw, 16);
   const leftV = -2.1 * drop;
-  const rIn = eo(f, tCmp, 8), climb = io(f, tCmp + 8, 24), rightV = -2.1 + (2.9 + 2.1) * climb;
+  const tWon = wa(0, "won"), rIn = eo(f, tCmp, 8), climb = io(f, tWon, Math.max(8, tThree + 6 - tWon)), rightV = -2.1 + (2.9 + 2.1) * climb;
   const fl = io(f, tFl, 22), flV = 2.9 + (7.8 - 2.9) * fl;
   const leftDim = 1 - 0.6 * eo(f, tCmp, 10);
   const pct = (v: number) => `${v > 0.05 ? "+" : v < -0.05 ? "−" : ""}${Math.abs(v).toFixed(1)}%`;
@@ -422,7 +422,7 @@ export const LatePicksLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       {/* left marker: the late pick, ? until raw */}
       <Marker x={LX} v={leftV} col={drop > 0.5 ? STEEL : JX.ink} o={qIn * leftDim} side={-1} num={drop < 0.05 ? "?" : pct(leftV)} word="LATE NEW PICK" wo={eo(f, tRaw, 8)} />
       {/* right markers */}
-      <Marker x={RX} v={rightV} col={JX.gold} o={rIn} side={1} num={pct(rightV)} word="LOW-PLAYED HIGH SPREAD" wo={eo(f, tThree, 8)} />
+      <Marker x={RX} v={rightV} col={JX.gold} o={rIn} side={1} num={pct(rightV)} word="LOW-PLAYED HIGH SPREAD" wo={eo(f, wa(0, "spread"), 8)} />
       <Marker x={RX} v={flV} col={JX.gold} o={fl > 0 ? eo(f, tFl + 14, 8) : 0} side={1} num={pct(flV)} word="SINCE FEARLESS (2025-26)" />
       {/* big words, built up like GREAT / TO / GREATEST: the pick type on its word, the verdict word added later */}
       <div style={{ position: "absolute", right: 1300, top: 240, textAlign: "right", opacity: eo(f, tC1, 8) * leftDim }}>
@@ -462,7 +462,6 @@ export const TeamFirstLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const ITL: React.CSSProperties = { fontFamily: INTER, fontStyle: "italic", fontWeight: 800 };
   const tGames = wa(0, "games"), tHelp = wa(0, "helped"), tWon = wa(0, "won"), tEighty = wa(0, "eighty"), tElo = wa(0, "elo"), tSev = wa(0, "seventy");
   const type = (s: string, a: number, cpf = 0.6) => (f < a ? "" : s.slice(0, Math.floor((f - a) * cpf) + 1));
-  const caret = (s: string, full: string, a: number) => (f >= a && s.length < full.length ? "|" : "");
   const up = io(f, tElo - 4, 16);
   const r1y = 430 - 190 * up;
   const Row: React.FC<{ y: number; lab: string; labA: number; rec: string; recA: number; pct: string; pctA: number; col: string; o?: number }> = ({ y, lab, labA, rec, recA, pct, pctA, col, o = 1 }) => {
@@ -472,12 +471,12 @@ export const TeamFirstLab: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         <div style={{ ...ITL, fontSize: 26, color: JX.mute, letterSpacing: 1, opacity: eo(f, labA, 8) }}>{lab}</div>
         <div style={{ display: "flex", alignItems: "flex-start", gap: 90, marginTop: 6 }}>
           <div>
-            <div style={{ ...ITL, fontSize: 150, lineHeight: 1, color: JX.ink, minWidth: 560 }}>{r}{caret(r, rec, recA)}</div>
+            <div style={{ ...ITL, fontSize: 150, lineHeight: 1, color: JX.ink, minWidth: 560 }}>{r}</div>
             <div style={{ display: "flex", gap: 150, ...ITL, fontSize: 24, color: JX.mute, marginTop: 6, marginLeft: 40, opacity: eo(f, recA + 8, 8) }}><span>WINS</span><span>LOSSES</span></div>
           </div>
           <div>
             <div style={{ ...ITL, fontSize: 24, color: JX.mute, opacity: eo(f, pctA - 6, 6) }}>WIN PERCENTAGE</div>
-            <div style={{ ...ITL, fontSize: 150, lineHeight: 1, color: col }}>{p}{caret(p, pct, pctA)}</div>
+            <div style={{ ...ITL, fontSize: 150, lineHeight: 1, color: col }}>{p}</div>
           </div>
         </div>
       </div>);
