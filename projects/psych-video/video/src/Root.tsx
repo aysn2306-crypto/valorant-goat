@@ -24,6 +24,7 @@ import { PushOrWalk, L16_DUR } from "./g2/PushOrWalk";
 import { StreakStrip, L58_DUR } from "./g2/StreakStrip";
 
 // graphics v3 (1 Dec 2026, draft 3): the League video's look
+import { LaneModelLab, LAB_4N_DUR, SurpriseDefLab, LAB_D2N_DUR, BlindableLab, LAB_H1_DUR, MidsGapLab, LAB_8N_DUR, LatePicksLab, LAB_H2_DUR, TeamFirstLab, LAB_M2_DUR } from "./g3/LAB";
 import { TraitScatter, PressureBars, DrxOdds, L8GH_DUR, L8JK_DUR, L28B_DUR, GapsD8, L8K_D8_DUR } from "./g3/Suspects";
 import { ChovySeries, ChovyVsGreats, ChovyLosses, ChovyWhenFavourite, L8C_DUR, L8D_DUR, L8E_DUR, L8F_DUR } from "./g3/ChovyFair";
 import { LaneCurve, L47_DUR } from "./g3/LaneCurve";
@@ -76,6 +77,12 @@ const list: [string, React.FC<{ sub?: boolean }>, number][] = [
   ["L08g-h-lane-trait", LaneTraitScatter, L8GH_DUR6],
   ["L08j-k-favourites-pressure", PressureBars, L8JK_DUR],
   ["L08k-gaps", GapsD8, L8K_D8_DUR],
+  ["LAB-4n-lane-model", LaneModelLab, LAB_4N_DUR],
+  ["LAB-D2n-surprise-def", SurpriseDefLab, LAB_D2N_DUR],
+  ["LAB-H1-blindable", BlindableLab, LAB_H1_DUR],
+  ["LAB-8n-mids-gap", MidsGapLab, LAB_8N_DUR],
+  ["LAB-H2-late-picks", LatePicksLab, LAB_H2_DUR],
+  ["LAB-M2-record", TeamFirstLab, LAB_M2_DUR],
   ["L28b-drx-odds", DrxOdds, L28B_DUR],
   ["L28b-drx-one-in-three", DrxOneInThree, L28B_DUR6],
   // draft 6 (2 Dec)
