@@ -251,6 +251,9 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         {/* other Korean teams' band: +10.6 vs foreign teams */}
         <line x1={300} x2={1620} y1={y(10.6)} y2={y(10.6)} stroke="#8FB7FF" strokeWidth={3} strokeDasharray="14 10" opacity={kor} />
         <text x={1620} y={y(10.6) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#8FB7FF" opacity={kor}>OTHER KOREAN TEAMS VS FOREIGN TEAMS +10.6</text>
+        {/* audit F3: T1 vs foreign teams at Worlds, +22.2 (c11_graph_t1_geng_worlds_vs_all.csv), on "twenty two" */}
+        <line x1={300} x2={1620} y1={y(22.2)} y2={y(22.2)} stroke="#E2012D" strokeWidth={3} strokeDasharray="14 10" opacity={eo(f, wa(0, "twenty"), 14)} />
+        <text x={1620} y={y(22.2) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#FF6B81" opacity={eo(f, wa(0, "twenty"), 14)}>T1 VS FOREIGN TEAMS +22.2</text>
         {T.map((t, i) => {
           const d = io(f, t.tb, 24), up = t.b >= t.a, c = up ? JX.good : JX.bad;
           const yb = y(t.a) + (y(t.b) - y(t.a)) * d;
@@ -296,7 +299,7 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   // The fearless dot has no raw view, so it only appears on "eight".
   const G: { t: string; s: string; raw: number | null; fair: number; l: number; h: number; at?: number }[] = [
     { t: "BIG GAMES", s: "LOW-PLAYED HIGH SPREAD", raw: -2.1, fair: 2.9, l: 0.6, h: 7.4 },
-    { t: "FEARLESS 2025-26", s: "LOW-PLAYED HIGH SPREAD", raw: null, fair: 7.8, l: 6.5, h: 9.2, at: wa(0, "eight") },
+    { t: "FEARLESS 2025-26", s: "LOW-PLAYED HIGH SPREAD", raw: null, fair: 7.8, l: 6.5, h: 9.2, at: wa(0, "bigger") },
   ];
   const rawT = wa(0, "raw"), fairT = wa(0, "compared"), shift = io(f, fairT, 30);
   const head = eo(f, 0, 10);
@@ -330,7 +333,7 @@ export const LatePicks: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
       <div style={{ position: "absolute", left: X1 + 40, top: Y1, width: 330, padding: "18px 22px", background: "#171A1F", border: "1px solid #2A2E35", opacity: eo(f, rawT, 10) }}>
         <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift < 0.5 ? JX.ink : JX.mute }}>● RAW NUMBERS</div>
         <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, color: shift >= 0.5 ? JX.ink : JX.mute, marginTop: 10 }}>● SAME PLAYER, SAME MONTH</div>
-        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute, marginTop: 10, opacity: shift }}>bars: range across 24 ways of measuring it</div>
+        <div style={{ fontFamily: INTER, fontWeight: 600, fontSize: 24, color: JX.mute, marginTop: 10, opacity: shift }}>bars: range · big games: 24 ways of measuring · fearless: 4 ways</div>
       </div>
       <Subs show={sub} ids={["H2"]} texts={CH2.texts} clock={CH2} />
     </AbsoluteFill>
@@ -1058,7 +1061,7 @@ export const P9_C2O_DUR = CC2O.dur + 15;
 export const SwingGalio: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame(); const { wa } = CC2O;
   return <SwingMeter f={f} title="WORLDS 2024 FINAL · GAME 5" sub="T1 VS BLG · 2-2 · 28:51" left="T1" right="BLG" lcol="#E4002B" rcol="#3A8FD6"
-    steps={[[61, wa(0, "sixty")], [91, wa(0, "ninety")]]} note={["+30 · THE BIGGEST SWING OF THE FINAL", wa(0, "biggest")]} ids={["C2o"]} clock={CC2O} sub2={sub} />;
+    steps={[[61, wa(0, "sixty")], [91, wa(0, "ninety")]]} note={["+30 · THE BIGGEST SWING OF GAME 5", wa(0, "biggest")]} ids={["C2o"]} clock={CC2O} sub2={sub} />;
 };
 const CC3N = voClock9(["C3n"]);
 export const P9_C3N_DUR = CC3N.dur + 15;

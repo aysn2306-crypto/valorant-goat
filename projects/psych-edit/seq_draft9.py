@@ -132,7 +132,7 @@ MISSING_ASSETS.append("footage: Los Ratones after losing to Vitality on the last
 # 4. Draft mind games
 talk("D1", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 36), X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 130))
 talk("D1b", MS("footage: D1b 5v5 draft frame then Keria's hooks (PC batch)", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 200)))
-PRE("D2n", X8("I12_T1_HLE_G2_HL", "I12_T1_HLE_G2_HL_full.mp4", 260), "for", P9("P9-D2n-surprise-def"))
+PRE("D2n", FP("W23", 2600), "for", P9("P9-D2n-surprise-def"))
 talk("D3n", P9("P9-D3n-surprise-slope"), music=False)
 talk("43", GX("L43-draft-head", F(3300)), music=False)
 _pre = VO["H1"] - 17.685  # ay 05:25: credit MachineLoLing first, over his own video with our tag; then the board (clocked to the old H1 line)
