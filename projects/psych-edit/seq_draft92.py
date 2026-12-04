@@ -84,7 +84,7 @@ talk("2", P92("G92-2-chovy-vs-mid"))
 pclip(PF9("09_faker_lie_detector", "EWC_SettleInParis_ep2_1m45-2m10.mp4", 2.0), 12.6, tag=("Faker", "lie detector test with Chovy, Esports World Cup 2026"))
 talk("2b", P92("G92-2b-final-cs"))
 kclip("K1", [(104.0, 114.5)])
-talk("4n", P92("LAB-4n-lane-model"))
+PRE("4n", FP("KPOV", 600), "gold", P92("LAB-4n-lane-model"))  # gate T4
 _cum = 0
 for _i in ["5n", "6n"]:  # re-rendered for 9.2 (card numbers no longer spill out)
     talk(_i, dict(P92("P9-5n-lane-slope", _cum), span=VO[_i] + 0.25)); _cum += VO[_i] + 0.25
@@ -103,25 +103,27 @@ PRE("19n", F(7300), "died", P92("LAB-19n-final"))
 talk("20n", FP("K2", 200))
 kclip("K2", [(216.6, 227.2)], tag=("knight", "solo stream after the final"))
 talk("17a", (C92("chovy_w24_desk.jpg"), 0.4), (F(10060), 0.6))  # Chovy in lane, final game 4  # S2: autopilot bit back
-talk("17b", G("L11-cones-study"))
+talk("17b", G("L11-cones-study", 4.0))  # gate T4: skip the empty opening
 talk("17c", dict(type="video", src=LANE, start=0, rate=0.97))
 PRE("M2", L("49_geng_msi2024_final_win_chovy"), "i", P92("G92-M2-selfish"))  # S3: selfish test
 _k, _s = AT("21n", "korea"), AT("21n", "skill")
 talk("21n", (dict(P92("LAB-21n-changed"), span=_k), _k), (L("47_lck2024s_final_g5_hle_vs_geng", 30), _s - _k), (P92("LAB-21n-changed", _s), VO["21n"] - _s))  # G1: no graph korea->skill
 talk("8c0", dict(P9("LG-last-video-elo", 6), tag=("Mr Poppins", "from my last video", 210)))  # G3: tag off the graph
-P92G("G92-8d-all-players", ["8d", "8e"])  # G4: one graph of every player
+_t8 = AT("8d", "two")
+talk("8d", (F(3250), _t8), (dict(P92("G92-8d-all-players", _t8), span=VO["8d"] + 0.25 - _t8), VO["8d"] - _t8))  # gate T4
+talk("8e", dict(P92("G92-8d-all-players", VO["8d"] + 0.25), span=VO["8e"] + 0.25))  # G4: one graph of every player
 talk("8m", dict(C92("chovy_w26_sf.jpg", 0.55), tag=("Chovy", "to Chaofun, after losing to KT at Worlds 2025"), quote=["“I tend to get anxious when we lack late-game value or when the game is not going our way.", "This anxiety gets to me, I think, and I start making misplays.”"]))  # F4: no gameplay under a quote (interview/page still needed)
 MISSING_ASSETS.append("source: 8m Chovy quote as the Chaofun interview clip or the article page (F4), PC job; photo card stands in")
-talk("8n", P92("LAB-8n-mids-gap"))  # G6
+PRE("8n", FP("KT25", 2300), "out", P92("LAB-8n-mids-gap"))  # gate T4  # G6
 talk("S1a", (L("51_spare_geng_msi2024_trophy_lift"), 0.2), (L("43_geng_msi2025_trophy_lift"), 0.2), (L("12_broll_geng_barclays_walk"), 0.6))  # S1
-talk("V0n", MS("footage: V0n Chovy walking off stage (PC batch)", F(10300, 0.7)))
 talk("M4", dict(type="video", src="_local/x6/chovy_lck2026/CHOVY_LCK2026_PO_walkout_2732-2742.mp4", start=0.0, rate=0.8))
+PRE("V0n", MS("footage: V0n Chovy walking off stage (PC batch)", F(10300, 0.7)), "overall", P92("G92-V0n-verdict"))  # ay 03:27-03:28: verdict closes the Chovy segment over 70th of 203
 
 # 2. Regions
 talk("R1", FP("W23", 1260))
 talk("R2", P9("P9-R2-elo-regions"))
 talk("R3", P92("P9-R3-regions"))  # G8 flags
-talk("R4", P92("G92-R4-regions-home"))  # G8 every region at home
+talk("R4", P92("G92-R4-regions-home", 0.4))  # gate T4  # G8 every region at home
 _cum = 0
 for _i in ["R5", "R6"]:
     talk(_i, dict(P92("P9-R5-t1-geng-worlds", _cum), span=VO[_i] + 0.25)); _cum += VO[_i] + 0.25
@@ -132,8 +134,8 @@ talk("R6b", (PAGE("faker-promo-comment", FP("W23", 1700)), 0.7), (X8("I02_FAKER_
 talk("25", RF("1:43"), RF("2:10"))
 talk("26", RF("28:30"))
 talk("m51", PF9("16_deft_nexus_1hp_inhib_respawn", "deft_tp_nexus_1hp_inhib_respawn_replay.mp4", max(0.0, 41.0 - VO["m51"] - 0.5)))  # F2
-talk("m54n", dict(P92("G92-m54n-zero-two"), span=VO["m54n"] + 0.25))  # G10 counts
-talk("28", RF("37:30"))
+PRE("m54n", X8("I05_DRX_EDG_G2_END", "I05_DRX_EDG_G2_LAST3MIN_5645-5952.mp4", 120), "it's", P92("G92-m54n-zero-two"))  # gate T4  # G10 counts
+talk("28", RF("36:55"))  # gate T1: no overlap with the T1 clip at 37:35
 rclip("37:35", "37:52", tag=("T1", "before the 2022 final"))
 talk("29", (LAB("LAB-29-penalty-cite"), 11.3), (G("L30-penalty-goal"), VO["29"] - 11.3))
 talk("29b", P92("G92-m54n-zero-two", VO["m54n"] + 0.25))  # G10 football angle
@@ -141,13 +143,13 @@ talk("32", RF("46:50"))
 rclip("47:03.5", "47:16.9", tag=("Ssong", "DRX coach, 2022"))
 talk("32b", RF("51:02.0"))
 talk("U1", L("07_close_win_final_g2_blg_vs_geng_end"))  # G13: graph removed
-talk("U2", P92("G92-U2-one-in-five"))  # G13: real numbers
+PRE("U2", F(7400), "in", P92("G92-U2-one-in-five"))  # gate T4  # G13: real numbers
 talk("34", FP("TRL", 67), FP("LRH", 2190))
 _cum = 0
 for _i in ["35", "36", "37"]:  # G15: game by game, no dots on a line
     talk(_i, dict(P92("G92-35-ratones-run", _cum), span=VO[_i] + 0.25)); _cum += VO[_i] + 0.25
 talk("38", P92("LAB-38-model-maths"))  # G14 + G15 dots per game
-talk("38b", P92("G92-38b-ratones-ever"))  # G15 new segment
+PRE("38b", FP("LRG2", 600), "that's", P92("G92-38b-ratones-ever"))  # gate T4  # G15 new segment
 talk("39", FP("LRV", 900))  # G16: 15:10 graph removed; the Vitality game
 talk("40", (FP("LRV", 2500), 0.5), (PF9("08_LRV_after", "LR_voicecomms_last_game_facecams_26m30-27m11.mp4", 20), 0.5))
 SEQ.append(dict(kind="clip", id="clip", src="LRV", pieces=[(2558 + (VO["40"] + 0.25) * 0.5, 2558 + (VO["40"] + 0.25) * 0.5 + 8.0)], bg=None, tag=None, music=False, fadeOut=3.0, vol=0.5))  # F3: longer, fade

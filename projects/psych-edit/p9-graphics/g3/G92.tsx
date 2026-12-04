@@ -702,3 +702,69 @@ export const RatonesRun: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
     </AbsoluteFill>
   );
 };
+
+/* [V0n] the verdict that closes the Chovy segment (ay 03:27-03:28): the 8d swarm again in its corrected state, Chovy's tag
+ *  turns into his rank on "seventieth", and "NOT A CHOKER · NOT CLUTCH" lands under him on "choker" / "clutch".
+ * Ref: same Jxmy GPH4nK5sQ-8 g06 number line as 8d (a callback to a graph already shown, as Jxmy returns to his opening chart
+ *  for the verdict); Faker stays on screen dimmed so the scale is clear. Data: d92_2 csv, corrected values (Chovy 70th of 203). */
+const CV = voClock9(["V0n"]);
+export const G92_V0_DUR = CV.dur + 15;
+export const Verdict: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
+  const f = useCurrentFrame();
+  const w = safe(CV);
+  const head = eo(f, 0, 10);
+  const tRank = w(0, "seventieth"), tNot = w(0, "choker"), tNot2 = w(0, "clutch");
+  const MIN = -8, MAX = 16, L = 160, R = 1760, AXY = 600;
+  const X = (v: number) => L + ((v - MIN) / (MAX - MIN)) * (R - L);
+  const bins: Record<string, number> = {};
+  const dots = ROWS.map((r, i) => {
+    const b = Math.round(r[2] * 2);
+    const k = (bins[b] = (bins[b] ?? 0) + 1) - 1;
+    const dy = (k % 2 === 0 ? -1 : 1) * Math.ceil(k / 2) * 14;
+    return { r, i, x: X(b / 2), y: AXY + dy };
+  });
+  const ch = dots.find((d) => d.r[0] === "Chovy")!, fk = dots.find((d) => d.r[0] === "Faker")!;
+  const rk = eo(f, tRank, 10), fy = 360;
+  return (
+    <AbsoluteFill>
+      <Concrete />
+      <BoxTitle t="BEST OF FIVES WON ABOVE ELO" sub="ALL 203 PLAYERS · CORRECTED FOR ELO'S BIG FAVOURITES" o={head} cx={960} y={34} />
+      <div style={{ position: "absolute", left: L, top: AXY + 160, width: R - L, height: 2, background: "rgba(255,255,255,0.35)", opacity: head }} />
+      {[-5, 0, 5, 10, 15].map((t) => (
+        <div key={t} style={{ position: "absolute", left: X(t) - 150, width: 300, top: AXY + 172, textAlign: "center", whiteSpace: "nowrap", fontFamily: INTER, fontWeight: 700, fontSize: 26, color: t === 0 ? JX.ink : JX.mute, opacity: head }}>{t > 0 ? `+${t}` : t < 0 ? `−${-t}` : "0 = AS EXPECTED"}</div>
+      ))}
+      <div style={{ position: "absolute", left: X(0) - 1, top: 420, width: 2, height: AXY + 160 - 420, background: "rgba(255,255,255,0.18)", opacity: head }} />
+      {dots.map((d) => (d.r[0] === "Chovy" || d.r[0] === "Faker") ? null :
+        <div key={d.i} style={{ position: "absolute", left: d.x - 6, top: d.y - 6, width: 12, height: 12, borderRadius: "50%", background: "rgba(167,173,181,0.55)", opacity: head }} />)}
+      {/* Faker, dimmed, for scale */}
+      <div style={{ opacity: head * 0.45 }}>
+        <div style={{ position: "absolute", left: fk.x - 2, top: fy + 70, width: 4, height: fk.y - fy - 70, background: JX.red }} />
+        <div style={{ position: "absolute", left: fk.x - 9, top: fk.y - 9, width: 18, height: 18, borderRadius: "50%", background: JX.red }} />
+        <Face x={fk.x} y={fy} r={70} col={JX.red} src="faker.png" />
+        <div style={{ position: "absolute", left: fk.x - 390, width: 300, top: fy - 58, textAlign: "right" }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 34, letterSpacing: 2, color: JX.ink }}>FAKER</div>
+          <div style={{ fontFamily: INTER, fontWeight: 900, fontSize: 56, color: JX.ink, lineHeight: 1.05 }}>1ST</div>
+        </div>
+      </div>
+      {/* Chovy */}
+      <div style={{ opacity: head }}>
+        <div style={{ position: "absolute", left: ch.x - 2, top: fy + 70, width: 4, height: ch.y - fy - 70, background: JX.gold }} />
+        <div style={{ position: "absolute", left: ch.x - 9, top: ch.y - 9, width: 18, height: 18, borderRadius: "50%", background: JX.gold }} />
+        <Face x={ch.x} y={fy} r={70} col={JX.gold} src="chovy.png" s={1 + 0.08 * rk} />
+        <div style={{ position: "absolute", left: ch.x + 90, width: 420, top: fy - 58 }}>
+          <div style={{ fontFamily: OSW, fontWeight: 700, fontSize: 34, letterSpacing: 2, color: JX.ink }}>CHOVY</div>
+          <div style={{ position: "relative", height: 60 }}>
+            <div style={{ position: "absolute", fontFamily: INTER, fontWeight: 900, fontSize: 56, color: JX.gold, lineHeight: 1.05, opacity: 1 - rk }}>+1.9</div>
+            <div style={{ position: "absolute", fontFamily: INTER, fontWeight: 900, fontSize: 56, color: JX.gold, lineHeight: 1.05, opacity: rk, whiteSpace: "nowrap" }}>70TH <span style={{ fontSize: 34, color: JX.ink }}>OF 203</span></div>
+          </div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, width: 1920, top: AXY + 250, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, letterSpacing: 3 }}>
+        <span style={{ color: JX.ink, opacity: eo(f, tNot, 8) }}>NOT A CHOKER</span>
+        <span style={{ color: JX.mute, opacity: eo(f, tNot2, 8), margin: "0 28px" }}>·</span>
+        <span style={{ color: JX.ink, opacity: eo(f, tNot2, 8) }}>NOT CLUTCH</span>
+      </div>
+      <Subs show={sub} ids={["V0n"]} texts={CV.texts} clock={CV} />
+    </AbsoluteFill>
+  );
+};
