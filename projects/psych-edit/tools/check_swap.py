@@ -80,6 +80,7 @@ pre = slice(0, A * spf)
 post_m = am[(B + 1) * spf:]; post_o = ao[(B + 1 + a.shift) * spf:]
 n = min(len(post_m), len(post_o))
 def snr(x, y):
+    if len(x) == 0: return 99.0
     x = x.astype(np.float64); y = y.astype(np.float64); e = np.mean((x - y) ** 2)
     return 99.0 if e == 0 else 10 * np.log10(max(1e-9, np.mean(x ** 2)) / e)
 same_pre = np.array_equal(am[pre], ao[pre]); same_post = np.array_equal(post_m[:n], post_o[:n])

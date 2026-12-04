@@ -59,9 +59,11 @@ fi
 SHIFT=$(( NEWN - (B - A + 1) ))
 
 # 1) cut the master at the two keyframes without re-encoding: [0,K1) and [K2,N) are the master's own bytes
-ffmpeg -v error -y -i "$MASTER" -map 0:v -c copy -bsf:v h264_mp4toannexb -f segment -segment_frames "$K1,$K2" \
-  -reset_timestamps 1 -segment_format mpegts "$W/cut%d.ts"
-ls "$W"/cut*.ts > /dev/null
+SPLITS=""; [[ $K1 -gt 0 ]] && SPLITS="$K1"; [[ $K2 -lt $N ]] && SPLITS="${SPLITS:+$SPLITS,}$K2"
+if [[ -n $SPLITS ]]; then
+  ffmpeg -v error -y -i "$MASTER" -map 0:v -c copy -bsf:v h264_mp4toannexb -f segment -segment_frames "$SPLITS" \
+    -reset_timestamps 1 -segment_format mpegts "$W/cut%d.ts"
+fi
 # segment numbering: with K1=0 the first piece is the middle one
 PIECES=()
 [[ $K1 -gt 0 ]] && PIECES+=("$W/cut0.ts")
@@ -75,7 +77,7 @@ ffmpeg -v error -y -i "$MASTER" -i "$NEW" -filter_complex "
   [pre][mid][post]concat=n=3:v=1:a=0[v]" -map "[v]" -an -c:v libx264 -profile:v high -preset medium -crf 8 \
   -color_range "$RANGE" -colorspace bt470bg -r $FPS -bsf:v h264_mp4toannexb -f mpegts "$W/mid.ts"
 PIECES+=("$W/mid.ts")
-LAST=$(ls "$W"/cut*.ts | sort -V | tail -1)
+LAST=$(ls "$W"/cut*.ts 2>/dev/null | sort -V | tail -1 || true)
 [[ $K2 -lt $N ]] && PIECES+=("$LAST")
 
 # 3) join the pieces (stream copy) and lay the sound
