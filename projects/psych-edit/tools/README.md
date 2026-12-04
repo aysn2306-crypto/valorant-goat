@@ -13,5 +13,5 @@ node scene_render.mjs --cache <cache dir> --out out/draft.mp4 --scale 0.5 --crf 
 - Scene key = hash of what the scene shows (visual, tag, subtitles, fades, length), its media fingerprints, render
   settings and drawing code. Start frame is not in the key, so scenes after a length change are reused.
 - Picture: `renderMedia` with `frameRange` and `muted`, one bundle and one browser for the run.
-- Sound: one audio-only WAV render of the whole timeline, cached by its own key.
-- Join: ffmpeg concat demuxer, `-c:v copy`, then AAC for the soundtrack; frame count checked against the timeline.
+- Sound: one audio-only render of the whole timeline (WAV, then AAC once), run alongside the scenes, cached by its own key.
+- Join: ffmpeg concat demuxer, `-c copy` for picture and sound; frame count checked against the timeline.

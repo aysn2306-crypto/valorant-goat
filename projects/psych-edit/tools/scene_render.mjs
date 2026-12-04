@@ -13,11 +13,11 @@
 //   2. Missing keys are rendered with Remotion's frameRange on the full composition (bundle once, one browser),
 //      video only (muted), into <cache>/v/<key>.mp4. Writes go to a temp name first, so a killed run leaves
 //      nothing half-written and the next run carries on from where it stopped.
-//   3. The audio (voice + clip sound + music) is rendered once for the whole timeline as WAV (Remotion skips
-//      drawing frames for an audio-only render), cached by its own key, so a picture-only fix doesn't redo it.
+//   3. The audio (voice + clip sound + music) is rendered once for the whole timeline (audio-only render, WAV, then
+//      AAC once), alongside the scene renders, cached by its own key, so a picture-only fix doesn't redo it.
 //      Video and audio are kept apart because AAC can't be joined without clicks (Remotion's own Lambda splits
 //      them for the same reason); H.264 video segments join cleanly with ffmpeg's concat demuxer (-c copy).
-//   4. ffmpeg joins the cached video segments with -c copy (no re-encode) and adds the audio.
+//   4. ffmpeg joins the cached video segments and the soundtrack with -c copy (nothing re-encoded).
 //
 // Usage (run inside the Remotion project folder):
 //   node scene_render.mjs --entry src/psych/index.ts --comp PsychDraft --timeline src/psych/timeline.json \
@@ -96,10 +96,11 @@ if (segs.at(-1).from + segs.at(-1).dur !== T.total) throw new Error("segments do
 
 const vPath = (k) => path.join(CACHE, "v", k + ".mp4");
 const aPath = path.join(CACHE, "a", audioKey + ".wav");
+const mPathCheck = aPath.replace(/\.wav$/, ".m4a");
 const todo = segs.filter((s) => !fs.existsSync(vPath(s.key)) && (!ONLY || (s.from <= ONLY[1] && s.from + s.dur - 1 >= ONLY[0])));
 const todoFrames = todo.reduce((a, s) => a + s.dur, 0);
 const missingMedia = [...fpCache].filter(([, v]) => v === "MISSING").map(([k]) => k);
-log(`${segs.length} scenes, ${(T.total / 30 / 60).toFixed(2)} min. Cached: ${segs.length - todo.length}. To render: ${todo.length} scenes, ${todoFrames} frames (${(todoFrames / 30).toFixed(1)} s of video). Audio ${fs.existsSync(aPath) ? "cached" : "to render"}.`);
+log(`${segs.length} scenes, ${(T.total / 30 / 60).toFixed(2)} min. Cached: ${segs.length - todo.length}. To render: ${todo.length} scenes, ${todoFrames} frames (${(todoFrames / 30).toFixed(1)} s of video). Soundtrack ${fs.existsSync(mPathCheck) ? "cached" : "to render"}.`);
 if (missingMedia.length) log("MISSING MEDIA (scenes using these show black):", missingMedia.join(", "));
 for (const s of todo) log(`  render #${s.i} ${s.id} frames ${s.from}-${s.from + s.dur - 1} -> ${s.key}`);
 fs.mkdirSync(path.dirname(OUT) || ".", { recursive: true });
@@ -117,6 +118,20 @@ async function ready() {
 }
 const common = () => ({ composition: comp, serveUrl: serve, browserExecutable: BROWSER, concurrency: CONC, logLevel: "error" });
 
+// the soundtrack renders alongside the scenes (it is mostly waiting on audio decoding), then is encoded to AAC once
+const mPath = aPath.replace(/\.wav$/, ".m4a");
+let audioJob = Promise.resolve();
+if (!fs.existsSync(mPath)) {
+  await ready();
+  const ts = Date.now();
+  audioJob = renderMedia({ ...common(), codec: "wav", imageFormat: "none", enforceAudioTrack: true, outputLocation: aPath + ".part.wav" })
+    .then(() => {
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", aPath + ".part.wav", "-c:a", "aac", "-b:a", "192k", mPath + ".part.m4a"]);
+      fs.renameSync(mPath + ".part.m4a", mPath); fs.unlinkSync(aPath + ".part.wav");
+      log(`soundtrack rendered in ${((Date.now() - ts) / 1000).toFixed(1)} s`);
+    });
+}
+
 let stopped = false;
 for (const s of todo) {
   if ((Date.now() - t0) / 60000 > MAXMIN) { stopped = true; log(`time budget reached, ${todo.indexOf(s)} of ${todo.length} done; run again to carry on`); break; }
@@ -127,23 +142,16 @@ for (const s of todo) {
   fs.renameSync(tmp, vPath(s.key));
   log(`  done #${s.i} ${s.id} (${s.dur} frames) in ${((Date.now() - ts) / 1000).toFixed(1)} s`);
 }
+await audioJob;
 if (stopped) process.exit(2);
 
-if (!fs.existsSync(aPath)) {
-  await ready();
-  const ts = Date.now();
-  await renderMedia({ ...common(), codec: "wav", imageFormat: "none", enforceAudioTrack: true, outputLocation: aPath + ".part.wav" });
-  fs.renameSync(aPath + ".part.wav", aPath);
-  log(`audio rendered in ${((Date.now() - ts) / 1000).toFixed(1)} s`);
-}
-
-// join: video segments as they are (-c copy), then the one soundtrack
+// join: video segments as they are and the soundtrack as it is (-c copy both: nothing is re-encoded)
 const list = path.join(CACHE, `join-${process.pid}.txt`);
 fs.writeFileSync(list, segs.map((s) => `file '${path.resolve(vPath(s.key))}'`).join("\n") + "\n");
 const tj = Date.now();
 fs.mkdirSync(path.dirname(OUT) || ".", { recursive: true });
-execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", aPath, "-map", "0:v", "-map", "1:a",
-  "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", OUT], { stdio: "inherit" });
+execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", mPath, "-map", "0:v", "-map", "1:a",
+  "-c", "copy", "-movflags", "+faststart", "-shortest", OUT], { stdio: "inherit" });
 fs.unlinkSync(list);
 const frames = Number(execFileSync("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "default=nw=1:nk=1", OUT]).toString().trim());
 log(`joined in ${((Date.now() - tj) / 1000).toFixed(1)} s -> ${OUT}: ${frames} frames (timeline ${T.total})${frames === T.total ? " OK" : " MISMATCH"}`);
