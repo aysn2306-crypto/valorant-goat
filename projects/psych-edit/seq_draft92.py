@@ -178,11 +178,13 @@ talk("F3", LAB("LAB-F3-scaling"))
 # 6. Clutch
 talk("C1", G("L18-clutch-list-c1", v=1))
 talk("C1w", G("L18-clutch-list-c1", VO["C1"] + 0.25, v=1))
-talk("C2n", P9("P9-C2n-minute-model"))
+_ts = AT("C2n", "everyone")
+talk("C2n", (dict(P9("P9-C2n-minute-model"), span=_ts), _ts), (PF9("11_faker_galio_2024", "W24F_G4_optional_36m32-36m52.mp4", 0.5), VO["C2n"] - _ts))  # ay 05:43: the Sylas play on screen (game 4, 22:56: stolen Rakan ult fight)
 _c2o = VO["C2o"]; _c3n = VO["C3n"]
 talk("C2o", (P9("P9-C2o-swing-galio"), 0.26), (PF9("11_faker_galio_2024", "W24F_G5_44m09-46m04.mp4", 21), 0.44), (P9("P9-C2o-swing-galio", 0.70 * _c2o), 0.30))
-talk("C3n", (P9("P9-C3n-swing-bin"), 0.38), (PF9("12_blg_t1_sf_g3", "W26SF_G3_clock26m35-28m30_1m57m31-1m59m26.mp4", 13), 0.38), (P9("P9-C3n-swing-bin", 0.76 * _c3n), 0.24))
-MISSING_ASSETS.append("footage: C3n Bin play re-cut from the VOD part ay picks (F5); VOD links listed for ay (F6)")
+_tv, _tb, _tn = AT("C3n", "viper's"), AT("C3n", "then"), AT("C3n", "in", 2)
+_SF = "W26SF_G3_clock26m35-28m30_1m57m31-1m59m26.mp4"
+talk("C3n", (dict(P9("P9-C3n-swing-bin"), span=_tv), _tv), (PF9("12_blg_t1_sf_g3", _SF, 11), _tb - _tv), (PF9("12_blg_t1_sf_g3", _SF, 63), _tn - _tb), (P9("P9-C3n-swing-bin", _tn), VO["C3n"] - _tn))  # ay 05:43 + F5: Viper's catch (26:46), then Bin's fight (27:43) on screen
 talk("C3w", (PF9("12_blg_t1_sf_g3", "W26SF_G3_clock26m35-28m30_1m57m31-1m59m26.mp4", 99), 0.5), (X8("I01_KNIGHT_TROPHY", "I01_KNIGHT_TROPHY_12630.mp4", 0), 0.5))
 talk("C4", X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 180), X8("I04_FAKER_RENGAR_NA_BOOTCAMP", "I04_FAKER_RENGAR_NA_BOOTCAMP_0.mp4", 330))
 talk("C6", P9("P9-C6-worlds-swarm"))
