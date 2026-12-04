@@ -20,7 +20,7 @@ PUB = os.path.join(VID, "public", "_local")
 FPS = 30
 LINKS = {"vo": PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo"), "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
          "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
-         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9"}
+         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92"}  # 9.2: new graphics and HD photos
 FREEZE = os.path.join(VID, "out", "freeze")
 
 
@@ -293,6 +293,7 @@ for it in SEQ:
             if quote:  # one string, or a list shown one after another (two lines max each)
                 qs = quote if isinstance(quote, list) else [quote]; L = (dur - hold) / FPS - 0.3
                 seg["subs"] = [dict(t0=0.3 + L * k / len(qs), t1=0.3 + L * (k + 1) / len(qs), text=q) for k, q in enumerate(qs)]
+            if first and it.get("newtrack"): seg["newtrack"] = True  # 9.2 (ay F3): the music changes here
             if first: seg["vo"] = f"_local/vo/{it['id']}.mp3"; seg["voDur"] = fr(d) + 15; first = False  # the voice plays over every shot of its line
             segs.append(seg); music_on.append((t, dur - hold, it["music"])); t += dur - hold
             if hold:
@@ -348,7 +349,7 @@ for it in SEQ:
 # music: ay's own Suno tracks as scratch, one bed per stretch where music is on, the track keeps its place across gaps
 TRACKS = ["_local/music/Late_Night_Groove.mp3", "_local/music/Buant_Groove.mp3"]
 music, run, pos, tr = [], None, 0.0, 0
-chap_starts = [s["from_"] for s in segs if s["kind"] == "card"]
+chap_starts = [s["from_"] for s in segs if s["kind"] == "card" or s.get("newtrack")]
 for (a, d, on) in music_on + [(t, 0, False)]:
     if a in chap_starts and run:  # new chapter: close the bed, switch track
         music.append(dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])); pos = 0.0; tr += 1; run = None

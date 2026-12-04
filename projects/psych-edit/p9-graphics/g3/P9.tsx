@@ -103,12 +103,12 @@ const Slope: React.FC<{ f: number; title: string; sub: string; axL: string; axR:
             {/* side panel card */}
             <div style={{ position: "absolute", left: PX, width: PW, top: 170 + i * ch, height: ch - 14, opacity: oa, background: "linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03))", border: "1px solid rgba(255,255,255,0.06)" }}>
               <div style={{ position: "absolute", left: 26, top: 18, fontFamily: OSW, fontWeight: 700, fontSize: 34, letterSpacing: 2, color: CREAM }}>{r.label}</div>
-              <div style={{ position: "absolute", left: 26, top: ch * 0.36, width: 180, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute }}>{r.la}</div>
-              <div style={{ position: "absolute", left: 26, top: ch * 0.36 + 32, width: 180, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: CREAM }}>{fm(r.a)}{unit}</div>
-              <svg width={80} height={20} style={{ position: "absolute", left: 212, top: ch * 0.36 + 58 }}><line x1={4} y1={10} x2={4 + 66 * ob} y2={10} stroke={CREAM} strokeWidth={3} />{ob > 0.9 && <path d="M62 3 L74 10 L62 17" fill="none" stroke={CREAM} strokeWidth={3} />}</svg>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36, width: 200, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute, opacity: ob }}>{r.lb}</div>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 32, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: c, opacity: ob }}>{fm(r.b)}{unit}</div>
-              <div style={{ position: "absolute", left: 296, top: ch * 0.36 + 98, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 30, color: c, opacity: ob * 0.8 }}>({fmt(r.b - r.a)})</div>
+              <div style={{ position: "absolute", left: 26, top: ch * 0.29, width: 180, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute }}>{r.la}</div>
+              <div style={{ position: "absolute", left: 26, top: ch * 0.29 + 32, width: 180, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: CREAM }}>{fm(r.a)}{unit}</div>
+              <svg width={80} height={20} style={{ position: "absolute", left: 212, top: ch * 0.29 + 58 }}><line x1={4} y1={10} x2={4 + 66 * ob} y2={10} stroke={CREAM} strokeWidth={3} />{ob > 0.9 && <path d="M62 3 L74 10 L62 17" fill="none" stroke={CREAM} strokeWidth={3} />}</svg>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.29, width: 200, textAlign: "center", fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 1, color: JX.mute, opacity: ob }}>{r.lb}</div>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.29 + 32, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 64, lineHeight: 1, color: c, opacity: ob }}>{fm(r.b)}{unit}</div>
+              <div style={{ position: "absolute", left: 296, top: ch * 0.29 + 98, width: 200, textAlign: "center", fontFamily: OSW, fontWeight: 700, fontSize: 30, color: c, opacity: ob * 0.8 }}>({fmt(r.b - r.a)})</div>
             </div>
           </React.Fragment>
         );
@@ -172,10 +172,10 @@ export const SurpriseSlope: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
 const CR3 = voClock9(["R3"]);
 export const P9_R3_DUR = CR3.dur + 15;
 const REG = [
-  { n: "LCK", s: "KOREA", g: 646, w: 69.2, e: 59.0, d: 10.2, k: "korea" },
-  { n: "LPL", s: "CHINA", g: 662, w: 62.7, e: 58.2, d: 4.5, k: "china" },
-  { n: "LEC", s: "EUROPE", g: 568, w: 46.8, e: 50.1, d: -3.2, k: "europe" },
-  { n: "LCS", s: "NORTH AMERICA", g: 459, w: 45.8, e: 51.0, d: -5.2, k: "north" },
+  { n: "LCK", s: "KOREA", g: 646, w: 69.2, e: 59.0, d: 10.2, k: "korea", fl: "kr" },
+  { n: "LPL", s: "CHINA", g: 662, w: 62.7, e: 58.2, d: 4.5, k: "china", fl: "cn" },
+  { n: "LEC", s: "EUROPE", g: 568, w: 46.8, e: 50.1, d: -3.2, k: "europe", fl: "eu" },
+  { n: "LCS", s: "NORTH AMERICA", g: 459, w: 45.8, e: 51.0, d: -5.2, k: "north", fl: "us" },
 ];
 export const RegionBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const f = useCurrentFrame();
@@ -189,7 +189,8 @@ export const RegionBars: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
         const x = 110 + i * 440, o = eo(f, ts[i] - 6, 10), g = eo(f, ts[i], 22), col = r.d >= 0 ? "#2FB82F" : "#D6211F";
         return (
           <div key={i} style={{ position: "absolute", left: x, top: 90, width: 400, opacity: o }}>
-            <div style={{ ...ITAL, fontSize: 64, color: "#F4F1E8", lineHeight: 1 }}>{r.n}</div>
+            {/* 9.2 (ay G8): country flag beside the name; league marks stay off screen (Riot rule) */}
+            <div style={{ display: "flex", alignItems: "center", gap: 18 }}><Img src={staticFile(`flags/${r.fl}.svg`)} style={{ width: 88, height: 66, border: "2px solid rgba(255,255,255,0.35)" }} /><div style={{ ...ITAL, fontSize: 64, color: "#F4F1E8", lineHeight: 1 }}>{r.n}</div></div>
             <div style={{ ...ITAL, fontWeight: 500, fontSize: 24, color: "#CFCBC0", marginTop: 4 }}>{r.s}</div>
             <div style={{ display: "flex", gap: 34, marginTop: 22 }}>
               <div><div style={{ ...ITAL, fontSize: 58, color: "#F4F1E8", lineHeight: 1 }}>{r.w.toFixed(1)}%</div><div style={{ ...ITAL, fontWeight: 500, fontSize: 24, color: "#CFCBC0" }}>WON</div></div>
@@ -236,7 +237,8 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
   const Z = 700, S = 18;
   const y = (v: number) => Z - v * S;
   const T = [
-    { logo: "T1.png", col: "#E2012D", x: 560, a: -0.6, b: 17.5, ta: Math.min(wa(0, "regular"), wa(0, "single")), tb: wa(0, "seventeen"), lb: "+17.5" },
+    { logo: "T1.png", col: "#F2F2EE", x: 560,  // 9.2 (ay G8): white ring so the red logo shows
+      a: -0.6, b: 17.5, ta: Math.min(wa(0, "regular"), wa(0, "single")), tb: wa(0, "seventeen"), lb: "+17.5" },
     { logo: "GenG.png", col: JX.gold, x: 1220, a: 3.7, b: -3.2, ta: wa(0, "gen.g"), tb: wa(0, "below"), lb: "−3.2" },
   ];
   const kor = eo(f, wa(0, "korean"), 14);
@@ -249,11 +251,14 @@ export const TeamsWorlds: React.FC<{ sub?: boolean }> = ({ sub = true }) => {
             <text x={240} y={y(v) + 7} textAnchor="end" fontFamily={INTER} fontWeight={700} fontSize={24} fill={AX}>{v > 0 ? `+${v}` : v}</text></g>))}
         <text transform={`translate(170 ${Z - 60}) rotate(-90)`} textAnchor="middle" fontFamily={INTER} fontWeight={800} fontSize={24} letterSpacing={1} fill={JX.mute}>ABOVE ELO</text>
         {/* other Korean teams' band: +10.6 vs foreign teams */}
-        <line x1={300} x2={1620} y1={y(10.6)} y2={y(10.6)} stroke="#8FB7FF" strokeWidth={3} strokeDasharray="14 10" opacity={kor} />
-        <text x={1620} y={y(10.6) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#8FB7FF" opacity={kor}>OTHER KOREAN TEAMS VS FOREIGN TEAMS +10.6</text>
+        {/* 9.2 (ay G8): no dotted lines; the split of T1's +17.5 is a bracket beside its arrow: being Korean (+10.6, other Korean
+            teams vs foreign teams at the same Worlds) and the rest T1 */}
+        <g opacity={kor}><path d={`M 470 ${y(1.2)} H 450 V ${y(10.6)} H 470`} fill="none" stroke="#8FB7FF" strokeWidth={4} />
+          <text x={436} y={y(5.3) + 8} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#8FB7FF">BEING KOREAN</text></g>
+        <g opacity={eo(f, wa(0, "other") , 10)}><path d={`M 470 ${y(10.6)} H 450 V ${y(17.5)} H 470`} fill="none" stroke={JX.gold} strokeWidth={4} />
+          <text x={436} y={y(14) + 8} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill={JX.gold}>T1 ITSELF</text></g>
         {/* audit F3: T1 vs foreign teams at Worlds, +22.2 (c11_graph_t1_geng_worlds_vs_all.csv), on "twenty two" */}
-        <line x1={300} x2={1620} y1={y(22.2)} y2={y(22.2)} stroke="#E2012D" strokeWidth={3} strokeDasharray="14 10" opacity={eo(f, wa(0, "twenty"), 14)} />
-        <text x={1620} y={y(22.2) - 14} textAnchor="end" fontFamily={INTER} fontWeight={800} fontSize={24} fill="#FF6B81" opacity={eo(f, wa(0, "twenty"), 14)}>T1 VS FOREIGN TEAMS +22.2</text>
+
         {T.map((t, i) => {
           const d = io(f, t.tb, 24), up = t.b >= t.a, c = up ? JX.good : JX.bad;
           const yb = y(t.a) + (y(t.b) - y(t.a)) * d;
