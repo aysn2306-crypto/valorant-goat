@@ -15,3 +15,16 @@ node scene_render.mjs --cache <cache dir> --out out/draft.mp4 --scale 0.5 --crf 
 - Picture: `renderMedia` with `frameRange` and `muted`, one bundle and one browser for the run.
 - Sound: one audio-only render of the whole timeline (WAV, then AAC once), run alongside the scenes, cached by its own key.
 - Join: ffmpeg concat demuxer, `-c copy` for picture and sound; frame count checked against the timeline.
+
+# swap_scene.sh + check_swap.py
+
+Change one scene of a finished video without touching the rest (a delivered draft is the master):
+
+```bash
+swap_scene.sh MASTER.mp4 4971-5542 NEW.mp4 OUT.mp4          # same length: sound copied byte for byte
+LENGTH=new swap_scene.sh MASTER.mp4 1397-1632 NEW.mp4 OUT.mp4   # new length: the rest moves, sound rebuilt around it
+python3 check_swap.py MASTER.mp4 OUT.mp4 4971-5542 --png proof.png   # proof: frames outside identical / >50 dB
+```
+
+Cuts at the nearest keyframes, stream-copies the outer pieces, re-encodes only the scene plus the frames up to those
+keyframes (x264 CRF 8, 54-56 dB measured).
