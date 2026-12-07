@@ -20,7 +20,7 @@ PUB = os.path.join(VID, "public", "_local")
 FPS = 30
 LINKS = {"vo": PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo"), "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
          "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
-         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92"}  # 9.2: new graphics and HD photos
+         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92", "p93": PV + "/draft-v9/clips93", "p94": PV + "/draft-v9/clips94", "p95": PV + "/draft-v9/clips95", "p96": PV + "/draft-v9/clips96", "p97": PV + "/draft-v9/clips97", "p97f": PV + "/footage/plan97", "p98": PV + "/draft-v9/clips98", "p98f": PV + "/footage/plan98"}  # 9.2: new graphics and HD photos
 FREEZE = os.path.join(VID, "out", "freeze")
 
 
@@ -73,7 +73,7 @@ def last_frame(src):
 VO = {r["id"]: float(r["seconds"]) for r in csv.DictReader(open(PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo") + "/timing.csv"))}
 
 # ------------------------------------------------------------------ shot helpers
-F26 = sorted(int(f.split("_")[1].split(".")[0]) for f in os.listdir(PV + "/footage/proxy/F26") if f.endswith(".mp4"))
+F26 = sorted(int(f.split("_")[1].split(".")[0]) for f in os.listdir(PV + "/footage/proxy/F26") if f.endswith(".mp4")) if os.path.isdir(PV + "/footage/proxy/F26") else []  # 9.8: F26 proxies gone from the shared folder; no 9.8 shot uses them
 
 
 def F(src_s, rate=1.0, dim=0):
@@ -300,7 +300,9 @@ for it in SEQ:
                 segs.append(dict(from_=t, dur=hold, kind="talk", id=it["id"] + "-hold", visual=dict(type="image", src=last_frame(v["src"]))))
                 music_on.append((t, hold, it["music"])); t += hold
     elif it["kind"] == "card":
-        dur = fr(it["dur"]); segs.append(dict(from_=t, dur=dur, kind="card", id="card", visual=it["shots"][0][0])); music_on.append((t, dur, True)); t += dur
+        dur = fr(it["dur"]); segs.append(dict(from_=t, dur=dur, kind="card", id="card", visual=it["shots"][0][0])); music_on.append((t, dur, it.get("music", True))); t += dur
+        if it.get("fadeOut"): segs[-1]["fadeOut"] = fr(it["fadeOut"])  # 9.8 P34: cinematic fade on a held frame
+        if it.get("hold"): segs[-1]["hold"] = True  # 9.9 V26: a graph's 1 s hold, not a chapter card (music runs on)
     elif it["kind"] == "clip":
         for j, (a, b) in enumerate(it["pieces"]):
             b = speech_end(it["src"], b)  # never end a piece mid-word (VAD)
@@ -314,12 +316,15 @@ for it in SEQ:
             if j == 0 and it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
             if j == len(it["pieces"]) - 1 and it.get("fadeOut"): seg["fadeOut"] = fr(it["fadeOut"])
             if j == 0 and it.get("vol") is not None and "clipAudio" in seg: seg["clipAudio"]["vol"] = it["vol"]
-            segs.append(seg); music_on.append((t, dur, False)); t += dur
+            if j == len(it["pieces"]) - 1 and it.get("tail") and "clipAudio" in seg: seg["clipAudio"]["tail"] = fr(it["tail"])
+            segs.append(seg); music_on.append((t, dur, bool(it.get("bed")))); t += dur
     elif it["kind"] == "pclip":
         v = it["v"]; dur = fr(it["dur"])
         seg = dict(from_=t, dur=dur, kind="clip", id="pclip", visual=v, clipAudio=dict(src=v["src"], start=v["start"], vol=it["vol"]))
         if it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
-        segs.append(seg); music_on.append((t, dur, False)); t += dur
+        if it.get("subs"): seg["subs"] = it["subs"]  # 9.4: subtitles on a pclip (Chovy's Korean interview)
+        if it.get("tail"): seg["clipAudio"]["tail"] = fr(it["tail"])
+        segs.append(seg); music_on.append((t, dur, bool(it.get("bed")))); t += dur
     elif it["kind"] == "rise":
         s, e = it["s"], it["e"]
         # never cut a speaker mid-sentence (ay 2 Dec): run on to just before the next caption, unless that's far away
@@ -338,6 +343,9 @@ for it in SEQ:
                        clipAudio=dict(src="_local/rise/audio.mp3", start=a, vol=1.0))
             if j == 0 and it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
             if j == 0 and it.get("fade"): seg["fadeIn"] = fr(it["fade"])
+            if j == len(ks) - 1 and it.get("fadeOut"): seg["fadeOut"] = fr(it["fadeOut"])  # 9.8 P34: cinematic fade out
+            if j == len(ks) - 1 and it.get("tail"): seg["clipAudio"]["tail"] = fr(it["tail"])
+            if it.get("vol") is not None: seg["clipAudio"]["vol"] = it["vol"]
             segs.append(seg); music_on.append((t, dur, False)); t += dur
     elif it["kind"] == "fclip":
         for j, (a, b) in enumerate(it["pieces"]):
@@ -346,10 +354,14 @@ for it in SEQ:
             if j == 0 and it["tag"]: seg["tag"] = dict(name=it["tag"][0], detail=it["tag"][1])
             segs.append(seg); music_on.append((t, dur, False)); t += dur
 
+# 9.9 (sound thread, SOUND-TRANSITIONS.md rule 3): every clip's sound ends on a 0.15 s fade at the cut into ay's voice,
+# audio only (the picture cut stays); a clip item can ask for a longer tail ("tail" seconds)
+for k, sg in enumerate(segs):
+    if sg.get("clipAudio") and (k + 1 == len(segs) or segs[k + 1]["kind"] != "clip"): sg["clipAudio"].setdefault("tail", fr(0.15))
 # music: ay's own Suno tracks as scratch, one bed per stretch where music is on, the track keeps its place across gaps
 TRACKS = ["_local/music/Late_Night_Groove.mp3", "_local/music/Buant_Groove.mp3"]
 music, run, pos, tr = [], None, 0.0, 0
-chap_starts = [s["from_"] for s in segs if s["kind"] == "card" or s.get("newtrack")]
+chap_starts = [s["from_"] for s in segs if (s["kind"] == "card" and not s.get("hold")) or s.get("newtrack")]
 for (a, d, on) in music_on + [(t, 0, False)]:
     if a in chap_starts and run:  # new chapter: close the bed, switch track
         music.append(dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])); pos = 0.0; tr += 1; run = None
@@ -357,6 +369,12 @@ for (a, d, on) in music_on + [(t, 0, False)]:
     if on and run is None: run = (a, pos)
     if not on and run:
         music.append(dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])); pos = run[1] + (a - run[0]) / FPS; run = None
+# 9.9 (ay 6 Dec 16:17, sound transitions): a bed that starts straight after a clip (knight, casters, footage with its own
+# sound) fades in slowly under the voice instead of jumping to full level; SOUND_FI frames (default 45 = 1.5 s)
+_FI = int(os.environ.get("SOUND_FI", "45"))
+_clip_ends = {s["from_"] + s["dur"] for s in segs if s["kind"] not in ("talk", "card")}
+for m in music:
+    if _FI != 15 and m["from_"] in _clip_ends: m["fadeIn"] = _FI
 for m in music:  # chapter cards carry the music alone, louder
     for s in segs:
         if s["kind"] == "card" and m["from_"] == s["from_"]:
