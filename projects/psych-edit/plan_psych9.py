@@ -369,6 +369,27 @@ for (a, d, on) in music_on + [(t, 0, False)]:
     if on and run is None: run = (a, pos)
     if not on and run:
         music.append(dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])); pos = run[1] + (a - run[0]) / FPS; run = None
+# overnight 7-8 Dec: a chapter's beds run on past the end of the Suno file (9.9/9.9R had ~9 min of silent bed: Buant_Groove
+# is 165 s). When a track runs out, the bed carries on with the other track from its start, with a 1.5 s fade in.
+import subprocess as _sp
+_TL = {tk: float(_sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(LINKS["music"], tk.split("/")[-1])], capture_output=True, text=True).stdout) - 0.5 for tk in TRACKS}
+_m2, _first = [], None
+for m in music:
+    if m["start"] == 0.0:  # a chapter (re)starts its first track at 0, on the other track than the last chapter's
+        _first = m["src"] if _first is None else TRACKS[1 - TRACKS.index(_first)]
+    P0, P1 = m["start"], m["start"] + m["dur"] / FPS
+    cyc, k, base = [_first, TRACKS[1 - TRACKS.index(_first)]], 0, 0.0
+    f0 = m["from_"]
+    while base < P1:
+        tk = cyc[k % 2]; ln = _TL[tk]; a, b = max(P0, base), min(P1, base + ln)
+        if b > a:
+            fr0 = f0 + fr(a - P0); fr1 = f0 + fr(b - P0)
+            nm = dict(m, from_=fr0, dur=fr1 - fr0, src=tk, start=a - base)
+            if a > P0: nm["fadeIn"] = 45
+            if b < P1: nm["fadeOut"] = 30
+            _m2.append(nm)
+        base += ln; k += 1
+music = [x for x in _m2 if x["dur"] > 0 and not (x.get("fadeIn") == 45 and x["dur"] < 60)]  # no 1-2 s scraps of the next track before a chapter change
 # 9.9 (ay 6 Dec 16:17, sound transitions): a bed that starts straight after a clip (knight, casters, footage with its own
 # sound) fades in slowly under the voice instead of jumping to full level; SOUND_FI frames (default 45 = 1.5 s)
 _FI = int(os.environ.get("SOUND_FI", "45"))
