@@ -20,7 +20,7 @@ PUB = os.path.join(VID, "public", "_local")
 FPS = 30
 LINKS = {"vo": PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo"), "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
          "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
-         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92", "p93": PV + "/draft-v9/clips93", "p94": PV + "/draft-v9/clips94", "p95": PV + "/draft-v9/clips95", "p96": PV + "/draft-v9/clips96", "p97": PV + "/draft-v9/clips97", "p97f": PV + "/footage/plan97", "p98": PV + "/draft-v9/clips98", "p98f": PV + "/footage/plan98"}  # 9.2: new graphics and HD photos
+         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92", "p93": PV + "/draft-v9/clips93", "p94": PV + "/draft-v9/clips94", "p95": PV + "/draft-v9/clips95", "p96": PV + "/draft-v9/clips96", "p97": PV + "/draft-v9/clips97", "p97f": PV + "/footage/plan97", "p98": PV + "/draft-v9/clips98", "p98f": PV + "/footage/plan98", "p99f": PV + "/footage/plan99"}  # 9.2: new graphics and HD photos
 FREEZE = os.path.join(VID, "out", "freeze")
 
 
@@ -381,6 +381,9 @@ for m in music:  # chapter cards carry the music alone, louder
             pass
 out = dict(total=t, segs=[dict({("from" if k == "from_" else k): v for k, v in s.items()}) for s in segs],
            music=[dict({("from" if k == "from_" else k): v for k, v in m.items()}) for m in music if m["dur"] > 0])
+# final (ay 7 Dec, W5): music under a talking clip (player, casters) is ducked about 9 dB with 0.5 s ramps (PsychDraft duck())
+assert len(segs) == len(music_on)
+out["ducks"] = [[s["from_"], s["dur"]] for s, (_, _, on) in zip(segs, music_on) if on and s["kind"] == "clip" and s.get("clipAudio")]
 json.dump(out, open(os.path.join(VID, "src/psych/timeline.json"), "w"), indent=0)
 srcs = set(re.findall(r'"(?:src|vo)": "(_local/[^"]+)"', json.dumps(out)))
 missing = link_media(srcs)
