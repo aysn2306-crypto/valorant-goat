@@ -384,6 +384,8 @@ out = dict(total=t, segs=[dict({("from" if k == "from_" else k): v for k, v in s
 # final (ay 7 Dec, W5): music under a talking clip (player, casters) is ducked about 9 dB with 0.5 s ramps (PsychDraft duck())
 assert len(segs) == len(music_on)
 out["ducks"] = [[s["from_"], s["dur"]] for s, (_, _, on) in zip(segs, music_on) if on and s["kind"] == "clip" and s.get("clipAudio")]
+# overnight 7-8 Dec: in a 1 s graph hold (no voice, the graph finishing) the music lifts about 5 dB, so it isn't dead air
+out["swells"] = [[s["from_"], s["dur"]] for s, (_, _, on) in zip(segs, music_on) if on and s["kind"] == "card" and s.get("hold") and s["visual"].get("type") != "outro"]
 json.dump(out, open(os.path.join(VID, "src/psych/timeline.json"), "w"), indent=0)
 srcs = set(re.findall(r'"(?:src|vo)": "(_local/[^"]+)"', json.dumps(out)))
 missing = link_media(srcs)
