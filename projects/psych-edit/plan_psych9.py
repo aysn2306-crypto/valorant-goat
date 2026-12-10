@@ -20,7 +20,7 @@ PUB = os.path.join(VID, "public", "_local")
 FPS = 30
 LINKS = {"vo": PV + "/" + os.environ.get("PSYCH_VO", "draft-v5/vo"), "f26": PV + "/footage/proxy/F26", "lg": LG + "/footage", "g1": PV + "/graphics-v1/clips",
          "g2": PV + "/graphics-v2/clips", "g3": PV + "/graphics-v3/clips", "rise": PV + "/refs/drx-the-rise", "risev": PV + "/footage/proxy/RISE", "refs": PV + "/refs",
-         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92", "p93": PV + "/draft-v9/clips93", "p94": PV + "/draft-v9/clips94", "p95": PV + "/draft-v9/clips95", "p96": PV + "/draft-v9/clips96", "p97": PV + "/draft-v9/clips97", "p97f": PV + "/footage/plan97", "p98": PV + "/draft-v9/clips98", "p98f": PV + "/footage/plan98", "p99f": PV + "/footage/plan99"}  # 9.2: new graphics and HD photos
+         "music": LG + "/music/suno", "champ": PV + "/assets/champions", "freeze": os.path.join(VID, "out", "freeze"), "fp": PV + "/footage/proxy", "x6": PV + "/draft6-extras", "x8": PV + "/draft8-extras", "p9": PV + "/draft-v9/clips", "chess": PV + "/chess-anim", "lab": PV + "/graph-lab/clips", "p9f": PV + "/footage/plan9", "p92": PV + "/draft-v9/clips92", "c92": PV + "/draft-v9/cards92", "p93": PV + "/draft-v9/clips93", "p94": PV + "/draft-v9/clips94", "p95": PV + "/draft-v9/clips95", "p96": PV + "/draft-v9/clips96", "p97": PV + "/draft-v9/clips97", "p97f": PV + "/footage/plan97", "p98": PV + "/draft-v9/clips98", "p98f": PV + "/footage/plan98", "p99f": PV + "/footage/plan99", "p9d": "/home/user/work/p9d"}  # 9.2: new graphics and HD photos
 FREEZE = os.path.join(VID, "out", "freeze")
 
 
@@ -361,10 +361,14 @@ for k, sg in enumerate(segs):
 # music: ay's own Suno tracks as scratch, one bed per stretch where music is on, the track keeps its place across gaps
 TRACKS = ["_local/music/Late_Night_Groove.mp3", "_local/music/Buant_Groove.mp3"]
 music, run, pos, tr = [], None, 0.0, 0
-chap_starts = [s["from_"] for s in segs if (s["kind"] == "card" and not s.get("hold")) or s.get("newtrack")]
+XFADE = os.environ.get("PSYCH_XFADE") == "1"  # draft 10 (ay 9 Dec AA12/AA14): music only changes on a real song switch (newtrack), as a 1.5 s crossfade
+chap_starts = [s["from_"] for s in segs if (not XFADE and s["kind"] == "card" and not s.get("hold")) or s.get("newtrack")]
 for (a, d, on) in music_on + [(t, 0, False)]:
     if a in chap_starts and run:  # new chapter: close the bed, switch track
-        music.append(dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])); pos = 0.0; tr += 1; run = None
+        _xm = dict(from_=run[0], dur=a - run[0], src=TRACKS[tr % 2], vol=0.10, start=run[1])
+        if XFADE: _xm["dur"] += 45; _xm["fadeOut"] = 45; _xm["xf"] = True
+        music.append(_xm); pos = 0.0; tr += 1; run = None
+        if XFADE and on: run = (a, 0.0); _xin = True
     if a in chap_starts: pos = 0.0
     if on and run is None: run = (a, pos)
     if not on and run:
@@ -396,6 +400,10 @@ _FI = int(os.environ.get("SOUND_FI", "45"))
 _clip_ends = {s["from_"] + s["dur"] for s in segs if s["kind"] not in ("talk", "card")}
 for m in music:
     if _FI != 15 and m["from_"] in _clip_ends: m["fadeIn"] = _FI
+if XFADE:
+    for m in music:
+        if m["from_"] in chap_starts and m["start"] == 0.0: m["fadeIn"] = 45
+        if m["from_"] + m["dur"] > t: m["dur"] = t - m["from_"]
 for m in music:  # chapter cards carry the music alone, louder
     for s in segs:
         if s["kind"] == "card" and m["from_"] == s["from_"]:
