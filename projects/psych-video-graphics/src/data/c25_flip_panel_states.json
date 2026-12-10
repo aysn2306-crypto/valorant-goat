@@ -1,0 +1,72 @@
+{
+ "C2o": {
+  "game": "2024 Season World Championship/Main Event_Finals_1_5",
+  "team": "T1",
+  "team_side": 200,
+  "before_min": 28.84,
+  "after_min": 30.1,
+  "team_before": {
+   "kills": 3,
+   "towers": 4,
+   "dragons": 3,
+   "barons": 0,
+   "gold": 50785
+  },
+  "opp_before": {
+   "kills": 3,
+   "towers": 2,
+   "dragons": 1,
+   "barons": 0,
+   "gold": 50186
+  },
+  "team_after": {
+   "kills": 8,
+   "towers": 4,
+   "dragons": 3,
+   "barons": 1,
+   "gold": 56351
+  },
+  "opp_after": {
+   "kills": 5,
+   "towers": 2,
+   "dragons": 1,
+   "barons": 0,
+   "gold": 51693
+  }
+ },
+ "C3n": {
+  "game": "2026 Season World Championship/Main Event_Semifinals_2_3",
+  "team": "BLG",
+  "team_side": 100,
+  "before_min": 26.79,
+  "after_min": 28.35,
+  "team_before": {
+   "kills": 8,
+   "towers": 3,
+   "dragons": 2,
+   "barons": 0,
+   "gold": 48961
+  },
+  "opp_before": {
+   "kills": 8,
+   "towers": 1,
+   "dragons": 2,
+   "barons": 0,
+   "gold": 49317
+  },
+  "team_after": {
+   "kills": 12,
+   "towers": 3,
+   "dragons": 3,
+   "barons": 1,
+   "gold": 53244
+  },
+  "opp_after": {
+   "kills": 8,
+   "towers": 1,
+   "dragons": 2,
+   "barons": 0,
+   "gold": 51780
+  }
+ }
+}

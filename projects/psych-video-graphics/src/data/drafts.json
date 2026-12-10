@@ -1,0 +1,327 @@
+{
+ "drx": {
+  "blue": "EDward Gaming",
+  "red": "DRX",
+  "bluePicks": [
+   {
+    "champ": "Sejuani",
+    "slug": "Sejuani",
+    "player": "JieJie",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Aphelios",
+    "slug": "Aphelios",
+    "player": "Viper",
+    "role": "Bot"
+   },
+   {
+    "champ": "Akali",
+    "slug": "Akali",
+    "player": "Scout",
+    "role": "Mid"
+   },
+   {
+    "champ": "Jax",
+    "slug": "Jax",
+    "player": "Flandre",
+    "role": "Top"
+   },
+   {
+    "champ": "Lulu",
+    "slug": "Lulu",
+    "player": "Meiko",
+    "role": "Support"
+   }
+  ],
+  "redPicks": [
+   {
+    "champ": "Sylas",
+    "slug": "Sylas",
+    "player": "Zeka",
+    "role": "Mid"
+   },
+   {
+    "champ": "Viego",
+    "slug": "Viego",
+    "player": "Pyosik",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Fiora",
+    "slug": "Fiora",
+    "player": "Kingen",
+    "role": "Top"
+   },
+   {
+    "champ": "Karma",
+    "slug": "Karma",
+    "player": "BeryL",
+    "role": "Support"
+   },
+   {
+    "champ": "Ezreal",
+    "slug": "Ezreal",
+    "player": "Deft",
+    "role": "Bot"
+   }
+  ],
+  "winner": "DRX"
+ },
+ "dk": {
+  "blue": "Gen.G",
+  "red": "DWG KIA",
+  "bluePicks": [
+   {
+    "champ": "Sejuani",
+    "slug": "Sejuani",
+    "player": "Peanut",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Lucian",
+    "slug": "Lucian",
+    "player": "Ruler",
+    "role": "Bot"
+   },
+   {
+    "champ": "Nami",
+    "slug": "Nami",
+    "player": "Lehends",
+    "role": "Support"
+   },
+   {
+    "champ": "Viktor",
+    "slug": "Viktor",
+    "player": "Chovy",
+    "role": "Mid"
+   },
+   {
+    "champ": "Gnar",
+    "slug": "Gnar",
+    "player": "Doran",
+    "role": "Top"
+   }
+  ],
+  "redPicks": [
+   {
+    "champ": "Aphelios",
+    "slug": "Aphelios",
+    "player": "deokdam",
+    "role": "Bot"
+   },
+   {
+    "champ": "Renekton",
+    "slug": "Renekton",
+    "player": "Nuguri",
+    "role": "Top"
+   },
+   {
+    "champ": "Lulu",
+    "slug": "Lulu",
+    "player": "Kellin",
+    "role": "Support"
+   },
+   {
+    "champ": "Kayn",
+    "slug": "Kayn",
+    "player": "Canyon",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Syndra",
+    "slug": "Syndra",
+    "player": "ShowMaker",
+    "role": "Mid"
+   }
+  ],
+  "winner": "Gen.G"
+ },
+ "t1": {
+  "blue": "Anyone's Legend",
+  "red": "T1",
+  "bluePicks": [
+   {
+    "champ": "Jinx",
+    "slug": "Jinx",
+    "player": "Hope",
+    "role": "Bot"
+   },
+   {
+    "champ": "Sejuani",
+    "slug": "Sejuani",
+    "player": "Tarzan",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Lulu",
+    "slug": "Lulu",
+    "player": "Kael",
+    "role": "Support"
+   },
+   {
+    "champ": "Syndra",
+    "slug": "Syndra",
+    "player": "Shanks",
+    "role": "Mid"
+   },
+   {
+    "champ": "Aatrox",
+    "slug": "Aatrox",
+    "player": "Flandre",
+    "role": "Top"
+   }
+  ],
+  "redPicks": [
+   {
+    "champ": "Renekton",
+    "slug": "Renekton",
+    "player": "Doran",
+    "role": "Top"
+   },
+   {
+    "champ": "Dr. Mundo",
+    "slug": "Dr_Mundo",
+    "player": "Oner",
+    "role": "Jungle"
+   },
+   {
+    "champ": "Mel",
+    "slug": "Mel",
+    "player": "Faker",
+    "role": "Mid"
+   },
+   {
+    "champ": "Ashe",
+    "slug": "Ashe",
+    "player": "Gumayusi",
+    "role": "Bot"
+   },
+   {
+    "champ": "Seraphine",
+    "slug": "Seraphine",
+    "player": "Keria",
+    "role": "Support"
+   }
+  ],
+  "winner": "T1"
+ },
+ "fearless": [
+  {
+   "game": 1,
+   "blue": "Anyone's Legend",
+   "red": "T1",
+   "champs": [
+    "Qiyana",
+    "RekSai",
+    "Ryze",
+    "Braum",
+    "Ezreal",
+    "Sion",
+    "Taliyah",
+    "Pantheon",
+    "Varus",
+    "Rakan"
+   ],
+   "names": [
+    "Qiyana",
+    "Rek'Sai",
+    "Ryze",
+    "Braum",
+    "Ezreal",
+    "Sion",
+    "Taliyah",
+    "Pantheon",
+    "Varus",
+    "Rakan"
+   ]
+  },
+  {
+   "game": 2,
+   "blue": "Anyone's Legend",
+   "red": "T1",
+   "champs": [
+    "Poppy",
+    "Wukong",
+    "Sivir",
+    "Galio",
+    "Ambessa",
+    "Nautilus",
+    "Xin_Zhao",
+    "Rumble",
+    "Draven",
+    "Anivia"
+   ],
+   "names": [
+    "Poppy",
+    "Wukong",
+    "Sivir",
+    "Galio",
+    "Ambessa",
+    "Nautilus",
+    "Xin Zhao",
+    "Rumble",
+    "Draven",
+    "Anivia"
+   ]
+  },
+  {
+   "game": 3,
+   "blue": "T1",
+   "red": "Anyone's Legend",
+   "champs": [
+    "KSante",
+    "Ziggs",
+    "Vi",
+    "Blitzcrank",
+    "Sylas",
+    "Bard",
+    "Jarvan_IV",
+    "Aurora",
+    "Jhin",
+    "Yone"
+   ],
+   "names": [
+    "K'Sante",
+    "Ziggs",
+    "Vi",
+    "Blitzcrank",
+    "Sylas",
+    "Bard",
+    "Jarvan IV",
+    "Aurora",
+    "Jhin",
+    "Yone"
+   ]
+  },
+  {
+   "game": 4,
+   "blue": "T1",
+   "red": "Anyone's Legend",
+   "champs": [
+    "Neeko",
+    "KaiSa",
+    "Nocturne",
+    "Viktor",
+    "Ornn",
+    "Skarner",
+    "Corki",
+    "Leona",
+    "LeBlanc",
+    "Mordekaiser"
+   ],
+   "names": [
+    "Neeko",
+    "Kai'Sa",
+    "Nocturne",
+    "Viktor",
+    "Ornn",
+    "Skarner",
+    "Corki",
+    "Leona",
+    "LeBlanc",
+    "Mordekaiser"
+   ]
+  }
+ ]
+}
