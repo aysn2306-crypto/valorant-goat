@@ -146,3 +146,20 @@ Graphics checked: 2 in the timeline (2 drawn in Remotion); numbers said over a g
 The same run with "70 percent" in place of "61 percent" in `lines.json`: 1 NUMBER flag on L1, "graphic never shows it
 (reads 35, 42, 61)". Before this change both tools skipped every drawn graphic. `line_sheets.py ... lines.json` made a
 sheet with each line's words under its frames.
+
+## 9. A graphic type the checkers don't name, on the Piper scratch voice (13 Dec, round 3)
+
+Fresh clone of main plus the kit fallback, `bootstrap.sh` into an empty shared folder, a work copy of edit-engine:
+```bash
+pip install piper-tts
+python3 $P/tools/scratch-vo/scratch_vo.py demo/script-scatter.md --out demo/media/scratch-vo
+engine: piper (en_GB-alan-medium); 3 lines, 3 voiced, 0 unchanged; 10.5 s of scratch voice, 2.38 words a second
+python3 plan.py demo/cut-scatter.json
+5 scenes (1 clip, 2 graphic, 2 talk), 382 frames = 12.73 s ... SCRATCH VOICE ...
+node tools/scene_render.mjs --scale 0.5 --crf 28 --out out/draft.mp4      # 41 s
+```
+The voice model downloaded from Hugging Face on the first run (about 3 s); the second run voiced 0 lines (unchanged).
+`--engine espeak` also worked (9.4 s of voice). qa_gate: "3 graphics in the timeline (3 drawn in Remotion)", G1, T4,
+G2 and OCR on L1 (bars), L2 (scatter) and L3.2 (number); a REF-REGISTRY row for L2 cleared its G1; V0 WARN (scratch
+voice); "Short mode (timeline is 13 s, under 90 s)", and a script with no heading still FAILs W1. script-screen-check:
+"3 drawn in Remotion: L1 bars, L2 scatter, L3.2 number", 0 flags. hold_check: 3 runs measured, 0 flags, exit 0.

@@ -35,7 +35,14 @@ def paths_in(text):
 def load():
     text = open(ROUTER, encoding="utf-8").read()
     rows, cur, notes, script = {}, None, [], []
+    # a bullet that wraps onto indented lines is one item: join the continuation lines onto it
+    joined = []
     for line in text.splitlines():
+        if joined and line.startswith("  ") and not line.lstrip().startswith(("-", "#")) and joined[-1].startswith("- "):
+            joined[-1] += " " + line.strip()
+        else:
+            joined.append(line)
+    for line in joined:
         h = re.match(r"### (\S+)", line)
         if h:
             cur = h.group(1)
