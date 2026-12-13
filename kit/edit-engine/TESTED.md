@@ -147,7 +147,7 @@ The same run with "70 percent" in place of "61 percent" in `lines.json`: 1 NUMBE
 (reads 35, 42, 61)". Before this change both tools skipped every drawn graphic. `line_sheets.py ... lines.json` made a
 sheet with each line's words under its frames.
 
-## 9. A graphic type the checkers don't name, on the Piper scratch voice (13 Dec, round 3)
+## 8. A graphic type the checkers don't name, on the Piper scratch voice (13 Dec, round 3)
 
 Fresh clone of main plus the kit fallback, `bootstrap.sh` into an empty shared folder, a work copy of edit-engine:
 ```bash
