@@ -122,3 +122,27 @@ median over the spoken windows and short-term loudness uses 3 s windows. It need
 
 `scene_render.mjs` deletes its `/tmp/remotion-webpack-bundle-*` folder at the end of every run (`--keep-bundle` to
 keep it); after the four runs above none were left. `npx tsc --noEmit` passes on `src/`.
+
+## 7. Draft checkers on the drawn graphics (13 Dec, cold start round 2)
+
+A fresh clone of main, `kit/` taken from the kit branch, `bootstrap.sh --pack` into an empty folder, then this demo in a
+work copy (`npm ci` 6 s, render 33 s). `plan.py` now also writes `lines.json` from each item's `"text"`.
+```
+qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 --script SCRIPT.md --out qa/draft-1
+media root (from --media-root): public          (without the flag: "auto-detected: <work copy>/public")
+G0 2 graphics in the timeline (2 drawn in Remotion)
+T4 Empty-open check measured 2 graphics          G2 L1: 99 frames scanned, L2.2: 49 frames scanned
+S1 Screen text read on 4 frames                  G1 FAIL for L1 and L2.2 until REF-REGISTRY.csv has their rows
+3 FAIL, 3 WARN (exit 1)
+```
+With a REF-REGISTRY.csv row for `L1` (side-by-side file present, frames_opened filled) its G1 FAIL went away. Without
+`--render`: G0 FAIL. With an empty `--media-root`: a C1 FAIL for each of the 3 clips. A script without `**L1.**` lines:
+W1 FAIL "0 lines parsed".
+```
+bash tools/script-screen-check/run.sh out/draft.mp4 src/timeline.json lines.json public/_local/vo /tmp/ssc --words sphinx
+Graphics checked: 2 in the timeline (2 drawn in Remotion); numbers said over a graphic: 2; EMPTY runs: 2
+0 flags
+```
+The same run with "70 percent" in place of "61 percent" in `lines.json`: 1 NUMBER flag on L1, "graphic never shows it
+(reads 35, 42, 61)". Before this change both tools skipped every drawn graphic. `line_sheets.py ... lines.json` made a
+sheet with each line's words under its frames.
