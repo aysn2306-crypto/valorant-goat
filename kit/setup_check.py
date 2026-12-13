@@ -20,8 +20,8 @@ Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FA
   g. starter files at <dst>, including the pack's text files in <dst>/handoff/ (WARN when missing: they come from the
      private pack)
   i. paths: every shared-folder path named in <dst>/KNOW-HOW.md exists in <dst> (FAIL otherwise),
-     know-how/check_router.py --root <dst> exits 0 (FAIL otherwise), and every folder REFS-MANIFEST.md names for a
-     reference zip exists (FAIL: that zip was not unpacked)
+     know-how/check_router.py --root <dst> exits 0 (FAIL otherwise), every folder REFS-MANIFEST.md names for a
+     reference zip exists, and every zip it lists is in handoff/refs/UNPACKED.txt with its md5 (FAIL: not unpacked)
   j. Gemini: every text file in <dst> (md, txt, csv, tsv, json) is scanned for "Gemini" outside a ban line; WARN
      with the list (ay banned Gemini: no thread may use, suggest or mention it)
   h. a summary line
@@ -76,7 +76,9 @@ def run(cmd, timeout=30, cwd=None):
         return 127, str(e)
 
 # ---- a. account skills
-BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|ay banned[^.\n]*gemini|gemini removed|\bno gemini\b|(?:don't|do not) use gemini", re.I)
+BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|ay banned[^.\n]*gemini|\bno gemini\b|"
+                 r"(?:don't|do not|stop) us(?:e|ing) gemini|gemini[^.\n]{0,60}\b(?:removed|dropped|deleted|stripped)\b|"
+                 r"\b(?:removed|dropped|deleted|stripped)\b[^.\n]{0,60}gemini", re.I)  # lines that ban it or record its removal
 REFCOPY = os.path.join(DST, "handoff", "skills-batch")
 def norm_skill(t): return "\n".join(l.rstrip() for l in t.replace("\r\n", "\n").split("\n")).strip()
 for name in SKILLS:
@@ -256,11 +258,23 @@ if os.path.isfile(man):
         c = [x.strip().strip("`") for x in ln.split("|")]
         if len(c) < 7 or not c[1].endswith(".zip"): continue
         nz += 1
-        for tok in re.sub(r"\([^)]*\)", "", c[6]).replace(":", ",").split(","):
+        for tok in re.sub(r"\([^)]*\)", "", c[5]).replace(":", ",").split(","):
             tok = tok.strip()
-            if re.fullmatch(r"[\w.\-]+(?:/[\w.\-]+)+", tok) and not os.path.exists(os.path.join(DST, tok)): gone.append((c[1], tok))
+            if re.fullmatch(r"[\w.\-]+(?:/[\w.\-]+)+", tok) and not os.path.exists(os.path.join(DST, tok)) and tok not in [g[1] for g in gone]: gone.append((c[1], tok))
     for z, f in gone: line("FAIL", "i. paths", f, f"named for {z} in REFS-MANIFEST.md, missing at dst: that zip was not unpacked (get it from the pack, run bootstrap.sh --pack again)")
     if not gone: line("PASS", "i. paths", f"REFS-MANIFEST.md: {nz} zips", "every folder they fill exists")
+    log = os.path.join(DST, "handoff", "refs", "UNPACKED.txt")
+    done = {}
+    if os.path.isfile(log):
+        for l in open(log):
+            if l.split(): done[l.split()[0]] = l.split()[-1]
+    want = {}
+    for ln in open(man, encoding="utf-8"):
+        c = [x.strip().strip("`") for x in ln.split("|")]
+        if len(c) >= 6 and c[1].endswith(".zip"): want[c[1]] = c[4]
+    notdone = [z for z, m in want.items() if done.get(z) != m]
+    for z in notdone: line("FAIL", "i. paths", z, "named in REFS-MANIFEST.md but not unpacked (not in handoff/refs/UNPACKED.txt with this md5): get it from ay's PC pack or the old project's Library, run bootstrap.sh --pack again")
+    if not notdone: line("PASS", "i. paths", f"reference zips unpacked: {len(want)} of {len(want)}", "handoff/refs/UNPACKED.txt matches REFS-MANIFEST.md")
 else:
     line("WARN", "i. paths", "handoff/refs/REFS-MANIFEST.md", "missing: cannot check the reference zips were unpacked")
 

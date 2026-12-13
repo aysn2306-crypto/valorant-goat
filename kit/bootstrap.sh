@@ -19,6 +19,7 @@
 #   skills-batch/zips/*.zip each zip's <name>/SKILL.md is written to <dst>/handoff/skills-batch/<name>.SKILL.md
 #                          (replaced when the pack has a newer one), so setup_check.py can tell an old saved account
 #                          skill from the one in the pack
+#   Each zip unpacked is logged as "<name> <md5>" in <dst>/handoff/refs/UNPACKED.txt (setup_check reads it).
 #   A zip named in REFS-MANIFEST.md that is not in the pack's refs/ is listed as a WARN (the PC-off case: a chat
 #   upload that left zips out); setup_check.py then FAILs on the folders and paths it would have filled.
 # --install-deps: pip install the OCR packages the checkers need in this container (rapidocr-onnxruntime,
@@ -90,6 +91,8 @@ if [[ -n "$PACK" ]]; then
     if [[ "$want" != "$have" ]]; then echo "refs/$name: SKIPPED (md5 $have, manifest says $want)"; zips_bad=$((zips_bad + 1)); continue; fi
     n=$(unzip -Z1 "$z" | grep -vc '/$')
     if unzip -n -q "$z" -d "$DST"; then zips_ok=$((zips_ok + 1)); zip_files=$((zip_files + n)); echo "refs/$name: md5 OK, $n files"
+      mkdir -p "$DST/handoff/refs"; touch "$DST/handoff/refs/UNPACKED.txt"
+      grep -qx "$name $have" "$DST/handoff/refs/UNPACKED.txt" || echo "$name $have" >> "$DST/handoff/refs/UNPACKED.txt"
     else zips_bad=$((zips_bad + 1)); echo "refs/$name: unzip FAILED"; fi
   done
   # every zip the manifest names must be in the pack (PC-off fallback: a chat upload can leave some out)
