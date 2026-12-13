@@ -1,5 +1,13 @@
 # claude-code-video-toolkit
 
+> **This fork is used for one YouTube channel's videos (Mister Poppins).** In those projects the account skills and
+> the project's own files win over the toolkit defaults below: load `anthropic-skills:ay-project-workflow` first, then
+> read `/mnt/project-files/RULES.md`, `STATE.md` and `QUESTIONS.md`. If `/mnt/project-files/SETUP-CHECK.md` is
+> missing, run the `video-project-bootstrap` skill before any video work. Our own tools are in `kit/` (see
+> `kit/README.md`). Toolkit defaults that do not apply there: the voice is recorded by a person (no AI voiceover),
+> thumbnails are made outside the toolkit (no Ideogram), and third-party footage, frames or audio never go in this
+> public repo.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with this video production toolkit.
 
 ## Overview

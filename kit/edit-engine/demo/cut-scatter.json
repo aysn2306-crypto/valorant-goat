@@ -1,0 +1,21 @@
+{
+  "fps": 30,
+  "roots": {"vo": "media/scratch-vo/vo", "clips": "media/clips", "music": "media/music"},
+  "lines": "media/scratch-vo/lines.json",
+  "breath": 0.25,
+  "music": {"tracks": ["music/bed_a.mp3"], "vol": 0.10, "duck": 0.35, "fadeAfterClip": 1.5},
+  "items": [
+    {"kind": "graphic", "id": "L1",
+     "visual": {"type": "bars", "title": "Demo bars", "sub": "A graphic drawn in Remotion, timed to line L1", "unit": "%",
+                "bars": [{"label": "Alpha", "value": 42}, {"label": "Bravo", "value": 61}, {"label": "Charlie", "value": 35}], "hi": 1}},
+    {"kind": "clip", "id": "C1", "src": "clips/test.mp4", "in": 0, "out": 1.5, "talking": false, "tag": ["Test source", "gameplay clip, no music"]},
+    {"kind": "graphic", "id": "L2",
+     "visual": {"type": "scatter", "title": "Price against performance", "sub": "A graphic type this video adds",
+                "xLabel": "PRICE (GBP)", "yLabel": "SCORE", "xUnit": "£", "hi": [2, 5],
+                "points": [{"label": "Alpha", "x": 25, "y": 52}, {"label": "Bravo", "x": 32, "y": 58}, {"label": "Delta", "x": 39, "y": 81},
+                           {"label": "Echo", "x": 45, "y": 64}, {"label": "Fox", "x": 49, "y": 70}, {"label": "Golf", "x": 29, "y": 77}]}},
+    {"kind": "talk", "id": "L3",
+     "shots": [{"visual": {"type": "video", "src": "clips/test.mp4", "start": 0.5}, "weight": 1},
+               {"visual": {"type": "number", "text": "61%", "sub": "a number card for the second half of the line"}, "weight": 1}]}
+  ]
+}
