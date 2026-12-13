@@ -36,7 +36,7 @@ try:
 except Exception:
     f = None
 d.text((10, 4), f"OURS: {lab} @ {t:.1f} s", fill=(255, 220, 80), font=f)
-d.text((hw + 10, 4), "REF: " + os.path.relpath(ref, "/mnt/project-files") if ref.startswith("/mnt/project-files") else "REF: " + ref, fill=(255, 220, 80), font=f)
+d.text((hw + 10, 4), "REF: " + os.path.basename(ref), fill=(255, 220, 80), font=f)  # file name only (a full path ran off the edge)
 d.text((hw + 10, 22), "shows: " + seen, fill=(140, 230, 140), font=f)
 c.save(out, quality=88)
 print(f"saved {out}. Now OPEN it with the Read tool and check the REF half really shows: {seen}")

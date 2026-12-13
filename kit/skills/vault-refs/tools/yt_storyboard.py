@@ -1,21 +1,24 @@
 # Whole-video overview from YouTube's storyboard sprites (the hover-preview frames), no download of the video.
-# Get the spec in the browser on the watch page:
-#   document.querySelector('#movie_player').getPlayerResponse().storyboards.playerStoryboardSpecRenderer.spec
-# python yt_storyboard.py "<spec>" <out.jpg> [cols] [every_n]
-#   -> one numbered contact sheet, each cell labelled with its time (m:ss), so you can pick the frames worth
-#      a full-size look in the browser (ayFrame(t) + screenshot). 2026-11-09, Greywood ruins study.
+# Runs on ay's PC (YouTube is blocked from cloud containers). NEVER open YouTube in a browser to get the spec:
+# pass the 11-character video id and the script reads the spec from the watch page itself, with no window.
+#   python yt_storyboard.py <video id> <out.jpg> [cols] [every_n]
+#   -> one numbered contact sheet, each cell labelled with its time (m:ss), so you can pick the seconds worth a
+#      full-size still (frames.py at, on the downloaded video). SB_LEVEL picks the sprite size, SB_CHUNK splits sheets.
 import sys, io, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 spec, out = sys.argv[1], sys.argv[2]
 if len(spec) == 11 and "|" not in spec:          # a video id: read the spec from the watch page (no cookies needed)
     import re
-    html = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/watch?v=" + spec + "&hl=en",
+    try:
+      html = urllib.request.urlopen(urllib.request.Request("https://www.youtube.com/watch?v=" + spec + "&hl=en",
         headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en", "Cookie": "CONSENT=YES+1"}), timeout=20).read().decode("utf-8", "ignore")
+    except Exception as e:
+      sys.exit(f"could not read the watch page ({e}). In a cloud container YouTube is blocked: run this on ay's PC.")
     m = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', html)
     if not m:
         sys.exit("no storyboard spec found for " + spec)
-    spec = m.group(1).replace("\u0026", "&")
+    spec = m.group(1).replace("\\u0026", "&")
 cols = int(sys.argv[3]) if len(sys.argv) > 3 else 10
 every = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 parts = spec.split("|")

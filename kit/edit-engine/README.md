@@ -49,8 +49,9 @@ carries on with the next track as a 1.5 s crossfade.
 `src/timeline.json`: `{fps, total, segs, music, ducks, swells, duckLevel}`, 30 fps. Each seg is
 `{from, dur, kind, id, vo, voDur, visual, subs, tag, clipAudio, fadeIn, fadeOut}`. The names match the psych
 planner's, so the shared checkers read it unchanged: `skills/refresh-12dec/tools/voice_gaps.py`,
-`skills/refresh-12dec/tools/footage_freeze.py`, `psych-video/overnight-9dec/tools/music_map.py`. Segments must be a
-gap free row (scene_render refuses gaps or overlaps).
+`skills/refresh-12dec/tools/footage_freeze.py`, `psych-video/overnight-9dec/tools/music_map.py`, and `quality-bar/tools/hold_check.py src/timeline.json public
+--render out/draft.mp4` (graphics drawn here have no file, so their holds are measured on the render; without
+`--render` it exits 1). Segments must be a gap free row (scene_render refuses gaps or overlaps).
 
 ## Building drafts
 

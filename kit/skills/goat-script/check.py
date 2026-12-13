@@ -10,8 +10,10 @@ prints "n/a" and the verdict is marked INCOMPLETE (it never drops a column silen
 import re, sys, glob, statistics as st, os
 VR = "/mnt/project-files/video-research"
 BUNDLE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "references", "transcripts")
-# kit copy (shared folder skills/goat-script/check.py): the transcripts are not in the public kit. Point GOAT_REFS at the
-# private skill's references/transcripts folder, or keep them in skills/goat-script/references/transcripts beside this file.
+# One script, two homes: the kit copy (shared folder skills/goat-script/check.py) and the goat-script skill's
+# scripts/check.py are the same file. The transcripts are never in the public kit: a bootstrapped project has them at the
+# shared-folder paths below (private pack, refs delta-03); the skill bundles them in references/transcripts.
+# GOAT_REFS can point at any other folder with the same layout (jxmy/, machineloling/, ay/).
 BUNDLES = [b for b in (os.environ.get("GOAT_REFS"), BUNDLE, os.path.join(os.path.dirname(os.path.abspath(__file__)), "references", "transcripts")) if b]
 def pick(bundled, *live):  # bundled copy first, then the shared-folder copies
     for p in tuple(os.path.join(b, bundled) for b in BUNDLES) + live:

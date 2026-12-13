@@ -12,21 +12,33 @@ account skills name tools by their shared folder path (for example `quality-bar/
 `tools/script-screen-check/run.sh`, `psych-video/tools/scene_render.mjs`). Keep that: add a new tool under the path a
 skill will name, and never move one without updating the skills that point at it.
 
+Which copy to run: run the shared-folder copy (from kit); a skill's bundled copy in its `scripts/` is the fallback
+only when the shared-folder file is missing. The two copies are kept identical: when a tool changes here, copy it into
+every skill zip that bundles it in the same batch (13 Dec: voice_gaps.py, hold_check.py, check.py, cut.py, scan.py and
+yt_storyboard.py were synced).
+
 ## Setting up a new project
 
 ```bash
 git clone https://github.com/aysn2306-crypto/valorant-goat && cd valorant-goat
+# kit/ missing on main (kit PR not merged yet)? take it from the kit branch without switching branch:
+#   git fetch origin claude/project-thread-gqvkh2 && git checkout FETCH_HEAD -- kit
 bash kit/bootstrap.sh --pack <private pack folder> --dst /mnt/project-files
 python3 kit/setup_check.py --dst /mnt/project-files      # writes /mnt/project-files/SETUP-CHECK.md
 ```
 - `bootstrap.sh` copies every kit file to the same path under `--dst`, never overwrites (a different file already
   there gets the kit copy beside it as `<file>.from-kit`, listed at the end), and is safe to run twice. With `--pack`
   it unzips `starter.zip` (rules, know-how, index, voice guide, reference registry) and every `refs/*.zip` whose md5
-  matches `refs/REFS-MANIFEST.md`, with `unzip -n`. It re-reads what it wrote after 10 s (the shared folder is a network
-  mount).
-- `setup_check.py` checks the account skills (and flags old versions), every kit tool at its path (compiles, `bash -n`,
-  `node --check`, `--help`), Python modules, ffmpeg and node, key names (never values), the hosts we use, the shared
-  folder (free space, a write and re-read after 10 s) and the starter files. FAIL lines are what to fix first.
+  matches `refs/REFS-MANIFEST.md`, with `unzip -n`, and copies the pack's text files (START-HERE.md,
+  PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md, skills-batch/SKILL-BATCH.md) to `<dst>/handoff/`. It
+  re-reads what it wrote after 10 s (the shared folder is a network mount).
+- `setup_check.py` checks the account skills (and flags old versions), every kit tool at its path, Python modules,
+  ffmpeg and node, key names (never values), the hosts we use (the data sites a gear video needs only WARN), the
+  shared folder (free space, a write and re-read after 10 s), the starter and handoff files, and that every
+  shared-folder path in KNOW-HOW.md exists (plus `know-how/check_router.py`). FAIL lines are what to fix first.
+  What it does not do: tools with argparse and light imports run `--help`, the rest only compile (`py_compile`,
+  `bash -n`, `node --check`). It never runs check.py, ledger.py, qa_gate.py or the renderer on real input: the
+  bootstrap skill's smoke tests do that.
 
 ## Third party media never goes in this repo
 
@@ -55,9 +67,9 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 
 | Path | What it does | Setup | Example |
 |---|---|---|---|
-| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; any FAIL blocks the draft | numpy | `python3 qa_gate.py --help` |
+| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; any FAIL blocks the draft (exit 1) | numpy | `python3 qa_gate.py --help` |
 | `quality-bar/tools/screen_text.py` | OCR of frames: clutter, small text, text off the edge, overlaps | opencv-python-headless, rapidocr_onnxruntime | `python3 screen_text.py draft.mp4 --every 10` |
-| `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut | numpy | `python3 hold_check.py timeline.json public/` |
+| `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut; edit-engine graphics are measured on the render; exit 1 when a graphic could not be measured | numpy | `python3 hold_check.py timeline.json public/ --render draft.mp4` |
 | `quality-bar/tools/locked_diff.py` | scenes ay did not flag are unchanged between drafts | numpy | `python3 locked_diff.py --help` |
 | `skills/refresh-12dec/tools/voice_gaps.py` | stretches where the voice should play but only music does | ffmpeg | `python3 voice_gaps.py draft.mp4 timeline.json` |
 | `skills/refresh-12dec/tools/footage_freeze.py` | footage that turned into a still | ffmpeg | `python3 footage_freeze.py draft.mp4 timeline.json` |
@@ -92,7 +104,7 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 
 | Path | What it does | Setup | Example |
 |---|---|---|---|
-| `skills/goat-script/check.py` | measures a script against the reference voices: numbers per sentence, AI tells, credibility | none; transcripts from the private skill (`GOAT_REFS`) | `python3 check.py SCRIPT.md --lines` |
+| `skills/goat-script/check.py` | measures a script against the reference voices: numbers per sentence, AI tells, credibility (same file as the goat-script skill's) | none; transcripts from the private pack (refs delta-03, shared-folder paths) or `GOAT_REFS` | `python3 check.py SCRIPT.md --lines` |
 | `voice-setup/tools/measure.py` | loudness, noise floor, plosives, sibilance, pacing of a recording | numpy | `python3 measure.py take.wav` |
 | `voice-setup/tools/chain.sh` | the voice post chain (EQ, de-esser, compressor, limiter) | ffmpeg | `bash chain.sh in.wav out.wav` |
 | `voice-setup/tools/pitch.py`, `spec.py` | pitch range and spectrum of takes | numpy | `python3 pitch.py a.wav b.wav` |
@@ -113,6 +125,6 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `video-research/jxmy-graphs/tools/scan.py`, `cut.py`, `styles.py`, `pack.py`, `dl.ps1` | frame sheets and animation strips per graph of a reference video; `dl.ps1` downloads on the PC | pillow, ffmpeg (`FFMPEG` env if not on PATH) | `python -I scan.py <video dir>` |
 | `video-research/jxmy-sound/tools/*.py` | music drops, sound events and stems in a reference video | librosa, soundfile; `sep.py` needs demucs and torch | `python3 drops.py <stems dir> <video id>` |
 
-Not in the kit: `video-to-skill` (a third party tool; its setup steps are in the shared folder at
-`tools/video-to-skill/SETUP.md`), the footage-eyes index (built per project), the psych cut lists (they hold quoted
+Not in the kit: `video-to-skill` (a third party tool; its setup notes stayed in the first project, not in a new
+one), the footage-eyes index (built per project), the psych cut lists (they hold quoted
 speech), the Gemini helpers (Gemini is no longer used) and every sample image.

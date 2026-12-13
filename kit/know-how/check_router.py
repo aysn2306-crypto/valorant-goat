@@ -7,11 +7,17 @@
       -> which of the row's Must-open files are missing from the proof line, and byte counts that don't match
   python3 -I /mnt/project-files/know-how/check_router.py --row graph --list
       -> the row's Must-open files with their current sizes
+  --root <folder>: the shared folder to check (default: the folder above this script when it holds KNOW-HOW.md,
+      else /mnt/project-files). SETUP-CHECK.md is not required (setup_check.py writes it after this check).
 """
 import argparse, os, re, sys
 
-ROOT = "/mnt/project-files"
+_here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = _here if os.path.isfile(os.path.join(_here, "KNOW-HOW.md")) else "/mnt/project-files"
+if "--root" in sys.argv:
+    ROOT = os.path.abspath(sys.argv[sys.argv.index("--root") + 1])
 ROUTER = os.path.join(ROOT, "KNOW-HOW.md")
+OPTIONAL = {"SETUP-CHECK.md"}
 SKIP_PREFIX = ("python", "uv ", "stat ", "Row:", "Files opened", "projects/", "tools/")
 
 
@@ -61,12 +67,13 @@ def main():
     ap.add_argument("--row")
     ap.add_argument("--proof")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--root", help="shared folder to check (see the top of this file)")
     a = ap.parse_args()
     text, rows = load()
 
     if not a.row:
-        missing = [p for p in dict.fromkeys(paths_in(text)) if not os.path.exists(os.path.join(ROOT, p))]
-        print(f"KNOW-HOW.md: {len(text.encode())} bytes, {len(rows)} rows")
+        missing = [p for p in dict.fromkeys(paths_in(text)) if p not in OPTIONAL and not os.path.exists(os.path.join(ROOT, p))]
+        print(f"KNOW-HOW.md ({ROUTER}): {len(text.encode())} bytes, {len(rows)} rows")
         print("missing paths:" if missing else "all paths exist")
         for p in missing:
             print("  MISSING", p)

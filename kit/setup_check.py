@@ -10,10 +10,17 @@ Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FA
      and --help runs for argparse tools whose imports are installed and light
   c. Python modules the checkers need (WARN with the pip line), ffmpeg, ffprobe, node
   d. key NAMES in the environment (values are never printed)
-  e. hosts reachable through the proxy (5 s, a plain request; any HTTP answer counts as reachable)
+  e. hosts reachable through the proxy (5 s, a plain request; any HTTP answer counts as reachable). The hosts our
+     tools need FAIL when refused; the data hosts a gear or any-topic video needs (rtings, techpowerup, eloshapes,
+     hltv, reddit) only WARN, with the fix
   f. the shared folder: free space, files at the top level, a test file written, re-read after 10 s, deleted
-  g. starter files at <dst> (WARN when missing: they come from the private pack)
+  g. starter files at <dst>, including the pack's text files in <dst>/handoff/ (WARN when missing: they come from the
+     private pack)
+  i. paths: every shared-folder path named in <dst>/KNOW-HOW.md exists in <dst> (FAIL otherwise), and
+     know-how/check_router.py --root <dst> exits 0 (FAIL otherwise)
   h. a summary line
+What it does NOT do: it never runs check.py, ledger.py, qa_gate.py or the renderer on real input. Tools with argparse
+and light imports run --help; every other .py only compiles. The bootstrap skill's smoke tests run the real thing.
 Exit code 1 when anything FAILs.
 """
 import argparse, ast, datetime, glob, importlib.util, os, py_compile, re, shutil, subprocess, sys, tempfile, time, urllib.request
@@ -34,7 +41,16 @@ MODULES = [("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("PIL", "pillo
 KEYS = ["ELEVENLABS_API_KEY"]
 HOSTS = {"huggingface.co": "/", "api.elevenlabs.io": "/", "www.vlr.gg": "/", "lol.fandom.com": "/api.php?action=query&meta=siteinfo&format=json",
          "registry.npmjs.org": "/", "pypi.org": "/"}  # Leaguepedia: the API path the tools use (its home page answers a Cloudflare challenge)
-STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "quality-bar/REF-REGISTRY.csv", "video-research/VOICE-GUIDE.md"]
+# data sites a gear or any-topic video needs: refused by this environment's proxy on 13 Dec (WARN, not FAIL)
+DATA_HOSTS = {"rtings.com": "/", "www.techpowerup.com": "/", "eloshapes.com": "/", "www.hltv.org": "/", "www.reddit.com": "/"}
+DATA_FIX = "ask ay to allow it in the cloud environment's network settings, or read the page through the built-in browser on ay's PC"
+STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "PC-FILES.md", "BACKLOG.md",
+           "quality-bar/REF-REGISTRY.csv", "quality-bar/QA-GATE.md", "video-research/VOICE-GUIDE.md",
+           "templates/HANDOFF.md", "templates/BRIEF-TEMPLATE.md", "templates/AY-IDEAS-AUDIT.md", "templates/LOCKED-VISUALS.md",
+           "handoff/START-HERE.md", "handoff/PROJECT-INSTRUCTIONS.txt", "handoff/memory/MEMORY.md", "handoff/refs/REFS-MANIFEST.md",
+           "handoff/skills-batch/SKILL-BATCH.md"]
+REPO_PATHS = ("tools/copy_lint", "tools/qc", "tools/youtube", "tools/voiceover")  # repo paths (uv run from the repo root)
+PATH_RE = re.compile(r"(?<![\w/<.])((?:video-research|lol-second-goat|psych-video|valorant-goat-research|quality-bar|tools|skills|know-how|voice-setup|edit-engine|templates|refs|briefs|archive|handoff|research-12dec|research-13dec|tools-research)/[A-Za-z0-9_.\-/]+[A-Za-z0-9_\-/])")
 HEAVY = {"torch", "open_clip", "transformers", "whisper", "faster_whisper", "pocketsphinx", "scenedetect", "onnxruntime",
          "rapidocr_onnxruntime", "demucs", "librosa", "scipy", "sklearn", "pandas", "matplotlib", "pyloudnorm"}
 SKIP_DIRS = ("edit-engine/node_modules/", "edit-engine/out/", "edit-engine/render-cache/", "edit-engine/public/_local/", "edit-engine/demo/media/")
@@ -145,22 +161,27 @@ else:
     ca = os.path.expanduser("~/.ccr/ca-bundle.crt")
     if os.path.exists(ca):
         import ssl; ctx = ssl.create_default_context(cafile=ca)
-    for h, pth in HOSTS.items():
+    for h, pth in list(HOSTS.items()) + list(DATA_HOSTS.items()):
+        data = h in DATA_HOSTS
+        bad = "WARN" if data else "FAIL"
+        fix = DATA_FIX if data else "allow the host in the cloud environment's network settings"
+        sec = "e. hosts (data sites)" if data else "e. hosts"
         url = f"https://{h}{pth}"
         t = time.time()
         try:
             req = urllib.request.Request(url, method="GET", headers={"User-Agent": "setup-check/1.0"})
             with urllib.request.urlopen(req, timeout=5, context=ctx) as r: code = r.status
-            line("PASS", "e. hosts", h, f"HTTP {code} in {time.time() - t:.1f} s")
+            line("PASS", sec, h, f"HTTP {code} in {time.time() - t:.1f} s")
         except urllib.error.HTTPError as e:
             if e.code in (403, 405, 407) and "proxy" in str(e.headers.get("Server", "") + str(e.reason)).lower():
-                line("FAIL", "e. hosts", h, f"proxy refused (HTTP {e.code}): allow the host in the cloud environment's network settings")
+                line(bad, sec, h, f"proxy refused (HTTP {e.code}): {fix}")
             elif e.headers.get("cf-mitigated") == "challenge":
-                line("WARN", "e. hosts", h, f"reachable, but the home page answers a Cloudflare challenge (HTTP {e.code}); API paths may still work")
+                line("WARN", sec, h, f"reachable, but the home page answers a Cloudflare challenge (HTTP {e.code}); API paths may still work")
             else:
-                line("PASS", "e. hosts", h, f"reachable (HTTP {e.code})")
+                line("PASS", sec, h, f"reachable (HTTP {e.code})")
         except Exception as e:
-            line("FAIL", "e. hosts", h, f"not reachable: {str(e)[:100]}")
+            why = "proxy refused the host (403)" if "403" in str(e) else f"not reachable ({str(e)[:80]})"
+            line(bad, sec, h, f"{why}: {fix}")
 
 # ---- f. shared folder
 if os.path.isdir(DST):
@@ -189,6 +210,28 @@ else:
 for s in STARTER:
     if os.path.exists(os.path.join(DST, s)): line("PASS", "g. starter", s)
     else: line("WARN", "g. starter", s, "missing: comes from the private pack (bootstrap.sh --pack)")
+
+# ---- i. paths named in KNOW-HOW.md exist, and the router check passes
+kh = os.path.join(DST, "KNOW-HOW.md")
+if os.path.isfile(kh):
+    named, missing = [], []
+    for ln in open(kh, encoding="utf-8"):
+        for m in PATH_RE.finditer(ln):
+            p = m.group(1).rstrip(".")
+            if p.startswith(REPO_PATHS) or p in named: continue
+            named.append(p)
+            if not os.path.exists(os.path.join(DST, p)): missing.append(p)
+    for p in missing: line("FAIL", "i. paths", p, "named in KNOW-HOW.md, missing at dst: rerun bootstrap.sh --pack (refs zips), or fix the row")
+    if not missing: line("PASS", "i. paths", f"KNOW-HOW.md: {len(named)} shared-folder paths", "all exist")
+    cr = os.path.join(DST, "know-how", "check_router.py")
+    if os.path.isfile(cr):
+        rc, out = run([sys.executable, "-I", cr, "--root", DST], timeout=60)
+        miss = [l.strip() for l in out.splitlines() if "MISSING" in l]
+        line("PASS" if rc == 0 else "FAIL", "i. paths", "know-how/check_router.py", "all paths exist" if rc == 0 else f"exit {rc}: " + "; ".join(miss)[:300])
+    else:
+        line("FAIL", "i. paths", "know-how/check_router.py", "missing at dst: run kit/bootstrap.sh")
+else:
+    line("FAIL", "i. paths", "KNOW-HOW.md", "missing at dst: it comes from starter.zip (bootstrap.sh --pack)")
 
 # ---- report
 stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
