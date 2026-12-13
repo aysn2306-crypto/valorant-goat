@@ -24,14 +24,37 @@ Usage (from anywhere; paths are examples):
       --prev-timeline psych-video/draft-v8/timeline-8-2.json --allowed 2,3n,R4 \
       --script psych-video/draft-v9/SCRIPT-DRAFT9.md --ideas psych-video/draft-v9/AY-IDEAS-AUDIT.md \
       --media-root psych-video --out quality-bar/runs/draft-9  [--render path/to/draft.mp4]
+  Edit-engine video (graphics drawn in Remotion: bars, number, chapter, words, outro):
+  python3 qa_gate.py --timeline <work copy>/src/timeline.json --media-root <work copy>/public \
+      --render <work copy>/out/draft.mp4 --script <video>/SCRIPT.md --out <video>/qa/draft-1
+Drawn graphics have no file, so every graphic check (S1/S2 OCR, T4 empty open, G1 reference row, G2 glitches) reads
+them from --render; without --render the gate FAILs (G0) instead of skipping them. G1 keys a drawn graphic on its
+segment id (the "graphic" column of quality-bar/REF-REGISTRY.csv, e.g. L1 or L2.2; the line id L2 also matches).
+Media root: without --media-root the gate tries the timeline's sibling public/ (src/timeline.json -> public/), then
+edit-engine/public, then psych-video, and prints the one it used. A clip or graphic file that is not found is a FAIL.
 Needs: ffmpeg, numpy, pip install rapidocr-onnxruntime opencv-python-headless (for S1/S2)."""
 import argparse, json, os, re, subprocess, sys, statistics as st, collections, tempfile
 import numpy as np
 
-PF = "/mnt/project-files"
+PF = os.environ.get("PROJECT_FILES", "/mnt/project-files")  # --root overrides
 FPS = 30
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEAGUE_SAID = f"{PF}/lol-second-goat/draft-v26/vo-timing.json"
+DRAWN = {"bars", "number", "chapter", "words", "outro"}  # edit-engine visuals drawn in Remotion (src/graphics), no file
+
+
+def is_drawn(v): return (v or {}).get("type") in DRAWN
+
+
+def is_graphic(v): return (v or {}).get("type") == "graphic" or is_drawn(v)
+
+
+def gkey(s):
+    """a graphic's name: its file for a rendered graphic, its segment id for a drawn one"""
+    v = s.get("visual") or {}
+    return os.path.basename(v.get("src", "") or "") if v.get("type") == "graphic" else str(s.get("id"))
+
+
+def base_id(i): return str(i).split(".")[0]
 LEAGUE_CLUTTER_P90 = 40  # text blocks on one frame, League final, 90th percentile (quality-bar/LEAGUE-CALIBRATION.md)
 
 BANNED_PHRASES = {
@@ -91,6 +114,9 @@ def check_timeline(segs, rep, lines_by_id):
     graphics = collections.defaultdict(list)
     for s in segs:
         v = s.get("visual") or {}
+        if is_drawn(v):
+            graphics["drawn:" + json.dumps(v, sort_keys=True)].append((0.0, base_id(s.get("id")), s["from"]))
+            continue
         src = os.path.basename(v.get("src", "") or "")
         if not src: continue
         start = float(v.get("start") or 0); rate = float(v.get("rate") or 1); dur = s["dur"] / FPS * rate
@@ -109,10 +135,11 @@ def check_timeline(segs, rep, lines_by_id):
             rep.add("WARN", "T2", f"{src} is used under {len(ids)} different lines. Check each line is about what this clip shows: {what}")
     for src, uses in graphics.items():
         uses.sort(key=lambda u: u[2])
+        name = "a drawn " + json.loads(src[6:]).get("type", "graphic") + " graphic with the same data" if src.startswith("drawn:") else src
         for k in range(1, len(uses)):
             prev, cur = uses[k - 1], uses[k]
             if cur[1] != prev[1] and cur[0] <= prev[0] + 0.5:
-                rep.add("FAIL", "T3", f"Graphic replayed: {src} starts again at {cur[0]:.1f}s for line {cur[1]} ({ts(cur[2])}); it already played for line {prev[1]} ({ts(prev[2])}).")
+                rep.add("FAIL", "T3", f"Graphic replayed: {name} starts again at {cur[0]:.1f}s for line {cur[1]} ({ts(cur[2])}); it already played for line {prev[1]} ({ts(prev[2])}).")
 
 
 def first_content(path, start, maxdur):
@@ -126,17 +153,23 @@ def first_content(path, start, maxdur):
     return len(a) / 4
 
 
-def check_empty_open(segs, media, rep):
+def check_empty_open(segs, media, rep, render=None):
+    n = 0
     for s in segs:
         v = s.get("visual") or {}
-        if v.get("type") != "graphic": continue
-        p = media.get(os.path.basename(v.get("src", "")))
-        if not p: rep.add("WARN", "T4", f"Line {s.get('id')} ({ts(s['from'])}): graphic file not found, empty-open not checked ({v.get('src')})."); continue
-        st0 = float(v.get("start") or 0)
-        if st0 > 0.5: continue  # continuing an already-built graph
-        fc = first_content(p, st0, s["dur"] / FPS)
+        if not is_graphic(v): continue
+        if is_drawn(v):
+            if not render: continue  # G0 reports it
+            p, st0 = render, s["from"] / FPS
+        else:
+            p = media.get(os.path.basename(v.get("src", "")))
+            if not p: rep.add("FAIL", "T4", f"Line {s.get('id')} ({ts(s['from'])}): graphic file not found under the media root, empty-open not checked ({v.get('src')}). Give --media-root."); continue
+            st0 = float(v.get("start") or 0)
+            if st0 > 0.5: continue  # continuing an already-built graph
+        fc = first_content(p, st0, s["dur"] / FPS); n += 1
         if fc is not None and fc > 3:
-            rep.add("FAIL", "T4", f"Line {s.get('id')} ({ts(s['from'])}): {os.path.basename(p)} shows a title over an empty graph for {fc:.1f} s while ay talks (limit 3 s).")
+            rep.add("FAIL", "T4", f"Line {s.get('id')} ({ts(s['from'])}): {gkey(s)} shows a title over an empty graph for {fc:.1f} s while ay talks (limit 3 s).")
+    return n
 
 
 def check_diff(segs, prev, allowed, rep, prev_lines=None):
@@ -162,18 +195,19 @@ def check_screen_text(segs, media, rep, outdir, render=None):
     try:
         sys.path.insert(0, HERE); import screen_text as stx; eng = stx.ocr_engine()
     except Exception as e:
-        rep.add("WARN", "S1", f"Screen-text checks skipped (OCR not installed: {e}). pip install rapidocr-onnxruntime opencv-python-headless"); return
-    td = tempfile.mkdtemp()
+        n = sum(is_graphic(s.get("visual")) or (s.get("visual") or {}).get("type") == "image" for s in segs)
+        rep.add("FAIL" if n else "WARN", "S1", f"Screen-text checks could not run on {n} graphics and images (OCR not installed: {e}). Install it in this container: pip install rapidocr-onnxruntime opencv-python-headless (or pass --no-ocr and say in the delivery that screen text was not checked)."); return
+    td = tempfile.mkdtemp(); checked = [0]
     for s in segs:
         v = s.get("visual") or {}
-        if v.get("type") not in ("graphic", "words", "image"): continue
+        if not (is_graphic(v) or v.get("type") == "image"): continue
         dur = s["dur"] / FPS
         for frac, tag in ((0.5, "mid"), (1.0, "end")):
             if render:
                 src, t = render, s["from"] / FPS + max(0, dur * frac - 0.4)
             else:
                 src = media.get(os.path.basename(v.get("src", "")))
-                if not src or v.get("type") == "words": continue
+                if not src or is_drawn(v): continue
                 t = float(v.get("start") or 0) + max(0, dur * frac - 0.4)
             if src.lower().endswith((".png", ".jpg")):
                 p = src
@@ -181,7 +215,7 @@ def check_screen_text(segs, media, rep, outdir, render=None):
                 p = os.path.join(td, f"{s['from']}_{tag}.png")
                 subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", p])
                 if not os.path.exists(p): continue
-            f = stx.analyse(p, eng)
+            f = stx.analyse(p, eng); checked[0] += 1
             where = f"line {s.get('id')} ({ts(s['from'])}, {tag})"
             if f["banned"]: rep.add("FAIL", "S1", f"{where}: banned words on screen {f['banned']} (no source/method lines, internal codes or 'AI' on screen, ay 1 Dec 21:37).")
             if f["overlap"]: rep.add("FAIL", "S1", f"{where}: text collides: {f['overlap'][:3]}")
@@ -189,6 +223,7 @@ def check_screen_text(segs, media, rep, outdir, render=None):
             if f["edge"] and tag == "end": rep.add("FAIL", "S1", f"{where}: text cut off at the frame edge on the held frame: {f['edge'][:4]}")
             if len(f["small"]) >= 4: rep.add("WARN", "S1", f"{where}: {len(f['small'])} text blocks under 28 px at 1080p (too small on a phone): {f['small'][:5]}")
             if f["boxes"] > LEAGUE_CLUTTER_P90: rep.add("WARN", "S2", f"{where}: {f['boxes']} text blocks on screen, busier than the League final's busiest 10% ({LEAGUE_CLUTTER_P90}).")
+    rep.add("INFO", "S1", f"Screen text read on {checked[0]} frames of graphics and images.")
 
 
 def shot_sheets(segs, media, lines_by_id, outdir, render=None):
@@ -219,8 +254,24 @@ def shot_sheets(segs, media, lines_by_id, outdir, render=None):
 
 
 # ---------------- script checks ----------------
+def league_shingles():
+    """7-word runs of the League video as ay said it: draft-v26/vo-timing.json, else the carried SCRIPT-AS-SAID.md"""
+    js, md = f"{PF}/lol-second-goat/draft-v26/vo-timing.json", f"{PF}/lol-second-goat/SCRIPT-AS-SAID.md"
+    if os.path.exists(js):
+        lg = " ".join((l.get("said") or l["text"]) for l in json.load(open(js))["lines"]); src = js
+    elif os.path.exists(md):
+        lg = " ".join(re.findall(r"^\s*\d+[a-z]?\.\s+(?:\(NEW\)\s*)?(.+)$", open(md, encoding="utf-8").read(), re.M)); src = md
+    else: return None, None
+    lw = re.findall(r"[a-z']+", lg.lower())
+    return {" ".join(lw[i:i + 7]) for i in range(len(lw) - 6)}, src
+
+
 def check_script(path, rep):
     rows, heads, raw = script_lines(path)
+    if not rows:
+        rep.add("FAIL", "W1", f"Script checks could not run: 0 lines parsed from {path}. The gate reads lines written as **ID.** text (for example **L1.** The line). Rewrite the script copy in that form, or leave out --script and say so in the delivery.")
+        return {}
+    rep.add("INFO", "W1", f"{len(rows)} script lines parsed from {path}.")
     if len(heads) < 2: rep.add("FAIL", "W1", "Chapter headings missing: every script copy keeps them (ay 2 Dec).")
     text = " ".join(t for _, t in rows)
     for pat, why in BANNED_PHRASES.items():
@@ -229,9 +280,11 @@ def check_script(path, rep):
                 rep.add("FAIL", "W1", f"Line {lid}: \"{m.group(0)}\" ({why}).")
     ch = len(re.findall(r"\bchok\w*", text, re.I))
     if ch > 4: rep.add("WARN", "W1", f"'choke/choker/choking' said {ch} times; ay asked for few uses (script 8 n3).")
-    if os.path.exists(LEAGUE_SAID):
-        lg = " ".join((l.get("said") or l["text"]) for l in json.load(open(LEAGUE_SAID))["lines"]).lower()
-        lw = re.findall(r"[a-z']+", lg); shing = {" ".join(lw[i:i + 7]) for i in range(len(lw) - 6)}
+    shing, lsrc = league_shingles()
+    if shing is None:
+        rep.add("FAIL", "W1", f"League reuse check could not run: neither {PF}/lol-second-goat/draft-v26/vo-timing.json nor {PF}/lol-second-goat/SCRIPT-AS-SAID.md exists (refs delta-03 carries SCRIPT-AS-SAID.md: run kit/bootstrap.sh, or pass --root).")
+    else:
+        rep.add("INFO", "W1", f"League reuse check read {lsrc}.")
         for lid, t in rows:
             w = re.findall(r"[a-z']+", t.lower())
             hits = {" ".join(w[i:i + 7]) for i in range(len(w) - 6)} & shing
@@ -240,12 +293,15 @@ def check_script(path, rep):
     if longs: rep.add("WARN", "W1", f"{len(longs)} sentences over 30 words (League as said had 5 in the whole video). Split them so ay can read each in one breath: {', '.join(f'{a} ({b}w)' for a, b in longs[:25])}")
     dense = [(lid, len(re.findall(NUMWORD, s, re.I))) for lid, t in rows for s in sentences(t) if len(re.findall(NUMWORD, s, re.I)) >= 4]
     if dense: rep.add("WARN", "W1", f"{len(dense)} sentences carry 4+ numbers; give each number its own breath and its own moment on screen: {', '.join(f'{a} ({b})' for a, b in dense[:25])}")
+    ck = f"{PF}/skills/goat-script/check.py"
     try:
         tmp = tempfile.mktemp(suffix=".txt"); open(tmp, "w").write(text)
-        out = subprocess.run([sys.executable, f"{PF}/skills/goat-script/check.py", tmp], capture_output=True, text=True).stdout
-        rep.add("INFO", "W1", "Voice numbers (goat-script check.py; League as said: median 12, joined 58%, we/let's 5.7, worked examples 5.7):\n```\n" + out.strip() + "\n```")
+        if not os.path.exists(ck): raise RuntimeError(f"{ck} not found (run kit/bootstrap.sh, or pass --root)")
+        r = subprocess.run([sys.executable, ck, tmp], capture_output=True, text=True)
+        if r.returncode != 0 or not r.stdout.strip(): raise RuntimeError(f"exit {r.returncode}: {(r.stderr or 'no output').strip()[-300:]}")
+        rep.add("INFO", "W1", "Voice numbers (goat-script check.py; League as said: median 12, joined 58%, we/let's 5.7, worked examples 5.7):\n```\n" + r.stdout.strip() + "\n```")
     except Exception as e:
-        rep.add("WARN", "W1", f"check.py did not run: {e}")
+        rep.add("FAIL", "W1", f"Voice numbers check (goat-script check.py) could not run: {e}")
     return {lid: t for lid, t in rows}
 
 
@@ -291,7 +347,7 @@ def check_clip_ends(segs, media, rep):
         v = s.get("visual") or {}
         if v.get("type") != "video": continue
         p = media.get(os.path.basename(v.get("src", "")))
-        if not p: rep.add("WARN", "C1", f"Line {s.get('id')} ({ts(s['from'])}): clip not found, end not checked ({v.get('src')})."); continue
+        if not p: rep.add("FAIL", "C1", f"Line {s.get('id')} ({ts(s['from'])}): clip file not found under the media root, end not checked ({v.get('src')}). Give --media-root (edit engine: <work copy>/public)."); continue
         st0, rate = float(v.get("start") or 0), float(v.get("rate") or 1)
         end = st0 + s["dur"] / FPS * rate
         cuts = [c for c in scene_cuts(p, end - 1.2, end + 0.05) if end - 1.2 < c < end - 0.04]
@@ -301,16 +357,23 @@ def check_clip_ends(segs, media, rep):
 
 
 def changed_graphics(segs, prev_path, media):
-    """graphic files that are new vs the previous timeline, or rendered after it"""
-    if not prev_path: return set()
-    pt = os.path.getmtime(prev_path)
-    prev = {os.path.basename((x.get("visual") or {}).get("src", "")) for x in json.load(open(prev_path))["segs"]}
-    out = set()
+    """graphics that are new vs the previous timeline (every graphic on a first draft): rendered files that are new or
+    rendered after it, and drawn graphics whose segment id is new or whose data changed. Returns {key: seg}."""
+    prev_segs = json.load(open(prev_path))["segs"] if prev_path else None
+    pt = os.path.getmtime(prev_path) if prev_path else 0
+    prev_files = {os.path.basename((x.get("visual") or {}).get("src", "") or "") for x in prev_segs or []}
+    prev_drawn = {str(x.get("id")): json.dumps(x.get("visual"), sort_keys=True) for x in prev_segs or [] if is_drawn(x.get("visual"))}
+    out = {}
     for s in segs:
         v = s.get("visual") or {}
-        if v.get("type") != "graphic": continue
-        b = os.path.basename(v.get("src", "")); p = media.get(b)
-        if b not in prev or (p and os.path.getmtime(p) > pt): out.add(b)
+        if not is_graphic(v): continue
+        k = gkey(s)
+        if prev_segs is None: out[k] = s
+        elif is_drawn(v):
+            if prev_drawn.get(k) != json.dumps(v, sort_keys=True): out[k] = s
+        else:
+            p = media.get(k)
+            if k not in prev_files or (p and os.path.getmtime(p) > pt): out[k] = s
     return out
 
 
@@ -323,25 +386,37 @@ def check_refs(changed, rep):
         for r in csv.DictReader(open(rp)): reg[r["graphic"]] = r
     for b in sorted(changed):
         comp = b.replace("-clean.mp4", "")
-        r = reg.get(comp)
-        if not r: rep.add("FAIL", "G1", f"{comp}: new/changed graphic with no reference side-by-side in REF-REGISTRY.csv (ay 5 Dec: show the reference for every graphic)."); continue
-        sb = r["sidebyside"] if r["sidebyside"].startswith("/") else os.path.join(PF, r["sidebyside"])
-        if not os.path.exists(sb): rep.add("FAIL", "G1", f"{comp}: side-by-side file missing ({r['sidebyside']}).")
+        r = reg.get(comp) or (reg.get(base_id(comp)) if is_drawn((changed[b].get("visual"))) else None)
+        what = f"{comp} (drawn {changed[b]['visual']['type']}, line {changed[b].get('id')})" if is_drawn(changed[b].get("visual")) else comp
+        if not r: rep.add("FAIL", "G1", f"{what}: new/changed graphic with no reference side-by-side in {rp} (ay 5 Dec: show the reference for every graphic). Add a row: graphic,sidebyside,reference,frames_opened."); continue
+        sb = (r.get("sidebyside") or "").strip()
+        sbp = sb if sb.startswith("/") else os.path.join(PF, sb)
+        if not sb or not os.path.exists(sbp): rep.add("FAIL", "G1", f"{what}: side-by-side file missing ({sb or 'empty cell'}).")
+        if not (r.get("frames_opened") or "").strip() or (r.get("frames_opened") or "").strip().startswith("0"):
+            rep.add("FAIL", "G1", f"{what}: frames_opened is empty in REF-REGISTRY.csv: open the reference frames with Read and write 'n of m (paths)'.")
+    if changed: rep.add("INFO", "G1", f"Reference rows checked for {len(changed)} new or changed graphics: {', '.join(sorted(changed))}.")
 
 
-def check_glitches(changed, media, rep):
+def check_glitches(changed, media, rep, render=None):
     """G2: frame-by-frame scan of every new/changed animated graphic for one-frame jumps/flashes (a frame unlike both
-    neighbours while the neighbours match each other) and hard jumps mid-hold."""
+    neighbours while the neighbours match each other) and hard jumps mid-hold. Drawn graphics are scanned on --render."""
     for b in sorted(changed):
-        p = media.get(b)
-        if not p: continue
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "scale=160:90,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        s = changed[b]
+        if is_drawn(s.get("visual")):
+            if not render: continue  # G0 reports it
+            cut = ["-ss", f"{s['from'] / FPS:.3f}", "-t", f"{s['dur'] / FPS:.3f}", "-i", render]
+        else:
+            p = media.get(b)
+            if not p: continue
+            cut = ["-i", p]
+        raw = subprocess.run(["ffmpeg", "-v", "error", *cut, "-vf", "scale=160:90,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
         n = len(raw) // 14400
         if n < 3: continue
         a = np.frombuffer(raw[: n * 14400], np.uint8).reshape(n, 90, 160).astype(np.int16)
         d1 = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2))             # i -> i+1
         d2 = np.abs(a[2:] - a[:-2]).mean(axis=(1, 2))                  # i -> i+2
         hits = [i + 1 for i in range(n - 2) if d1[i] > 4 and d1[i + 1] > 4 and d2[i] < 0.35 * min(d1[i], d1[i + 1])]
+        rep.add("INFO", "G2", f"{b}: {n} frames scanned for one-frame glitches.")
         if hits:
             rep.add("FAIL", "G2", f"{b}: one-frame glitch at {', '.join(f'{h / FPS:.2f}s' for h in hits[:6])} (frame differs from both neighbours, which match). Check those frames (ay 5 Dec: 7:07 glitch).")
 
@@ -352,19 +427,37 @@ def main():
     ap.add_argument("--script"); ap.add_argument("--ideas"); ap.add_argument("--render")
     ap.add_argument("--media-root", action="append"); ap.add_argument("--out", required=True)
     ap.add_argument("--no-ocr", action="store_true"); ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--root", help="the project's shared folder (default $PROJECT_FILES or /mnt/project-files)")
     a = ap.parse_args(); rep = Report(); os.makedirs(a.out, exist_ok=True)
+    global PF
+    if a.root: PF = os.path.abspath(a.root)
     lines_by_id = check_script(a.script, rep) if a.script else {}
     if a.ideas: check_ideas(a.ideas, lines_by_id, rep)
     sheets = []
     if a.timeline:
         segs, total = load_tl(a.timeline)
-        media = index_media(a.media_root or [f"{PF}/psych-video"])
+        roots = a.media_root
+        if not roots:
+            td = os.path.dirname(os.path.abspath(a.timeline))
+            cands = [os.path.join(os.path.dirname(td), "public"), os.path.join(td, "public"), f"{PF}/edit-engine/public",
+                     os.path.join(os.path.dirname(os.path.dirname(HERE)), "edit-engine", "public"), f"{PF}/psych-video"]
+            roots = [next((c for c in cands if os.path.isdir(c)), cands[-1])]
+            how = "auto-detected"
+        else: how = "from --media-root"
+        print(f"media root ({how}): {', '.join(roots)}")
+        rep.add("INFO", "M0", f"Media root ({how}): {', '.join(roots)}")
+        media = index_media(roots)
+        drawn = [s for s in segs if is_drawn(s.get("visual"))]
+        if drawn and not a.render:
+            rep.add("FAIL", "G0", f"{len(drawn)} drawn graphics ({', '.join(str(s.get('id')) for s in drawn[:12])}) have no file, so OCR, empty open and glitch checks need the draft: run again with --render <draft.mp4>.")
+        rep.add("INFO", "G0", f"{sum(is_graphic(s.get('visual')) for s in segs)} graphics in the timeline ({len(drawn)} drawn in Remotion).")
         check_timeline(segs, rep, lines_by_id)
-        check_empty_open(segs, media, rep)
+        n4 = check_empty_open(segs, media, rep, a.render)
+        rep.add("INFO", "T4", f"Empty-open check measured {n4} graphics.")
         if a.prev_timeline: check_diff(segs, load_tl(a.prev_timeline)[0], set(x.strip() for x in a.allowed.split(",") if x.strip()), rep)
         check_clip_ends(segs, media, rep)
         ch = changed_graphics(segs, a.prev_timeline, media)
-        check_refs(ch, rep); check_glitches(ch, media, rep)
+        check_refs(ch, rep); check_glitches(ch, media, rep, a.render)
         if not a.no_ocr: check_screen_text(segs, media, rep, a.out, a.render)
         if not a.no_sheets: sheets = shot_sheets(segs, media, lines_by_id, a.out, a.render)
     if a.render: check_render(a.render, rep)

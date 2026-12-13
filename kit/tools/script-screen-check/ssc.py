@@ -28,6 +28,21 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 FPS = 30
 SKIP = set()
+# Graphics: a rendered graphic file ("graphic"), a still ("image"), or a visual the edit engine draws in Remotion
+# (kit/edit-engine/src/graphics: bars, number, chapter, words, outro), which has no file and is read off the render.
+DRAWN = {"bars", "number", "chapter", "words", "outro"}
+GFX = {"graphic", "image"} | DRAWN
+
+def is_gfx(sg): return bool(sg) and (sg.get("visual") or {}).get("type") in GFX
+
+def voiced(sg):
+    """a segment the voice plays over: psych timelines put graphics in "talk" segments, the edit engine has its own
+    voiced "graphic" kind"""
+    return bool(sg) and sg.get("kind") in ("talk", "graphic")
+
+def gfx_key(s):
+    v = s.get("visual") or {}
+    return v.get("src") or ("drawn:" + str(s.get("id")).split(".")[0])
 
 # ---------------- helpers ----------------
 def norm(w):
@@ -179,7 +194,7 @@ def main():
     tl_cuts = []
     for k in range(1, len(segs)):
         p, s = segs[k - 1], segs[k]
-        if (p["visual"].get("src"), p["visual"].get("type")) != (s["visual"].get("src"), s["visual"].get("type")):
+        if (p["visual"].get("src"), p["visual"].get("type"), p["visual"].get("src") or p["id"]) != (s["visual"].get("src"), s["visual"].get("type"), s["visual"].get("src") or s["id"]):
             tl_cuts.append(s["from"] / FPS)
     bounds = sorted(set([0.0] + [round(x, 3) for x in det] + [round(x, 3) for x in tl_cuts] + [T["total"] / FPS]))
     merged = [bounds[0]]
@@ -246,6 +261,10 @@ def main():
     def talking(t):
         return any(w["t0"] - 0.05 <= t <= w["t1"] + 0.05 for w in words)
 
+    gsegs = [s for s in segs if is_gfx(s)]
+    gstat = defaultdict(int)
+    print(f"graphics in the timeline: {len(gsegs)} ({sum((s['visual'].get('type') in DRAWN) for s in gsegs)} drawn in Remotion: "
+          f"{', '.join(str(s['id']) + ' ' + s['visual'].get('type') for s in gsegs if s['visual'].get('type') in DRAWN)[:200]})")
     flags = []
     def flag(kind, sev, t0, t1, lid, said_txt, screen_txt, ev="", note=""):
         flags.append(dict(kind=kind, sev=sev, t0=round(t0, 2), t1=round(t1, 2), id=lid, said=said_txt, screen=screen_txt, evidence=ev, note=note))
@@ -258,7 +277,7 @@ def main():
     # ---- per shot: CONFLICT / UNSUPPORTED ----
     for (s0, s1) in shots:
         sg = seg_at((s0 + s1) / 2)
-        if not sg or sg["kind"] != "talk" or sg["id"] in SKIP: continue
+        if not voiced(sg) or sg["id"] in SKIP: continue
         st = [x for x in said if s0 - 0.2 <= (x[1] + x[2]) / 2 < s1]
         if not st: continue
         ev, texts, files = evidence(s0, s1)
@@ -272,7 +291,7 @@ def main():
                 bad = {v for v in vk if any(v in CONF[s] for s in sk)}
                 if not bad: continue
                 vk = bad
-            if kind == "team" and vis_type == "graphic": continue  # graphs show many teams on purpose
+            if kind == "team" and (vis_type == "graphic" or vis_type in DRAWN): continue  # graphs show many teams on purpose
             flag("CONFLICT", 1, s0, s1, lid, f"says {', '.join(sorted(sk))}: \"{line_text(lid, s0, s1)}\"",
                  f"shows {', '.join(sorted(vk))}", "; ".join(f"{k}:{'/'.join(sorted(ev[k]))}" for k in sorted(vk)), ", ".join(sorted(files)))
         if vis_type == "video" and s1 - s0 >= 2.0:
@@ -289,7 +308,8 @@ def main():
         if lid in SKIP: continue
         for v, t0, t1, txt, fl in spoken_numbers(ws):
             sg = seg_at((t0 + t1) / 2)
-            if not sg or sg["visual"].get("type") not in ("graphic", "image"): continue
+            if not is_gfx(sg): continue
+            gstat["number_said"] += 1
             s0, s1 = shot_of((t0 + t1) / 2)
             frs = frames_in(max(s0, t0 - 1.0), min(s1, t1 + 2.5))
             vals = screen_numbers(frs)
@@ -317,7 +337,7 @@ def main():
     # ---- GRAPH_MISSING: the line names a team / event / stage, the graph on screen never shows it ----
     for (s0, s1) in shots:
         sg = seg_at((s0 + s1) / 2)
-        if not sg or sg["kind"] != "talk" or sg["visual"].get("type") not in ("graphic", "image") or sg["id"] in SKIP: continue
+        if not voiced(sg) or not is_gfx(sg) or sg["id"] in SKIP: continue
         st = [x for x in said if s0 - 0.2 <= (x[1] + x[2]) / 2 < s1 and TERMS[x[0]]["kind"] in ("event", "stage")]
         if not st: continue
         ev, texts, files = evidence(s0, s1)
@@ -330,10 +350,11 @@ def main():
     # ---- EMPTY (graphics) ----
     runs = []  # contiguous graphic runs with the same source
     for s in segs:
-        if s["visual"].get("type") != "graphic" or s["kind"] != "talk": continue
+        if (s["visual"].get("type") not in ("graphic",) and s["visual"].get("type") not in DRAWN) or not voiced(s): continue
         a0, a1 = s["from"] / FPS, (s["from"] + s["dur"]) / FPS
-        if runs and runs[-1][2] == s["visual"].get("src") and abs(runs[-1][1] - a0) < 0.05: runs[-1][1] = a1; runs[-1][3].append(s["id"])
-        else: runs.append([a0, a1, s["visual"].get("src"), [s["id"]]])
+        if runs and runs[-1][2] == gfx_key(s) and abs(runs[-1][1] - a0) < 0.05: runs[-1][1] = a1; runs[-1][3].append(s["id"])
+        else: runs.append([a0, a1, gfx_key(s), [s["id"]]])
+    gstat["empty_runs"] = len(runs)
     import numpy as np, cv2
     fdir = os.path.join(a.out, "frames")
     def mask(t):
@@ -346,7 +367,8 @@ def main():
     for a0, a1, src, ids in runs:
         if all(i in SKIP for i in ids): continue
         frs = frames_in(a0, a1)
-        if len(frs) < 4: continue
+        if len(frs) < 4: gstat["empty_short"] += 1; continue
+        gstat["empty_checked"] += 1
         ms = [(fr, mask(fr["t"])) for fr in frs]
         ms = [(fr, m) for fr, m in ms if m is not None]
         if not ms: continue
@@ -367,7 +389,7 @@ def main():
                     lid = (seg_at(run_s + 0.01) or {}).get("id", ids[0])
                     flag("EMPTY", 1, run_s, end, lid, f"\"{' '.join(w['word'] for w in words if run_s <= w['t0'] < end)[:200]}\"",
                          f"graph drawn to {low:.0%} of its full state for {end - run_s:.1f} s while the voice talks",
-                         "pixels", os.path.basename(src))
+                         "pixels", src if str(src).startswith("drawn:") else os.path.basename(src))
                 run_s = None
 
     # ---- CUE: a cut inside a line brings in a shot that names something the line says, but not on that word ----
@@ -377,7 +399,7 @@ def main():
         prv = next(((s0, s1) for s0, s1 in shots if abs(s1 - c) < 0.01), None)
         if not nxt or not prv: continue
         sg = seg_at(c + 0.05)
-        if not sg or sg["kind"] != "talk" or sg["id"] in SKIP: continue
+        if not voiced(sg) or sg["id"] in SKIP: continue
         inside = [w for w in words if w["t0"] - 0.6 <= c <= w["t1"] + 0.6]
         if not inside or c - line_start.get(inside[0]["id"], c) < 0.5: continue  # cuts on a line's first word are planned per line
         ev_in, _, f_in = evidence(nxt[0], min(nxt[1], nxt[0] + 3))
@@ -401,13 +423,13 @@ def main():
     # ---- LONG_SHOT: one footage shot under the voice for 12 s+, or one graphic whose text stays the same for 15 s+ ----
     for (s0, s1) in shots:
         sg = seg_at((s0 + s1) / 2)
-        if not sg or sg["kind"] != "talk" or sg["id"] in SKIP or s1 - s0 < 12: continue
+        if not voiced(sg) or sg["id"] in SKIP or s1 - s0 < 12: continue
         if not any(s0 <= w["t0"] < s1 for w in words): continue
         typ = sg["visual"].get("type")
         frs = frames_in(s0, s1); n = max(1, len(frs) // 3)
         a_ = set(x for f in frs[:n] for x in f["text"]); b_ = set(x for f in frs[-n:] for x in f["text"])
         jac = len(a_ & b_) / max(1, len(a_ | b_))
-        if typ == "video" or (typ in ("graphic", "image") and s1 - s0 >= 15 and jac >= 0.6):
+        if typ == "video" or (typ in GFX and s1 - s0 >= 15 and jac >= 0.6):
             what = "one footage shot" if typ == "video" else "one graphic with the same text on screen"
             flag("LONG_SHOT", 3, s0, s1, sg["id"], f"\"{line_text(sg['id'], s0, s1)[:200]}\"", f"{what} for {s1 - s0:.0f} s under the voice",
                  "cuts" if typ == "video" else "ocr", os.path.basename(sg["visual"].get("src", "")))
@@ -426,7 +448,11 @@ def main():
         for n, f in enumerate(flags, 1): w.writerow(dict(f, n=n, time=fmt(f["t0"])))
     json.dump(flags, open(os.path.join(a.out, "flags.json"), "w"), indent=1)
     if not a.no_sheets: sheets(a.render, flags, os.path.join(a.out, "sheets"), words)
-    write_report(a, flags, len(words), len(shots), len(frames), words)
+    gline = (f"Graphics checked: {len(gsegs)} in the timeline ({sum((s['visual'].get('type') in DRAWN) for s in gsegs)} drawn in Remotion); "
+             f"numbers said over a graphic: {gstat['number_said']}; EMPTY runs: {gstat['empty_runs']} "
+             f"({gstat['empty_checked']} measured, {gstat['empty_short']} under 2 s so not measured).")
+    print(gline)
+    write_report(a, flags, len(words), len(shots), len(frames), words, gline)
     print(len(flags), "flags ->", os.path.join(a.out, "REPORT.md"))
 
 def fmt(t):
@@ -460,11 +486,12 @@ def sheets(render, flags, out, words):
     for x in os.listdir(out):
         if x.startswith("_t"): os.remove(os.path.join(out, x))
 
-def write_report(a, flags, nw, ns, nf, words):
+def write_report(a, flags, nw, ns, nf, words, gline=""):
     from collections import Counter
     src = Counter(w["src"] for w in words)
     L = [f"# Script vs screen: {os.path.basename(a.render)}", "",
          f"Words timed: {nw} ({', '.join(f'{k} {v}' for k, v in src.items())}). Shots: {ns}. Frames read: {nf}.",
+         gline,
          f"Flags: {len(flags)} ({', '.join(f'{k} {v}' for k, v in Counter(f['kind'] for f in flags).most_common())}).",
          "Sheets: sheets/flag_NNN.jpg (3 frames with the words said at each). Severity 1 = look first.", "",
          "| # | Time | Kind | Sev | Line | Said | Screen | Evidence |", "|---|---|---|---|---|---|---|---|"]

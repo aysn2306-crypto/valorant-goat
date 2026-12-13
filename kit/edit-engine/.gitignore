@@ -4,3 +4,4 @@ render-cache/
 public/_local/
 demo/media/
 *.part.*
+lines.json

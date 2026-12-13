@@ -15,7 +15,7 @@ cut.json
   breath  seconds of air after each voice line (default 0.25)
   music   {"tracks": ["music/bed_a.mp3", ...], "vol": 0.10, "duck": 0.35, "fadeAfterClip": 1.5}
   items   in order, each one of:
-    {"kind": "talk", "id": "L1", "vo": "vo/L1.wav", "shots": [{"visual": {...}, "weight": 2}, ...], "music": true}
+    {"kind": "talk", "id": "L1", "vo": "vo/L1.wav", "text": "the line as written", "shots": [{"visual": {...}, "weight": 2}, ...], "music": true}
         the voice plays over one or more shots, the line's length split by weight. Visual: video (b-roll), image, ...
     {"kind": "graphic", "id": "L2", "vo": "vo/L2.wav", "visual": {"type": "bars", ...}}
         a graphic drawn in Remotion (src/graphics), timed to the voice. Without "vo", give "dur" in seconds.
@@ -27,6 +27,8 @@ cut.json
         a chapter card; the music runs alone and the next chapter starts the next track. hold=true is a graph's
         held last beat instead (music lifts, no track change).
   Optional per item: "music": false (no bed under it), "fadeIn"/"fadeOut" (seconds, picture and clip sound).
+  "text" on a talk or graphic item: the line's words. plan.py writes them to lines.json ([{id, text}], one entry per
+  scene of the line) for tools/script-screen-check (--lines lines.json --vo public/_local/vo) and line_sheets.py.
 
 Timeline format (kept from the psych planner so voice_gaps.py, footage_freeze.py and music_map.py read it):
   {fps, total, segs: [{from, dur, kind, id, vo, voDur, visual, subs, tag, clipAudio, fadeIn, fadeOut}],
@@ -109,6 +111,7 @@ def place_visual(v):
 
 
 segs, music_on, t = [], [], 0
+LINES, NOTEXT = [], []
 for it in CUT["items"]:
     k = it["kind"]
     if k in ("talk", "graphic"):
@@ -142,6 +145,9 @@ for it in CUT["items"]:
                 segs.append(dict(from_=t, dur=hold, kind=k, id=seg["id"] + "-hold", visual=dict(type="image", src=last_frame(v["src"]))))
                 music_on.append((t, hold, it.get("music", True))); t += hold
         if it.get("fadeOut"): segs[-1]["fadeOut"] = fr(it["fadeOut"])
+        if vp:
+            if not it.get("text"): NOTEXT.append(it["id"])
+            LINES.extend(dict(id=x["id"], line=it["id"], text=it.get("text", "")) for x in segs if x["id"] == it["id"] or x["id"].startswith(it["id"] + "."))
     elif k == "clip":
         a, b = float(it["in"]), float(it["out"])
         if b > media_len(it["src"]) + 0.01: sys.exit(f"clip {it['id']}: out {b} is past the end of {it['src']} ({media_len(it['src']):.2f} s)")
@@ -216,6 +222,7 @@ out = dict(fps=FPS, total=t, segs=[{("from" if k == "from_" else k): v for k, v 
            duckLevel=float(MUS.get("duck", 0.35)))
 os.makedirs(os.path.join(ENG, "src"), exist_ok=True)
 json.dump(out, open(os.path.join(ENG, "src", "timeline.json"), "w"), indent=1)
+json.dump(LINES, open(os.path.join(ENG, "lines.json"), "w"), indent=1)  # for script-screen-check and line_sheets.py
 
 # ---- copy the media the cut uses into public/_local (copies, not links: the Remotion server 404s on symlinks);
 # files the cut no longer uses are removed, freeze stills are kept
@@ -239,6 +246,7 @@ kinds = {}
 for s in segs: kinds[s["kind"]] = kinds.get(s["kind"], 0) + 1
 print(f"{len(segs)} scenes ({', '.join(f'{v} {k}' for k, v in sorted(kinds.items()))}), {t} frames = {t / FPS:.2f} s, "
       f"{len(out['music'])} music bed(s), {len(out['ducks'])} duck(s)")
+print(f"lines.json: {len(LINES)} entries" + (f"; NO TEXT for {', '.join(NOTEXT)} (add \"text\" to those items: script-screen-check needs it)" if NOTEXT else ""))
 print("MISSING MEDIA:", missing or "none")
 print("FOOTAGE THAT WOULD FREEZE (held on its last frame):", FROZEN or "none")
 sys.exit(1 if missing else 0)

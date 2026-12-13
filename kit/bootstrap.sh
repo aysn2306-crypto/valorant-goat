@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # bootstrap.sh: put the kit's tools into a new project's shared folder, at the same relative paths the skills name.
 #
-#   bash kit/bootstrap.sh [--pack <dir>] [--dst /mnt/project-files]
+#   bash kit/bootstrap.sh [--pack <dir>] [--dst /mnt/project-files] [--install-deps]
 #
 # Copies every file under kit/ (except bootstrap.sh, setup_check.py and README.md) to <dst>/<same path>.
 # kit/edit-engine/ goes to <dst>/edit-engine/ without node_modules, out, render-cache, public/_local, demo/media.
@@ -16,24 +16,39 @@
 #   text files             START-HERE.md, PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md and
 #                          skills-batch/SKILL-BATCH.md are copied to <dst>/handoff/<same path> (never overwritten), so
 #                          the seed and the setup notes survive the setup thread
+#   skills-batch/zips/*.zip each zip's <name>/SKILL.md is written to <dst>/handoff/skills-batch/<name>.SKILL.md
+#                          (replaced when the pack has a newer one), so setup_check.py can tell an old saved account
+#                          skill from the one in the pack
+#   A zip named in REFS-MANIFEST.md that is not in the pack's refs/ is listed as a WARN (the PC-off case: a chat
+#   upload that left zips out); setup_check.py then FAILs on the folders and paths it would have filled.
+# --install-deps: pip install the OCR packages the checkers need in this container (rapidocr-onnxruntime,
+#   opencv-python-headless). Each new cloud container starts without them; qa_gate and script-screen-check need them.
 # Afterwards: python3 kit/setup_check.py --dst <dst>
 set -uo pipefail
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DST=/mnt/project-files
 PACK=""
+DEPS=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --dst) DST="$2"; shift 2 ;;
     --pack) PACK="$2"; shift 2 ;;
-    -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --install-deps) DEPS=1; shift ;;
+    -h|--help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $1"; exit 1 ;;
   esac
 done
 mkdir -p "$DST" || { echo "cannot create $DST"; exit 1; }
 DST="$(cd "$DST" && pwd)"
 
-new=0; same=0; side=0; zips_ok=0; zips_bad=0; zip_files=0
-SIDE_LIST=(); WRITTEN=(); HLIST=(); HWRITTEN=()
+new=0; same=0; side=0; zips_ok=0; zips_bad=0; zip_files=0; zips_absent=0
+SIDE_LIST=(); WRITTEN=(); HLIST=(); HWRITTEN=(); SKWRITTEN=()
+
+if [[ $DEPS -eq 1 ]]; then
+  echo "installing the OCR packages: pip install rapidocr-onnxruntime opencv-python-headless"
+  python3 -m pip install -q rapidocr-onnxruntime opencv-python-headless 2>&1 | grep -v -i "warning\|notice" || true
+  python3 -c "import cv2, rapidocr_onnxruntime" 2>/dev/null && echo "OCR packages: installed" || echo "OCR packages: install FAILED (see above)"
+fi
 
 # ---- 1. the kit's own files
 while IFS= read -r -d '' f; do
@@ -77,6 +92,38 @@ if [[ -n "$PACK" ]]; then
     if unzip -n -q "$z" -d "$DST"; then zips_ok=$((zips_ok + 1)); zip_files=$((zip_files + n)); echo "refs/$name: md5 OK, $n files"
     else zips_bad=$((zips_bad + 1)); echo "refs/$name: unzip FAILED"; fi
   done
+  # every zip the manifest names must be in the pack (PC-off fallback: a chat upload can leave some out)
+  if [[ -f "$MAN" ]]; then
+    ABSENT=()
+    while IFS= read -r zn; do
+      [[ -f "$PACK/refs/$zn" ]] || ABSENT+=("$zn")
+    done < <(awk -F'|' '{gsub(/^[ \t`]+|[ \t`]+$/, "", $2); if ($2 ~ /\.zip$/) print $2}' "$MAN")
+    zips_absent=${#ABSENT[@]}
+    if [[ $zips_absent -gt 0 ]]; then
+      echo "WARN: $zips_absent zips named in REFS-MANIFEST.md are not in $PACK/refs/ (their references will be missing; get them from ay's PC folder or the old project's Library and run this again):"
+      printf '  %s\n' "${ABSENT[@]}"
+    fi
+  else
+    echo "WARN: no refs/REFS-MANIFEST.md in the pack: no reference zip can be checked or unpacked"
+  fi
+  # each skill zip's SKILL.md, for setup_check's old-version test (replaced when different: it is a copy, not a note)
+  skn=0
+  for z in "$PACK"/skills-batch/zips/*.zip; do
+    [[ -e "$z" ]] || continue
+    name=$(basename "$z" .zip)
+    d="$DST/handoff/skills-batch/$name.SKILL.md"
+    mkdir -p "$(dirname "$d")"
+    tmp=$(mktemp)
+    if unzip -p "$z" "$name/SKILL.md" > "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then
+      if ! cmp -s "$tmp" "$d"; then cp "$tmp" "$d" && SKWRITTEN+=("$name"); fi
+      skn=$((skn + 1))
+    else
+      echo "skills-batch/zips/$name.zip: no $name/SKILL.md inside"
+    fi
+    rm -f "$tmp"
+  done
+  [[ -d "$PACK/skills-batch/zips" ]] && echo "skill reference copies: $skn in $DST/handoff/skills-batch/ (${#SKWRITTEN[@]} new or replaced)" \
+    || echo "WARN: no skills-batch/zips/ in the pack: setup_check cannot tell an old saved skill from the new one"
   # the pack's text files into <dst>/handoff/ (never overwrite)
   hnew=0; hsame=0; hkept=0
   for rel in START-HERE.md PROJECT-INSTRUCTIONS.txt refs/REFS-MANIFEST.md skills-batch/SKILL-BATCH.md; do
@@ -101,7 +148,7 @@ fi
 
 # ---- 3. re-read what was written (the shared folder is a network mount: check after it settles)
 bad=0
-if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} )) -gt 0 && "${KIT_NO_VERIFY:-0}" != 1 ]]; then
+if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} + ${#SKWRITTEN[@]} )) -gt 0 && "${KIT_NO_VERIFY:-0}" != 1 ]]; then
   sleep 10
   for rel in "${WRITTEN[@]}"; do
     src="$KIT/${rel%.from-kit}"
@@ -110,6 +157,10 @@ if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} )) -gt 0 && "${KIT_NO_VERIFY:-0}" != 
   for rel in "${HWRITTEN[@]}"; do
     cmp -s "$PACK/$rel" "$DST/handoff/$rel" || { echo "VERIFY FAILED: $DST/handoff/$rel"; bad=$((bad + 1)); }
   done
+  for name in "${SKWRITTEN[@]}"; do
+    unzip -p "$PACK/skills-batch/zips/$name.zip" "$name/SKILL.md" | cmp -s - "$DST/handoff/skills-batch/$name.SKILL.md" \
+      || { echo "VERIFY FAILED: $DST/handoff/skills-batch/$name.SKILL.md"; bad=$((bad + 1)); }
+  done
 fi
 
 echo
@@ -117,7 +168,7 @@ if [[ $side -gt 0 ]]; then
   echo "Different files already there (kit copy written beside them as .from-kit; compare and pick one):"
   printf '  %s\n' "${SIDE_LIST[@]}"
 fi
-echo "kit files: $new new, $same already identical, $side written as .from-kit; pack zips: $zips_ok unzipped ($zip_files files), $zips_bad skipped or failed; verify failures: $bad"
+echo "kit files: $new new, $same already identical, $side written as .from-kit; pack zips: $zips_ok unzipped ($zip_files files), $zips_bad skipped or failed, $zips_absent named in the manifest but not in the pack; verify failures: $bad"
 echo "destination: $DST"
 echo "next: python3 $KIT/setup_check.py --dst $DST"
 [[ $bad -eq 0 && $zips_bad -eq 0 ]]

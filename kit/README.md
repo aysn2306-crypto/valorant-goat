@@ -22,20 +22,25 @@ yt_storyboard.py were synced).
 ```bash
 git clone https://github.com/aysn2306-crypto/valorant-goat && cd valorant-goat
 # kit/ missing on main (kit PR not merged yet)? take it from the kit branch without switching branch:
-#   git fetch origin claude/project-thread-gqvkh2 && git checkout FETCH_HEAD -- kit
-bash kit/bootstrap.sh --pack <private pack folder> --dst /mnt/project-files
+#   git fetch origin claude/project-thread-gqvkh2 && git checkout FETCH_HEAD -- kit && git reset -q -- kit
+bash kit/bootstrap.sh --pack <private pack folder> --dst /mnt/project-files [--install-deps]
 python3 kit/setup_check.py --dst /mnt/project-files      # writes /mnt/project-files/SETUP-CHECK.md
 ```
 - `bootstrap.sh` copies every kit file to the same path under `--dst`, never overwrites (a different file already
   there gets the kit copy beside it as `<file>.from-kit`, listed at the end), and is safe to run twice. With `--pack`
   it unzips `starter.zip` (rules, know-how, index, voice guide, reference registry) and every `refs/*.zip` whose md5
   matches `refs/REFS-MANIFEST.md`, with `unzip -n`, and copies the pack's text files (START-HERE.md,
-  PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md, skills-batch/SKILL-BATCH.md) to `<dst>/handoff/`. It
-  re-reads what it wrote after 10 s (the shared folder is a network mount).
-- `setup_check.py` checks the account skills (and flags old versions), every kit tool at its path, Python modules,
+  PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md, skills-batch/SKILL-BATCH.md) to `<dst>/handoff/`, and
+  each `skills-batch/zips/<name>.zip`'s SKILL.md to `<dst>/handoff/skills-batch/<name>.SKILL.md`. It WARNs with every
+  zip REFS-MANIFEST.md names that the pack lacks, and re-reads what it wrote after 10 s (the shared folder is a network
+  mount). `--install-deps` pip installs the OCR packages (rapidocr-onnxruntime, opencv-python-headless) that qa_gate
+  and script-screen-check need; every new container starts without them.
+- `setup_check.py` checks the account skills (FAIL when a saved SKILL.md differs from the pack's copy: an old version is
+  saved), every kit tool at its path, Python modules,
   ffmpeg and node, key names (never values), the hosts we use (the data sites a gear video needs only WARN), the
   shared folder (free space, a write and re-read after 10 s), the starter and handoff files, and that every
-  shared-folder path in KNOW-HOW.md exists (plus `know-how/check_router.py`). FAIL lines are what to fix first.
+  shared-folder path in KNOW-HOW.md exists (plus `know-how/check_router.py` and the folders each REFS-MANIFEST.md zip
+  fills), and WARNs with the shared-folder text files that mention Gemini outside a ban line. FAIL lines are what to fix first.
   What it does not do: tools with argparse and light imports run `--help`, the rest only compile (`py_compile`,
   `bash -n`, `node --check`). It never runs check.py, ledger.py, qa_gate.py or the renderer on real input: the
   bootstrap skill's smoke tests do that.
@@ -67,14 +72,14 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 
 | Path | What it does | Setup | Example |
 |---|---|---|---|
-| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; any FAIL blocks the draft (exit 1) | numpy | `python3 qa_gate.py --help` |
+| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; drawn edit-engine visuals count as graphics (read from `--render`); any FAIL blocks the draft (exit 1) | numpy; OCR: rapidocr-onnxruntime, opencv-python-headless | `python3 qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 --out qa/1` |
 | `quality-bar/tools/screen_text.py` | OCR of frames: clutter, small text, text off the edge, overlaps | opencv-python-headless, rapidocr_onnxruntime | `python3 screen_text.py draft.mp4 --every 10` |
 | `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut; edit-engine graphics are measured on the render; exit 1 when a graphic could not be measured | numpy | `python3 hold_check.py timeline.json public/ --render draft.mp4` |
 | `quality-bar/tools/locked_diff.py` | scenes ay did not flag are unchanged between drafts | numpy | `python3 locked_diff.py --help` |
 | `skills/refresh-12dec/tools/voice_gaps.py` | stretches where the voice should play but only music does | ffmpeg | `python3 voice_gaps.py draft.mp4 timeline.json` |
 | `skills/refresh-12dec/tools/footage_freeze.py` | footage that turned into a still | ffmpeg | `python3 footage_freeze.py draft.mp4 timeline.json` |
 | `skills/refresh-12dec/tools/caster_words.py` | what the casters say in a clip, word by word, and where it can end | `ELEVENLABS_API_KEY` | `python3 caster_words.py clip.mp4 1:20 1:45` |
-| `skills/refresh-12dec/tools/ledger.py` | ay's asks ledger for any video: init, build, gate | none | `python3 ledger.py gate <video folder>` |
+| `skills/refresh-12dec/tools/ledger.py` | ay's asks ledger for any video: init, build, gate (ids T1 or T001; a line that does not parse blocks the gate) | none | `python3 ledger.py gate <video folder>` |
 | `psych-video/overnight-9dec/tools/music_map.py` | every place the bed stops, jumps or changes song | none | `python3 music_map.py timeline.json` |
 | `psych-video/overnight-9dec/tools/flash_scan.py` | 1 to 6 frame flashes in a render | numpy | `python3 flash_scan.py draft.mp4` |
 | `psych-video/overnight-9dec/tools/handovers.py` | clip to voice handovers: level and gap | numpy | `python3 handovers.py draft.mp4 timeline.json` |

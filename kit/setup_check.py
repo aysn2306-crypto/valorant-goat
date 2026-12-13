@@ -4,11 +4,14 @@
     python3 kit/setup_check.py [--dst /mnt/project-files] [--skills-root /root/.claude/skills/synced] [--no-net]
 
 Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FAIL:
-  a. account skills present (synced copies), with each one's date, and WARN when one still talks about Gemini
-     outside a ban line (an old version: the current ones ban it)
+  a. account skills present (synced copies), with each one's date. Each saved SKILL.md is compared with the pack's
+     copy in <dst>/handoff/skills-batch/<name>.SKILL.md (bootstrap.sh --pack writes it): identical = PASS,
+     different = FAIL (an old version is saved: upload <name>.zip from the pack), not saved = FAIL. Without the
+     pack's copy it falls back to WARN when the skill talks about Gemini outside a ban line
   b. every kit tool is in <dst> at its kit path; .py files compile, .sh pass bash -n, .js/.mjs pass node --check,
      and --help runs for argparse tools whose imports are installed and light
-  c. Python modules the checkers need (WARN with the pip line), ffmpeg, ffprobe, node
+  c. Python modules the checkers need (WARN with the exact pip line; bootstrap.sh --install-deps installs them),
+     ffmpeg, ffprobe, node
   d. key NAMES in the environment (values are never printed)
   e. hosts reachable through the proxy (5 s, a plain request; any HTTP answer counts as reachable). The hosts our
      tools need FAIL when refused; the data hosts a gear or any-topic video needs (rtings, techpowerup, eloshapes,
@@ -16,8 +19,11 @@ Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FA
   f. the shared folder: free space, files at the top level, a test file written, re-read after 10 s, deleted
   g. starter files at <dst>, including the pack's text files in <dst>/handoff/ (WARN when missing: they come from the
      private pack)
-  i. paths: every shared-folder path named in <dst>/KNOW-HOW.md exists in <dst> (FAIL otherwise), and
-     know-how/check_router.py --root <dst> exits 0 (FAIL otherwise)
+  i. paths: every shared-folder path named in <dst>/KNOW-HOW.md exists in <dst> (FAIL otherwise),
+     know-how/check_router.py --root <dst> exits 0 (FAIL otherwise), and every folder REFS-MANIFEST.md names for a
+     reference zip exists (FAIL: that zip was not unpacked)
+  j. Gemini: every text file in <dst> (md, txt, csv, tsv, json) is scanned for "Gemini" outside a ban line; WARN
+     with the list (ay banned Gemini: no thread may use, suggest or mention it)
   h. a summary line
 What it does NOT do: it never runs check.py, ledger.py, qa_gate.py or the renderer on real input. Tools with argparse
 and light imports run --help; every other .py only compiles. The bootstrap skill's smoke tests run the real thing.
@@ -37,7 +43,8 @@ DST = os.path.abspath(A.dst)
 SKILLS = ("ay-project-workflow ay-video-rules ay-draft-fix-gate ay-voiceover stats-graph-build stats-video-sound goat-script "
           "video-council video-reference-study gameplay-clip-editing expert-video-study ai-motion-shot-prompts overnight-run "
           "video-project-bootstrap new-video-kickoff stats-data-sources gpt-tandem ay-video-packaging").split()
-MODULES = [("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("PIL", "pillow"), ("rapidocr_onnxruntime", "rapidocr_onnxruntime")]
+MODULES = [("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("PIL", "pillow"), ("rapidocr_onnxruntime", "rapidocr-onnxruntime")]
+OCR_LINE = "pip install rapidocr-onnxruntime opencv-python-headless"
 KEYS = ["ELEVENLABS_API_KEY"]
 HOSTS = {"huggingface.co": "/", "api.elevenlabs.io": "/", "www.vlr.gg": "/", "lol.fandom.com": "/api.php?action=query&meta=siteinfo&format=json",
          "registry.npmjs.org": "/", "pypi.org": "/"}  # Leaguepedia: the API path the tools use (its home page answers a Cloudflare challenge)
@@ -69,16 +76,26 @@ def run(cmd, timeout=30, cwd=None):
         return 127, str(e)
 
 # ---- a. account skills
-BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|\bno gemini\b|(?:don't|do not) use gemini", re.I)
+BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|ay banned[^.\n]*gemini|gemini removed|\bno gemini\b|(?:don't|do not) use gemini", re.I)
+REFCOPY = os.path.join(DST, "handoff", "skills-batch")
+def norm_skill(t): return "\n".join(l.rstrip() for l in t.replace("\r\n", "\n").split("\n")).strip()
 for name in SKILLS:
     hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md")))
     if not hits:
-        line("FAIL", "a. skills", name, f"no {A.skills_root}/*/{name}/SKILL.md: add or update it in claude.ai skill settings"); continue
+        line("FAIL", "a. skills", name, f"not saved (no {A.skills_root}/*/{name}/SKILL.md): upload {name}.zip from the pack's skills-batch/zips/ at https://claude.ai/customize/skills (\"+\")"); continue
     p = hits[-1]
     mt = datetime.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
-    gem = [l for l in open(p, encoding="utf-8", errors="replace") if "gemini" in l.lower() and not BAN.search(l)]
-    if gem: line("WARN", "a. skills", name, f"{mt}; mentions Gemini outside a ban line ({len(gem)} line(s)): old version, upload the newest")
-    else: line("PASS", "a. skills", name, mt)
+    ref = os.path.join(REFCOPY, f"{name}.SKILL.md")
+    saved = open(p, encoding="utf-8", errors="replace").read()
+    if os.path.isfile(ref):
+        if norm_skill(saved) == norm_skill(open(ref, encoding="utf-8", errors="replace").read()):
+            line("PASS", "a. skills", name, f"{mt}; same as the pack's copy")
+        else:
+            line("FAIL", "a. skills", name, f"{mt}; old version saved: upload {name}.zip from the pack (Upload new version)")
+        continue
+    gem = [l for l in saved.splitlines() if "gemini" in l.lower() and not BAN.search(l)]
+    if gem: line("WARN", "a. skills", name, f"{mt}; no pack copy to compare ({ref} missing); mentions Gemini outside a ban line ({len(gem)} line(s)): old version, upload the newest")
+    else: line("WARN", "a. skills", name, f"{mt}; no pack copy to compare ({ref} missing: run bootstrap.sh --pack), so an old version cannot be told from the new one")
 
 # ---- b. kit tools at dst
 def kit_files():
@@ -139,7 +156,7 @@ if os.path.isdir(ee):
 # ---- c. modules and programs
 for mod, pip in MODULES:
     if importlib.util.find_spec(mod): line("PASS", "c. python", mod)
-    else: line("WARN", "c. python", mod, f"missing: pip install {pip}")
+    else: line("WARN", "c. python", mod, f"missing: {OCR_LINE if mod in ('cv2', 'rapidocr_onnxruntime') else 'pip install ' + pip} (or bash kit/bootstrap.sh --install-deps); qa_gate and script-screen-check need it in every new container")
 for prog in ("ffmpeg", "ffprobe", "node", "npm", "uv"):
     p = shutil.which(prog)
     if p:
@@ -232,6 +249,39 @@ if os.path.isfile(kh):
         line("FAIL", "i. paths", "know-how/check_router.py", "missing at dst: run kit/bootstrap.sh")
 else:
     line("FAIL", "i. paths", "KNOW-HOW.md", "missing at dst: it comes from starter.zip (bootstrap.sh --pack)")
+man = os.path.join(DST, "handoff", "refs", "REFS-MANIFEST.md")
+if os.path.isfile(man):
+    nz, gone = 0, []
+    for ln in open(man, encoding="utf-8"):
+        c = [x.strip().strip("`") for x in ln.split("|")]
+        if len(c) < 7 or not c[1].endswith(".zip"): continue
+        nz += 1
+        for tok in re.sub(r"\([^)]*\)", "", c[6]).replace(":", ",").split(","):
+            tok = tok.strip()
+            if re.fullmatch(r"[\w.\-]+(?:/[\w.\-]+)+", tok) and not os.path.exists(os.path.join(DST, tok)): gone.append((c[1], tok))
+    for z, f in gone: line("FAIL", "i. paths", f, f"named for {z} in REFS-MANIFEST.md, missing at dst: that zip was not unpacked (get it from the pack, run bootstrap.sh --pack again)")
+    if not gone: line("PASS", "i. paths", f"REFS-MANIFEST.md: {nz} zips", "every folder they fill exists")
+else:
+    line("WARN", "i. paths", "handoff/refs/REFS-MANIFEST.md", "missing: cannot check the reference zips were unpacked")
+
+# ---- j. Gemini in the shared folder's text files (ban lines allowed)
+gem_files = []
+for r, ds, fs in os.walk(DST):
+    rr = os.path.relpath(r, DST).replace(os.sep, "/")
+    ds[:] = [d for d in ds if d not in ("node_modules", ".git", "__pycache__", "render-cache", "out", "_local", ".venv")]
+    for f in fs:
+        if not f.lower().endswith((".md", ".txt", ".csv", ".tsv", ".json")) or f == "SETUP-CHECK.md": continue
+        fp = os.path.join(r, f)
+        try:
+            if os.path.getsize(fp) > 2_000_000: continue
+            n = sum(1 for l in open(fp, encoding="utf-8", errors="replace") if "gemini" in l.lower() and not BAN.search(l))
+        except OSError: continue
+        if n: gem_files.append((os.path.relpath(fp, DST), n))
+if gem_files:
+    line("WARN", "j. gemini", f"{len(gem_files)} text files mention Gemini outside a ban line",
+         "; ".join(f"{p} ({n})" for p, n in sorted(gem_files))[:1500] + ". ay banned Gemini: never use, suggest or repeat these lines")
+else:
+    line("PASS", "j. gemini", "text files in dst", "no Gemini mention outside a ban line")
 
 # ---- report
 stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")

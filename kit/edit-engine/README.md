@@ -8,7 +8,7 @@ scene at a time from a cache, so a fix renders only the scene that changed. Test
 
 | Path | What it is |
 |---|---|
-| `plan.py` | the planner: `cut.json` in, `src/timeline.json` out, media copied into `public/_local/` |
+| `plan.py` | the planner: `cut.json` in, `src/timeline.json` and `lines.json` out, media copied into `public/_local/` |
 | `demo/cut.json`, `demo/make_media.sh` | a 9.5 s demo cut and the ffmpeg commands that make its test media |
 | `src/Picture.tsx` | the picture of every segment (footage, images, graphics, name tags, subtitles, fades) |
 | `src/Sound.tsx` | the soundtrack: voice, clip sound, music beds with fades, ducks and swells |
@@ -60,8 +60,29 @@ planner's, so the shared checkers read it unchanged: `skills/refresh-12dec/tools
    the fix, stop and find out why first.
 3. Build: `node tools/scene_render.mjs --scale 0.5 --crf 28 --out out/draft.mp4` (add `--max-minutes 100` on a long
    video; run the same command again to carry on). A final: `--scale 1 --crf 18 --cache render-cache/full`.
-4. Say in the delivery how many scenes were rendered and how long it took. Then `qc.py --render`, the checkers above,
+4. Say in the delivery how many scenes were rendered and how long it took. Then `qc.py --render`, the checkers below,
    and loudness to -14 LUFS.
+
+## Checking a draft (shared-folder copies, from the work copy's folder)
+
+Install the OCR packages once per container first: `pip install rapidocr-onnxruntime opencv-python-headless`.
+```bash
+P=/mnt/project-files
+python3 $P/quality-bar/tools/qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 \
+    --script <video>/SCRIPT.md --out <video>/qa/draft-1          # exit 1 = BLOCKED
+bash $P/tools/script-screen-check/run.sh out/draft.mp4 src/timeline.json lines.json public/_local/vo /tmp/ssc/draft-1
+python3 $P/psych-video/overnight-9dec/tools/line_sheets.py out/draft.mp4 src/timeline.json lines.json <video>/qa/sheets
+python3 $P/quality-bar/tools/hold_check.py src/timeline.json public --render out/draft.mp4
+```
+- qa_gate and script-screen-check treat every drawn visual (`bars`, `number`, `chapter`, `words`, `outro`) as a graphic:
+  OCR of its text, the empty-graph check, "same graphic twice", G1 (a `quality-bar/REF-REGISTRY.csv` row keyed on the
+  segment id, e.g. `L1` or `L2.2`) and script-screen-check's NUMBER and EMPTY flags. Drawn graphics have no file, so
+  qa_gate reads them from `--render` and FAILs (G0) without it.
+- `--media-root public` is where the clips are; without it qa_gate tries the timeline's sibling `public/`, then
+  `edit-engine/public`, and prints the root it used. A clip it cannot find is a FAIL.
+- `lines.json` (`[{id, line, text}]`, one entry per scene of a voiced line) comes from each talk or graphic item's
+  `"text"` in the cut list; plan.py names any voiced item without one. The voice files are in `public/_local/vo`.
+- The script copy for `--script` writes each line as `**L1.** text` under `## ` chapter headings; 0 lines parsed is a FAIL.
 
 What is in a scene's cache key: what it shows (visual, tag, subtitles, fades, length), its media files, the render
 settings and the picture code (`src/Picture.tsx`, `src/theme.ts`, `src/types.ts`, `src/graphics/`, `src/Edit.tsx`).
