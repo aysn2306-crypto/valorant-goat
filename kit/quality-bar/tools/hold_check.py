@@ -8,7 +8,8 @@ less than MIN frames after that change. Text counters and fades count as changes
 Which segments are graphics:
   - psych timelines: visual.type "graphic" with a src file (read from public_dir), as before
   - edit-engine timelines (kit edit-engine/plan.py): kind "graphic" or "card", and any visual drawn in Remotion
-    (bars, number, chapter, words, outro). These have no file, so they are measured on the render: pass --render.
+    (any visual type other than video, image or a graphic file: bars, number, chapter, words, outro, or a type a new
+    video adds, such as scatter). These have no file, so they are measured on the render: pass --render.
 A segment's own fadeOut frames are left out of the measurement (the fade is the cut, not a change in the graph).
 
 Exit codes: 0 = every graphic run was measured (flags, if any, are listed for a check by eye);
@@ -20,7 +21,7 @@ import numpy as np
 
 FPS, W, H = 30, 192, 108
 MIN = 21  # ay 8 Dec (Y14): a 0.7 s pause after a graph change (was 30 = 1 s, ay V26); open question Q1
-DRAWN = {"bars", "number", "chapter", "words", "outro"}
+FILE_TYPES = {"video", "image", "graphic"}  # anything else is drawn in Remotion
 
 ap = argparse.ArgumentParser(description="graph hold check (about 0.7 s still before every cut)")
 ap.add_argument("timeline")
@@ -43,7 +44,7 @@ def frames(p, start, count):
 def kind_of(s):
     v = s.get("visual", {}) or {}
     if v.get("type") == "graphic" and v.get("src"): return "file"
-    if v.get("type") in DRAWN or s.get("kind") in ("graphic", "card"): return "drawn"
+    if s.get("kind") in ("graphic", "card") or (v.get("type") and v.get("type") not in FILE_TYPES): return "drawn"
     return None
 
 

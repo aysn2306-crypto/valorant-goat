@@ -24,7 +24,8 @@ Usage (from anywhere; paths are examples):
       --prev-timeline psych-video/draft-v8/timeline-8-2.json --allowed 2,3n,R4 \
       --script psych-video/draft-v9/SCRIPT-DRAFT9.md --ideas psych-video/draft-v9/AY-IDEAS-AUDIT.md \
       --media-root psych-video --out quality-bar/runs/draft-9  [--render path/to/draft.mp4]
-  Edit-engine video (graphics drawn in Remotion: bars, number, chapter, words, outro):
+  Edit-engine video (drawn in Remotion: every segment of kind graphic or card, and any shot whose visual type is not
+  video, image or a rendered graphic file, so a type a new video adds, such as scatter, is checked too):
   python3 qa_gate.py --timeline <work copy>/src/timeline.json --media-root <work copy>/public \
       --render <work copy>/out/draft.mp4 --script <video>/SCRIPT.md --out <video>/qa/draft-1
 Drawn graphics have no file, so every graphic check (S1/S2 OCR, T4 empty open, G1 reference row, G2 glitches) reads
@@ -32,6 +33,7 @@ them from --render; without --render the gate FAILs (G0) instead of skipping the
 segment id (the "graphic" column of quality-bar/REF-REGISTRY.csv, e.g. L1 or L2.2; the line id L2 also matches).
 Media root: without --media-root the gate tries the timeline's sibling public/ (src/timeline.json -> public/), then
 edit-engine/public, then psych-video, and prints the one it used. A clip or graphic file that is not found is a FAIL.
+--short (automatic when the timeline is under 90 s): one ## chapter heading is enough for W1.
 Needs: ffmpeg, numpy, pip install rapidocr-onnxruntime opencv-python-headless (for S1/S2)."""
 import argparse, json, os, re, subprocess, sys, statistics as st, collections, tempfile
 import numpy as np
@@ -39,13 +41,26 @@ import numpy as np
 PF = os.environ.get("PROJECT_FILES", "/mnt/project-files")  # --root overrides
 FPS = 30
 HERE = os.path.dirname(os.path.abspath(__file__))
-DRAWN = {"bars", "number", "chapter", "words", "outro"}  # edit-engine visuals drawn in Remotion (src/graphics), no file
+FILE_TYPES = {"video", "image", "graphic"}  # visuals backed by a file; "graphic" = a graphic rendered elsewhere into a file
+DRAWN_KINDS = {"graphic", "card"}            # edit-engine kinds whose picture is drawn in Remotion (src/graphics)
 
 
-def is_drawn(v): return (v or {}).get("type") in DRAWN
+def _seg(x):
+    """accept a segment or a bare visual"""
+    return x if isinstance(x, dict) and "visual" in x else {"visual": x or {}}
 
 
-def is_graphic(v): return (v or {}).get("type") == "graphic" or is_drawn(v)
+def is_drawn(x):
+    """drawn in Remotion, no file: every segment of kind graphic or card, and any shot whose visual type is not a file
+    type (bars, number, chapter, words, outro, or a type a new video adds, such as scatter)"""
+    s = _seg(x); t = (s.get("visual") or {}).get("type")
+    if t in FILE_TYPES: return False
+    return s.get("kind") in DRAWN_KINDS or bool(t)
+
+
+def is_graphic(x):
+    s = _seg(x); t = (s.get("visual") or {}).get("type")
+    return t == "graphic" or is_drawn(s) or (s.get("kind") in DRAWN_KINDS and t == "image")
 
 
 def gkey(s):
@@ -114,7 +129,7 @@ def check_timeline(segs, rep, lines_by_id):
     graphics = collections.defaultdict(list)
     for s in segs:
         v = s.get("visual") or {}
-        if is_drawn(v):
+        if is_drawn(s):
             graphics["drawn:" + json.dumps(v, sort_keys=True)].append((0.0, base_id(s.get("id")), s["from"]))
             continue
         src = os.path.basename(v.get("src", "") or "")
@@ -157,8 +172,8 @@ def check_empty_open(segs, media, rep, render=None):
     n = 0
     for s in segs:
         v = s.get("visual") or {}
-        if not is_graphic(v): continue
-        if is_drawn(v):
+        if not is_graphic(s): continue
+        if is_drawn(s):
             if not render: continue  # G0 reports it
             p, st0 = render, s["from"] / FPS
         else:
@@ -195,19 +210,19 @@ def check_screen_text(segs, media, rep, outdir, render=None):
     try:
         sys.path.insert(0, HERE); import screen_text as stx; eng = stx.ocr_engine()
     except Exception as e:
-        n = sum(is_graphic(s.get("visual")) or (s.get("visual") or {}).get("type") == "image" for s in segs)
+        n = sum(is_graphic(s) or (s.get("visual") or {}).get("type") == "image" for s in segs)
         rep.add("FAIL" if n else "WARN", "S1", f"Screen-text checks could not run on {n} graphics and images (OCR not installed: {e}). Install it in this container: pip install rapidocr-onnxruntime opencv-python-headless (or pass --no-ocr and say in the delivery that screen text was not checked)."); return
     td = tempfile.mkdtemp(); checked = [0]
     for s in segs:
         v = s.get("visual") or {}
-        if not (is_graphic(v) or v.get("type") == "image"): continue
+        if not (is_graphic(s) or v.get("type") == "image"): continue
         dur = s["dur"] / FPS
         for frac, tag in ((0.5, "mid"), (1.0, "end")):
             if render:
                 src, t = render, s["from"] / FPS + max(0, dur * frac - 0.4)
             else:
                 src = media.get(os.path.basename(v.get("src", "")))
-                if not src or is_drawn(v): continue
+                if not src or is_drawn(s): continue
                 t = float(v.get("start") or 0) + max(0, dur * frac - 0.4)
             if src.lower().endswith((".png", ".jpg")):
                 p = src
@@ -266,13 +281,13 @@ def league_shingles():
     return {" ".join(lw[i:i + 7]) for i in range(len(lw) - 6)}, src
 
 
-def check_script(path, rep):
+def check_script(path, rep, short=False):
     rows, heads, raw = script_lines(path)
     if not rows:
         rep.add("FAIL", "W1", f"Script checks could not run: 0 lines parsed from {path}. The gate reads lines written as **ID.** text (for example **L1.** The line). Rewrite the script copy in that form, or leave out --script and say so in the delivery.")
         return {}
     rep.add("INFO", "W1", f"{len(rows)} script lines parsed from {path}.")
-    if len(heads) < 2: rep.add("FAIL", "W1", "Chapter headings missing: every script copy keeps them (ay 2 Dec).")
+    if len(heads) < (1 if short else 2): rep.add("FAIL", "W1", "Chapter headings missing: every script copy keeps them (ay 2 Dec)." + ("" if short else " A Short or test cut under 90 s needs one: pass --short."))
     text = " ".join(t for _, t in rows)
     for pat, why in BANNED_PHRASES.items():
         for lid, t in rows:
@@ -362,14 +377,14 @@ def changed_graphics(segs, prev_path, media):
     prev_segs = json.load(open(prev_path))["segs"] if prev_path else None
     pt = os.path.getmtime(prev_path) if prev_path else 0
     prev_files = {os.path.basename((x.get("visual") or {}).get("src", "") or "") for x in prev_segs or []}
-    prev_drawn = {str(x.get("id")): json.dumps(x.get("visual"), sort_keys=True) for x in prev_segs or [] if is_drawn(x.get("visual"))}
+    prev_drawn = {str(x.get("id")): json.dumps(x.get("visual"), sort_keys=True) for x in prev_segs or [] if is_drawn(x)}
     out = {}
     for s in segs:
         v = s.get("visual") or {}
-        if not is_graphic(v): continue
+        if not is_graphic(s): continue
         k = gkey(s)
         if prev_segs is None: out[k] = s
-        elif is_drawn(v):
+        elif is_drawn(s):
             if prev_drawn.get(k) != json.dumps(v, sort_keys=True): out[k] = s
         else:
             p = media.get(k)
@@ -386,8 +401,8 @@ def check_refs(changed, rep):
         for r in csv.DictReader(open(rp)): reg[r["graphic"]] = r
     for b in sorted(changed):
         comp = b.replace("-clean.mp4", "")
-        r = reg.get(comp) or (reg.get(base_id(comp)) if is_drawn((changed[b].get("visual"))) else None)
-        what = f"{comp} (drawn {changed[b]['visual']['type']}, line {changed[b].get('id')})" if is_drawn(changed[b].get("visual")) else comp
+        r = reg.get(comp) or (reg.get(base_id(comp)) if is_drawn(changed[b]) else None)
+        what = f"{comp} (drawn {changed[b]['visual'].get('type') or changed[b].get('kind')}, line {changed[b].get('id')})" if is_drawn(changed[b]) else comp
         if not r: rep.add("FAIL", "G1", f"{what}: new/changed graphic with no reference side-by-side in {rp} (ay 5 Dec: show the reference for every graphic). Add a row: graphic,sidebyside,reference,frames_opened."); continue
         sb = (r.get("sidebyside") or "").strip()
         sbp = sb if sb.startswith("/") else os.path.join(PF, sb)
@@ -402,7 +417,7 @@ def check_glitches(changed, media, rep, render=None):
     neighbours while the neighbours match each other) and hard jumps mid-hold. Drawn graphics are scanned on --render."""
     for b in sorted(changed):
         s = changed[b]
-        if is_drawn(s.get("visual")):
+        if is_drawn(s):
             if not render: continue  # G0 reports it
             cut = ["-ss", f"{s['from'] / FPS:.3f}", "-t", f"{s['dur'] / FPS:.3f}", "-i", render]
         else:
@@ -428,14 +443,24 @@ def main():
     ap.add_argument("--media-root", action="append"); ap.add_argument("--out", required=True)
     ap.add_argument("--no-ocr", action="store_true"); ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--root", help="the project's shared folder (default $PROJECT_FILES or /mnt/project-files)")
+    ap.add_argument("--short", action="store_true", help="a Short or test cut: one chapter heading is enough (automatic when the timeline is under 90 s)")
     a = ap.parse_args(); rep = Report(); os.makedirs(a.out, exist_ok=True)
     global PF
     if a.root: PF = os.path.abspath(a.root)
-    lines_by_id = check_script(a.script, rep) if a.script else {}
+    short, why = a.short, "--short"
+    if not short and a.timeline:
+        try:
+            d = json.load(open(a.timeline)); secs = (d.get("total") or sum(x["dur"] for x in d["segs"])) / FPS
+            if secs < 90: short, why = True, f"timeline is {secs:.0f} s, under 90 s"
+        except Exception: pass
+    if short: rep.add("INFO", "W1", f"Short mode ({why}): one chapter heading is enough.")
+    lines_by_id = check_script(a.script, rep, short) if a.script else {}
     if a.ideas: check_ideas(a.ideas, lines_by_id, rep)
     sheets = []
     if a.timeline:
         segs, total = load_tl(a.timeline)
+        if json.load(open(a.timeline)).get("scratchVoice"):
+            rep.add("WARN", "V0", "This draft uses the scratch voice (tools/scratch-vo): picture work only. Never publish it or send it as a final; ay records the real voice.")
         roots = a.media_root
         if not roots:
             td = os.path.dirname(os.path.abspath(a.timeline))
@@ -447,10 +472,10 @@ def main():
         print(f"media root ({how}): {', '.join(roots)}")
         rep.add("INFO", "M0", f"Media root ({how}): {', '.join(roots)}")
         media = index_media(roots)
-        drawn = [s for s in segs if is_drawn(s.get("visual"))]
+        drawn = [s for s in segs if is_drawn(s)]
         if drawn and not a.render:
             rep.add("FAIL", "G0", f"{len(drawn)} drawn graphics ({', '.join(str(s.get('id')) for s in drawn[:12])}) have no file, so OCR, empty open and glitch checks need the draft: run again with --render <draft.mp4>.")
-        rep.add("INFO", "G0", f"{sum(is_graphic(s.get('visual')) for s in segs)} graphics in the timeline ({len(drawn)} drawn in Remotion).")
+        rep.add("INFO", "G0", f"{sum(is_graphic(s) for s in segs)} graphics in the timeline ({len(drawn)} drawn in Remotion).")
         check_timeline(segs, rep, lines_by_id)
         n4 = check_empty_open(segs, media, rep, a.render)
         rep.add("INFO", "T4", f"Empty-open check measured {n4} graphics.")

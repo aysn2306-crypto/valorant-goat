@@ -3,6 +3,7 @@ import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, stati
 import { THEME, clamp, s2f } from "./theme";
 import type { Seg, Sub, Timeline, Visual } from "./types";
 import { Bars } from "./graphics/Bars";
+import { Scatter } from "./graphics/Scatter";
 import { BigNumber, Chapter, Outro, Words } from "./graphics/Cards";
 import T from "./timeline.json";
 
@@ -25,6 +26,7 @@ const V: React.FC<{ v: Visual }> = ({ v }) => {
     return <AbsoluteFill style={{ background: "#000" }}><Img src={staticFile(v.src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       {v.dim ? <AbsoluteFill style={{ background: `rgba(10,12,16,${v.dim})` }} /> : null}</AbsoluteFill>;
   if (v.type === "bars") return <Bars {...v} />;
+  if (v.type === "scatter") return <Scatter {...v} />;
   if (v.type === "number") return <AbsoluteFill style={{ background: THEME.ground }}>{v.bg && <V v={{ ...v.bg, dim: 0.35 } as Visual} />}<BigNumber text={v.text} sub={v.sub} at={s2f(v.at ?? 0.2)} /></AbsoluteFill>;
   if (v.type === "chapter") return <AbsoluteFill style={{ background: THEME.ground }}>{v.bg && <V v={v.bg} />}<Chapter text={v.text} /></AbsoluteFill>;
   if (v.type === "words") return <AbsoluteFill style={{ background: THEME.ground }}>{v.bg && <V v={{ ...v.bg, dim: 0.45 } as Visual} />}<Words lines={v.lines} size={v.size} /></AbsoluteFill>;

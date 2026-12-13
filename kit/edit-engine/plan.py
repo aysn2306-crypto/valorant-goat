@@ -29,6 +29,9 @@ cut.json
   Optional per item: "music": false (no bed under it), "fadeIn"/"fadeOut" (seconds, picture and clip sound).
   "text" on a talk or graphic item: the line's words. plan.py writes them to lines.json ([{id, text}], one entry per
   scene of the line) for tools/script-screen-check (--lines lines.json --vo public/_local/vo) and line_sheets.py.
+  lines   optional path to a lines.json from tools/scratch-vo (relative to cut.json): an item with no "text" takes the
+          text of its id from it. A voice folder that holds SCRATCH-VOICE-NEVER-PUBLISH.txt marks the draft as a
+          scratch-voice draft: the timeline gets "scratchVoice": true and qa_gate warns (never publish it).
 
 Timeline format (kept from the psych planner so voice_gaps.py, footage_freeze.py and music_map.py read it):
   {fps, total, segs: [{from, dur, kind, id, vo, voDur, visual, subs, tag, clipAudio, fadeIn, fadeOut}],
@@ -53,6 +56,12 @@ FPS = int(CUT.get("fps", 30))
 BREATH = float(CUT.get("breath", 0.25))
 ROOTS = {k: (v if os.path.isabs(v) else os.path.join(BASE, v)) for k, v in CUT.get("roots", {}).items()}
 MUS = CUT.get("music", {})
+LTEXT = {}
+if CUT.get("lines"):
+    lp = CUT["lines"] if os.path.isabs(CUT["lines"]) else os.path.join(BASE, CUT["lines"])
+    for e in json.load(open(lp)): LTEXT.setdefault(str(e.get("line") or e["id"]), e.get("text", ""))
+    for it in CUT["items"]:
+        if it.get("kind") in ("talk", "graphic") and not it.get("text") and LTEXT.get(str(it.get("id"))): it["text"] = LTEXT[str(it["id"])]
 
 
 def fr(s): return int(round(s * FPS))
@@ -215,11 +224,13 @@ if tracks:
     music = [m for m in music if m["dur"] > 0]
     for m in music: m["dur"] = min(m["dur"], t - m["from_"])
 
+SCRATCH = sorted({os.path.dirname(real(p)) for p in USED if p.startswith("vo/") and os.path.exists(os.path.join(os.path.dirname(real(p)), "SCRATCH-VOICE-NEVER-PUBLISH.txt"))})
 out = dict(fps=FPS, total=t, segs=[{("from" if k == "from_" else k): v for k, v in s.items()} for s in segs],
            music=[{("from" if k == "from_" else k): v for k, v in m.items()} for m in music],
            ducks=[[s["from_"], s["dur"]] for s, (_, _, on) in zip(segs, music_on) if on and s["kind"] == "clip"],
            swells=[[s["from_"], s["dur"]] for s, (_, _, on) in zip(segs, music_on) if on and s["kind"] == "card" and s.get("hold")],
            duckLevel=float(MUS.get("duck", 0.35)))
+if SCRATCH: out["scratchVoice"] = True
 os.makedirs(os.path.join(ENG, "src"), exist_ok=True)
 json.dump(out, open(os.path.join(ENG, "src", "timeline.json"), "w"), indent=1)
 json.dump(LINES, open(os.path.join(ENG, "lines.json"), "w"), indent=1)  # for script-screen-check and line_sheets.py
@@ -247,6 +258,7 @@ for s in segs: kinds[s["kind"]] = kinds.get(s["kind"], 0) + 1
 print(f"{len(segs)} scenes ({', '.join(f'{v} {k}' for k, v in sorted(kinds.items()))}), {t} frames = {t / FPS:.2f} s, "
       f"{len(out['music'])} music bed(s), {len(out['ducks'])} duck(s)")
 print(f"lines.json: {len(LINES)} entries" + (f"; NO TEXT for {', '.join(NOTEXT)} (add \"text\" to those items: script-screen-check needs it)" if NOTEXT else ""))
+if SCRATCH: print("SCRATCH VOICE (Piper or espeak, from tools/scratch-vo): this draft is for picture work only, never publish it; ay records the real voice")
 print("MISSING MEDIA:", missing or "none")
 print("FOOTAGE THAT WOULD FREEZE (held on its last frame):", FROZEN or "none")
 sys.exit(1 if missing else 0)

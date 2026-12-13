@@ -17,8 +17,9 @@ bash $T/run.sh "$V/vfinal/Psych draft 11 - half size.mp4" "$V/vfinal/timeline-Ps
 
 - Edit-engine drafts (13 Dec): `bash $T/run.sh out/draft.mp4 src/timeline.json lines.json public/_local/vo <out>` from
   the work copy (plan.py writes `lines.json` from each item's `"text"`). Graphics are rendered files (`graphic`),
-  stills (`image`) and visuals the engine draws (`bars`, `number`, `chapter`, `words`, `outro`), in `talk` or the
-  engine's voiced `graphic` segments; REPORT.md says how many were checked ("Graphics checked: n").
+  stills (`image`) and everything the engine draws: every `graphic` or `card` segment and every shot whose visual type
+  is not a file type (`bars`, `number`, `scatter` or a type a video adds), in `talk` or the engine's voiced `graphic`
+  segments; REPORT.md says how many were checked ("Graphics checked: n").
 - Takes about 30 minutes for a 16-minute draft: OCR of 2 frames a second is most of it (`--fps 1` halves it).
   Word timing is under a minute, cut finding about 2 minutes, the matching itself a second.
 - `--skip` takes line ids that are deliberate metaphors (the chess beat), so footage-content checks leave them alone.

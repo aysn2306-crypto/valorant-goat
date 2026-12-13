@@ -2,6 +2,8 @@
 """setup_check.py: is this cloud thread ready to work on a video? Writes <dst>/SETUP-CHECK.md and prints it.
 
     python3 kit/setup_check.py [--dst /mnt/project-files] [--skills-root /root/.claude/skills/synced] [--no-net]
+  --skills-root takes the synced layout (<root>/<any>/<name>/SKILL.md) or a plain folder of unzipped skills
+  (<root>/<name>/SKILL.md), for example the pack's skills-batch/unzipped/.
 
 Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FAIL:
   a. account skills present (synced copies), with each one's date. Each saved SKILL.md is compared with the pack's
@@ -42,15 +44,16 @@ DST = os.path.abspath(A.dst)
 
 SKILLS = ("ay-project-workflow ay-video-rules ay-draft-fix-gate ay-voiceover stats-graph-build stats-video-sound goat-script "
           "video-council video-reference-study gameplay-clip-editing expert-video-study ai-motion-shot-prompts overnight-run "
-          "video-project-bootstrap new-video-kickoff stats-data-sources gpt-tandem ay-video-packaging").split()
+          "video-project-bootstrap new-video-kickoff stats-data-sources gpt-tandem ay-video-packaging reference-video-frame-study").split()
 MODULES = [("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("PIL", "pillow"), ("rapidocr_onnxruntime", "rapidocr-onnxruntime")]
 OCR_LINE = "pip install rapidocr-onnxruntime opencv-python-headless"
 KEYS = ["ELEVENLABS_API_KEY"]
 HOSTS = {"huggingface.co": "/", "api.elevenlabs.io": "/", "www.vlr.gg": "/", "lol.fandom.com": "/api.php?action=query&meta=siteinfo&format=json",
          "registry.npmjs.org": "/", "pypi.org": "/"}  # Leaguepedia: the API path the tools use (its home page answers a Cloudflare challenge)
 # data sites a gear or any-topic video needs: refused by this environment's proxy on 13 Dec (WARN, not FAIL)
-DATA_HOSTS = {"rtings.com": "/", "www.techpowerup.com": "/", "eloshapes.com": "/", "www.hltv.org": "/", "www.reddit.com": "/"}
-DATA_FIX = "ask ay to allow it in the cloud environment's network settings, or read the page through the built-in browser on ay's PC"
+DATA_HOSTS = {"rtings.com": "/", "www.techpowerup.com": "/", "eloshapes.com": "/", "www.hltv.org": "/", "www.reddit.com": "/",
+              "pricespy.co.uk": "/", "uk.pcpartpicker.com": "/"}  # UK prices: both refused 13 Dec (stats-data-sources)
+DATA_FIX = "ask ay to allow it (Project settings > Environment, QUESTIONS.md Q6), then start a NEW session; meanwhile read the page as text through the built-in browser on ay's PC"
 STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "PC-FILES.md", "BACKLOG.md",
            "quality-bar/REF-REGISTRY.csv", "quality-bar/QA-GATE.md", "video-research/VOICE-GUIDE.md",
            "templates/HANDOFF.md", "templates/BRIEF-TEMPLATE.md", "templates/AY-IDEAS-AUDIT.md", "templates/LOCKED-VISUALS.md",
@@ -82,9 +85,10 @@ BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:
 REFCOPY = os.path.join(DST, "handoff", "skills-batch")
 def norm_skill(t): return "\n".join(l.rstrip() for l in t.replace("\r\n", "\n").split("\n")).strip()
 for name in SKILLS:
-    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md")))
+    # the synced layout (<root>/<any>/<name>/SKILL.md) or a plain folder of unzipped skills (<root>/<name>/SKILL.md)
+    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md"))) or sorted(glob.glob(os.path.join(A.skills_root, name, "SKILL.md")))
     if not hits:
-        line("FAIL", "a. skills", name, f"not saved (no {A.skills_root}/*/{name}/SKILL.md): upload {name}.zip from the pack's skills-batch/zips/ at https://claude.ai/customize/skills (\"+\")"); continue
+        line("FAIL", "a. skills", name, f"not saved (no {A.skills_root}/*/{name}/SKILL.md or {A.skills_root}/{name}/SKILL.md): upload {name}.zip from the pack's skills-batch/zips/ at https://claude.ai/customize/skills (\"+\")"); continue
     p = hits[-1]
     mt = datetime.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
     ref = os.path.join(REFCOPY, f"{name}.SKILL.md")

@@ -72,7 +72,7 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 
 | Path | What it does | Setup | Example |
 |---|---|---|---|
-| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; drawn edit-engine visuals count as graphics (read from `--render`); any FAIL blocks the draft (exit 1) | numpy; OCR: rapidocr-onnxruntime, opencv-python-headless | `python3 qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 --out qa/1` |
+| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; every `graphic` or `card` segment and every non-file visual type (bars, scatter, any new type) counts as a drawn graphic (read from `--render`); `--short` (automatic under 90 s) needs one chapter heading; any FAIL blocks the draft (exit 1) | numpy; OCR: rapidocr-onnxruntime, opencv-python-headless | `python3 qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 --out qa/1` |
 | `quality-bar/tools/screen_text.py` | OCR of frames: clutter, small text, text off the edge, overlaps | opencv-python-headless, rapidocr_onnxruntime | `python3 screen_text.py draft.mp4 --every 10` |
 | `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut; edit-engine graphics are measured on the render; exit 1 when a graphic could not be measured | numpy | `python3 hold_check.py timeline.json public/ --render draft.mp4` |
 | `quality-bar/tools/locked_diff.py` | scenes ay did not flag are unchanged between drafts | numpy | `python3 locked_diff.py --help` |
@@ -86,6 +86,7 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `psych-video/overnight-9dec/tools/hold_music_level.py` | the song is not in a quiet patch under a held graph | numpy | `python3 hold_music_level.py timeline.json <music dir>` |
 | `psych-video/overnight-9dec/tools/line_sheets.py` | frame sheets per line with the spoken words under them | pillow | `python3 line_sheets.py draft.mp4 timeline.json lines.json out/` |
 | `video-research/league-clip-editing/tools/clip_check.py` | gameplay clip check: gameplay share, length, cut points | opencv-python-headless, pillow | `python3 clip_check.py draft.mp4 timeline.json` |
+| `tools/scratch-vo/scratch_vo.py` | scratch voice for a first draft's picture: Piper TTS (voice from Hugging Face; espeak-ng fallback), one WAV per script line plus `lines.json` for the edit engine; never published | `pip install piper-tts` | `python3 scratch_vo.py SCRIPT.md --out <video>/scratch-vo` |
 | `tools/script-screen-check/run.sh` | does the screen show what the voice says, when it says it; writes REPORT.md and sheets | installs `/tmp/ssc-venv` itself | `bash run.sh draft.mp4 timeline.json lines.json vo/ /tmp/ssc-out` |
 | `tools/script-screen-check/ssc.py`, `words.py`, `screen_scan.py`, `sound_check.py`, `terms.json` | the parts `run.sh` runs (word timing, OCR, sound flags) | as run.sh | see its README |
 | `know-how/check_router.py` | KNOW-HOW.md paths still exist; a thread's proof line is complete | none | `python3 check_router.py` |

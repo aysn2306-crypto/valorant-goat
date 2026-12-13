@@ -10,9 +10,10 @@ scene at a time from a cache, so a fix renders only the scene that changed. Test
 |---|---|
 | `plan.py` | the planner: `cut.json` in, `src/timeline.json` and `lines.json` out, media copied into `public/_local/` |
 | `demo/cut.json`, `demo/make_media.sh` | a 9.5 s demo cut and the ffmpeg commands that make its test media |
+| `demo/script-scatter.md`, `demo/cut-scatter.json` | a second demo: bars, a scatter and a number card on the Piper scratch voice (`tools/scratch-vo`) |
 | `src/Picture.tsx` | the picture of every segment (footage, images, graphics, name tags, subtitles, fades) |
 | `src/Sound.tsx` | the soundtrack: voice, clip sound, music beds with fades, ducks and swells |
-| `src/graphics/` | graphics drawn in Remotion (`Bars`, `Chapter`, `BigNumber`, `Words`, `Outro`): add a video's own here |
+| `src/graphics/` | graphics drawn in Remotion (`Bars`, `Scatter`, `Chapter`, `BigNumber`, `Words`, `Outro`): add a video's own here (a component, its type in `src/types.ts`, one line in `src/Picture.tsx`); the checkers pick it up by itself |
 | `src/theme.ts`, `src/types.ts` | colours and fonts; the timeline format as TypeScript types |
 | `tools/scene_render.mjs` | builds a draft: renders the scenes not in the cache, the soundtrack once, joins with `-c copy` |
 | `tools/swap_scene.sh`, `tools/check_swap.py` | change one scene on a delivered file, and prove nothing else moved |
@@ -27,6 +28,15 @@ node tools/scene_render.mjs --dry-run
 node tools/scene_render.mjs --scale 0.5 --crf 28 --out out/draft.mp4
 ```
 Then write the video's own `cut.json` with `roots` pointing at its folders (voice takes, footage, music) and build.
+
+Before ay records, the voice is a scratch track: ay's voice notes, or the Piper scratch voice
+(`tools/scratch-vo/README.md`). Scratch audio is never published.
+```bash
+pip install piper-tts
+python3 /mnt/project-files/tools/scratch-vo/scratch_vo.py demo/script-scatter.md --out demo/media/scratch-vo
+python3 plan.py demo/cut-scatter.json      # roots.vo and "lines" point at demo/media/scratch-vo
+```
+plan.py says `SCRATCH VOICE` and writes `"scratchVoice": true` into the timeline; qa_gate then adds a V0 WARN.
 
 ## The cut list
 
@@ -74,8 +84,9 @@ bash $P/tools/script-screen-check/run.sh out/draft.mp4 src/timeline.json lines.j
 python3 $P/psych-video/overnight-9dec/tools/line_sheets.py out/draft.mp4 src/timeline.json lines.json <video>/qa/sheets
 python3 $P/quality-bar/tools/hold_check.py src/timeline.json public --render out/draft.mp4
 ```
-- qa_gate and script-screen-check treat every drawn visual (`bars`, `number`, `chapter`, `words`, `outro`) as a graphic:
-  OCR of its text, the empty-graph check, "same graphic twice", G1 (a `quality-bar/REF-REGISTRY.csv` row keyed on the
+- qa_gate, script-screen-check and hold_check treat as a drawn graphic EVERY segment of kind `graphic` or `card`, and
+  every shot whose visual type is not `video`, `image` or a rendered `graphic` file, whatever the type is called
+  (`bars`, `number`, `scatter`, or a type this video adds): OCR of its text, the empty-graph check, "same graphic twice", G1 (a `quality-bar/REF-REGISTRY.csv` row keyed on the
   segment id, e.g. `L1` or `L2.2`) and script-screen-check's NUMBER and EMPTY flags. Drawn graphics have no file, so
   qa_gate reads them from `--render` and FAILs (G0) without it.
 - `--media-root public` is where the clips are; without it qa_gate tries the timeline's sibling `public/`, then
@@ -83,6 +94,7 @@ python3 $P/quality-bar/tools/hold_check.py src/timeline.json public --render out
 - `lines.json` (`[{id, line, text}]`, one entry per scene of a voiced line) comes from each talk or graphic item's
   `"text"` in the cut list; plan.py names any voiced item without one. The voice files are in `public/_local/vo`.
 - The script copy for `--script` writes each line as `**L1.** text` under `## ` chapter headings; 0 lines parsed is a FAIL.
+  Two headings are required, except for a Short or test cut: `--short`, automatic when the timeline is under 90 s.
 
 What is in a scene's cache key: what it shows (visual, tag, subtitles, fades, length), its media files, the render
 settings and the picture code (`src/Picture.tsx`, `src/theme.ts`, `src/types.ts`, `src/graphics/`, `src/Edit.tsx`).
