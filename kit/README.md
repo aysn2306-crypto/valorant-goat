@@ -1,0 +1,118 @@
+# kit: our own video tools, ready for any new project
+
+`kit/` holds the tools we wrote while making the Mister Poppins videos (checkers, the edit engine, voice tools,
+reference study tools), so a brand new Claude video project gets every one of them from a fresh clone of this repo.
+The tools are topic free where it mattered (the edit engine, the checkers); the rest still carry notes from the video
+they were made for, which is how the skills describe them.
+
+## The path rule
+
+`kit/` mirrors the shared folder. A file at `kit/<path>` belongs at `/mnt/project-files/<path>`, because the saved
+account skills name tools by their shared folder path (for example `quality-bar/tools/qa_gate.py`,
+`tools/script-screen-check/run.sh`, `psych-video/tools/scene_render.mjs`). Keep that: add a new tool under the path a
+skill will name, and never move one without updating the skills that point at it.
+
+## Setting up a new project
+
+```bash
+git clone https://github.com/aysn2306-crypto/valorant-goat && cd valorant-goat
+bash kit/bootstrap.sh --pack <private pack folder> --dst /mnt/project-files
+python3 kit/setup_check.py --dst /mnt/project-files      # writes /mnt/project-files/SETUP-CHECK.md
+```
+- `bootstrap.sh` copies every kit file to the same path under `--dst`, never overwrites (a different file already
+  there gets the kit copy beside it as `<file>.from-kit`, listed at the end), and is safe to run twice. With `--pack`
+  it unzips `starter.zip` (rules, know-how, index, voice guide, reference registry) and every `refs/*.zip` whose md5
+  matches `refs/REFS-MANIFEST.md`, with `unzip -n`. It re-reads what it wrote after 10 s (the shared folder is a network
+  mount).
+- `setup_check.py` checks the account skills (and flags old versions), every kit tool at its path (compiles, `bash -n`,
+  `node --check`, `--help`), Python modules, ffmpeg and node, key names (never values), the hosts we use, the shared
+  folder (free space, a write and re-read after 10 s) and the starter files. FAIL lines are what to fix first.
+
+## Third party media never goes in this repo
+
+This repo is public. Images, video, audio, frames, transcripts of other creators' videos, ay's narration scripts,
+ledger rows, notes, keys and anything with a personal path or address stay in the shared folder or the private pack.
+Keys are read from environment variables (names like `ELEVENLABS_API_KEY`), never from files in the repo. Run
+`grep -rn "Users\|@gmail\|sk-" kit/` before every commit that adds a tool.
+
+## Tools
+
+Setup: "none" means the Python standard library; the pip names are the ones to install when a module is missing.
+Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped.
+
+### Edit engine (start every new video's edit here)
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `edit-engine/` | Remotion project and planner: cut list to timeline, scene cache drafts, scene swap. See its README and TESTED.md | Node, `npm install` in a work copy | `python3 plan.py cut.json && node tools/scene_render.mjs --dry-run` |
+| `edit-engine/plan.py` | cut.json (talk, graphic, clip, card) to `src/timeline.json`, music beds with ducking, media copied in | ffprobe | `python3 plan.py demo/cut.json` |
+| `edit-engine/tools/scene_render.mjs` | renders only scenes not in the cache, soundtrack in one pass, joins with `-c copy` | Remotion 4.0.544 | `node tools/scene_render.mjs --scale 0.5 --crf 28 --out out/draft.mp4` |
+| `edit-engine/tools/swap_scene.sh` | replaces one scene on a delivered file, everything else byte for byte | ffmpeg | `TIMELINE=src/timeline.json bash tools/swap_scene.sh draft.mp4 line:C1 new.mp4 fix.mp4` |
+| `edit-engine/tools/check_swap.py` | proof of a swap: frames and sound outside the scene unchanged, proof image | numpy, pillow | `python3 tools/check_swap.py draft.mp4 fix.mp4 98-142 --png proof.png` |
+| `psych-video/EDIT-WORKFLOW.md` | the method behind the engine, with the psych video's measurements | | read it before the first draft |
+
+### Draft checks (run before ay sees a draft)
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `quality-bar/tools/qa_gate.py` | the pre-draft gate: footage reuse, holds, text, sound rules; any FAIL blocks the draft | numpy | `python3 qa_gate.py --help` |
+| `quality-bar/tools/screen_text.py` | OCR of frames: clutter, small text, text off the edge, overlaps | opencv-python-headless, rapidocr_onnxruntime | `python3 screen_text.py draft.mp4 --every 10` |
+| `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut | numpy | `python3 hold_check.py timeline.json public/` |
+| `quality-bar/tools/locked_diff.py` | scenes ay did not flag are unchanged between drafts | numpy | `python3 locked_diff.py --help` |
+| `skills/refresh-12dec/tools/voice_gaps.py` | stretches where the voice should play but only music does | ffmpeg | `python3 voice_gaps.py draft.mp4 timeline.json` |
+| `skills/refresh-12dec/tools/footage_freeze.py` | footage that turned into a still | ffmpeg | `python3 footage_freeze.py draft.mp4 timeline.json` |
+| `skills/refresh-12dec/tools/caster_words.py` | what the casters say in a clip, word by word, and where it can end | `ELEVENLABS_API_KEY` | `python3 caster_words.py clip.mp4 1:20 1:45` |
+| `skills/refresh-12dec/tools/ledger.py` | ay's asks ledger for any video: init, build, gate | none | `python3 ledger.py gate <video folder>` |
+| `psych-video/overnight-9dec/tools/music_map.py` | every place the bed stops, jumps or changes song | none | `python3 music_map.py timeline.json` |
+| `psych-video/overnight-9dec/tools/flash_scan.py` | 1 to 6 frame flashes in a render | numpy | `python3 flash_scan.py draft.mp4` |
+| `psych-video/overnight-9dec/tools/handovers.py` | clip to voice handovers: level and gap | numpy | `python3 handovers.py draft.mp4 timeline.json` |
+| `psych-video/overnight-9dec/tools/hold_music_level.py` | the song is not in a quiet patch under a held graph | numpy | `python3 hold_music_level.py timeline.json <music dir>` |
+| `psych-video/overnight-9dec/tools/line_sheets.py` | frame sheets per line with the spoken words under them | pillow | `python3 line_sheets.py draft.mp4 timeline.json lines.json out/` |
+| `video-research/league-clip-editing/tools/clip_check.py` | gameplay clip check: gameplay share, length, cut points | opencv-python-headless, pillow | `python3 clip_check.py draft.mp4 timeline.json` |
+| `tools/script-screen-check/run.sh` | does the screen show what the voice says, when it says it; writes REPORT.md and sheets | installs `/tmp/ssc-venv` itself | `bash run.sh draft.mp4 timeline.json lines.json vo/ /tmp/ssc-out` |
+| `tools/script-screen-check/ssc.py`, `words.py`, `screen_scan.py`, `sound_check.py`, `terms.json` | the parts `run.sh` runs (word timing, OCR, sound flags) | as run.sh | see its README |
+| `know-how/check_router.py` | KNOW-HOW.md paths still exist; a thread's proof line is complete | none | `python3 check_router.py` |
+
+### Edit and render helpers from the psych video
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `psych-video/tools/scene_render.mjs`, `swap_scene.sh`, `check_swap.py` | the psych copies the skills name (the engine has the generic ones) | as above | |
+| `psych-video/tools/plan_psych9.py`, `PsychDraft.tsx`, `PsychDraft.picture-v99.tsx`, `g3/G911.tsx` | the psych planner and composition, for reference only (psych paths inside) | | read, do not run |
+| `psych-video/tools/animatic.py` | scratch video from a recording sheet: cards timed at the speaking rate | pillow | `python3 animatic.py SCRIPT.md out/` |
+| `psych-video/tools/speech_times.py` | speech segments in a clip (Silero VAD), so cuts never land mid word | torch, silero-vad | `python speech_times.py clip.mp4 out.json` |
+| `psych-video/tools/word_times.py` | word timestamps for a clip | faster-whisper | `python word_times.py clip.mp4 out.json small` |
+| `psych-video/tools/ocr_subs.py` | burned in subtitles from frames into a transcript | rapidocr_onnxruntime | `python3 ocr_subs.py frames/ out.txt` |
+| `psych-video/tools/lp_cargo.py`, `draft_late_games.py`, `draft_comfort.py` | Leaguepedia cargo client and two draft data pulls | none | `python3 draft_late_games.py` |
+| `psych-video/tools/psych_pull.ps1` | reference pull on ay's PC (yt-dlp, frames), hidden and low priority | PC: Python, yt-dlp, ffmpeg | `$env:KIT_ROOT=...; .\psych_pull.ps1` |
+| `psych-video/ledger-work/build_ledger.py` | the psych ledger builder (`ledger.py` is the general one) | none | |
+| `psych-video/graph-lab/README.md` | how a graph is rebuilt against a reference frame | | read it |
+
+### Script, voice and sound
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `skills/goat-script/check.py` | measures a script against the reference voices: numbers per sentence, AI tells, credibility | none; transcripts from the private skill (`GOAT_REFS`) | `python3 check.py SCRIPT.md --lines` |
+| `voice-setup/tools/measure.py` | loudness, noise floor, plosives, sibilance, pacing of a recording | numpy | `python3 measure.py take.wav` |
+| `voice-setup/tools/chain.sh` | the voice post chain (EQ, de-esser, compressor, limiter) | ffmpeg | `bash chain.sh in.wav out.wav` |
+| `voice-setup/tools/pitch.py`, `spec.py` | pitch range and spectrum of takes | numpy | `python3 pitch.py a.wav b.wav` |
+| `lol-second-goat/voiceover/tools/assemble_take.py` | one long take into a clean line by line voiceover, restarts fixed (last take wins) | numpy, soundfile, Whisper | `python assemble_take.py take.mkv SCRIPT.md` |
+| `lol-second-goat/voiceover/tools/assemble.py`, `build_edl.py` | voiceover from several takes (config) or an edit list | numpy, soundfile, faster-whisper; copy `config.example.json` to `config.json` | `python assemble.py` |
+| `lol-second-goat/voiceover/tools/doubles_check.py`, `repeat_check.py`, `audit.py` | lines said twice, restarts, unclear words, speed | faster-whisper | `python doubles_check.py` |
+
+### Reference study
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `tools/real-page-capture/capture.js` | the real source page as a clean screenshot plus the box of each quoted line | Node, Playwright Chromium | `node capture.js <url> "<quote>" out/` |
+| `tools/footage-eyes/eyes.py`, `setup.sh` | search footage by meaning, read the League HUD, shot lists | `bash setup.sh` (about 5 min, Hugging Face hosts) | `$E search /tmp/eyes-idx "a team lifting a trophy"` |
+| `skills/zips-11dec/tools/refsheet.py` | contact sheet of a reference frame folder | pillow | `python3 refsheet.py frames/ sheet.jpg` |
+| `skills/zips-11dec/tools/sbs.py` | ours next to the reference frame, labelled | pillow | `python3 sbs.py ours.mp4 3.2 ref.jpg out.jpg "ours" "ref"` |
+| `skills/vault-refs/tools/ref_triage.py` | numbered review sheets of a frame pool, duplicates dropped | pillow | `python3 ref_triage.py pool/ out/` |
+| `skills/vault-refs/tools/yt_storyboard.py` | whole video overview from YouTube's storyboard sprites | pillow | `python3 yt_storyboard.py "<spec>" out.jpg` |
+| `video-research/jxmy-graphs/tools/scan.py`, `cut.py`, `styles.py`, `pack.py`, `dl.ps1` | frame sheets and animation strips per graph of a reference video; `dl.ps1` downloads on the PC | pillow, ffmpeg (`FFMPEG` env if not on PATH) | `python -I scan.py <video dir>` |
+| `video-research/jxmy-sound/tools/*.py` | music drops, sound events and stems in a reference video | librosa, soundfile; `sep.py` needs demucs and torch | `python3 drops.py <stems dir> <video id>` |
+
+Not in the kit: `video-to-skill` (a third party tool; its setup steps are in the shared folder at
+`tools/video-to-skill/SETUP.md`), the footage-eyes index (built per project), the psych cut lists (they hold quoted
+speech), the Gemini helpers (Gemini is no longer used) and every sample image.

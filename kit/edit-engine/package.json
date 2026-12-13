@@ -1,0 +1,25 @@
+{
+  "name": "edit-engine",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "plan": "python3 plan.py cut.json",
+    "dry": "node tools/scene_render.mjs --dry-run",
+    "draft": "node tools/scene_render.mjs --scale 0.5 --crf 28 --out out/draft.mp4",
+    "final": "node tools/scene_render.mjs --scale 1 --crf 18 --cache render-cache/full --out out/final.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

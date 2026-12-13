@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "roots": {"vo": "media/vo", "clips": "media/clips", "music": "media/music"},
+  "breath": 0.25,
+  "music": {"tracks": ["music/bed_a.mp3"], "vol": 0.10, "duck": 0.35, "fadeAfterClip": 1.5},
+  "items": [
+    {"kind": "graphic", "id": "L1", "vo": "vo/L1.wav",
+     "visual": {"type": "bars", "title": "Demo bars", "sub": "A graphic drawn in Remotion, timed to line L1", "unit": "%",
+                "bars": [{"label": "Alpha", "value": 42}, {"label": "Bravo", "value": 61}, {"label": "Charlie", "value": 35}], "hi": 1}},
+    {"kind": "clip", "id": "C1", "src": "clips/test.mp4", "in": 0, "out": 1.5, "talking": false, "tag": ["Test source", "gameplay clip, no music"]},
+    {"kind": "clip", "id": "C2", "src": "clips/test.mp4", "in": 1.5, "out": 3.0, "talking": true,
+     "subs": [{"t0": 0.1, "t1": 1.4, "text": "A talking clip: the music dips under it"}]},
+    {"kind": "talk", "id": "L2", "vo": "vo/L2.wav",
+     "shots": [{"visual": {"type": "video", "src": "clips/test.mp4", "start": 0.5}, "weight": 1},
+               {"visual": {"type": "number", "text": "61%", "sub": "a number card for the second half of the line"}, "weight": 1}]}
+  ]
+}

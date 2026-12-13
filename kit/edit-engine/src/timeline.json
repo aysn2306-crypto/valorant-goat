@@ -1,0 +1,128 @@
+{
+ "fps": 30,
+ "total": 286,
+ "segs": [
+  {
+   "from": 0,
+   "dur": 98,
+   "kind": "graphic",
+   "id": "L1",
+   "visual": {
+    "type": "bars",
+    "title": "Demo bars",
+    "sub": "A graphic drawn in Remotion, timed to line L1",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Alpha",
+      "value": 42
+     },
+     {
+      "label": "Bravo",
+      "value": 61
+     },
+     {
+      "label": "Charlie",
+      "value": 35
+     }
+    ],
+    "hi": 1
+   },
+   "vo": "_local/vo/L1.wav",
+   "voDur": 92
+  },
+  {
+   "from": 98,
+   "dur": 45,
+   "kind": "clip",
+   "id": "C1",
+   "visual": {
+    "type": "video",
+    "src": "_local/clips/test.mp4",
+    "start": 0.0
+   },
+   "clipAudio": {
+    "src": "_local/clips/test.mp4",
+    "start": 0.0,
+    "vol": 1.0
+   },
+   "tag": {
+    "name": "Test source",
+    "detail": "gameplay clip, no music"
+   }
+  },
+  {
+   "from": 143,
+   "dur": 45,
+   "kind": "clip",
+   "id": "C2",
+   "visual": {
+    "type": "video",
+    "src": "_local/clips/test.mp4",
+    "start": 1.5
+   },
+   "clipAudio": {
+    "src": "_local/clips/test.mp4",
+    "start": 1.5,
+    "vol": 1.0,
+    "tail": 4
+   },
+   "subs": [
+    {
+     "t0": 0.1,
+     "t1": 1.4,
+     "text": "A talking clip: the music dips under it"
+    }
+   ]
+  },
+  {
+   "from": 188,
+   "dur": 49,
+   "kind": "talk",
+   "id": "L2.1",
+   "visual": {
+    "type": "video",
+    "src": "_local/clips/test.mp4",
+    "start": 0.5
+   },
+   "vo": "_local/vo/L2.wav",
+   "voDur": 92
+  },
+  {
+   "from": 237,
+   "dur": 49,
+   "kind": "talk",
+   "id": "L2.2",
+   "visual": {
+    "type": "number",
+    "text": "61%",
+    "sub": "a number card for the second half of the line"
+   }
+  }
+ ],
+ "music": [
+  {
+   "from": 0,
+   "dur": 98,
+   "src": "_local/music/bed_a.mp3",
+   "vol": 0.1,
+   "start": 0.0
+  },
+  {
+   "from": 143,
+   "dur": 143,
+   "src": "_local/music/bed_a.mp3",
+   "vol": 0.1,
+   "start": 3.267,
+   "fadeIn": 45
+  }
+ ],
+ "ducks": [
+  [
+   143,
+   45
+  ]
+ ],
+ "swells": [],
+ "duckLevel": 0.35
+}

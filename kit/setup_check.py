@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""setup_check.py: is this cloud thread ready to work on a video? Writes <dst>/SETUP-CHECK.md and prints it.
+
+    python3 kit/setup_check.py [--dst /mnt/project-files] [--skills-root /root/.claude/skills/synced] [--no-net]
+
+Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FAIL:
+  a. account skills present (synced copies), with each one's date, and WARN when one still talks about Gemini
+     outside a ban line (an old version: the current ones ban it)
+  b. every kit tool is in <dst> at its kit path; .py files compile, .sh pass bash -n, .js/.mjs pass node --check,
+     and --help runs for argparse tools whose imports are installed and light
+  c. Python modules the checkers need (WARN with the pip line), ffmpeg, ffprobe, node
+  d. key NAMES in the environment (values are never printed)
+  e. hosts reachable through the proxy (5 s, a plain request; any HTTP answer counts as reachable)
+  f. the shared folder: free space, files at the top level, a test file written, re-read after 10 s, deleted
+  g. starter files at <dst> (WARN when missing: they come from the private pack)
+  h. a summary line
+Exit code 1 when anything FAILs.
+"""
+import argparse, ast, datetime, glob, importlib.util, os, py_compile, re, shutil, subprocess, sys, tempfile, time, urllib.request
+
+KIT = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+ap.add_argument("--dst", default="/mnt/project-files")
+ap.add_argument("--skills-root", default="/root/.claude/skills/synced")
+ap.add_argument("--no-net", action="store_true", help="skip the host checks")
+ap.add_argument("--out", default=None, help="report path (default <dst>/SETUP-CHECK.md)")
+A = ap.parse_args()
+DST = os.path.abspath(A.dst)
+
+SKILLS = ("ay-project-workflow ay-video-rules ay-draft-fix-gate ay-voiceover stats-graph-build stats-video-sound goat-script "
+          "video-council video-reference-study gameplay-clip-editing expert-video-study ai-motion-shot-prompts overnight-run "
+          "video-project-bootstrap new-video-kickoff stats-data-sources gpt-tandem ay-video-packaging").split()
+MODULES = [("cv2", "opencv-python-headless"), ("numpy", "numpy"), ("PIL", "pillow"), ("rapidocr_onnxruntime", "rapidocr_onnxruntime")]
+KEYS = ["ELEVENLABS_API_KEY"]
+HOSTS = {"huggingface.co": "/", "api.elevenlabs.io": "/", "www.vlr.gg": "/", "lol.fandom.com": "/api.php?action=query&meta=siteinfo&format=json",
+         "registry.npmjs.org": "/", "pypi.org": "/"}  # Leaguepedia: the API path the tools use (its home page answers a Cloudflare challenge)
+STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "quality-bar/REF-REGISTRY.csv", "video-research/VOICE-GUIDE.md"]
+HEAVY = {"torch", "open_clip", "transformers", "whisper", "faster_whisper", "pocketsphinx", "scenedetect", "onnxruntime",
+         "rapidocr_onnxruntime", "demucs", "librosa", "scipy", "sklearn", "pandas", "matplotlib", "pyloudnorm"}
+SKIP_DIRS = ("edit-engine/node_modules/", "edit-engine/out/", "edit-engine/render-cache/", "edit-engine/public/_local/", "edit-engine/demo/media/")
+
+rows, counts = [], {"PASS": 0, "WARN": 0, "FAIL": 0}
+def line(status, section, what, note=""):
+    counts[status] += 1
+    rows.append((section, status, what, note))
+def run(cmd, timeout=30, cwd=None):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=cwd)
+        return p.returncode, (p.stdout + p.stderr).strip()
+    except subprocess.TimeoutExpired:
+        return 124, "timed out"
+    except FileNotFoundError as e:
+        return 127, str(e)
+
+# ---- a. account skills
+BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|\bno gemini\b|(?:don't|do not) use gemini", re.I)
+for name in SKILLS:
+    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md")))
+    if not hits:
+        line("FAIL", "a. skills", name, f"no {A.skills_root}/*/{name}/SKILL.md: add or update it in claude.ai skill settings"); continue
+    p = hits[-1]
+    mt = datetime.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
+    gem = [l for l in open(p, encoding="utf-8", errors="replace") if "gemini" in l.lower() and not BAN.search(l)]
+    if gem: line("WARN", "a. skills", name, f"{mt}; mentions Gemini outside a ban line ({len(gem)} line(s)): old version, upload the newest")
+    else: line("PASS", "a. skills", name, mt)
+
+# ---- b. kit tools at dst
+def kit_files():
+    for r, ds, fs in os.walk(KIT):
+        ds[:] = [d for d in ds if d != "__pycache__"]
+        for f in fs:
+            rel = os.path.relpath(os.path.join(r, f), KIT).replace(os.sep, "/")
+            if rel in ("bootstrap.sh", "setup_check.py", "README.md") or rel.endswith(".pyc") or rel.startswith(SKIP_DIRS): continue
+            yield rel
+def imports_of(src):
+    try: tree = ast.parse(src)
+    except SyntaxError: return None
+    mods = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Import): mods |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and n.module and not n.level: mods.add(n.module.split(".")[0])
+    return mods
+std = set(getattr(sys, "stdlib_module_names", ()))
+tmpc = tempfile.mkdtemp(prefix="setupcheck-")
+help_ok = help_skip = 0
+for rel in sorted(kit_files()):
+    d = os.path.join(DST, rel)
+    if not os.path.exists(d):
+        line("FAIL", "b. tools", rel, "missing at dst: run kit/bootstrap.sh"); continue
+    note, status = "present", "PASS"
+    if rel.endswith(".py"):
+        try:
+            py_compile.compile(d, cfile=os.path.join(tmpc, "x.pyc"), doraise=True); note = "compiles"
+        except py_compile.PyCompileError as e:
+            line("FAIL", "b. tools", rel, "does not compile: " + str(e).splitlines()[-1][:120]); continue
+        src = open(d, encoding="utf-8-sig", errors="replace").read()
+        mods = imports_of(src) or set()
+        third = {m for m in mods if m not in std}
+        local = {os.path.splitext(f)[0] for f in os.listdir(os.path.dirname(d))}
+        third -= local
+        if "argparse" in mods and "parse_args" in src and not (third & HEAVY) and all(importlib.util.find_spec(m) for m in third):
+            rc, out = run([sys.executable, "-I", d, "--help"], timeout=30, cwd=tmpc)
+            if rc == 0: note += ", --help ok"; help_ok += 1
+            else: status, note = "WARN", note + f", --help exit {rc}: {out.splitlines()[-1][:100] if out else ''}"
+        else:
+            help_skip += 1
+    elif rel.endswith(".sh"):
+        rc, out = run(["bash", "-n", d])
+        if rc: line("FAIL", "b. tools", rel, "bash -n: " + out[:120]); continue
+        note = "bash -n ok"
+    elif rel.endswith((".mjs", ".js")):
+        if shutil.which("node"):
+            rc, out = run(["node", "--check", d])
+            if rc: line("FAIL", "b. tools", rel, "node --check: " + out[:120]); continue
+            note = "node --check ok"
+    line(status, "b. tools", rel, note)
+shutil.rmtree(tmpc, ignore_errors=True)
+ee = os.path.join(DST, "edit-engine")
+if os.path.isdir(ee):
+    line("PASS" if os.path.isdir(os.path.join(ee, "node_modules")) else "WARN", "b. tools", "edit-engine/node_modules",
+         "installed" if os.path.isdir(os.path.join(ee, "node_modules")) else "not installed: copy edit-engine to a work folder and run npm install there (keep node_modules off the shared folder)")
+
+# ---- c. modules and programs
+for mod, pip in MODULES:
+    if importlib.util.find_spec(mod): line("PASS", "c. python", mod)
+    else: line("WARN", "c. python", mod, f"missing: pip install {pip}")
+for prog in ("ffmpeg", "ffprobe", "node", "npm", "uv"):
+    p = shutil.which(prog)
+    if p:
+        rc, out = run([p, "-version" if prog.startswith("ff") else "--version"], timeout=15)
+        line("PASS", "c. programs", prog, (out.splitlines() or [""])[0][:80])
+    else:
+        line("WARN" if prog in ("uv", "npm") else "FAIL", "c. programs", prog, "not found")
+
+# ---- d. key names (never values)
+for k in KEYS:
+    if os.environ.get(k): line("PASS", "d. keys", k, "set (value not shown)")
+    else: line("WARN", "d. keys", k, "not set: add it as a cloud environment secret, never in a file")
+
+# ---- e. hosts
+if A.no_net:
+    line("WARN", "e. hosts", "skipped", "--no-net")
+else:
+    ctx = None
+    ca = os.path.expanduser("~/.ccr/ca-bundle.crt")
+    if os.path.exists(ca):
+        import ssl; ctx = ssl.create_default_context(cafile=ca)
+    for h, pth in HOSTS.items():
+        url = f"https://{h}{pth}"
+        t = time.time()
+        try:
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": "setup-check/1.0"})
+            with urllib.request.urlopen(req, timeout=5, context=ctx) as r: code = r.status
+            line("PASS", "e. hosts", h, f"HTTP {code} in {time.time() - t:.1f} s")
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 405, 407) and "proxy" in str(e.headers.get("Server", "") + str(e.reason)).lower():
+                line("FAIL", "e. hosts", h, f"proxy refused (HTTP {e.code}): allow the host in the cloud environment's network settings")
+            elif e.headers.get("cf-mitigated") == "challenge":
+                line("WARN", "e. hosts", h, f"reachable, but the home page answers a Cloudflare challenge (HTTP {e.code}); API paths may still work")
+            else:
+                line("PASS", "e. hosts", h, f"reachable (HTTP {e.code})")
+        except Exception as e:
+            line("FAIL", "e. hosts", h, f"not reachable: {str(e)[:100]}")
+
+# ---- f. shared folder
+if os.path.isdir(DST):
+    du = shutil.disk_usage(DST)
+    free_gb = du.free / 1e9
+    line("PASS" if free_gb > 20 else "WARN" if free_gb > 5 else "FAIL", "f. folder", "free space", f"{free_gb:.1f} GB free of {du.total / 1e9:.0f} GB")
+    line("PASS", "f. folder", "top level", f"{len(os.listdir(DST))} entries in {DST}")
+    probe_dir = os.path.join(DST, ".setup-check")
+    try:
+        os.makedirs(probe_dir, exist_ok=True)
+        p = os.path.join(probe_dir, f"probe-{os.getpid()}.txt")
+        body = f"setup check {time.time()}\n" * 100
+        with open(p, "w") as f: f.write(body)
+        time.sleep(10)
+        same = open(p).read() == body
+        os.remove(p)
+        try: os.rmdir(probe_dir)
+        except OSError: pass
+        line("PASS" if same else "FAIL", "f. folder", "write, re-read after 10 s, delete", "ok" if same else "the file read back different")
+    except Exception as e:
+        line("FAIL", "f. folder", "write test", str(e)[:120])
+else:
+    line("FAIL", "f. folder", DST, "does not exist")
+
+# ---- g. starter files
+for s in STARTER:
+    if os.path.exists(os.path.join(DST, s)): line("PASS", "g. starter", s)
+    else: line("WARN", "g. starter", s, "missing: comes from the private pack (bootstrap.sh --pack)")
+
+# ---- report
+stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+out = [f"# SETUP-CHECK ({stamp})", "", f"Destination `{DST}`, skills from `{A.skills_root}`, kit `{KIT}`.", ""]
+sec = None
+for s, st, what, note in rows:
+    if s != sec:
+        out += ["", f"## {s}", "", "| | item | note |", "|---|---|---|"]; sec = s
+    out.append(f"| {st} | {what} | {note} |")
+summary = f"SUMMARY: {counts['PASS']} PASS, {counts['WARN']} WARN, {counts['FAIL']} FAIL ({help_ok} tools ran --help, {help_skip} not run: no argparse or heavy imports)"
+out += ["", summary, ""]
+text = "\n".join(out)
+dest = A.out or os.path.join(DST, "SETUP-CHECK.md")
+try:
+    with open(dest, "w") as f: f.write(text)
+    print(text); print("wrote", dest)
+except OSError as e:
+    print(text); print("could not write", dest, e)
+sys.exit(1 if counts["FAIL"] else 0)
