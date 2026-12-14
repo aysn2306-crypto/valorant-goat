@@ -7,3 +7,4 @@ edit/assets/*
 !edit/assets/.gitkeep
 graphics/out/**/*.png
 graphics/out/**/*.mp4
+data/csv/extra/
