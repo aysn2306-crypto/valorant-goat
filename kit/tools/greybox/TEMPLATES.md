@@ -58,9 +58,13 @@ Leave [area] empty. The light comes from [source]. Describe what falls into shad
 [Two specific surface details]. [Weather and visibility].
 ```
 
-Character sheet for sports: "A full body photograph of a [generic athlete: build, height, skin tone, hair] in a plain
-[colour] jersey with no logo, no number and no team marks, standing on [court], seen from [height and lens], neutral
-light from [source]." Real players appear only as a generic look-alike build, never their face, logos or team marks.
+Character sheet for sports analysis: "Create an image. Style: stylised illustration with a painterly, soft-shaded 3D
+look, like a still from a hand-painted animated short. Muted warm palette, clean simple shapes, not photorealistic.
+Character: a clearly recognisable cartoon version of [player] for a sports analysis video: [build, height, hair,
+facial hair, expression]. Plain [colour] kit with a small number [n], no team logos or brand marks. Full body in frame,
+[pose], [view]. Setting: [place and light]. Wide 16:9." Then one follow-up per key pose in the same chat (same
+character, same style), e.g. the set point of the jumper. The real player is drawn as a cartoon for analysis, never
+as photoreal footage; real clips stay references.
 
 ## 4. Video prompt (the paid step; HappyWan, Seedance or any model that takes a video reference)
 

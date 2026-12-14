@@ -20,6 +20,13 @@ toward half court. Positions on the floor are `[x, z]`.
 `{"height": 1.98, "shirt": "#e9e9ec", "color": "#cfcfcf", "skin": "...", "left": "#3d6fd8", "right": "#e8742a",
 "track": [keys]}`
 
+A styled character (the toon finish of a real player) also takes `hands`, `shoes` and `hair` colours; without them
+the hands and feet keep the blue left / orange right markers.
+
+Top-level `"pass": "depth"` (or `--pass depth`) renders a depth video instead (near white, far black; the range
+follows the camera unless `"depth_range": [near, far]` in metres is set). That is the control video for the open
+video model (`docker/modal-wan-vace/app.py`, Wan 2.1 VACE on Modal).
+
 Each key has a time `t` and any of these. Values are interpolated between the keys that set them. A key's `ease`
 (`smooth` by default, or `linear`, `in`, `out`, `inOut`, `outExpo`) shapes the move into that key.
 

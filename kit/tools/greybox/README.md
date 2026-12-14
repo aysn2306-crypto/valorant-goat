@@ -20,7 +20,7 @@ Remotion).
 
 | File | What it does |
 |---|---|
-| `render.mjs` | spec to MP4. `--check` (table plus whole frame and total checks), `--shot N` (one shot), `--look toon`, `--hud` (shot, frame, lens burned in), `--stills 0,24,48 --stills-dir d` (look check without a video), `--width/--height` |
+| `render.mjs` | spec to MP4. `--check` (table plus whole frame and total checks), `--shot N` (one shot), `--look toon`, `--hud` (shot, frame, lens burned in), `--stills 0,24,48 --stills-dir d` (look check without a video), `--width/--height`, `--pass depth` (control video for the open video model) |
 | `engine.js` | the page side: mannequin with two-bone leg IK and planted feet, named poses, ball dribbles, pickups and shot arcs (a parabola through a given apex), NBA court in metres, cameras with moves, follow and lens, shot `src` windows for slow motion and replays. Every frame is a pure function of its number |
 | `poses.js` | named poses (stand, athletic, dribble_r/l, gather, pocket, set, release, follow, land, guard, contest). Add a pose here rather than in a spec when it will be reused |
 | `vidfix.py` | `sheet` (contact sheet with times), `ends` (first and last good frames around a broken span, for a first/last frame pickup), `splice` (put a pickup in at whole frames, frame count checked) |
@@ -49,7 +49,16 @@ The guide is only as good as its timing. Frame-study the real rep first (`video-
 strips of the rep, the time on every tile), write the timing table (`TEMPLATES.md` section 1), put each measured
 moment on a key, then check it with `sbs_rep.py` and fix what differs before any image or video model is used.
 Anything the frames can't show (a ball hidden behind the body, a flight that leaves the frame) is said on the sheet.
-Use a generic look-alike build, never the person's face, logos or team marks.
+The player is a stylised cartoon of the real person, clearly illustrated analysis and never passed off as real footage
+(ay 14 Dec: "it obviously has to be SGA", cartoon so it isn't a copy of a real clip). No team logos or brand marks.
+Real clips are references only and never go in the final video.
+
+## Open video model on Modal (free credit)
+
+`docker/modal-wan-vace/app.py` runs Wan 2.1 VACE (Apache-2.0, not gated) on Modal with the depth pass as the control
+video and a reference image (the cartoon character sheet) for the look. It needs `MODAL_TOKEN_ID` and
+`MODAL_TOKEN_SECRET` in the cloud environment and the hosts api.modal.com and modal.com allowed. It prints the GPU
+seconds and the credit each take used. A Modal Starter account without a card has $1 of credit a month.
 
 ## Third-party media
 

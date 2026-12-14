@@ -4,6 +4,7 @@
 //
 //   node render.mjs spec.json out.mp4 [--shot 3] [--look toon] [--hud] [--stills 0,24,48 --stills-dir dir]
 //                                     [--width 854 --height 480] [--check]
+//                                     [--pass depth]  (near white, far black; control video for Wan VACE)
 // --check only validates the shot list (whole frames, contiguous, total exact) and prints the table.
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -23,6 +24,7 @@ if (!specPath) { console.error('usage: node render.mjs spec.json out.mp4 [--shot
 const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 if (flag('--look')) spec.look = flag('--look');
 if (flag('--hud')) spec.hud = true;
+if (flag('--pass')) spec.pass = flag('--pass'); // depth: control video for an open video model
 if (flag('--width')) spec.width = +flag('--width');
 if (flag('--height')) spec.height = +flag('--height');
 const fps = spec.fps || 24;

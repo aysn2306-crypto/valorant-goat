@@ -101,6 +101,9 @@ function makeMannequin(spec, look, scene) {
     left: look.mat(new THREE.Color(spec.left || '#3d6fd8')), right: look.mat(new THREE.Color(spec.right || '#e8742a')),
     head: look.mat(new THREE.Color(spec.skin || spec.color || '#bdbdbd')), dark: look.mat(new THREE.Color('#2a2a30')),
   };
+  // styled character (e.g. a cartoon of the real player): hands and shoes can differ from the left/right markers
+  const hands = spec.hands ? look.mat(new THREE.Color(spec.hands)) : null;
+  const shoes = spec.shoes ? look.mat(new THREE.Color(spec.shoes)) : null;
   const root = new THREE.Group(); scene.add(root);
   const pelvis = new THREE.Group(); root.add(pelvis);
   addMesh(pelvis, new THREE.BoxGeometry(P.hipW + 0.06 * H, 0.09 * H, 0.11 * H), C.shirt, look);
@@ -112,6 +115,10 @@ function makeMannequin(spec, look, scene) {
   const neck = new THREE.Group(); neck.position.y = P.neck; chest.add(neck);
   const head = new THREE.Group(); head.position.y = P.head * 0.5; neck.add(head);
   addMesh(head, new THREE.SphereGeometry(P.head * 0.48, 16, 12), C.head, look);
+  if (spec.hair) { // short hair: a cap over the top and back of the head
+    const cap = addMesh(head, new THREE.SphereGeometry(P.head * 0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.42), look.mat(new THREE.Color(spec.hair)), look, 1.03);
+    cap.rotation.x = -0.35;
+  }
   const nose = addMesh(head, new THREE.BoxGeometry(0.03 * H, 0.02 * H, 0.05 * H), C.dark, look); // facing marker
   nose.position.set(0, 0, P.head * 0.45);
   const arms = {};
@@ -121,7 +128,7 @@ function makeMannequin(spec, look, scene) {
     const ua = segment(sh, P.upperArm, 0.028 * H, C.body, look);
     const fa = segment(ua.end, P.forearm, 0.024 * H, C.body, look);
     const hd = new THREE.Group(); fa.end.add(hd);
-    addMesh(hd, new THREE.BoxGeometry(0.05 * H, P.hand * 0.8, 0.025 * H), side === 'l' ? C.left : C.right, look).position.y = -P.hand * 0.4;
+    addMesh(hd, new THREE.BoxGeometry(0.05 * H, P.hand * 0.8, 0.025 * H), hands || (side === 'l' ? C.left : C.right), look).position.y = -P.hand * 0.4;
     const tip = new THREE.Group(); tip.position.y = -P.hand * 0.55; hd.add(tip);
     arms[side] = { sh, ua: ua.g, fa: fa.g, hand: hd, tip };
   }
@@ -130,7 +137,7 @@ function makeMannequin(spec, look, scene) {
     const th = segment(root, P.thigh, 0.045 * H, C.body, look);
     const sn = segment(root, P.shin, 0.035 * H, C.body, look);
     const ft = new THREE.Group(); root.add(ft);
-    const fm = addMesh(ft, new THREE.BoxGeometry(0.06 * H, 0.045 * H, P.footL), side === 'l' ? C.left : C.right, look);
+    const fm = addMesh(ft, new THREE.BoxGeometry(0.06 * H, 0.045 * H, P.footL), shoes || (side === 'l' ? C.left : C.right), look);
     fm.position.set(0, 0.0225 * H, P.footL * 0.3);
     legs[side] = { th: th.g, sn: sn.g, ft };
   }
@@ -354,6 +361,26 @@ export function build(spec) {
   camera.filmGauge = 36;
   // HUD composite: the WebGL frame plus a small burned-in label (shot, frame, lens) when spec.hud is true
   const comp = document.createElement('canvas'); comp.width = W; comp.height = Hh; const ctx = comp.getContext('2d');
+  // depth pass (spec.pass = 'depth'): near = white, far = black, linear between spec.depth_range [near, far] metres,
+  // or, without depth_range, a range that follows the camera's distance to its look-at point (players keep contrast).
+  // This is the control video for an open video model (Wan VACE depth control): the greybox gives the motion and the
+  // camera, the reference image gives the look.
+  let depthMat = null;
+  if (spec.pass === 'depth') {
+    const [dn, df] = spec.depth_range || [1, 30];
+    depthMat = new THREE.ShaderMaterial({
+      uniforms: { dn: { value: dn }, df: { value: df } },
+      vertexShader: `varying float vZ; void main() { vec4 p = vec4(position, 1.0);
+        #ifdef USE_INSTANCING
+          p = instanceMatrix * p;
+        #endif
+        vec4 mv = modelViewMatrix * p; vZ = -mv.z; gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform float dn; uniform float df; varying float vZ;
+        void main() { float d = 1.0 - clamp((vZ - dn) / (df - dn), 0.0, 1.0); gl_FragColor = vec4(vec3(d), 1.0); }`,
+    });
+    scene.traverse((o) => { if (o.isLine || o.isLineSegments) o.visible = false; else if (o.isMesh) o.material = depthMat; });
+    scene.background = new THREE.Color('#000000'); spec.hud = false;
+  }
   function renderFrame(f) {
     const shot = shots.find((s) => f >= s.start && f < s.end) || shots[shots.length - 1];
     // action time: f / fps, or the shot's src [from, to] window spread over its frames (slow motion, replays)
@@ -363,6 +390,7 @@ export function build(spec) {
     for (const a of Object.values(actors)) a.pose(t); // re-pose: the ball sampler may have posed at other times
     const c = camAt(shot, t, actors, f / fps);
     camera.position.copy(c.pos); camera.setFocalLength(c.lens); camera.lookAt(c.look); camera.updateProjectionMatrix();
+    if (depthMat && !spec.depth_range) { const d = c.pos.distanceTo(c.look); depthMat.uniforms.dn.value = Math.max(0.3, d - 4); depthMat.uniforms.df.value = d + 10; }
     renderer.render(scene, camera);
     ctx.drawImage(renderer.domElement, 0, 0);
     if (spec.hud) {
