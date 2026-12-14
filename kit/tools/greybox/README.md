@@ -1,0 +1,56 @@
+# greybox: the AI 3D pipeline's motion guide, in the cloud
+
+Our standard 3D pipeline (adopted 14 Dec 2026), Chase AI's five steps with a free cloud renderer in place of his C++
+kit:
+
+1. **Shot list** in text (`TEMPLATES.md` section 1), checked with `node render.mjs spec.json --check`.
+2. **Greybox**: `render.mjs` turns the shot list spec into a timed block and mannequin MP4. Three.js in the
+   cloud's headless Chromium, the page clock stepped one frame at a time, JPEG frames piped to ffmpeg. A 9 s guide at
+   480p renders in about 7 s. Nothing is installed on anyone's PC and there's no C++ toolchain.
+3. **Reference images**: one job per image (`TEMPLATES.md` section 3), made in ChatGPT image generation.
+4. **Video prompt**: the greybox marks position, size and timing, and the model gives a fresh performance between the
+   marks (`TEMPLATES.md` section 4). This is the only paid step.
+5. **Drafts at 480p**: fix only the broken seconds with `vidfix.py ends` and `vidfix.py splice`, then upscale once.
+
+The free finish skips steps 3 to 5. Render the same spec with `--look toon` (flat toon shading, outlines and an
+instanced crowd), then put the broadcast overlay kit on top with `finish.mjs` (scorebug, stat card and captions in
+Remotion).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `render.mjs` | spec to MP4. `--check` (table plus whole frame and total checks), `--shot N` (one shot), `--look toon`, `--hud` (shot, frame, lens burned in), `--stills 0,24,48 --stills-dir d` (look check without a video), `--width/--height` |
+| `engine.js` | the page side: mannequin with two-bone leg IK and planted feet, named poses, ball dribbles, pickups and shot arcs (a parabola through a given apex), NBA court in metres, cameras with moves, follow and lens, shot `src` windows for slow motion and replays. Every frame is a pure function of its number |
+| `poses.js` | named poses (stand, athletic, dribble_r/l, gather, pocket, set, release, follow, land, guard, contest). Add a pose here rather than in a spec when it will be reused |
+| `vidfix.py` | `sheet` (contact sheet with times), `ends` (first and last good frames around a broken span, for a first/last frame pickup), `splice` (put a pickup in at whole frames, frame count checked) |
+| `sbs_rep.py` | real rep next to the greybox at the same action time: the proof sheet before anything else is made |
+| `finish.mjs` + `finish/` | the free finish: toon render plus scorebug, stat cards and captions (Remotion 4.0.544, `npm install` in `finish/` once) |
+| `TEMPLATES.md` | shot list, greybox brief, reference image and video prompt templates, the pickup method |
+| `SPEC.md` | the spec format |
+| `examples/` | `smoke.json` (2 s test), `midrange-pullup/` (a 9 s mid-range pull-up timed from a real NBA rep: spec, 9:16 toon spec, overlay) |
+
+## Setup and run
+
+```bash
+cd kit/tools/greybox && npm install            # three.js only; Playwright's Chromium is already in cloud containers
+node render.mjs examples/smoke.json out/smoke.mp4 --hud
+node render.mjs examples/midrange-pullup/spec.json out/guide.mp4
+node render.mjs examples/midrange-pullup/spec-toon-916.json out/toon.mp4
+(cd finish && npm install) && node finish.mjs examples/midrange-pullup/overlay.json out/toon.mp4 out/finished.mp4
+python3 vidfix.py sheet out/guide.mp4 out/sheet.jpg --every 0.25
+```
+
+Outside the cloud, Playwright needs `npm install playwright && npx playwright install chromium` beside the tool.
+
+## Timing a motion from a real person
+
+The guide is only as good as its timing. Frame-study the real rep first (`video-reference-study` skill: 10 to 20 fps
+strips of the rep, the time on every tile), write the timing table (`TEMPLATES.md` section 1), put each measured
+moment on a key, then check it with `sbs_rep.py` and fix what differs before any image or video model is used.
+Anything the frames can't show (a ball hidden behind the body, a flight that leaves the frame) is said on the sheet.
+Use a generic look-alike build, never the person's face, logos or team marks.
+
+## Third-party media
+
+Real clips, frames and side by sides stay in the shared folder (`video-research/<study>/`), never in this repo.
