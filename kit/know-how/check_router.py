@@ -9,6 +9,10 @@
       -> the row's Must-open files with their current sizes
   --root <folder>: the shared folder to check (default: the folder above this script when it holds KNOW-HOW.md,
       else /mnt/project-files). SETUP-CHECK.md is not required (setup_check.py writes it after this check).
+  --alias H/=handoff/shaco-lore-handoff/ (repeatable): a project's own path shorthand. Aliases can also sit in
+      KNOW-HOW.md as lines "Alias: H/ = handoff/shaco-lore-handoff/".
+  A path whose first folder is neither in the shared folder nor an alias is a project shorthand this check can't
+  read: it prints "UNKNOWN PREFIX" as a warning and does not fail (Shaco upgrade, 13 Dec).
 """
 import argparse, os, re, sys
 
@@ -64,6 +68,25 @@ def load():
     return text, rows
 
 
+def aliases(text, extra):
+    out = {}
+    for a in re.findall(r"^\s*[-*]?\s*Alias:\s*(\S+)\s*=\s*(\S+)", text, re.M) + [tuple(x.split("=", 1)) for x in extra or [] if "=" in x]:
+        out[a[0].strip()] = a[1].strip()
+    return out
+
+
+def resolve(p, al):
+    for k, v in al.items():
+        if p.startswith(k):
+            return v + p[len(k):]
+    return p
+
+
+def known_prefix(p):
+    first = p.split("/", 1)[0]
+    return "/" not in p or os.path.exists(os.path.join(ROOT, first))
+
+
 def size(p):
     full = os.path.join(ROOT, p)
     return os.path.getsize(full) if os.path.isfile(full) else None
@@ -75,15 +98,26 @@ def main():
     ap.add_argument("--proof")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--root", help="shared folder to check (see the top of this file)")
+    ap.add_argument("--alias", action="append", help="project path shorthand, e.g. H/=handoff/shaco-lore-handoff/")
     a = ap.parse_args()
     text, rows = load()
+    al = aliases(text, a.alias)
 
     if not a.row:
-        missing = [p for p in dict.fromkeys(paths_in(text)) if p not in OPTIONAL and not os.path.exists(os.path.join(ROOT, p))]
-        print(f"KNOW-HOW.md ({ROUTER}): {len(text.encode())} bytes, {len(rows)} rows")
+        missing, unknown = [], []
+        for p in dict.fromkeys(paths_in(text)):
+            if p in OPTIONAL:
+                continue
+            r = resolve(p, al)
+            if os.path.exists(os.path.join(ROOT, r)):
+                continue
+            (missing if (r != p or known_prefix(r)) else unknown).append(p)
+        print(f"KNOW-HOW.md ({ROUTER}): {len(text.encode())} bytes, {len(rows)} rows, {len(al)} aliases")
         print("missing paths:" if missing else "all paths exist")
         for p in missing:
             print("  MISSING", p)
+        for p in unknown:
+            print("  UNKNOWN PREFIX (warning, not a failure: add --alias or an 'Alias:' line)", p)
         return 1 if missing else 0
 
     if a.row not in rows:

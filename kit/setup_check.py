@@ -83,7 +83,19 @@ BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:
                  r"(?:don't|do not|stop) us(?:e|ing) gemini|gemini[^.\n]{0,60}\b(?:removed|dropped|deleted|stripped)\b|"
                  r"\b(?:removed|dropped|deleted|stripped)\b[^.\n]{0,60}gemini", re.I)  # lines that ban it or record its removal
 REFCOPY = os.path.join(DST, "handoff", "skills-batch")
-def norm_skill(t): return "\n".join(l.rstrip() for l in t.replace("\r\n", "\n").split("\n")).strip()
+def norm_skill(t):
+    # claude.ai re-saves the frontmatter with its values in quotes (description: "..."), so the frontmatter is
+    # compared unquoted: a skill ay uploaded is the same skill (Shaco re-check, 14 Dec: 5 false "old version" FAILs)
+    lines = [l.rstrip() for l in t.replace("\r\n", "\n").split("\n")]
+    if lines and lines[0] == "---":
+        for i in range(1, len(lines)):
+            if lines[i] == "---":
+                break
+            m = re.match(r'^([A-Za-z][\w-]*):\s*(["\'])(.*)\2$', lines[i])
+            if m:
+                v = m.group(3).replace('\\"', '"') if m.group(2) == '"' else m.group(3).replace("''", "'")
+                lines[i] = f"{m.group(1)}: {v}"
+    return "\n".join(lines).strip()
 for name in SKILLS:
     # the synced layout (<root>/<any>/<name>/SKILL.md) or a plain folder of unzipped skills (<root>/<name>/SKILL.md)
     hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md"))) or sorted(glob.glob(os.path.join(A.skills_root, name, "SKILL.md")))
@@ -247,6 +259,11 @@ if os.path.isfile(kh):
     for p in missing: line("FAIL", "i. paths", p, "named in KNOW-HOW.md, missing at dst: rerun bootstrap.sh --pack (refs zips), or fix the row")
     if not missing: line("PASS", "i. paths", f"KNOW-HOW.md: {len(named)} shared-folder paths", "all exist")
     cr = os.path.join(DST, "know-how", "check_router.py")
+    # run the kit's own copy when it is there: bootstrap.sh never overwrites the project's copy (a newer kit lands
+    # beside it as .from-kit), so an old router kept failing on a project's path shorthand (Shaco, 14 Dec)
+    kcr = os.path.join(KIT, "know-how", "check_router.py")
+    if os.path.isfile(kcr):
+        cr = kcr
     if os.path.isfile(cr):
         rc, out = run([sys.executable, "-I", cr, "--root", DST], timeout=60)
         miss = [l.strip() for l in out.splitlines() if "MISSING" in l]
