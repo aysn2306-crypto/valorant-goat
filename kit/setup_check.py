@@ -29,6 +29,8 @@ Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FA
   h. a summary line
 What it does NOT do: it never runs check.py, ledger.py, qa_gate.py or the renderer on real input. Tools with argparse
 and light imports run --help; every other .py only compiles. The bootstrap skill's smoke tests run the real thing.
+k. live rules: rules/ALL.md and rules/<skill>.md readable from origin/main (or raw.githubusercontent.com), and which
+   saved skills still lack their "Live rules" section.
 Exit code 1 when anything FAILs.
 """
 import argparse, ast, datetime, glob, importlib.util, os, py_compile, re, shutil, subprocess, sys, tempfile, time, urllib.request
@@ -317,6 +319,33 @@ if gem_files:
          "; ".join(f"{p} ({n})" for p, n in sorted(gem_files))[:1500] + ". ay banned Gemini: never use, suggest or repeat these lines")
 else:
     line("PASS", "j. gemini", "text files in dst", "no Gemini mention outside a ban line")
+
+# ---- k. live rules: rules/ALL.md and one rules/<skill>.md per skill, read from main (rules/README.md)
+REPO = os.path.dirname(KIT)
+def rules_text(name):
+    rc, out = run(["git", "-C", REPO, "show", f"origin/main:rules/{name}.md"])
+    if rc == 0: return "origin/main", out
+    if A.no_net: return None, ""
+    try:
+        url = f"https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/{name}.md"
+        return "raw.githubusercontent.com", urllib.request.urlopen(url, timeout=20).read().decode("utf-8", "replace")
+    except Exception as e:
+        return None, str(e)
+run(["git", "-C", REPO, "fetch", "-q", "origin", "main"], timeout=60)
+src, txt = rules_text("ALL")
+if src and txt.startswith("# ALL"):
+    line("PASS", "k. live rules", "rules/ALL.md", f"read from {src}")
+else:
+    line("FAIL", "k. live rules", "rules/ALL.md", "not readable from origin/main or raw.githubusercontent.com: threads can't read the live rules (rules PR not merged yet, or the host is refused)")
+missing = [n for n in SKILLS if not rules_text(n)[0]] if src else []
+if src and not missing: line("PASS", "k. live rules", f"rules/<skill>.md for {len(SKILLS)} skills", "all on main")
+elif missing: line("WARN", "k. live rules", "rules/<skill>.md missing on main", ", ".join(missing))
+old = []
+for name in SKILLS:
+    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md"))) or sorted(glob.glob(os.path.join(A.skills_root, name, "SKILL.md")))
+    if hits and "## Live rules" not in open(hits[-1], encoding="utf-8", errors="replace").read(): old.append(name)
+if old:
+    line("WARN", "k. live rules", f"{len(old)} saved skills without the Live rules section", ", ".join(old) + ": the repo's CLAUDE.md still sends threads to rules/, the next weekly skill batch adds the section")
 
 # ---- report
 stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")

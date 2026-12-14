@@ -1,0 +1,14 @@
+# ay-video-rules: live rules
+
+Read at the start of any thread that loads `anthropic-skills:ay-video-rules`, after `ALL.md`. Where this file and the skill
+differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
+
+## Section 7, graphics
+- **Hero moments (ay 14 Dec: "a balance between hero frames and regular stuff").** A hero is a one-off set piece
+  built for one beat (the psych Rift map and chess board), as opposed to charts, cards, footage and interviews.
+  Measured: MOCH's Chovy video has 10-12 (about 12% of its 46 min, one every ~4 min, heaviest in the cold open, one art
+  set at most chapter turns, the last one calling back the first); Jxmy's Luka video has 4 showpiece data animations
+  (about a third of 16 min, one every 3-4 min, footage between). Psych 12.12 had 2 full heroes, both inside 2:25-4:00.
+  Plan heroes in the beat sheet: at least one per chapter, on that chapter's key reveal, never two back to back, about
+  10-30% of the runtime, and the last one calls back the first. Built with `anthropic-skills:ai-motion-shot-prompts`.
+  Measure it on every council (`anthropic-skills:video-council`, hero count).

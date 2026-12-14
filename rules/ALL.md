@@ -1,0 +1,94 @@
+# ALL: live rules for every project and every thread
+
+Read this first in every thread and main chat of every one of ay's projects (video, Roblox, sales, any other), right
+after loading `anthropic-skills:ay-project-workflow`, then the file named after each skill you load
+(`rules/<skill>.md`). Order when two rules differ: ay's newest message, then the project's own RULES.md, then this
+folder on `main`, then the skill's text. How rules get here: `README.md`.
+
+## How rules change now (ay 14 Dec)
+ay: "It feels like every day we're improving ... does that mean I'm gonna have to keep going on Claude browser and
+updating skills?" No: rules travel through this folder.
+- A new rule from ay goes in the project's RULES.md the same turn. When it applies beyond one project and is safe to
+  publish, the thread also adds it here (this file, or `rules/<skill>.md`) by PR the same day. ay merges the PR; that
+  is the whole update, for every project, with no skill upload.
+- Skills hold only the stable steps. A skill upload happens at most once a week, only when the steps themselves
+  change, batched into one card with the thread linked. Never ask ay to upload a skill for a rule change.
+- Private rules (anything personal, keys, PC paths with names, other people) stay in RULES.md and project memory,
+  never here: this repo is public.
+
+## Talking to ay
+- ay doesn't read report files (ay 13 Dec 10:38: "why would you put the questions inside a report? Like, I'm not going
+  to go through these files"). Reports, WHAT-CHANGED and audit files are for Claude; everything ay must know or answer
+  is in the main-chat post itself.
+- Code word "update" (ay 14 Dec): one post in the main chat covering everything: every open thread and side study,
+  what's done, what needs ay (with links), and the open picks with a recommendation. Check the thread list first.
+
+## Downloads and fetching
+- **Claude does the fetching, never ay (ay 14 Dec 01:42-01:43: "Why am I downloading songs? ... I was never part of
+  the workflow").** Songs, references and library files are downloaded by the thread itself through ay's signed-in
+  Chrome in the background (never taking focus), after the one typed OK, and copied into the shared folder (Chrome
+  saves to `Downloads`, which is not approved: a background Remote Control session on Documents moves them, as for the
+  psych 21-song shortlist). Epidemic: only real coordinate clicks save a file (the track page's download icon, then
+  the dialog's Download); a JS `.click()` shows in Epidemic's history but Chrome never saves it; on the first download
+  press "I'll do this later" on the channel prompt. ay's only steps are typed OKs, dragging files into GPT and real
+  creative picks. Before any "for ay" step reaches the main chat, the coordinator checks how the same step was done
+  before and sends it back to the thread if Claude did it last time.
+
+## Real people in any image (ay 14 Dec)
+- Any image of a real person (a player's face or body for a character or cartoon, a thumbnail) is built from SHARP
+  STILL PHOTOS found on Google Images (official headshots, media day, press photos), fed to the image model as
+  images. Never from a written description, never from blurry frames grabbed out of game video. Make a side-by-side
+  against the real photo and check the likeness yourself before ay sees it.
+- Every GPT (or other model) ask for an image, look, location or video carries real reference images, never words
+  only (`gpt-tandem.md`).
+
+## Models and usage (ay-project-workflow section 6)
+- Opus 5.5 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.5 low only for pure
+  chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
+  and studies; high builds, edits, audits; xhigh hardest maths and final assembly. Never max.
+- No subagents, workflows or deep research without ay's OK. Keep test runs minimal. Warn ay before a job could eat a
+  big share of the weekly limit.
+- Claude Design: fresh chat per item, 1-3 rounds, 10+ reference images attached before the text.
+
+## Past mistakes: never again (ay-project-workflow section 10; first video projects, Nov-Dec 2026)
+Each line: what went wrong, how, and the rule that stops it.
+1. Research never used: frame sheets stayed on ay's PC, cloud threads built from text notes ("how is it possible none
+   of your research was used?"). Copy everything into the shared folder first; nothing is "used" unless it visibly
+   shaped the output.
+2. Reading the text, not the thing: threads worked from notes and summaries instead of opening the images, frames,
+   audio and pages. Open the raw file (look at the image, play or measure the audio) and build with it open; notes
+   only point to files.
+3. Stale side-by-sides: old reference halves reused, a basketball frame as a League ref, our own video as a ref.
+   Every side-by-side is a fresh render next to a named pro reference picked by the shape of the data; look at it.
+4. Invented graphics ("when you come up with your own they're not up to par"). No reference image, no build.
+5. Regressions: a rebuilt scene was checked only against the newest note, so old fixes came back ("points", "pro
+   League", a badge with a white box, a dropped graph). Before any rebuild list every past ask for that scene and
+   re-check all of them on the new render; scenes ay didn't flag are locked and frame-diffed.
+6. Full re-renders (2 hours) and joined chunks with drifting sound. Render only changed scenes from a cache, sound in
+   one pass, splice; never a full render without asking.
+7. Asks lost: notes never split into rows, rows written as summaries, DONE ticked from the plan. Split every ay
+   message into rows in ay's words the same day; DONE needs a frame or proof from the current output.
+8. Context lost to compaction and rules lost in old briefs. HANDOFF.md every round, at most 2 compactions per job
+   (section 2); every new rule into `rules/` (or the project's RULES.md when private) the same turn.
+9. ay's ideas dropped and proposed cuts left cut. Ideas log; ideas built by default; a cut is a question until ay
+   answers.
+10. Decisions mishandled: judgement calls applied without ay, or re-asked after ay had decided. Open calls sit on the
+    one approvals list until answered; once ay answers, apply it and never ask again.
+11. Labels trusted: a "Faker walkout" clip was another player; named plays not shown when said. Check every clip by
+    eye (frame sheet + transcript) and prove each named moment with a measured time.
+12. Sound slips: hard music cuts, silent gaps, beds running past their track. Crossfade, and run the music checks on
+    every draft.
+13. Rules written down but never tested; the QA tools skipped for two drafts. Every rule that a machine can see gets a
+    check, and all checks run on every output before ay sees it.
+14. Claimed skills and studies that weren't loaded or opened; stale SKILL.md copies read instead. Load with the Skill
+    tool and name only what was really loaded or opened.
+15. AI watchers trusted (an outside video model gave false reports) and footage reads trusted over ay. Verify every AI finding against
+    frames, captions or measured audio; ay's own knowledge wins.
+16. Full shared folder: refused writes looked saved. Check space before big writes; re-read a file about 10 s after
+    writing it.
+17. Wrong facts and names (a player who "never made a final" had; misheard names). Check every new fact and name on a
+    real source for the video's field (esports: Liquipedia, Leaguepedia, vlr.gg; gear: the maker's spec page, rtings;
+    anything else: the primary page) before it reaches a script or screen.
+18. Incomplete drafts with stand-ins, downloads asked one by one, known problems carried forward in a file. One
+    batched download ask before the build, no placeholders, and every known open problem named to ay in the delivery.
+19. Tools that broke silently between sessions. Smoke-test tools at project start and after any edit.

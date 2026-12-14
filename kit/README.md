@@ -17,6 +17,12 @@ only when the shared-folder file is missing. The two copies are kept identical: 
 every skill zip that bundles it in the same batch (13 Dec: voice_gaps.py, hold_check.py, check.py, cut.py, scan.py and
 yt_storyboard.py were synced).
 
+## Live rules live in `rules/`, not in kit
+
+The rules that change week to week are in the repo's `rules/` folder (`rules/README.md`), read from `main` at the start
+of every thread; the account skills keep only the stable steps. `setup_check.py` section k checks that `rules/ALL.md`
+and one `rules/<skill>.md` per skill can be read from `main`.
+
 ## Setting up a new project
 
 ```bash
