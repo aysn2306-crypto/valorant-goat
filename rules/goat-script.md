@@ -1,0 +1,17 @@
+# goat-script: live rules
+
+Read at the start of any thread that loads `anthropic-skills:goat-script`, after `ALL.md`. Where this file and the skill
+differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
+
+## 2a. Start, middle and conclusion (ay 13 Dec 15:28, T664: "videos have like a start, middle and conclusion")
+- **Every script ends with a conclusion section**, planned in the beat sheet before any line is written. Before the
+  last clip or sign-off: (1) ask the title's question again, in the words the intro used; (2) one sentence per chapter
+  on what it found, in fan words, at most one number each, never the chapter read out again; (3) the one thing the
+  chapters share, said as ay's view; (4) come back to the player or picture the video opened on (League: "One last
+  question, and it takes us back to the pyramid"); (5) then the closing clip and ay's own sign-off. Its pictures are
+  new ones (no graphic plays twice). A one-line answer is not a conclusion. The cold read (step 6.3) fails a script
+  whose last section doesn't answer the title. Worked example: psych script 12.12 line 66b
+  (`psych-video/draft-v9/vfinal/round-1212/`).
+- **The title is a promise (ay 14 Dec 01:52: "the viewer's clicking for the title, and if they're not getting it,
+  then they might be a bit annoyed").** The hook may open on one player (Jxmy's thumbnails point at one segment), but
+  the title's question is said in the first 60 s and every chapter visibly feeds it. Check it in the cold read.

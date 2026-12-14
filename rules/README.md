@@ -1,0 +1,48 @@
+# rules: the live rules every project reads
+
+ay's account skills hold the stable steps of each job. The rules that change from week to week live here, so a fix
+reaches every project as soon as ay merges it, with no skill upload.
+
+## How a thread reads them
+- `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` for each skill it loads.
+- Always from `main` (only ay merges into it), never from a branch or an open pull request.
+- The commands are at the top of every skill (section "Live rules"), and the repo's CLAUDE.md tells any session with
+  this repo attached to read them:
+
+```bash
+# repo attached (latest main even if the clone is older)
+git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/goat-script.md
+# no clone
+curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md
+```
+- If neither works, the thread says so in its first reply and works from the skill. Its first reply names the rules
+  files it read.
+
+## Order when two rules differ
+1. ay's newest message.
+2. The project's own `RULES.md` (private, in the project's shared folder).
+3. This folder on `main`.
+4. The skill's own text.
+
+## Adding or changing a rule
+1. Put ay's rule in the project's RULES.md the same turn (ay's words, date and time).
+2. If it applies beyond one project and passes the public check below, add it here the same day: a dated bullet in
+   `ALL.md` (cross-project) or `<skill>.md` (one job), under the section of the skill it changes. Change an old rule in
+   place rather than adding a second one that contradicts it.
+3. Open a pull request with only `rules/` in it, run `uv run tools/copy_lint.py rules/*.md`, and tell the coordinator
+   the link. ay merges it; nothing else is needed.
+4. A rule that needs new or changed steps, scripts or reference files inside a skill waits for the weekly skill batch.
+   Until then the rule here says what to do.
+
+## The public check (this repo is public)
+Never put in this folder: keys, tokens, passwords, email addresses, real names other than public figures, PC paths
+with a user name, anything about ay's health, money or private life, unreleased scripts or narration lines, ledger
+rows, third-party media or transcripts. Write `%USERPROFILE%\Documents` for a PC path. Run before every commit:
+
+```bash
+grep -rniE "Users\\\\|@gmail|sk-|api[_-]?key=|password" rules/ --exclude=README.md && echo "STOP: private text" || echo ok
+```
+
+## Files
+- `ALL.md`: every project, every thread (talking to ay, downloads, real-person images, models, past mistakes).
+- `<skill>.md`: one per account skill, named exactly like the skill. A skill with nothing new says so.
