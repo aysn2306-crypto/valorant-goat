@@ -12,3 +12,16 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   Plan heroes in the beat sheet: at least one per chapter, on that chapter's key reveal, never two back to back, about
   10-30% of the runtime, and the last one calls back the first. Built with `anthropic-skills:ai-motion-shot-prompts`.
   Measure it on every council (`anthropic-skills:video-council`, hero count).
+
+## Section 8, footage and clips
+- **The number one rule: every shot matches its line (ay 14 Dec 22:45: "that is the #1 rule. Match the script";
+  "gameplay on screen with no context is a rule out ... I don't know how many times I have to say it").** Before any
+  draft, every footage or gameplay segment is checked against the exact words said over it: the picture shows the
+  thing the line names, at the moment it is named. Gameplay with no context (a player walking to lane, a random fight
+  under a line about something else) never goes in, however short; use the matching interview, B-roll or a graphic
+  instead. A named play is shown from its start (the line that says "teleports into the base" shows the teleport),
+  never only from its last seconds. Psych 12.15 broke this twice: 6 s of a player walking to lane under a line about
+  what he was trying to do, and a famous base push shown only from the final seconds while the line named the
+  teleport that started it.
+- A named play can carry narration over its build-up and then hand over to the casters for the payoff (ay: "we can
+  talk over the clip and then switch to casters"); `gameplay-clip-editing` section 3 has the timing.
