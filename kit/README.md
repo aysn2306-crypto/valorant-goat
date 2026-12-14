@@ -125,7 +125,7 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `tools/greybox/render.mjs` | shot list spec to a timed block and mannequin motion guide MP4 (Three.js in headless Chromium, frame stepped); `--check`, `--shot`, `--look toon`, `--stills` | Node, `npm install` in the folder (three.js); Playwright Chromium | `node render.mjs examples/midrange-pullup/spec.json guide.mp4` |
 | `tools/greybox/sbs_rep.py` | real rep next to the greybox at matched action times, the proof sheet | ffmpeg, pillow | `python3 sbs_rep.py --real clip.mp4 --offset 52 --greybox guide.mp4 --spec spec.json --moments "2.65@2:pickup" --out sbs.jpg` |
 | `tools/greybox/vidfix.py` | contact sheet, first/last frames around broken seconds, frame-exact splice of a pickup | ffmpeg | `python3 vidfix.py splice take.mp4 pickup.mp4 6.0 fixed.mp4` |
-| `tools/greybox/finish.mjs` | the free finish: toon render plus scorebug, stat card and captions | `npm install` in `finish/` (Remotion 4.0.544) | `node finish.mjs overlay.json toon.mp4 out.mp4` |
+| `tools/greybox/finish.mjs` | overlays on the final video-model take: scorebug, stat card and captions | `npm install` in `finish/` (Remotion 4.0.544) | `node finish.mjs overlay.json take.mp4 out.mp4` |
 | `tools/greybox/TEMPLATES.md` | shot list, greybox brief, reference image and video prompt templates, pickups | | read before the first spec |
 
 ### Reference study

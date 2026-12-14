@@ -12,9 +12,10 @@ kit:
    marks (`TEMPLATES.md` section 4). This is the only paid step.
 5. **Drafts at 480p**: fix only the broken seconds with `vidfix.py ends` and `vidfix.py splice`, then upscale once.
 
-The free finish skips steps 3 to 5. Render the same spec with `--look toon` (flat toon shading, outlines and an
-instanced crowd), then put the broadcast overlay kit on top with `finish.mjs` (scorebug, stat card and captions in
-Remotion).
+The greybox is only the guide: it never goes in a video. The look always comes from steps 3 to 5 (ay 14 Dec: the toon
+render was "horrific" next to Chase AI's result). `--look toon` stays as a quick colour check of the blocking, not a
+finish. `finish.mjs` puts the broadcast overlay kit (scorebug, stat card and captions in Remotion) on top of the final
+video-model take.
 
 ## Files
 
@@ -25,7 +26,7 @@ Remotion).
 | `poses.js` | named poses (stand, athletic, dribble_r/l, gather, pocket, set, release, follow, land, guard, contest). Add a pose here rather than in a spec when it will be reused |
 | `vidfix.py` | `sheet` (contact sheet with times), `ends` (first and last good frames around a broken span, for a first/last frame pickup), `splice` (put a pickup in at whole frames, frame count checked) |
 | `sbs_rep.py` | real rep next to the greybox at the same action time: the proof sheet before anything else is made |
-| `finish.mjs` + `finish/` | the free finish: toon render plus scorebug, stat cards and captions (Remotion 4.0.544, `npm install` in `finish/` once) |
+| `finish.mjs` + `finish/` | overlays on the final take: scorebug, stat cards and captions (Remotion 4.0.544, `npm install` in `finish/` once) |
 | `TEMPLATES.md` | shot list, greybox brief, reference image and video prompt templates, the pickup method |
 | `SPEC.md` | the spec format |
 | `examples/` | `smoke.json` (2 s test), `midrange-pullup/` (a 9 s mid-range pull-up timed from a real NBA rep: spec, 9:16 toon spec, overlay) |
@@ -36,8 +37,7 @@ Remotion).
 cd kit/tools/greybox && npm install            # three.js only; Playwright's Chromium is already in cloud containers
 node render.mjs examples/smoke.json out/smoke.mp4 --hud
 node render.mjs examples/midrange-pullup/spec.json out/guide.mp4
-node render.mjs examples/midrange-pullup/spec-toon-916.json out/toon.mp4
-(cd finish && npm install) && node finish.mjs examples/midrange-pullup/overlay.json out/toon.mp4 out/finished.mp4
+(cd finish && npm install) && node finish.mjs examples/midrange-pullup/overlay.json take.mp4 out/finished.mp4
 python3 vidfix.py sheet out/guide.mp4 out/sheet.jpg --every 0.25
 ```
 
