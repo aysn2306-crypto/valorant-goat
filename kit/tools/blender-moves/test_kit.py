@@ -12,6 +12,8 @@ sc = bpy.context.scene
 sc.render.fps, sc.frame_start, sc.frame_end = 30, 1, 40
 bpy.ops.object.armature_human_metarig_add()
 meta = bpy.context.active_object
+print("arm scale:", round(jk.fit_metarig(meta, 1.98, 2.12), 3))      # example player: 1.98 m tall, 2.12 m wingspan
+bpy.context.view_layer.objects.active = meta
 bpy.ops.pose.rigify_generate()
 rig = bpy.data.objects["rig"]
 meta.hide_set(True)
@@ -67,6 +69,13 @@ sw.show_viewport = False; off = jk.inside_fraction(body, g); sw.show_viewport = 
 print("jersey inside at f25 without/with Shrinkwrap:", round(off, 3), round(jk.inside_fraction(body, g), 3))
 qa = jk.qa_report(rig, ball, rim, f_from=10, f_release=25, body=body, garments=["Jersey"], frames=range(1, 41),
                   ref_ball_head={22: (0.05, 0.15, 0.25)}, ref_frames={"pickup": 0, "release": 21})
+prop = jk.check_proportions(rig, {"height_m": 1.98, "wingspan_m": 2.12})
+print("proportions:", prop)
+mc = jk.move_checks(rig, ball, dict(pickup=10, set=22, feet_off=20, release=25, landing=35),
+                    dict(set_up_cm=(10, 40), set_forward_cm=(0, 30), knee_locked_s=(None, 0.1),
+                         feet_width_release_cm=(10, 40), feet_stagger_release_cm=(None, 15),
+                         follow_hold_s=(0.2, 0.6)))
+print("move_checks:", mc)   # the test legs never bend, so knee_locked_s fails on purpose
 os.makedirs("/tmp/bt/work", exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath="/tmp/bt/work/test_kit.blend")
 print("TEST_DONE", "FAILS:", qa["fail"])

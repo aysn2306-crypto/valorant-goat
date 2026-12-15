@@ -25,6 +25,8 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `pose2sim_headless.py` | makes a Pose2Sim project run with no screen: GUIs, displays and plots off, no saved videos, pose models from the Hugging Face copies (download.openmmlab.com can be blocked) |
 | `drive_from_points.py` | loads a `.trc` (Pose2Sim output) or our court JSON, sizes the rig, drives Rigify IK controls and poles, bakes, reports follow error in cm |
 | `jumpshot_kit.py` | ball on the palm until release then a real arc, finger peel (pinky first, index last), relaxed guide hand, partial head and neck aim with the eyes doing the rest, garments that don't clip (Shrinkwrap above surface onto an unmasked body twin), and `qa_report`, and `move_checks` (set point and release height, feet off to release, air time, pickup to release, guide hand lead, run up and landing drift against ranges you measured) |
+| `jumpshot_kit.py` 1:1 checks | `fit_metarig` (his height and wingspan on the metarig before generating), `check_proportions` (height, wingspan, limb lengths within 2%), `pose_match` (every knee, hip, elbow, shoulder and spine angle within 10 degrees of his 3D capture at each event), `phase_timing` (every phase within 1 frame), and `move_checks` ranges for set point height and depth, locked knees, feet width and stagger at the release, and follow-through hold |
+| `test_v4_faults.py` | proof the checks catch a real draft's faults: a good shot passes everything, a v4 style shot (default arms, locked knee, staggered feet, ball above the head, held follow-through) fails each one |
 | `scene_kit.py` | the scene a new move reuses: low-poly body from a full MPFB mesh (hands and head kept detailed, hems cut as real edges), clothes painted on by rest-pose geometry, garments held above their own skin, shoes sculpted into the feet, hair stubs, flat eyes, a full NBA half court with hoop and stands, arena lights, real-camera and review camera presets, PS1 render settings and dither |
 | `el4run.py` | runs an el4cteo tool through the `bpy` module (rig_check, stress poses, `garment.py --check`) |
 | `test_kit.py`, `test_triangulate.py`, `test_drive.py` | self tests: a generated Rigify rig, a synthetic two camera rep, and the bundled demo `.trc` on a rig |
@@ -39,6 +41,7 @@ cd kit/tools/blender-moves
 $V test_kit.py            # expected FAILs: the fake reference checks it plants on purpose
 $V test_triangulate.py    # calibration under 1 px, 3D median about 1 cm
 $V test_drive.py data/pose2sim_demo_filt.trc
+$V test_v4_faults.py     # V4_TEST PASS = every check catches its fault
 ```
 
 ## Pose2Sim with no screen

@@ -468,8 +468,114 @@ def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None,
     return out
 
 
+def _wpt(rig, bone, tail=False):
+    pb = rig.pose.bones[bone]
+    return rig.matrix_world @ (pb.tail if tail else pb.head)
+
+
+def _leg_and_follow(rig, events, front, shoot, lock_deg, fps):
+    """knee lock, feet at the release and follow-through hold, for move_checks."""
+    sc = _scene()
+    val = {}
+    run = best = 0
+    for f in range(events["pickup"], events["landing"] + 1):
+        sc.frame_set(f)
+        locked = False
+        for s in ("L", "R"):
+            th, sh = "ORG-thigh." + s, "ORG-shin." + s
+            if th not in rig.pose.bones or sh not in rig.pose.bones:
+                continue
+            a = _wpt(rig, th, True) - _wpt(rig, th)
+            b = _wpt(rig, sh, True) - _wpt(rig, sh)
+            if 180.0 - math.degrees(a.angle(b)) >= lock_deg:
+                locked = True
+        run = run + 1 if locked else 0
+        best = max(best, run)
+    val["knee_locked_s"] = round(best / fps, 3)
+    sc.frame_set(events["release"])
+    if "ORG-foot.L" in rig.pose.bones and "ORG-foot.R" in rig.pose.bones:
+        d = _wpt(rig, "ORG-foot.L") - _wpt(rig, "ORG-foot.R")
+        d.z = 0
+        fw = Vector((front.x, front.y, 0)).normalized()
+        val["feet_width_release_cm"] = round(d.length * 100, 1)
+        val["feet_stagger_release_cm"] = round(abs(d.dot(fw)) * 100, 1)
+    hold = None
+    wrist = "ORG-hand." + shoot
+    for f in range(events["release"], sc.frame_end + 1):
+        sc.frame_set(f)
+        if _wpt(rig, wrist).z < _wpt(rig, NAMES["head"]).z:
+            hold = f - events["release"]
+            break
+    val["follow_hold_s"] = round((hold if hold is not None else sc.frame_end - events["release"]) / fps, 3)
+    return val
+
+
+def _sizes(bones, length, head, tail, scale=1.0):
+    """height and wingspan from any bone collection (metarig edit bones or a generated rig's ORG bones)."""
+    zs = [p.z for b in bones.values() for p in (head(b), tail(b))]
+    out = dict(height_m=(max(zs) - min(zs)) * scale)
+    reach = {}
+    for s in ("L", "R"):
+        hand = (tail(bones["f_middle.03." + s]) - head(bones["hand." + s])).length    # wrist to fingertip
+        reach[s] = (length(bones["upper_arm." + s]) + length(bones["forearm." + s]) + hand) * scale
+        out["arm_%s_m" % s] = round(reach[s], 3)
+    shoulders = (head(bones["upper_arm.L"]) - head(bones["upper_arm.R"])).length * scale
+    out["shoulder_width_m"] = round(shoulders, 3)
+    out["wingspan_m"] = round(shoulders + reach["L"] + reach["R"], 3)
+    for n in ("thigh", "shin", "upper_arm", "forearm"):
+        out[n + "_m"] = round(length(bones[n + ".L"]) * scale, 3)
+    out["height_m"] = round(out["height_m"], 3)
+    return out
+
+
+def rig_proportions(rig):
+    """Rest sizes of a generated Rigify rig in metres: height, wingspan (shoulder joints plus both arms to the
+    middle fingertip), arm reach per side, and thigh, shin, upper arm and forearm lengths."""
+    org = {b.name[4:]: b for b in rig.data.bones if b.name.startswith("ORG-")}
+    return _sizes(org, lambda b: b.length, lambda b: b.head_local, lambda b: b.tail_local, rig.scale.z)
+
+
+def fit_metarig(meta, height_m, wingspan_m):
+    """Before rigify_generate: scale the metarig to his real height, then scale each arm (with its hand and
+    fingers) about the shoulder joint so fingertip to fingertip matches his real wingspan. A rig scaled by height
+    alone keeps default arms (and the body mesh must get the same arm length, e.g. MPFB's arm length modifiers)."""
+    bpy.context.view_layer.objects.active = meta
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = meta.data.edit_bones
+    cur = _sizes(eb, lambda b: b.length, lambda b: b.head, lambda b: b.tail)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    meta.scale *= height_m / cur["height_m"]
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = meta.data.edit_bones
+    cur = _sizes(eb, lambda b: b.length, lambda b: b.head, lambda b: b.tail)
+    k = (wingspan_m - cur["shoulder_width_m"]) / (cur["arm_L_m"] + cur["arm_R_m"])
+    for s in ("L", "R"):
+        root = eb["upper_arm." + s]
+        pivot = root.head.copy()
+        for b in [root] + list(root.children_recursive):
+            b.head = pivot + (b.head - pivot) * k
+            b.tail = pivot + (b.tail - pivot) * k
+    bpy.ops.object.mode_set(mode="OBJECT")
+    return k
+
+
+def check_proportions(rig, measured, tol=0.02):
+    """measured: {"height_m": .., "wingspan_m": .., optional "thigh_m", "shin_m", "upper_arm_m", "forearm_m"}
+    from a real source (listed height, combine wingspan) or the median bone lengths of his 3D capture.
+    Fails anything more than tol (2%) off. Returns {"values", "fail"}."""
+    got = rig_proportions(rig)
+    fail = []
+    for k, v in measured.items():
+        if k in got and abs(got[k] - v) > tol * v:
+            fail.append("%s is %.3f m, he measures %.3f m" % (k, got[k], v))
+    for line in fail:
+        print("[proportions] FAIL", line)
+    return dict(values=got, fail=fail)
+
+
 def move_checks(rig, ball, events, ranges, head_offset=(0.0, 0.0, 0.0), root_bone="DEF-spine", guide="L",
-                front=Vector((0, -1, 0)), off_gap=0.03):
+                front=Vector((0, -1, 0)), off_gap=0.03, shoot="R", lock_deg=175.0):
     """Range checks from a table measured over MANY reps of the same move (qa_report compares with one rep).
     events: {"pickup", "set", "feet_off", "release", "landing"} in frames; "release" is the first frame the ball
         is FREE (the last touch is one frame earlier: a ball flies about 11 cm a frame at 60 fps).
@@ -483,6 +589,17 @@ def move_checks(rig, ball, events, ranges, head_offset=(0.0, 0.0, 0.0), root_bon
                                             standing shot)
         landing_drift_m                     floor distance from take-off to landing (use the measured rep's own
                                             drift as the range when he really drifts)
+        set_forward_cm                      ball centre in front of the head centre at the set point (a ball
+                                            set above the head instead of in front of the forehead shows here)
+        knee_locked_s                       longest run, pickup to landing, with either knee within
+                                            180 - lock_deg degrees of straight (a leg snapping straight because
+                                            its foot target is out of reach shows here; a real jump only
+                                            straightens for a frame or two at take-off)
+        feet_width_release_cm               floor distance between the ankles at the release
+        feet_stagger_release_cm             how far one ankle is ahead of the other along `front` at the release
+        follow_hold_s                       seconds from the release until the shooting wrist drops below the
+                                            base of the head (measure the real rep the same way: Wrist vs Head
+                                            points in the .trc)
     head_offset: head bone to head centre (right, forward, up) in metres; the table is from the head centre.
     Returns {"values": {...}, "fail": [...]} and prints the FAIL lines."""
     sc = _scene()
@@ -495,6 +612,8 @@ def move_checks(rig, ball, events, ranges, head_offset=(0.0, 0.0, 0.0), root_bon
         return (r - head_offset[0]) * 100, (fw - head_offset[1]) * 100, (up - head_offset[2]) * 100
 
     val["set_up_cm"] = round(rel(events["set"])[2], 1)
+    val["set_forward_cm"] = round(rel(events["set"])[1], 1)
+    val.update(_leg_and_follow(rig, events, front, shoot, lock_deg, fps))
     val["release_up_cm"] = round(rel(events["release"])[2], 1)
     val["ball_right_min_cm"] = round(min(rel(f)[0] for f in range(events["set"], events["release"] + 1)), 1)
     val["feet_off_to_release_s"] = round((events["release"] - events["feet_off"]) / fps, 3)
@@ -527,3 +646,80 @@ def move_checks(rig, ball, events, ranges, head_offset=(0.0, 0.0, 0.0), root_bon
         print("[move_checks] FAIL", line)
     return dict(values=val, fail=fail)
 
+
+# ---- 1:1 joint angles against the real 3D capture (Pose2Sim .trc names) -------------------------------------------
+POINT_BONES = dict(RHip="ORG-thigh.R", RKnee="ORG-shin.R", RAnkle="ORG-foot.R", LHip="ORG-thigh.L",
+                   LKnee="ORG-shin.L", LAnkle="ORG-foot.L", RShoulder="ORG-upper_arm.R", RElbow="ORG-forearm.R",
+                   RWrist="ORG-hand.R", LShoulder="ORG-upper_arm.L", LElbow="ORG-forearm.L", LWrist="ORG-hand.L",
+                   Neck="ORG-spine.004", Head="ORG-spine.006")
+
+
+def rig_points(rig):
+    """The rig's joints at the current frame, named like Pose2Sim's points (Hip = midpoint of the hips)."""
+    pts = {k: _wpt(rig, b) for k, b in POINT_BONES.items() if b in rig.pose.bones}
+    if "RHip" in pts and "LHip" in pts:
+        pts["Hip"] = (pts["RHip"] + pts["LHip"]) / 2
+    return pts
+
+
+def joint_angles(p):
+    """Degrees from named 3D points: knees and elbows (180 = straight), hips and shoulders (trunk to thigh or upper
+    arm), spine lean from vertical. Works the same on the rig and on his real capture."""
+    def ang(a, b):
+        return round(math.degrees(a.angle(b)), 1) if a.length and b.length else None
+    out = {}
+    trunk = p["Neck"] - p["Hip"] if "Neck" in p and "Hip" in p else None
+    for s in "RL":
+        h, k, a = p.get(s + "Hip"), p.get(s + "Knee"), p.get(s + "Ankle")
+        sh, e, w = p.get(s + "Shoulder"), p.get(s + "Elbow"), p.get(s + "Wrist")
+        if h and k and a:
+            out[s + "_knee"] = ang(h - k, a - k)
+            if trunk:
+                out[s + "_hip"] = ang(trunk, k - h)
+        if sh and e and w:
+            out[s + "_elbow"] = ang(sh - e, w - e)
+            if trunk:
+                out[s + "_shoulder"] = ang(-trunk, e - sh)
+    if trunk:
+        out["spine_lean"] = ang(trunk, Vector((0, 0, 1)))
+    return out
+
+
+def pose_match(rig, real, anim_events, tol_deg=10.0):
+    """real: {event: {point name: Vector}} from his 3D capture (Pose2Sim .trc in the same court frame) at each
+    event of the move (pickup, dip, feet_off, set, release, landing, follow end...). anim_events: {event: frame}
+    in the animation. Every joint angle must be within tol_deg of the real one at every event."""
+    sc = _scene()
+    fail, table = [], {}
+    for ev, pts in real.items():
+        if ev not in anim_events:
+            fail.append("%s: no animation frame for this event" % ev)
+            continue
+        sc.frame_set(anim_events[ev])
+        got, want = joint_angles(rig_points(rig)), joint_angles(pts)
+        for j, v in want.items():
+            g = got.get(j)
+            table.setdefault(ev, {})[j] = (g, v)
+            if v is not None and g is not None and abs(g - v) > tol_deg:
+                fail.append("%s at %s: %.0f deg, real %.0f" % (j, ev, g, v))
+    for line in fail:
+        print("[pose_match] FAIL", line)
+    return dict(table=table, fail=fail)
+
+
+def phase_timing(real_events, anim_events, tol_frames=1):
+    """Frames between each pair of consecutive events (same fps on both sides). Every phase, not only pickup to
+    release, must match the real rep within tol_frames: dip, rise, flight, follow-through, landing."""
+    order = sorted(real_events, key=real_events.get)
+    fail, table = [], {}
+    for a, b in zip(order, order[1:]):
+        if a in anim_events and b in anim_events:
+            r, g = real_events[b] - real_events[a], anim_events[b] - anim_events[a]
+            table["%s->%s" % (a, b)] = (g, r)
+            if abs(g - r) > tol_frames:
+                fail.append("%s to %s takes %d frames, real %d" % (a, b, g, r))
+        else:
+            fail.append("%s or %s not marked in the animation" % (a, b))
+    for line in fail:
+        print("[phase_timing] FAIL", line)
+    return dict(table=table, fail=fail)
