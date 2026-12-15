@@ -349,12 +349,15 @@ def inside_fraction(body, garment, tol=0.0):
 
 def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None, front=Vector((0, -1, 0)),
               garments=(), body=None, pop_deg=25.0, frames=None, ref_ball_head=None, ref_frames=None,
-              follow=15, chin_extra_deg=10.0, claw_deg=35.0, garment_skin=None, head_from=None):
+              follow=15, chin_extra_deg=10.0, claw_deg=35.0, garment_skin=None, head_from=None, garment_tol=0.0):
     """Numbers that can say no (lesson from earlier AI animation work: a QA step that can block is what makes AI motion
     shippable). Returns dict; prints FAIL lines.
     ref_ball_head: {frame: (right, forward, up)} measured on the real rep at the set point and release (metres).
     ref_frames: {"pickup": n, "release": n} of the real rep at the SAME fps: game speed check (1 frame tolerance)
     plus the animation's own {"pickup_anim": n} if it differs from f_from.
+    garment_tol: metres a cloth point may sit under the skin before it counts (default 0). Where low-poly skin
+    folds onto itself (armpit, hip crease) no position is outside both folds. If you set this, say so in the report
+    and print the zero-tolerance number beside it.
     head_from: first frame the head must be on the rim (default f_from, the pickup). Give the frame his chest has
     turned to the rim when he picks the ball up side-on: the head turns with the body, not 70 degrees ahead of it.
     garment_skin: {garment name: object}, the skin each garment is measured against (the body faces under it)
@@ -456,7 +459,7 @@ def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None,
             vals = []
             for f in frames:
                 sc.frame_set(f)
-                vals.append(inside_fraction((garment_skin or {}).get(gname, body), g))
+                vals.append(inside_fraction((garment_skin or {}).get(gname, body), g, tol=garment_tol))
             worst[gname] = max(vals)
             if worst[gname] > 0.001:
                 out["fail"].append(f"{gname}: {worst[gname]*100:.1f}% of verts inside the skin at worst")
