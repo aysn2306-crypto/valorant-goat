@@ -34,3 +34,10 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 ## Added 14 Dec
 - (ay 14 Dec) Images and text sources are uploaded by Claude in ay's Chrome (section 2b above); only video and audio
   files go in a pack that ay drags in, batched once per job.
+- **No judging pack without the reference (ay 15 Dec 18:25).** Every GPT pack that asks GPT to judge or pick
+  (sound, music, edits, graphics) puts the reference clip(s) next to ours: the top creator's clip or the reference the
+  graphic was built from, with its timestamps and what to listen or look for. GPT first says what the reference does
+  (where the sounds sit, what kind, how loud against the voice), then judges ours against it and says how to apply it.
+  Candidates come from what the reference does, never from a library search by name (the 15 Dec Epidemic SFX pack broke
+  this and was dropped). Same method as the Jxmy and MOCH sound studies. If the reference file was deleted after a frame
+  study, put its re-download in the one batched download ask before building the pack.
