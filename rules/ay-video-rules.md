@@ -12,3 +12,10 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   Plan heroes in the beat sheet: at least one per chapter, on that chapter's key reveal, never two back to back, about
   10-30% of the runtime, and the last one calls back the first. Built with `anthropic-skills:ai-motion-shot-prompts`.
   Measure it on every council (`anthropic-skills:video-council`, hero count).
+
+## Section 8, footage and clips
+- **Practice clips get the screen check too (ay 15 Dec 17:45).** A practice or test clip is checked line by line like a
+  draft: every line that names an outcome or a moment ("they went on to lose this game") cuts to that moment in the
+  game on that line. Missing footage goes into the one batched download ask before the build. Clip audio never stops
+  dead at a picture cut: casters and crowd carry on about 1 s under the next shot and fade, with the music coming in
+  under them.
