@@ -26,10 +26,12 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `drive_from_points.py` | loads a `.trc` (Pose2Sim output) or our court JSON, sizes the rig, drives Rigify IK controls and poles, bakes, reports follow error in cm |
 | `jumpshot_kit.py` | ball on the palm until release then a real arc, finger peel (pinky first, index last), relaxed guide hand, partial head and neck aim with the eyes doing the rest, garments that don't clip (Shrinkwrap above surface onto an unmasked body twin), and `qa_report`, and `move_checks` (set point and release height, feet off to release, air time, pickup to release, guide hand lead, run up and landing drift against ranges you measured) |
 | `jumpshot_kit.py` 1:1 checks | `fit_metarig` (his height and wingspan on the metarig before generating), `check_proportions` (height, wingspan, limb lengths within 2%), `pose_match` (every knee, hip, elbow, shoulder and spine angle within 10 degrees of his 3D capture at each event), `phase_timing` (every phase within 1 frame), and `move_checks` ranges for set point height and depth, locked knees, feet width and stagger at the release, and follow-through hold |
+| `jumpshot_kit.py` one camera | `pose_match_view` for the moments only one camera shows: the rig's joints go through that camera's matrix (`project_points`) and are compared with his joints marked in the same picture, as angles in the picture (`picture_angles`), within 10 degrees. `rig_proportions` also reports `reach_up_m` to compare with a combine standing reach (not a gate: that reach is taken with the shoulder shrugged). `ball_from_hand(roll=...)` lets the ball roll from the palm centre toward the fingers before it leaves, up to 8 cm, because a real last touch is on the fingertips |
 | `test_v4_faults.py` | proof the checks catch a real draft's faults: a good shot passes everything, a v4 style shot (default arms, locked knee, staggered feet, ball above the head, held follow-through) fails each one |
 | `scene_kit.py` | the scene a new move reuses: low-poly body from a full MPFB mesh (hands and head kept detailed, hems cut as real edges), clothes painted on by rest-pose geometry, garments held above their own skin, shoes sculpted into the feet, hair stubs, flat eyes, a full NBA half court with hoop and stands, arena lights, real-camera and review camera presets, PS1 render settings and dither |
 | `el4run.py` | runs an el4cteo tool through the `bpy` module (rig_check, stress poses, `garment.py --check`) |
 | `test_kit.py`, `test_triangulate.py`, `test_drive.py` | self tests: a generated Rigify rig, a synthetic two camera rep, and the bundled demo `.trc` on a rig |
+| `test_pose_view.py` | proof that `pose_match_view` passes the same pose and fails a wrong one through a side-on camera |
 | `compare_real_demo.py` | our triangulation against anipose on Pose2Sim's demo, by camera pair |
 | `data/pose2sim_demo_filt.trc` | filtered 3D points from Pose2Sim's demo (BSD 3 Clause, see `data/README.md`) |
 
@@ -42,6 +44,7 @@ $V test_kit.py            # expected FAILs: the fake reference checks it plants 
 $V test_triangulate.py    # calibration under 1 px, 3D median about 1 cm
 $V test_drive.py data/pose2sim_demo_filt.trc
 $V test_v4_faults.py     # V4_TEST PASS = every check catches its fault
+$V test_pose_view.py     # POSE_VIEW_TEST PASS
 ```
 
 ## Pose2Sim with no screen
@@ -65,6 +68,9 @@ For broadcast footage skip `P.calibration()` and put the `Calib.toml` from `writ
   inconclusive.
 - Full head tracking lifts the chin. Aim the head about 55% and the neck about 25%; the eye target does the rest.
 - In Blender 5 select pose bones with `pb.select`; Rigify's `pole_vector` is a bool.
+- A broadcast rarely shows the release and the landing from two cameras 90 degrees apart. Check those moments
+  through the one calibrated camera with `pose_match_view`, and say which moments were checked that way.
+- A listed NBA height is barefoot. Size the rig to it without shoes and add the sole to the shoe model.
 
 ## Licences
 
