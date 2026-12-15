@@ -123,20 +123,23 @@ def palm_frame(rig, side, posed=True):
     return centre, n, y
 
 
-def place_hand(rig, side, palm_point, palm_normal, finger_dir, frame, ctrl=None):
+def place_hand(rig, side, palm_point, palm_normal, finger_dir, frame, ctrl=None, rest_offset=False):
     """Key the hand control (IK by default) so the palm centre sits on palm_point, palm faces palm_normal and the
-    fingers run along finger_dir. Use for the guide hand: palm on the side of the ball, fingers UP, not at the rim."""
+    fingers run along finger_dir. Use for the guide hand: palm on the side of the ball, fingers UP, not at the rim.
+    rest_offset=True takes the control-to-palm offset from the REST pose. The default reads it from the posed hand,
+    which is wrong whenever the arm cannot reach its control (the call then never settles); use True when the
+    target may be out of reach, and clamp the target to the arm's length yourself."""
     sc = _scene()
     sc.frame_set(frame)
     ctrl = ctrl or NAMES["hand_ik"].format(s=side)
-    c0, n0, y0 = palm_frame(rig, side)
+    c0, n0, y0 = palm_frame(rig, side, posed=not rest_offset)
     yd = (finger_dir - finger_dir.project(palm_normal)).normalized()
     nd = palm_normal.normalized()
     B0 = Matrix((y0, n0, y0.cross(n0))).transposed()
     Bd = Matrix((yd, nd, yd.cross(nd))).transposed()
     R = Bd @ B0.inverted()
     pb = rig.pose.bones[ctrl]
-    w = rig.matrix_world @ pb.matrix
+    w = rig.matrix_world @ (rig.data.bones[ctrl].matrix_local if rest_offset else pb.matrix)
     rot = R @ w.to_3x3()
     loc = palm_point + R @ (w.translation - c0)
     pb.matrix = rig.matrix_world.inverted() @ (Matrix.Translation(loc) @ rot.to_4x4())
@@ -346,12 +349,20 @@ def inside_fraction(body, garment, tol=0.0):
 
 def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None, front=Vector((0, -1, 0)),
               garments=(), body=None, pop_deg=25.0, frames=None, ref_ball_head=None, ref_frames=None,
-              follow=15, chin_extra_deg=10.0, claw_deg=35.0):
+              follow=15, chin_extra_deg=10.0, claw_deg=35.0, garment_skin=None, head_from=None, garment_tol=0.0):
     """Numbers that can say no (lesson from earlier AI animation work: a QA step that can block is what makes AI motion
     shippable). Returns dict; prints FAIL lines.
     ref_ball_head: {frame: (right, forward, up)} measured on the real rep at the set point and release (metres).
     ref_frames: {"pickup": n, "release": n} of the real rep at the SAME fps: game speed check (1 frame tolerance)
-    plus the animation's own {"pickup_anim": n} if it differs from f_from."""
+    plus the animation's own {"pickup_anim": n} if it differs from f_from.
+    garment_tol: metres a cloth point may sit under the skin before it counts (default 0). Where low-poly skin
+    folds onto itself (armpit, hip crease) no position is outside both folds. If you set this, say so in the report
+    and print the zero-tolerance number beside it.
+    head_from: first frame the head must be on the rim (default f_from, the pickup). Give the frame his chest has
+    turned to the rim when he picks the ball up side-on: the head turns with the body, not 70 degrees ahead of it.
+    garment_skin: {garment name: object}, the skin each garment is measured against (the body faces under it)
+    instead of the whole body. Against the whole body, cloth that an arm or the other thigh presses on counts as
+    "inside the skin" although nothing comes through it."""
     sc = _scene()
     frames = frames or range(sc.frame_start, sc.frame_end + 1)
     out = dict(fail=[])
@@ -363,7 +374,7 @@ def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None,
     pops = []
     for f in frames:
         sc.frame_set(f)
-        if f_from is not None and f_from <= f <= f_release:
+        if f_from is not None and (head_from if head_from is not None else f_from) <= f <= f_release:
             c, n, _ = palm_frame(rig, shoot)
             gaps.append(abs((ball.matrix_world.translation - c).length - BALL_R))
             hm = _pose_world(rig, NAMES["head"])
@@ -448,10 +459,71 @@ def qa_report(rig, ball, rim, shoot="R", guide="L", f_from=None, f_release=None,
             vals = []
             for f in frames:
                 sc.frame_set(f)
-                vals.append(inside_fraction(body, g))
+                vals.append(inside_fraction((garment_skin or {}).get(gname, body), g, tol=garment_tol))
             worst[gname] = max(vals)
             if worst[gname] > 0.001:
                 out["fail"].append(f"{gname}: {worst[gname]*100:.1f}% of verts inside the skin at worst")
         out["garment_inside_worst"] = worst
     print("[qa]", out)
     return out
+
+
+def move_checks(rig, ball, events, ranges, head_offset=(0.0, 0.0, 0.0), root_bone="DEF-spine", guide="L",
+                front=Vector((0, -1, 0)), off_gap=0.03):
+    """Range checks from a table measured over MANY reps of the same move (qa_report compares with one rep).
+    events: {"pickup", "set", "feet_off", "release", "landing"} in frames; "release" is the first frame the ball
+        is FREE (the last touch is one frame earlier: a ball flies about 11 cm a frame at 60 fps).
+    ranges: {name: (low, high)}; None on either side leaves it open. Only the names given are judged:
+        set_up_cm, release_up_cm            ball centre above the head CENTRE at the set point and the release
+        ball_right_min_cm                   least "to his right of the head" from the set point to the release
+                                            (0 as the low end = the ball is never on the guide-hand side of the head)
+        feet_off_to_release_s, air_s, pickup_to_release_s
+        guide_off_lead_frames               how many frames before the release the guide palm leaves the ball
+        run_up_m                            floor distance the hips travel before the pickup (a game move, not a
+                                            standing shot)
+        landing_drift_m                     floor distance from take-off to landing (use the measured rep's own
+                                            drift as the range when he really drifts)
+    head_offset: head bone to head centre (right, forward, up) in metres; the table is from the head centre.
+    Returns {"values": {...}, "fail": [...]} and prints the FAIL lines."""
+    sc = _scene()
+    fps = sc.render.fps / sc.render.fps_base
+    val = {}
+
+    def rel(f):
+        sc.frame_set(f)
+        r, fw, up = ball_in_head_frame(rig, ball, front)
+        return (r - head_offset[0]) * 100, (fw - head_offset[1]) * 100, (up - head_offset[2]) * 100
+
+    val["set_up_cm"] = round(rel(events["set"])[2], 1)
+    val["release_up_cm"] = round(rel(events["release"])[2], 1)
+    val["ball_right_min_cm"] = round(min(rel(f)[0] for f in range(events["set"], events["release"] + 1)), 1)
+    val["feet_off_to_release_s"] = round((events["release"] - events["feet_off"]) / fps, 3)
+    val["air_s"] = round((events["landing"] - events["feet_off"]) / fps, 3)
+    val["pickup_to_release_s"] = round((events["release"] - events["pickup"]) / fps, 3)
+    lead = None
+    for f in range(events["set"], events["release"] + 1):
+        sc.frame_set(f)
+        c, n, _ = palm_frame(rig, guide)
+        if abs((ball.matrix_world.translation - c).length - BALL_R) > off_gap:
+            lead = events["release"] - f
+            break
+    val["guide_off_lead_frames"] = lead if lead is not None else 0
+    pts = []
+    for f in range(sc.frame_start, events["landing"] + 1):
+        sc.frame_set(f)
+        p = rig.matrix_world @ rig.pose.bones[root_bone].head
+        pts.append(Vector((p.x, p.y, 0)))
+    k0 = sc.frame_start
+    val["run_up_m"] = round(sum((pts[i + 1] - pts[i]).length for i in range(events["pickup"] - k0)), 2)
+    val["landing_drift_m"] = round((pts[events["landing"] - k0] - pts[events["feet_off"] - k0]).length, 2)
+    fail = []
+    for name, (lo, hi) in ranges.items():
+        v = val.get(name)
+        if v is None:
+            fail.append("%s: not measured" % name)
+        elif (lo is not None and v < lo) or (hi is not None and v > hi):
+            fail.append("%s = %s is outside %s to %s" % (name, v, lo, hi))
+    for line in fail:
+        print("[move_checks] FAIL", line)
+    return dict(values=val, fail=fail)
+

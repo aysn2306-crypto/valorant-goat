@@ -67,5 +67,6 @@ sw.show_viewport = False; off = jk.inside_fraction(body, g); sw.show_viewport = 
 print("jersey inside at f25 without/with Shrinkwrap:", round(off, 3), round(jk.inside_fraction(body, g), 3))
 qa = jk.qa_report(rig, ball, rim, f_from=10, f_release=25, body=body, garments=["Jersey"], frames=range(1, 41),
                   ref_ball_head={22: (0.05, 0.15, 0.25)}, ref_frames={"pickup": 0, "release": 21})
+os.makedirs("/tmp/bt/work", exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath="/tmp/bt/work/test_kit.blend")
 print("TEST_DONE", "FAILS:", qa["fail"])
