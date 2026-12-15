@@ -145,6 +145,13 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 |---|---|---|---|
 | `kit/tools/blender-moves/` (repo path) | a real player's move from 2+ camera angles onto a Rigify rig in headless Blender: court line calibration, Pose2Sim bridge, ball, fingers, guide hand, head aim, clothes, `qa_report`; see its README | `bash install.sh` (bpy 5.2.6, Pose2Sim, aniposelib, el4cteo pinned) | `python test_kit.py` |
 
+### Skills and rules
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `kit/tools/skill_lint.py` (repo path) | checks skill folders or zips against the top skill repos' patterns: size under the 20,000-character compaction cut, under 500 lines, description says when to use it, Live rules pointer, bundled files present, nothing past the cut, trigger evals | Python 3 | `python3 kit/tools/skill_lint.py <zips dir>` |
+| `kit/hooks/live-rules.sh` (repo path) | start-of-session hook (wired in `.claude/settings.json`): prints `rules/ALL.md` from main at start and after every compaction | git or curl | runs by itself |
+
 Not in the kit: `video-to-skill` (a third party tool; its setup notes stayed in the first project, not in a new
 one), the footage-eyes index (built per project), the psych cut lists (they hold quoted
 speech), the Gemini helpers (Gemini is no longer used) and every sample image.

@@ -16,6 +16,22 @@ updating skills?" No: rules travel through this folder.
 - Private rules (anything personal, keys, PC paths with names, other people) stay in RULES.md and project memory,
   never here: this repo is public.
 
+## Red flags: stop and re-read the rule (15 Dec)
+Top skill repos (obra/superpowers) list the excuses an agent uses to skip a rule, because a rule that is broken under
+time pressure needs its excuses named. These are ours, each one a mistake ay has caught. If you catch yourself
+thinking the left column, do the right column.
+
+| Thought | What to do |
+|---|---|
+| "It's only a few seconds of gameplay" | No context means no clip. Every footage segment gets a shot-match row (`ay-draft-fix-gate.md`). |
+| "Only that scene changed, the rest is fine" | Frame-diff every locked scene and re-check every past ask for the scenes touched. |
+| "The plan says it's done" | DONE needs a frame or a measurement from the current render. |
+| "It's just a practice clip or a test" | Same checks as a draft (`ay-video-rules.md`, practice clips). |
+| "I remember what the skill says" | After a compaction the skill text is cut at 20,000 characters: load it again with the Skill tool, read the rules files again. |
+| "ay probably wants this changed too" | Change only what ay asked; a cut or a new idea is a question with a pick. |
+| "I'll ask ay to download or upload it" | Claude does the fetching; skills go in the weekly batch, never a one-off ask. |
+| "The checks are slow, ay is waiting" | A draft that skips a gate is not sent. Say it is late rather than send it unchecked. |
+
 ## Talking to ay
 - ay doesn't read report files (ay 13 Dec 10:38: "why would you put the questions inside a report? Like, I'm not going
   to go through these files"). Reports, WHAT-CHANGED and audit files are for Claude; everything ay must know or answer

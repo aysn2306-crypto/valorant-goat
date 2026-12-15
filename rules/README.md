@@ -4,6 +4,8 @@ ay's account skills hold the stable steps of each job. The rules that change fro
 reaches every project as soon as ay merges it, with no skill upload.
 
 ## How a thread reads them
+- A start-of-session hook (`.claude/settings.json`, `kit/hooks/live-rules.sh`) prints `ALL.md` from main into every
+  session that has this repo, at start and again after every compaction. Still read `<skill>.md` for each skill.
 - `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` for each skill it loads.
 - Always from `main` (only ay merges into it), never from a branch or an open pull request.
 - The commands are at the top of every skill (section "Live rules"), and the repo's CLAUDE.md tells any session with
@@ -31,7 +33,9 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
    place rather than adding a second one that contradicts it.
 3. Open a pull request with only `rules/` in it, run `uv run tools/copy_lint.py rules/*.md`, and tell the coordinator
    the link. ay merges it; nothing else is needed.
-4. A rule that needs new or changed steps, scripts or reference files inside a skill waits for the weekly skill batch.
+4. Before a skill goes in the weekly batch, run `python3 kit/tools/skill_lint.py <zips folder>`: zero FAIL (size under
+   the 20,000-character compaction cut, description says when to use it, bundled files present, trigger evals).
+5. A rule that needs new or changed steps, scripts or reference files inside a skill waits for the weekly skill batch.
    Until then the rule here says what to do.
 
 ## The public check (this repo is public)

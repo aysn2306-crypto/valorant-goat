@@ -30,3 +30,9 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   teleport that started it.
 - A named play can carry narration over its build-up and then hand over to the casters for the payoff (ay: "we can
   talk over the clip and then switch to casters"); `gameplay-clip-editing` section 3 has the timing.
+
+## Compactions (15 Dec)
+- The saved ay-video-rules skill is longer than 20,000 characters, and after a compaction Claude Code re-attaches a
+  skill cut at that length: sections 12, the pre-delivery checklist and the lookup table are gone. Until the slimmer
+  version in the weekly batch is uploaded, load `anthropic-skills:ay-video-rules` again with the Skill tool before any
+  delivery that comes after a compaction, and tick its pre-delivery checklist from that fresh load.
