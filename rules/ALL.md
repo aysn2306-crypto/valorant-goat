@@ -42,6 +42,11 @@ updating skills?" No: rules travel through this folder.
 - Every GPT (or other model) ask for an image, look, location or video carries real reference images, never words
   only (`gpt-tandem.md`).
 
+## 3D moves of real players in Blender (15 Dec)
+- Any thread animating a real player's move in Blender starts from `kit/tools/blender-moves/` (README there):
+  install with its `install.sh`, use Pose2Sim with the court line calibration from 2+ angles about 90 degrees apart,
+  and gate every shot with `qa_report` plus the el4cteo checks before ay sees it.
+
 ## Models and usage (ay-project-workflow section 6)
 - Opus 5.5 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.5 low only for pure
   chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
