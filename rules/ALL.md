@@ -64,6 +64,11 @@ use them. These are hard blocks in every video project, from draft 1:
   install with its `install.sh`, use Pose2Sim with the court line calibration from 2+ angles about 90 degrees apart,
   and gate every shot with `qa_report` plus the el4cteo checks before ay sees it.
 
+## Merging rule and kit PRs (ay 15 Dec)
+ay: "Just merge them yourself. You don't have to keep telling me." Small rule and kit PRs (changes under `rules/` and
+`kit/`) are merged by Claude once they merge cleanly with main; fix trivial conflicts first. They are reported only in
+the next "update" post, never as a separate ask.
+
 ## Models and usage (ay-project-workflow section 6)
 - Opus 5.5 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.5 low only for pure
   chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
