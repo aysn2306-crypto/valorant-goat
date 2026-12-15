@@ -60,6 +60,11 @@ side = (Vector((1, 0, 0)))                                # guide palm faces the
 for fk in (15, 22, 26):   # keys either side so the guide arm doesn't snap
     sc.frame_set(fk); c, n, y = jk.palm_frame(rig, "R")
     jk.place_hand(rig, "L", c + n * jk.BALL_R - side * jk.BALL_R, side, Vector((0, 0, 1)), frame=fk)
+jk.ball_from_hand(rig, ball, "R", 10, 25, rim, launch_deg=50, roll=[(10, 0.0), (25, 0.08)])
+sc.frame_set(25); c, n, y = jk.palm_frame(rig, "R")
+rolled = (ball.matrix_world.translation - (c + n * jk.BALL_R)).dot(y)
+assert abs(rolled - 0.08) < 1e-3, rolled               # the ball sits 8 cm toward the fingers at the last touch
+print("roll at release:", round(rolled, 3))
 print("ball:", jk.ball_from_hand(rig, ball, "R", 10, 25, rim, launch_deg=50))
 jk.guide_hand_release(rig, 25)
 sc.frame_set(22); print("ball vs head at set:", [round(x, 3) for x in jk.ball_in_head_frame(rig, ball)])

@@ -148,17 +148,30 @@ def place_hand(rig, side, palm_point, palm_normal, finger_dir, frame, ctrl=None,
     pb.keyframe_insert("rotation_quaternion" if pb.rotation_mode == "QUATERNION" else "rotation_euler", frame=frame)
 
 
-def ball_from_hand(rig, ball, side, f_from, f_release, rim, launch_deg=50.0, spin_rps=2.0, f_end=None):
+def ball_from_hand(rig, ball, side, f_from, f_release, rim, launch_deg=50.0, spin_rps=2.0, f_end=None, roll=None):
     """Ball sits on the shooting palm from f_from to f_release (one key per frame, from the POSED hand, so the
     ball can never drift off to the side of the head), then flies a ballistic arc through the rim centre.
     launch_deg: release angle; measure it from your slow-mo rep (shooters are usually somewhere in the 45-55 range).
-    spin_rps: backspin, turns per second (a guess unless measured)."""
+    spin_rps: backspin, turns per second (a guess unless measured).
+    roll: [(frame, metres), ...] how far the contact has rolled from the palm centre toward the fingers. A real
+    last touch is on the fingers, which puts the ball further from the wrist than a palm hold can. Keep it at or
+    under 0.08: qa_report allows the ball 3 cm off the palm, and 8 cm of roll is 2.4 cm on that check."""
     sc = _scene()
     fps = sc.render.fps / sc.render.fps_base
     ball.rotation_mode = "XYZ"
     for f in range(f_from, f_release + 1):
         sc.frame_set(f)
         c, n, y = palm_frame(rig, side)
+        if roll:
+            fs = [r[0] for r in roll]
+            if f <= fs[0]:
+                a = roll[0][1]
+            elif f >= fs[-1]:
+                a = roll[-1][1]
+            else:
+                j = max(i for i in range(len(fs)) if fs[i] <= f)
+                a = roll[j][1] + (roll[j + 1][1] - roll[j][1]) * (f - fs[j]) / float(fs[j + 1] - fs[j])
+            c = c + y * a
         ball.location = c + n * BALL_R
         ball.keyframe_insert("location", frame=f)
     p0 = ball.location.copy()
