@@ -42,6 +42,23 @@ updating skills?" No: rules travel through this folder.
 - Every GPT (or other model) ask for an image, look, location or video carries real reference images, never words
   only (`gpt-tandem.md`).
 
+## Every new video project starts at the channel's bar (ay 14 Dec)
+ay: "If I start a new project, we have everything here to make the new projects work like this one. I don't get why
+that's not possible." On 14 Dec a first draft in a new project came out as a slideshow of text cards (no footage, no
+player photos, half-empty frames) although every rule and reference had been handed over: nothing made the project
+use them. These are hard blocks in every video project, from draft 1:
+- **Start from the recipe and the League build.** Before any plan or graphic, open `kit/quality-bar/RECIPE.md` (how the
+  League video reached its bar, as steps) and `kit/quality-bar/LEAGUE-CODE-MAP.md` (the League Remotion code on branch
+  `claude/project-thread-0s8qzs`: copy its components and swap the data; never start a graph from an empty project).
+- **Beat sheet with a picture for every line**: what is on screen, the reference frame it copies, the clip or photo
+  file. Footage under every named event and every chapter opener; player photos on every graph that names a player.
+- **The draft gate, before ay sees any draft:** `kit/quality-bar/tools/bar_check.py` on the render with zero FAIL and
+  its sheet opened (the draft next to the channel's last published video), `qa_gate.py` with zero FAIL, a side-by-side
+  in `REF-REGISTRY.csv` for every graph, and the `ay-video-rules` pre-delivery checklist. A draft that fails any of these
+  is not sent; fix and re-run. The coordinator checks the gate's result before relaying a draft.
+- **Proof it was opened:** a project's first video thread names in its first reply the recipe, the code map, the
+  League `LOCKED-VISUALS.md` and the floor frames it opened (the `Files opened:` line). Without it, no build starts.
+
 ## 3D moves of real players in Blender (15 Dec)
 - Any thread animating a real player's move in Blender starts from `kit/tools/blender-moves/` (README there):
   install with its `install.sh`, use Pose2Sim with the court line calibration from 2+ angles about 90 degrees apart,

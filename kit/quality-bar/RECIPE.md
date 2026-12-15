@@ -1,0 +1,89 @@
+# The recipe: how the League GOAT video reached its bar, as steps for any new video
+
+Written 14 Dec 2026 from the files that made the League video (opened, not remembered): `lol-second-goat/LOCKED-VISUALS.md`
+(about 100 dated decisions from ay over 26 drafts), `lol-second-goat/refs/ANIMATION.md`, `lol-second-goat/refs/pro-craft-rules.md`,
+`lol-second-goat/footage/FOOTAGE-MAP.md`, `quality-bar/QA-GATE.md`, `quality-bar/LEAGUE-VS-DRAFT9.md`, the League final's frames
+(one every 4 s; in a new project at `quality-bar/floor/`, from the private recipe pack), and the League Remotion code on repo branch `claude/project-thread-0s8qzs`.
+
+The League video was not good at draft 1. It got there through 26 drafts, and every note ay gave became a rule. This recipe puts
+those rules before draft 1, so a new video starts where League ended, not where it started.
+
+## 0. Start from the League build, not from an empty Remotion project
+
+- The code for every League graph is in the repo on branch `claude/project-thread-0s8qzs`, folder
+  `projects/lol-second-goat/video/` (Remotion, 52 files). `LEAGUE-CODE-MAP.md` says which file draws which graph.
+  Fetch it without switching branch:
+  `git fetch origin claude/project-thread-0s8qzs && git checkout FETCH_HEAD -- projects/lol-second-goat/video && git reset -q -- projects/lol-second-goat/video`
+- Copy the parts you need into the new video's own Remotion project and swap the data. Keep the look: near-black ground with a soft
+  vignette, condensed bold titles, one teal accent for the narrated thing, gold only for trophies and #1, round photo rings on data.
+- Draw with the reference frame open (step 2), never "in the League style" from memory.
+
+## 1. Plan: a beat sheet where every line has a picture
+
+One table, one row per script line: line id, words, what is on screen, the reference frame it copies (path), the source of the
+picture (clip file and in/out, photo file, data file). No row may say "text card" unless ay asked for one. Fill it before building.
+
+What sits under each kind of line (League final, measured):
+| Line is about | On screen |
+|---|---|
+| A real event (a final, a trophy lift, a famous play) | that event's footage, uncut with casters, 2-3 s lead-in before the action (`gameplay-clip-editing`) |
+| A player's mood, career, legacy | B-roll of that player: walking out, at the desk, lifting the cup, from the right era |
+| A section opening (skill, trophies, big games, team impact) | word card over blurred footage, then about 10 s of clips that show the idea, cut on the words, then the first graph |
+| A number, a method, a ranking | a graph copied from a named pro reference frame, with round player photos on it |
+| A fan opinion or a quote | the real quote (page capture or interview clip), the line highlighted |
+
+The League final was a graph channel, but about 12% of its frames are filled edge to edge with footage, photos or pages, and
+almost every graph carries faces. The intro, every section opener and every named event had footage.
+
+## 2. References first: no reference image, no build
+
+1. For each graph row, pick the reference by what the LINE must show and the shape of the data (`stats-graph-build`):
+   `video-research/jxmy-graphs/00-ALL-STYLES.jpg`, `graphs-0.5s-jxmy-machineloling/`, `chart-refs-2/`, `machineloling-frames/`.
+2. Open the frame with Read, write one line of what it shows, build with it open.
+3. Save ours | ref with `sbs.py`, register it in `quality-bar/REF-REGISTRY.csv`, open the side-by-side, list the differences.
+4. Vary the shapes. League used: spider diagrams side by side, a tug-of-war split bar (Elo), the trophy cabinet climb with a camera,
+   a hemicycle of seats, the Monte Carlo article page, a dice graph with live % bars, a clutch scatter walked bottom, middle, top,
+   a medal-colour longevity timeline, a diverging "where the lead comes from" bar, the photo pyramid. Valorant draft 1 was mostly plain
+   bars and text cards on a flat ground.
+
+## 3. Motion: one change, then hold (ANIMATION.md)
+
+- Jxmy graph time is 64% still. One change, then hold while the voice explains. Each move about 1 s, eased, at most two stages.
+- The camera moves: climb up an axis to the leader, cut in on outliers then ease out, fall down a ranked wall to one bar. The title
+  moves with the camera.
+- Elements appear on the word that names them. Walks light 3-4 players and the voice names about 2, earlier groups dim to 40%.
+- One set piece per chapter at its key reveal (League: the Faker trophy cabinet climb with the music cut and the boss track, the most
+  liked moment). Hero balance rule in `rules/ay-video-rules.md`.
+
+## 4. Fill the frame, readable on a phone
+
+- Never a title over an empty graph while ay talks (over 3 s is a FAIL). Never a near-empty frame.
+- The graph fills the frame. Labels 28 px or more at 1080p, inside the chart, never overlapping.
+- No source lines, method lines or codes on screen (they go in the description).
+- Player names always come with their photo: a name alone can read as a placeholder (Valorant draft 1: "something" is a real
+  Paper Rex player, but in a text chip it looks unfinished).
+- Photos: sharp press or stock photos from the right team and era, never frames from match video (`rules/ALL.md` real people rule).
+
+## 5. Sound
+
+- ay picks the music from 2-3 monetisation-safe options per part; songs change only at chapter turns; drops on payoffs only.
+- Voice 13-21 dB over the bed; no music under gameplay; casters about +2 LU over ay's voice. `stats-video-sound`.
+
+## 6. The gate before ay sees anything (all of it, every draft)
+
+1. `python3 -I quality-bar/tools/bar_check.py <render> --out <dir> --floor-frames <league bar frames>`: zero FAIL. It catches what
+   made Valorant draft 1 read as a slideshow (near-empty screens, a small block on a big empty ground, no footage or photos,
+   placeholders, a blank ending) and writes the draft next to the League final on one sheet. Look at the sheet.
+2. `quality-bar/tools/qa_gate.py` with the timeline: zero FAIL, a reason beside every WARN (`quality-bar/QA-GATE.md`).
+3. A side-by-side in `REF-REGISTRY.csv` for every graph in the draft.
+4. Clock proof for every named play (`gameplay-clip-editing`).
+5. The pre-delivery checklist in `ay-video-rules`, written into the draft's report.
+6. Floor check: the draft's sheet next to the channel's last published video; nothing may look worse.
+
+A draft that fails any of these does not go to ay. Fix and re-run first.
+
+## 7. After ay's notes
+
+Every note goes into the video's ledger in ay's words the same day, and every "never / always / don't" goes into the video's
+`LOCKED-VISUALS.md` with the date. Only flagged scenes change; the rest are locked and frame-diffed (`ay-draft-fix-gate`).
+League's `LOCKED-VISUALS.md` is worth reading in full before draft 1 of any video: most rows apply to every video.
