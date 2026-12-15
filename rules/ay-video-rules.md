@@ -14,6 +14,11 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   Measure it on every council (`anthropic-skills:video-council`, hero count).
 
 ## Section 8, footage and clips
+- **Practice clips get the screen check too (ay 15 Dec 17:45).** A practice or test clip is checked line by line like a
+  draft: every line that names an outcome or a moment ("they went on to lose this game") cuts to that moment in the
+  game on that line. Missing footage goes into the one batched download ask before the build. Clip audio never stops
+  dead at a picture cut: casters and crowd carry on about 1 s under the next shot and fade, with the music coming in
+  under them.
 - **The number one rule: every shot matches its line (ay 14 Dec 22:45: "that is the #1 rule. Match the script";
   "gameplay on screen with no context is a rule out ... I don't know how many times I have to say it").** Before any
   draft, every footage or gameplay segment is checked against the exact words said over it: the picture shows the
