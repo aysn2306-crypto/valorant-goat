@@ -525,6 +525,9 @@ def _sizes(bones, length, head, tail, scale=1.0):
     for n in ("thigh", "shin", "upper_arm", "forearm"):
         out[n + "_m"] = round(length(bones[n + ".L"]) * scale, 3)
     out["height_m"] = round(out["height_m"], 3)
+    # not a gate: a combine standing reach is taken with the shoulder shrugged up, about 15 cm above this
+    out["reach_up_m"] = round(max(head(bones["upper_arm." + s]).z for s in ("L", "R")) * scale -
+                              min(zs) * scale + max(reach.values()), 3)
     return out
 
 
@@ -722,4 +725,74 @@ def phase_timing(real_events, anim_events, tol_frames=1):
             fail.append("%s or %s not marked in the animation" % (a, b))
     for line in fail:
         print("[phase_timing] FAIL", line)
+    return dict(table=table, fail=fail)
+
+
+# ---- 1:1 against ONE calibrated camera, for the moments no second angle shows ------------------------------------
+def project_points(pts, P):
+    """3D points (court metres) through a 3x4 camera matrix (triangulate_court's "P") -> {name: (u, v)} pixels."""
+    out = {}
+    for k, p in pts.items():
+        x = [sum(P[r][c] * q for c, q in enumerate((p[0], p[1], p[2], 1.0))) for r in range(3)]
+        out[k] = (x[0] / x[2], x[1] / x[2])
+    return out
+
+
+def picture_angles(px):
+    """Degrees between limbs as they look in ONE picture, from named pixel points: knees and elbows (180 = straight
+    in the picture), hips (trunk to thigh) and shoulders (trunk to upper arm) with the trunk taken from the middle of
+    the hips to the neck, and trunk_lean (signed, plus = the neck is right of the hips in the picture). A point that
+    is missing leaves its angles out, so mark only what the frame really shows."""
+    def ang(a, b):
+        la, lb = math.hypot(*a), math.hypot(*b)
+        if not la or not lb:
+            return None
+        return round(math.degrees(math.acos(max(-1.0, min(1.0, (a[0] * b[0] + a[1] * b[1]) / (la * lb))))), 1)
+
+    def d(a, b):
+        return (px[a][0] - px[b][0], px[a][1] - px[b][1])
+    out, trunk = {}, None
+    if all(k in px for k in ("RHip", "LHip", "Neck")):
+        hip = ((px["RHip"][0] + px["LHip"][0]) / 2, (px["RHip"][1] + px["LHip"][1]) / 2)
+        trunk = (px["Neck"][0] - hip[0], px["Neck"][1] - hip[1])
+        out["trunk_lean"] = round(math.degrees(math.atan2(trunk[0], -trunk[1])), 1)
+    for s in "RL":
+        if all(s + k in px for k in ("Hip", "Knee", "Ankle")):
+            out[s + "_knee"] = ang(d(s + "Hip", s + "Knee"), d(s + "Ankle", s + "Knee"))
+        if trunk and s + "Knee" in px:
+            out[s + "_hip"] = ang(trunk, (px[s + "Knee"][0] - hip[0], px[s + "Knee"][1] - hip[1]))
+        if all(s + k in px for k in ("Shoulder", "Elbow", "Wrist")):
+            out[s + "_elbow"] = ang(d(s + "Shoulder", s + "Elbow"), d(s + "Wrist", s + "Elbow"))
+        if trunk and all(s + k in px for k in ("Shoulder", "Elbow")):
+            out[s + "_shoulder"] = ang((-trunk[0], -trunk[1]), d(s + "Elbow", s + "Shoulder"))
+    return out
+
+
+def pose_match_view(rig, real_px, anim_events, P, tol_deg=10.0):
+    """pose_match for the events only ONE camera shows (no second angle about 90 degrees away, so no 3D capture):
+    the rig's joints go through that camera's matrix and are compared with his joints marked in the same picture,
+    as angles in the picture. real_px: {event: {point name: (u, v)}} in the pixels of the frame the camera was
+    calibrated on (move marks from another frame of a panning camera there first). P: that camera's 3x4 matrix in
+    the animation's world frame. A side-on camera proves knees, hips, lean and timing; it cannot prove how far a
+    limb sits across the picture's depth, so say that when you report it."""
+    sc = _scene()
+    fail, table = [], {}
+    for ev, marks in real_px.items():
+        if ev not in anim_events:
+            fail.append("%s: no animation frame for this event" % ev)
+            continue
+        sc.frame_set(anim_events[ev])
+        mine = project_points(rig_points(rig), P)
+        got = picture_angles({k: v for k, v in mine.items() if k in marks})
+        want = picture_angles(marks)
+        for j, v in want.items():
+            g = got.get(j)
+            table.setdefault(ev, {})[j] = (g, v)
+            if v is None or g is None:
+                continue
+            diff = abs(g - v) if j != "trunk_lean" else abs((g - v + 180) % 360 - 180)
+            if diff > tol_deg:
+                fail.append("%s at %s in the picture: %.0f deg, real %.0f" % (j, ev, g, v))
+    for line in fail:
+        print("[pose_match_view] FAIL", line)
     return dict(table=table, fail=fail)
