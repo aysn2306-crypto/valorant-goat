@@ -139,6 +139,12 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `video-research/jxmy-graphs/tools/scan.py`, `cut.py`, `styles.py`, `pack.py`, `dl.ps1` | frame sheets and animation strips per graph of a reference video; `dl.ps1` downloads on the PC | pillow, ffmpeg (`FFMPEG` env if not on PATH) | `python -I scan.py <video dir>` |
 | `video-research/jxmy-sound/tools/*.py` | music drops, sound events and stems in a reference video | librosa, soundfile; `sep.py` needs demucs and torch | `python3 drops.py <stems dir> <video id>` |
 
+### 3D moves in Blender
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `kit/tools/blender-moves/` (repo path) | a real player's move from 2+ camera angles onto a Rigify rig in headless Blender: court line calibration, Pose2Sim bridge, ball, fingers, guide hand, head aim, clothes, `qa_report`; see its README | `bash install.sh` (bpy 5.2.6, Pose2Sim, aniposelib, el4cteo pinned) | `python test_kit.py` |
+
 Not in the kit: `video-to-skill` (a third party tool; its setup notes stayed in the first project, not in a new
 one), the footage-eyes index (built per project), the psych cut lists (they hold quoted
 speech), the Gemini helpers (Gemini is no longer used) and every sample image.

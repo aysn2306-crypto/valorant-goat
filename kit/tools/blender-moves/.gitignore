@@ -1,0 +1,9 @@
+.venv-blender-moves/
+third_party/
+__pycache__/
+# test outputs
+*.blend
+*.blend1
+Calib_court.toml
+synthetic_3d.json
+synthetic_shot.json
