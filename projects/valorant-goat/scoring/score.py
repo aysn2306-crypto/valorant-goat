@@ -11,7 +11,7 @@ Known gaps in this test (see anomalies.md):
 - multikills are not on vlr.gg stage tables, so fragging uses rating/ADR/KPR only;
 - IGL flag = current Liquipedia role, not historical.
 """
-import math, pathlib, re, collections
+import argparse, math, os, pathlib, re, collections
 import numpy as np
 import pandas as pd
 import yaml
@@ -20,7 +20,11 @@ import glicko2
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CSV = ROOT / "data" / "csv"
 OUT = ROOT / "scoring" / "out"
-CFG = yaml.safe_load(open(ROOT / "config" / "weights.yaml"))
+CFG = yaml.safe_load(open(os.environ.get("VG_WEIGHTS", ROOT / "config" / "weights.yaml")))
+# Extra event tiers (e.g. Esports World Cup) scored for trophies only, from a folder made by data/pull_extra.py:
+# events.csv, extra_placements_pool.csv, stage_stats.csv. Off unless config extra_events.tiers lists a tier and the
+# folder is given (--extra-dir or VG_EXTRA_DIR).
+EXTRA = CFG.get("extra_events", {}) or {}
 
 ROLE = {}
 for role, agents in {
@@ -126,7 +130,10 @@ def place_range(p):
 
 
 def trophy_points(tier, place):
-    tbl = CFG["trophy_points"]["champions" if tier == "champions" else "masters" if tier == "masters" else "regional"]
+    if tier in (EXTRA.get("tiers") or []):
+        tbl = CFG["trophy_points"][tier]
+    else:
+        tbl = CFG["trophy_points"]["champions" if tier == "champions" else "masters" if tier == "masters" else "regional"]
     for k, v in tbl.items():
         k = str(k)
         lo, hi = (int(x) for x in k.split("-")) if "-" in k else (int(k), int(k))
@@ -189,8 +196,36 @@ def igl_periods(players, events):
     return out, src
 
 
+def extra_placements(events):
+    """Placements and map shares at extra-tier events (trophy points only; their stats stay out of every category)."""
+    d = os.environ.get("VG_EXTRA_DIR") or EXTRA.get("dir")
+    tiers = EXTRA.get("tiers") or []
+    if not d or not tiers:
+        return None, None
+    d = pathlib.Path(d)
+    ev = pd.read_csv(d / "events.csv")
+    ev = ev[ev.tier.isin(tiers)]
+    xp = pd.read_csv(d / "extra_placements_pool.csv", dtype={"player_id": str})
+    xp = xp[xp.event_id.isin(ev.event_id)][["player_id", "player", "event_id", "event", "year", "stage", "placement", "team"]]
+    xs = pd.read_csv(d / "stage_stats.csv", dtype={"player_id": str})
+    xs = xs[xs.event_id.isin(ev.event_id)]
+    pm = xs.groupby(["event_id", "player_id", "team_tag"]).maps.sum().reset_index()
+    pm["team_max"] = pm.groupby(["event_id", "team_tag"]).maps.transform("max")
+    pm["share"] = pm.maps / pm.team_max
+    return pd.concat([events, ev], ignore_index=True), (xp, pm.groupby(["event_id", "player_id"]).share.max())
+
+
 def main():
-    OUT.mkdir(exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--extra-dir", help="folder with extra-tier events (see EXTRA above)")
+    ap.add_argument("--out", help="output folder (default scoring/out)")
+    args = ap.parse_args()
+    global OUT
+    if args.extra_dir:
+        os.environ["VG_EXTRA_DIR"] = args.extra_dir
+    if args.out:
+        OUT = pathlib.Path(args.out)
+    OUT.mkdir(parents=True, exist_ok=True)
     k = CFG["fairness"]["shrinkage_rounds_k"]
     events = pd.read_csv(CSV / "events.csv")
     st, unknown_agents = load_stats()
@@ -276,8 +311,11 @@ def main():
     # trophies + honours
     pl = pd.read_csv(CSV / "placements.csv", dtype={"player_id": str})
     pl = pl[~pl.stage.astype(str).str.contains(r"showmatch|open qualifier", case=False, regex=True)]  # not real placements
+    ev_all, extra = extra_placements(events)
+    if extra is not None:
+        pl = pd.concat([pl, extra[0]], ignore_index=True)
     pl_raw = pl.copy()
-    pl = pl.merge(events[["event_id", "tier"]], on="event_id")
+    pl = pl.merge((ev_all if ev_all is not None else events)[["event_id", "tier"]], on="event_id")
     rng_ = pl.placement.map(place_range)
     pl["lo"], pl["hi"] = rng_.str[0], rng_.str[1]
     pl = pl.dropna(subset=["lo"])
@@ -292,6 +330,8 @@ def main():
     pm["team_max"] = pm.groupby(["event_id", "team_tag"]).maps.transform("max")
     pm["share"] = pm.maps / pm.team_max
     share = pm.groupby(["event_id", "player_id"]).share.max()
+    if extra is not None:
+        share = pd.concat([share, extra[1]])
     pl["share"] = [share.get((e, p), 0.0) for e, p in zip(pl.event_id, pl.player_id)]
     pl["counted"] = pl.share >= mshare
     rec = {int(y): v for y, v in CFG["trophy_points"]["recency_boost"].items()}

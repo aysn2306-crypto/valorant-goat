@@ -40,10 +40,15 @@ trophy_points:
   champions: {1: 100, 2: 60, 3: 40, 4: 30, 5-6: 18, 7-8: 12, 9-12: 5, 13-16: 2}
   masters:   {1: 60, 2: 36, 3: 24, 4: 18, 5-6: 11, 7-8: 7, 9-12: 3, 13-16: 1}
   regional:  {1: 15, 2: 8, 3: 5}
+  ewc:       {1: 30, 2: 18, 3: 12, 4: 9, 5-6: 5.5, 7-8: 3.5, 9-12: 1.5, 13-16: 0.5}   # half of Masters (Q8 pick A, not approved)
   awards: {champions_mvp: 15, masters_mvp: 8}
   min_share_of_maps_started: 0.5
   recency_boost: {2021: 0.85, 2022: 0.90, 2023: 0.95, 2024: 1.00, 2025: 1.05, 2026: 1.10}
 
+# Extra event tiers, trophy points only (stats at these events stay out of every category). Switch: empty the list
+# to drop them. Needs the folder from data/pull_extra.py: --extra-dir DIR or VG_EXTRA_DIR (CSVs are not in the repo).
+extra_events:
+  tiers: [ewc]   # Esports World Cup 2025-26 (no Valorant at EWC 2024); Q8 pick A, applied as a switch 14 Dec
 events: {last_event: "Valorant Champions 2026"}
 robustness: {runs: 1000, max_weight_change: 0.30}
 # v2 test changes (17 Nov, after draft test 1): trophies scored by real points (best = 100),
