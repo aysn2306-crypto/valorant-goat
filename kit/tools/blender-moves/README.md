@@ -32,6 +32,8 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `el4run.py` | runs an el4cteo tool through the `bpy` module (rig_check, stress poses, `garment.py --check`) |
 | `test_kit.py`, `test_triangulate.py`, `test_drive.py` | self tests: a generated Rigify rig, a synthetic two camera rep, and the bundled demo `.trc` on a rig |
 | `test_pose_view.py` | proof that `pose_match_view` passes the same pose and fails a wrong one through a side-on camera |
+| `foot_checks.py` | foot contacts for any move: each foot planted, sliding or in the air per frame, slides (a foot drawn along the floor instead of stepping), the gather frame, and the new foot contacts between the gather and the jump (more than two is travelling). Plain arrays in, so it runs without Blender; `sample_rig` reads them from a Rigify rig. `python foot_checks.py shot.blend --rig rig --ball ball` exits 1 on a fault |
+| `test_foot_checks.py` | proof that `foot_checks` passes a clean stop, reports a 1.2 m slide and reports a third step (no Blender needed) |
 | `compare_real_demo.py` | our triangulation against anipose on Pose2Sim's demo, by camera pair |
 | `data/pose2sim_demo_filt.trc` | filtered 3D points from Pose2Sim's demo (BSD 3 Clause, see `data/README.md`) |
 
@@ -45,6 +47,7 @@ $V test_triangulate.py    # calibration under 1 px, 3D median about 1 cm
 $V test_drive.py data/pose2sim_demo_filt.trc
 $V test_v4_faults.py     # V4_TEST PASS = every check catches its fault
 $V test_pose_view.py     # POSE_VIEW_TEST PASS
+$V test_foot_checks.py   # FOOT_CHECKS_TEST PASS (plain numpy, any Python works)
 ```
 
 ## Pose2Sim with no screen
@@ -71,6 +74,11 @@ For broadcast footage skip `P.calibration()` and put the `Calib.toml` from `writ
 - A broadcast rarely shows the release and the landing from two cameras 90 degrees apart. Check those moments
   through the one calibrated camera with `pose_match_view`, and say which moments were checked that way.
 - A listed NBA height is barefoot. Size the rig to it without shoes and add the sole to the shoe model.
+- Feet need their own check. A draft passed every pose and timing check while one foot was drawn 1.2 m along the
+  floor in a step back. `foot_checks.py` reports it. Before calling a slide wrong, read the player's own feet at 60
+  fps: a real foot can skim the floor for a tenth of a second, and the same move at half speed reads as a slide.
+- One rep is one stop. Read the feet on 8 or more of the player's possessions (full-size crops, every frame) before
+  keying a stop, a step back or a landing from a single rep.
 
 ## Licences
 
