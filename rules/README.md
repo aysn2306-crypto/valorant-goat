@@ -4,8 +4,11 @@ ay's account skills hold the stable steps of each job. The rules that change fro
 reaches every project as soon as ay merges it, with no skill upload.
 
 ## How a thread reads them
-- A start-of-session hook (`.claude/settings.json`, `kit/hooks/live-rules.sh`) prints `ALL.md` from main into every
-  session that has this repo, at start and again after every compaction. Still read `<skill>.md` for each skill.
+- A start-of-session hook (`.claude/settings.json`, `kit/hooks/live-rules.sh`) prints `ALL.md` from main, but only
+  in a session that starts inside the repo. Project threads on claude.ai start one folder up (17 Dec check: no thread
+  got the block), so there the repo CLAUDE.md banner is the route and the thread reads the files itself.
+- `bash kit/tools/self_check.sh` prints the rules version on main, whether the hook fired, which account skills the
+  session can load, and a form the thread fills in (skills loaded, rules read). ay's one-paste check uses it.
 - `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` for each skill it loads.
 - Always from `main` (only ay merges into it), never from a branch or an open pull request.
 - The commands are at the top of every skill (section "Live rules"), and the repo's CLAUDE.md tells any session with

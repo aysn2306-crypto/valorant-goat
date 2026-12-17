@@ -16,6 +16,12 @@ updating skills?" No: rules travel through this folder.
 - Private rules (anything personal, keys, PC paths with names, other people) stay in RULES.md and project memory,
   never here: this repo is public.
 
+## Self-check (17 Dec)
+ay asked how to check that every thread and project really uses the repo and the skills. When ay pastes the self-check
+line (or asks "self-check"), run `bash kit/tools/self_check.sh` (no clone: the raw GitHub URL piped to bash, as in the
+script's header), paste its output in a code block and fill in part 4 honestly: only skills loaded with the Skill tool
+and rules files really read this session, NONE where nothing was. Then load and read whatever was missing.
+
 ## Red flags: stop and re-read the rule (15 Dec)
 Top skill repos (obra/superpowers) list the excuses an agent uses to skip a rule, because a rule that is broken under
 time pressure needs its excuses named. These are ours, each one a mistake ay has caught. If you catch yourself
