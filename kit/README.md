@@ -125,6 +125,12 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `lol-second-goat/voiceover/tools/assemble_take.py` | one long take into a clean line by line voiceover, restarts fixed (last take wins) | numpy, soundfile, Whisper | `python assemble_take.py take.mkv SCRIPT.md` |
 | `lol-second-goat/voiceover/tools/assemble.py`, `build_edl.py` | voiceover from several takes (config) or an edit list | numpy, soundfile, faster-whisper; copy `config.example.json` to `config.json` | `python assemble.py` |
 | `lol-second-goat/voiceover/tools/doubles_check.py`, `repeat_check.py`, `audit.py` | lines said twice, restarts, unclear words, speed | faster-whisper | `python doubles_check.py` |
+| `tools/sound-map/sep_chunks.sh` | voice/music split of whole videos in the cloud (Kim_Vocal_2 on 5-minute chunks, one process at a time; two full runs at once were OOM-killed) | venv with `audio-separator[cpu]`, audioread, librosa; ffmpeg | `setsid nohup bash sep_chunks.sh /tmp/sep A=ours.mp4 B=ref.m4a > /tmp/sep/sep.log 2>&1 &` |
+| `tools/sound-map/soundmap.py`, `soundmap_plot.py` | whole-video sound map from that split: song and section changes, drops, silences, voice over bed per chapter, the same for ours and a reference | librosa, soundfile, matplotlib | `python3 soundmap.py mix.wav voc.wav inst.wav chapters.json out.md ours` |
+| `tools/sound-map/reffeat.py` | a candidate song next to a reference bed: tempo, dynamic spread, brightness, low end, drum share | librosa | `python3 reffeat.py ref.mp3 cand1.mp3 cand2.mp3` |
+| `tools/sound-map/songinfo.py` | bar grid of a song, so a cut or jump lands on a downbeat | librosa | `python3 songinfo.py song.mp3 --snap 12.0 39.0` |
+| `tools/council/scribe_full.py`, `scribe_to_txt.py` | whole-video transcript with speakers and times (ElevenLabs Scribe, one call), as readable lines | `ELEVENLABS_API_KEY` | `python3 scribe_full.py a.mp3 a.json` |
+| `tools/council/condense.py`, `cuts.py` | survey sheets (a frame every N s) for counting hero moments; hard cuts per minute for two videos measured the same way | Pillow; ffmpeg scdet | `python3 condense.py sheets/ out 4 1200` |
 
 ### Reference study
 
