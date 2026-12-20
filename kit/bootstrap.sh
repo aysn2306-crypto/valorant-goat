@@ -13,12 +13,11 @@
 #   refs/*.zip             each checked against refs/REFS-MANIFEST.md first (table rows: | name.zip | files | MB | md5 |),
 #                          then unzipped into <dst> with unzip -n. A zip with a wrong or missing md5 is skipped.
 #   memory/                copied to <dst>/handoff/memory/ (the memory seed; write it into project memory from there)
-#   text files             START-HERE.md, PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md and
-#                          skills-batch/SKILL-BATCH.md are copied to <dst>/handoff/<same path> (never overwritten), so
+#   text files             START-HERE.md, PROJECT-INSTRUCTIONS.txt, SETUP-MAP.md, LEFT-OUT.md, memory/*.md,
+#                          and refs/REFS-MANIFEST.md are copied to <dst>/handoff/<same path> (never overwritten), so
 #                          the seed and the setup notes survive the setup thread
-#   skills-batch/zips/*.zip each zip's <name>/SKILL.md is written to <dst>/handoff/skills-batch/<name>.SKILL.md
-#                          (replaced when the pack has a newer one), so setup_check.py can tell an old saved account
-#                          skill from the one in the pack
+#   Skills are not in the pack: they live in this repo's .claude/skills/ (20 Dec). Their private images, transcripts
+#   and audio come in refs/next-refs-delta-11-skill-files.zip and land in <dst>/skills-private/<name>/.
 #   Each zip unpacked is logged as "<name> <md5>" in <dst>/handoff/refs/UNPACKED.txt (setup_check reads it).
 #   A zip named in REFS-MANIFEST.md that is not in the pack's refs/ is listed as a WARN (the PC-off case: a chat
 #   upload that left zips out); setup_check.py then FAILs on the folders and paths it would have filled.
@@ -109,27 +108,9 @@ if [[ -n "$PACK" ]]; then
   else
     echo "WARN: no refs/REFS-MANIFEST.md in the pack: no reference zip can be checked or unpacked"
   fi
-  # each skill zip's SKILL.md, for setup_check's old-version test (replaced when different: it is a copy, not a note)
-  skn=0
-  for z in "$PACK"/skills-batch/zips/*.zip; do
-    [[ -e "$z" ]] || continue
-    name=$(basename "$z" .zip)
-    d="$DST/handoff/skills-batch/$name.SKILL.md"
-    mkdir -p "$(dirname "$d")"
-    tmp=$(mktemp)
-    if unzip -p "$z" "$name/SKILL.md" > "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then
-      if ! cmp -s "$tmp" "$d"; then cp "$tmp" "$d" && SKWRITTEN+=("$name"); fi
-      skn=$((skn + 1))
-    else
-      echo "skills-batch/zips/$name.zip: no $name/SKILL.md inside"
-    fi
-    rm -f "$tmp"
-  done
-  [[ -d "$PACK/skills-batch/zips" ]] && echo "skill reference copies: $skn in $DST/handoff/skills-batch/ (${#SKWRITTEN[@]} new or replaced)" \
-    || echo "WARN: no skills-batch/zips/ in the pack: setup_check cannot tell an old saved skill from the new one"
   # the pack's text files into <dst>/handoff/ (never overwrite)
   hnew=0; hsame=0; hkept=0
-  for rel in START-HERE.md PROJECT-INSTRUCTIONS.txt refs/REFS-MANIFEST.md skills-batch/SKILL-BATCH.md; do
+  for rel in START-HERE.md PROJECT-INSTRUCTIONS.txt SETUP-MAP.md LEFT-OUT.md refs/REFS-MANIFEST.md; do
     [[ -f "$PACK/$rel" ]] && HLIST+=("$rel")
   done
   if [[ -d "$PACK/memory" ]]; then
@@ -151,7 +132,7 @@ fi
 
 # ---- 3. re-read what was written (the shared folder is a network mount: check after it settles)
 bad=0
-if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} + ${#SKWRITTEN[@]} )) -gt 0 && "${KIT_NO_VERIFY:-0}" != 1 ]]; then
+if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} )) -gt 0 && "${KIT_NO_VERIFY:-0}" != 1 ]]; then
   sleep 10
   for rel in "${WRITTEN[@]}"; do
     src="$KIT/${rel%.from-kit}"
@@ -159,10 +140,6 @@ if [[ $(( ${#WRITTEN[@]} + ${#HWRITTEN[@]} + ${#SKWRITTEN[@]} )) -gt 0 && "${KIT
   done
   for rel in "${HWRITTEN[@]}"; do
     cmp -s "$PACK/$rel" "$DST/handoff/$rel" || { echo "VERIFY FAILED: $DST/handoff/$rel"; bad=$((bad + 1)); }
-  done
-  for name in "${SKWRITTEN[@]}"; do
-    unzip -p "$PACK/skills-batch/zips/$name.zip" "$name/SKILL.md" | cmp -s - "$DST/handoff/skills-batch/$name.SKILL.md" \
-      || { echo "VERIFY FAILED: $DST/handoff/skills-batch/$name.SKILL.md"; bad=$((bad + 1)); }
   done
 fi
 

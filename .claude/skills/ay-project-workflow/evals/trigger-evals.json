@@ -1,0 +1,34 @@
+[
+ {
+  "query": "start a new thread for ay's psych video",
+  "should_trigger": true
+ },
+ {
+  "query": "ay is annoyed I asked him to approve an upload again, what's the rule",
+  "should_trigger": true
+ },
+ {
+  "query": "set up the handoff file before the context compacts",
+  "should_trigger": true
+ },
+ {
+  "query": "which model and effort should this new research thread use",
+  "should_trigger": true
+ },
+ {
+  "query": "ay wants a new Roblox project started with all our tools",
+  "should_trigger": true
+ },
+ {
+  "query": "what does the League GOAT model weight Worlds titles at",
+  "should_trigger": false
+ },
+ {
+  "query": "convert this mkv to mp4",
+  "should_trigger": false
+ },
+ {
+  "query": "write a SQL query for the stats table",
+  "should_trigger": false
+ }
+]

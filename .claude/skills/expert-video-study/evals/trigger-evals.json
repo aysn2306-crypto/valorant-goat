@@ -1,0 +1,34 @@
+[
+ {
+  "query": "learn how xPetu builds Jax from his videos",
+  "should_trigger": true
+ },
+ {
+  "query": "what do mouse reviewers say about the Scyrox V8",
+  "should_trigger": true
+ },
+ {
+  "query": "pull squat form cues from Squat University",
+  "should_trigger": true
+ },
+ {
+  "query": "learn SGA's pull-up mechanics from basketball coaches on YouTube",
+  "should_trigger": true
+ },
+ {
+  "query": "study what top sales coaches say about cold calls",
+  "should_trigger": true
+ },
+ {
+  "query": "frame-study how Jxmy animates his bar charts",
+  "should_trigger": false
+ },
+ {
+  "query": "download the Worlds final VOD for clips",
+  "should_trigger": false
+ },
+ {
+  "query": "transcribe ay's voiceover take",
+  "should_trigger": false
+ }
+]

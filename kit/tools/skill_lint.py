@@ -8,7 +8,8 @@ Checks each SKILL.md (a folder, a zip, or a folder of zips):
   front  name and description present, description under 1024 characters
   when   the description says when to use it ("Use when", "Use for", "Load ...")
   rules  a "Live rules" pointer to rules/ (our own rule, 14 Dec)
-  files  every scripts/... and references/... path the text names exists in the skill
+  files  every scripts/... and references/... path the text names exists in the skill (or, for images, transcripts
+         and audio, in /mnt/project-files/skills-private/<name>/, override with SKILLS_PRIVATE)
   cut    headings that start past the 20,000-character cut (they vanish after a compaction)
   evals  evals/trigger-evals.json present (skill-creator trigger evals); WARN only
 
@@ -67,9 +68,17 @@ def check(label, files):
     # skill ("ay-draft-fix-gate's references/X.md"), so a missing one only WARNs.
     own = set(re.findall(r"<skill>/((?:scripts|references)/[\w./-]+\.\w+)", t))
     other = set(re.findall(r"(?<!<skill>/)\b((?:scripts|references)/[\w./-]+\.\w+)", t)) - own
-    miss_own = sorted(p for p in own if p not in files)
-    miss_other = sorted(p for p in other if p not in files)
-    out.append(("FAIL" if miss_own else "ok", "files", "missing: " + ", ".join(miss_own) if miss_own else f"{len(own)} own paths, all present"))
+    # Images, transcripts and audio never go in the public repo: they live in the shared folder's
+    # skills-private/<name>/ at the same relative paths (rules/ALL.md, 20 Dec). Found there = present.
+    priv_root = os.path.join(os.environ.get("SKILLS_PRIVATE", "/mnt/project-files/skills-private"), label.replace(".zip", ""))
+    in_priv = lambda p: os.path.exists(os.path.join(priv_root, p))
+    is_priv = lambda p: p.startswith(("references/images/", "references/transcripts/")) or p.endswith(".mp3")
+    miss_own = sorted(p for p in own if p not in files and not in_priv(p))
+    miss_other = sorted(p for p in other if p not in files and not in_priv(p))
+    hard = [p for p in miss_own if not is_priv(p)]
+    out.append(("FAIL" if hard else "WARN" if miss_own else "ok", "files",
+                "missing: " + ", ".join(miss_own) + ("" if hard else f" (private files: expected in {priv_root})") if miss_own
+                else f"{len(own)} own paths, all present"))
     if miss_other:
         out.append(("WARN", "files", "not in this skill (fine if another skill's): " + ", ".join(miss_other)))
     late = [m.group(0).strip() for m in re.finditer(r"^#{1,3} .+$", t, re.M) if m.start() >= CUT]

@@ -1,6 +1,6 @@
 # gameplay-clip-editing: live rules
 
-Read at the start of any thread that loads `anthropic-skills:gameplay-clip-editing`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `gameplay-clip-editing`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 7, what goes to ay

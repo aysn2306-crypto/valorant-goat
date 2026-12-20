@@ -1,7 +1,8 @@
 # claude-code-video-toolkit
 
-> **This fork is used for one YouTube channel's videos (Mister Poppins).** In those projects the account skills and
-> the project's own files win over the toolkit defaults below: load `anthropic-skills:ay-project-workflow` first, then
+> **This fork is used for one YouTube channel's videos (Mister Poppins).** In those projects our skills (in this repo's
+> `.claude/skills/`, loaded by plain name; since 20 Dec nothing is uploaded and the saved `anthropic-skills:` copies are
+> older) and the project's own files win over the toolkit defaults below: load `ay-project-workflow` first, then
 > read the live rules in this repo's `rules/` on `main` (`rules/ALL.md`, then `rules/<skill>.md` for every skill you
 > load; they are newer than the saved skills and win over them; `rules/README.md` says how to read and add them), then
 > read `/mnt/project-files/RULES.md` (and `STATE.md` and `QUESTIONS.md` where they exist). Name the rules files you read in your first reply. The start hook does not fire in project threads (they start outside the repo), so read them yourself; `bash kit/tools/self_check.sh` prints the rules version and the skills this session can load. A project with

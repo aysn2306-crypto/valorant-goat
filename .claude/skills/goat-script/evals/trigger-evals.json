@@ -1,0 +1,34 @@
+[
+ {
+  "query": "write the Valorant GOAT script intro in ay's voice",
+  "should_trigger": true
+ },
+ {
+  "query": "check this script before we call it final",
+  "should_trigger": true
+ },
+ {
+  "query": "make this conclusion sound more like ay",
+  "should_trigger": true
+ },
+ {
+  "query": "does this section opener match Jxmy's style",
+  "should_trigger": true
+ },
+ {
+  "query": "rewrite the chess analogy paragraph",
+  "should_trigger": true
+ },
+ {
+  "query": "record the voiceover",
+  "should_trigger": false
+ },
+ {
+  "query": "fact-check Faker's Worlds titles on Liquipedia",
+  "should_trigger": false
+ },
+ {
+  "query": "pick a title and thumbnail",
+  "should_trigger": false
+ }
+]

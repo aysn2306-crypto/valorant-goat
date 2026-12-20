@@ -1,6 +1,6 @@
 # goat-script: live rules
 
-Read at the start of any thread that loads `anthropic-skills:goat-script`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `goat-script`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## 2a. Start, middle and conclusion (ay 13 Dec 15:28, T664: "videos have like a start, middle and conclusion")

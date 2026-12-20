@@ -1,20 +1,27 @@
 # ALL: live rules for every project and every thread
 
 Read this first in every thread and main chat of every one of ay's projects (video, Roblox, sales, any other), right
-after loading `anthropic-skills:ay-project-workflow`, then the file named after each skill you load
+after loading the `ay-project-workflow` skill, then the file named after each skill you load
 (`rules/<skill>.md`). Order when two rules differ: ay's newest message, then the project's own RULES.md, then this
 folder on `main`, then the skill's text. How rules get here: `README.md`.
 
-## How rules change now (ay 14 Dec)
-ay: "It feels like every day we're improving ... does that mean I'm gonna have to keep going on Claude browser and
-updating skills?" No: rules travel through this folder.
-- A new rule from ay goes in the project's RULES.md the same turn. When it applies beyond one project and is safe to
-  publish, the thread also adds it here (this file, or `rules/<skill>.md`) by PR the same day. ay merges the PR; that
-  is the whole update, for every project, with no skill upload.
-- Skills hold only the stable steps. A skill upload happens at most once a week, only when the steps themselves
-  change, batched into one card with the thread linked. Never ask ay to upload a skill for a rule change.
-- Private rules (anything personal, keys, PC paths with names, other people) stay in RULES.md and project memory,
-  never here: this repo is public.
+## Skills live in this repo, no uploads (ay 20 Dec)
+ay 20 Dec: "So why are you talking about uploading skills if we already fixed that problem by merging our repo?"
+- Our video skills live in this repo at `.claude/skills/<name>/` (full SKILL.md, scripts, evals). A project with the
+  repo attached loads them by their plain name with the Skill tool (`ay-project-workflow`, `ay-video-rules`, ...).
+  The saved `anthropic-skills:<name>` copies are older: never load them where the repo skill is listed. Only where
+  the repo is not attached (Roblox projects) do the account skills stay in use.
+- Images, transcripts and audio the skills name are not in this public repo: they are in
+  `/mnt/project-files/skills-private/<name>/` at the same relative paths (the pack's `refs/next-refs-delta-11-skill-files.zip`).
+- A change to a skill or a rule is a small PR to this repo that we merge ourselves (ay 15 Dec: "you don't have to keep
+  telling me"). Never ask ay to upload or save a skill, for any reason. Run `python3 kit/tools/skill_lint.py
+  .claude/skills` (0 FAIL) and the copy lint before the PR.
+- A session loads the repo skills as they were on the branch it cloned at its start: a skill merged mid-thread
+  reaches the next fresh thread. A thread that needs it now reads `git show origin/main:.claude/skills/<name>/SKILL.md`.
+- A new rule from ay still goes in the project's RULES.md the same turn, and here (this file, `rules/<skill>.md`, or
+  the skill itself) by PR the same day when it applies beyond one project and is safe to publish.
+- Private rules (anything personal, keys, PC paths with names, other people, unreleased script lines) stay in RULES.md
+  and project memory, never here: this repo is public. Write ay's PC paths as `%USERPROFILE%\...`.
 
 ## Self-check (17 Dec)
 ay asked how to check that every thread and project really uses the repo and the skills. When ay pastes the self-check
@@ -35,7 +42,7 @@ thinking the left column, do the right column.
 | "It's just a practice clip or a test" | Same checks as a draft (`ay-video-rules.md`, practice clips). |
 | "I remember what the skill says" | After a compaction the skill text is cut at 20,000 characters: load it again with the Skill tool, read the rules files again. |
 | "ay probably wants this changed too" | Change only what ay asked; a cut or a new idea is a question with a pick. |
-| "I'll ask ay to download or upload it" | Claude does the fetching; skills go in the weekly batch, never a one-off ask. |
+| "I'll ask ay to download or upload it" | Claude does the fetching; skills change by a repo PR we merge, never an upload ask. |
 | "The checks are slow, ay is waiting" | A draft that skips a gate is not sent. Say it is late rather than send it unchecked. |
 
 ## Talking to ay

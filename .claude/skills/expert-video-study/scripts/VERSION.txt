@@ -1,0 +1,1 @@
+expert-video-study 1.5, 14 Dec 2026 (day-one cloud transcription test cloud_whisper_check.py; Hugging Face blocked = copy the Whisper model from ay's PC Documents\expert-study\whisper-model-small into the cloud, never Whisper on the PC). Before: expert-video-study 1.4, 12 Dec 2026 (cloud transcription made explicit, new-project first run, venv setup, any-field wording)

@@ -1,6 +1,6 @@
 # ay-draft-fix-gate: live rules
 
-Read at the start of any thread that loads `anthropic-skills:ay-draft-fix-gate`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `ay-draft-fix-gate`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 2, before you rebuild or re-voice a scene
