@@ -1,6 +1,6 @@
 # gpt-tandem: live rules
 
-Read at the start of any thread that loads `anthropic-skills:gpt-tandem`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `gpt-tandem`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 2, step 2 (the prompt)

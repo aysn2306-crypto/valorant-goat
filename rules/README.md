@@ -1,7 +1,8 @@
 # rules: the live rules every project reads
 
-ay's account skills hold the stable steps of each job. The rules that change from week to week live here, so a fix
-reaches every project as soon as ay merges it, with no skill upload.
+Since 20 Dec the skills themselves live in this repo (`.claude/skills/<name>/`, loaded by plain name in any project with
+the repo attached), and the rules that change from week to week live here. A fix reaches every project as soon as the
+PR merges, with no skill upload (`ALL.md`, "Skills live in this repo").
 
 ## How a thread reads them
 - A start-of-session hook (`.claude/settings.json`, `kit/hooks/live-rules.sh`) prints `ALL.md` from main, but only
@@ -34,12 +35,12 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
 2. If it applies beyond one project and passes the public check below, add it here the same day: a dated bullet in
    `ALL.md` (cross-project) or `<skill>.md` (one job), under the section of the skill it changes. Change an old rule in
    place rather than adding a second one that contradicts it.
-3. Open a pull request with only `rules/` in it, run `uv run tools/copy_lint.py rules/*.md`, and tell the coordinator
-   the link. ay merges it; nothing else is needed.
-4. Before a skill goes in the weekly batch, run `python3 kit/tools/skill_lint.py <zips folder>`: zero FAIL (size under
-   the 20,000-character compaction cut, description says when to use it, bundled files present, trigger evals).
-5. A rule that needs new or changed steps, scripts or reference files inside a skill waits for the weekly skill batch.
-   Until then the rule here says what to do.
+3. Open a small pull request, run `uv run tools/copy_lint.py rules/*.md`, and merge it ourselves (ay 15 Dec); mention
+   it to ay only in an "update".
+4. A rule that needs new or changed steps, scripts or reference files inside a skill changes the skill itself in
+   `.claude/skills/<name>/` in the same kind of PR. Run `python3 kit/tools/skill_lint.py .claude/skills` first: zero
+   FAIL (size under the 20,000-character compaction cut, description says when to use it, bundled files present).
+   Images, transcripts and audio go in `/mnt/project-files/skills-private/<name>/`, never in the repo.
 
 ## The public check (this repo is public)
 Never put in this folder: keys, tokens, passwords, email addresses, real names other than public figures, PC paths
@@ -47,9 +48,9 @@ with a user name, anything about ay's health, money or private life, unreleased 
 rows, third-party media or transcripts. Write `%USERPROFILE%\Documents` for a PC path. Run before every commit:
 
 ```bash
-grep -rniE "Users\\\\|@gmail|sk-|api[_-]?key=|password" rules/ --exclude=README.md && echo "STOP: private text" || echo ok
+grep -rniE "Users\\\\|@gmail|sk-|api[_-]?key=|password" rules/ .claude/skills/ --exclude=README.md && echo "STOP: private text" || echo ok
 ```
 
 ## Files
 - `ALL.md`: every project, every thread (talking to ay, downloads, real-person images, models, past mistakes).
-- `<skill>.md`: one per account skill, named exactly like the skill. A skill with nothing new says so.
+- `<skill>.md`: one per skill (the skills are in `.claude/skills/`), named exactly like the skill. A skill with nothing new says so.

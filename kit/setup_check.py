@@ -3,13 +3,14 @@
 
     python3 kit/setup_check.py [--dst /mnt/project-files] [--skills-root /root/.claude/skills/synced] [--no-net]
   --skills-root takes the synced layout (<root>/<any>/<name>/SKILL.md) or a plain folder of unzipped skills
-  (<root>/<name>/SKILL.md), for example the pack's skills-batch/unzipped/.
+  (<root>/<name>/SKILL.md); used only to count the older saved copies.
 
 Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FAIL:
-  a. account skills present (synced copies), with each one's date. Each saved SKILL.md is compared with the pack's
-     copy in <dst>/handoff/skills-batch/<name>.SKILL.md (bootstrap.sh --pack writes it): identical = PASS,
-     different = FAIL (an old version is saved: upload <name>.zip from the pack), not saved = FAIL. Without the
-     pack's copy it falls back to WARN when the skill talks about Gemini outside a ban line
+  a. our skills live in the repo (.claude/skills/<name>/, since 20 Dec; nothing is uploaded): each one on origin/main
+     = PASS, in this session's clone too (so it loads by its plain name) and the same as main = PASS, older clone =
+     WARN (the next fresh thread gets main), not on main = FAIL. Its private images, transcripts and audio must be in
+     <dst>/skills-private/<name>/ (WARN when missing). A saved account copy is listed only as INFO-style PASS: it is
+     older and not used where the repo is attached
   b. every kit tool is in <dst> at its kit path; .py files compile, .sh pass bash -n, .js/.mjs pass node --check,
      and --help runs for argparse tools whose imports are installed and light
   c. Python modules the checkers need (WARN with the exact pip line; bootstrap.sh --install-deps installs them),
@@ -29,8 +30,7 @@ Run it from the repo root after kit/bootstrap.sh. Every line is PASS, WARN or FA
   h. a summary line
 What it does NOT do: it never runs check.py, ledger.py, qa_gate.py or the renderer on real input. Tools with argparse
 and light imports run --help; every other .py only compiles. The bootstrap skill's smoke tests run the real thing.
-k. live rules: rules/ALL.md and rules/<skill>.md readable from origin/main (or raw.githubusercontent.com), and which
-   saved skills still lack their "Live rules" section.
+k. live rules: rules/ALL.md and rules/<skill>.md readable from origin/main (or raw.githubusercontent.com).
 Exit code 1 when anything FAILs.
 """
 import argparse, ast, datetime, glob, importlib.util, os, py_compile, re, shutil, subprocess, sys, tempfile, time, urllib.request
@@ -59,8 +59,7 @@ DATA_FIX = "ask ay to allow it (Project settings > Environment, QUESTIONS.md Q6)
 STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "PC-FILES.md", "BACKLOG.md",
            "quality-bar/REF-REGISTRY.csv", "quality-bar/QA-GATE.md", "video-research/VOICE-GUIDE.md",
            "templates/HANDOFF.md", "templates/BRIEF-TEMPLATE.md", "templates/AY-IDEAS-AUDIT.md", "templates/LOCKED-VISUALS.md",
-           "handoff/START-HERE.md", "handoff/PROJECT-INSTRUCTIONS.txt", "handoff/memory/MEMORY.md", "handoff/refs/REFS-MANIFEST.md",
-           "handoff/skills-batch/SKILL-BATCH.md"]
+           "handoff/START-HERE.md", "handoff/PROJECT-INSTRUCTIONS.txt", "handoff/memory/MEMORY.md", "handoff/refs/REFS-MANIFEST.md"]
 REPO_PATHS = ("tools/copy_lint", "tools/qc", "tools/youtube", "tools/voiceover")  # repo paths (uv run from the repo root)
 PATH_RE = re.compile(r"(?<![\w/<.])((?:video-research|lol-second-goat|psych-video|valorant-goat-research|quality-bar|tools|skills|know-how|voice-setup|edit-engine|templates|refs|briefs|archive|handoff|research-12dec|research-13dec|tools-research)/[A-Za-z0-9_.\-/]+[A-Za-z0-9_\-/])")
 HEAVY = {"torch", "open_clip", "transformers", "whisper", "faster_whisper", "pocketsphinx", "scenedetect", "onnxruntime",
@@ -80,42 +79,30 @@ def run(cmd, timeout=30, cwd=None):
     except FileNotFoundError as e:
         return 127, str(e)
 
-# ---- a. account skills
 BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:is )?banned|ay banned[^.\n]*gemini|\bno gemini\b|"
                  r"(?:don't|do not|stop) us(?:e|ing) gemini|gemini[^.\n]{0,60}\b(?:removed|dropped|deleted|stripped)\b|"
                  r"\b(?:removed|dropped|deleted|stripped)\b[^.\n]{0,60}gemini", re.I)  # lines that ban it or record its removal
-REFCOPY = os.path.join(DST, "handoff", "skills-batch")
-def norm_skill(t):
-    # claude.ai re-saves the frontmatter with its values in quotes (description: "..."), so the frontmatter is
-    # compared unquoted: a skill ay uploaded is the same skill (Shaco re-check, 14 Dec: 5 false "old version" FAILs)
-    lines = [l.rstrip() for l in t.replace("\r\n", "\n").split("\n")]
-    if lines and lines[0] == "---":
-        for i in range(1, len(lines)):
-            if lines[i] == "---":
-                break
-            m = re.match(r'^([A-Za-z][\w-]*):\s*(["\'])(.*)\2$', lines[i])
-            if m:
-                v = m.group(3).replace('\\"', '"') if m.group(2) == '"' else m.group(3).replace("''", "'")
-                lines[i] = f"{m.group(1)}: {v}"
-    return "\n".join(lines).strip()
+# ---- a. skills: they live in the repo at .claude/skills/<name>/ and load by plain name (rules/ALL.md, 20 Dec)
+REPO = os.path.dirname(KIT)
+run(["git", "-C", REPO, "fetch", "-q", "origin", "main"], timeout=60)
+PRIVATE_HINT = re.compile(r"references/(?:images|transcripts)/|\.mp3\b")
 for name in SKILLS:
-    # the synced layout (<root>/<any>/<name>/SKILL.md) or a plain folder of unzipped skills (<root>/<name>/SKILL.md)
-    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md"))) or sorted(glob.glob(os.path.join(A.skills_root, name, "SKILL.md")))
-    if not hits:
-        line("FAIL", "a. skills", name, f"not saved (no {A.skills_root}/*/{name}/SKILL.md or {A.skills_root}/{name}/SKILL.md): upload {name}.zip from the pack's skills-batch/zips/ at https://claude.ai/customize/skills (\"+\")"); continue
-    p = hits[-1]
-    mt = datetime.datetime.fromtimestamp(os.path.getmtime(p)).strftime("%Y-%m-%d %H:%M")
-    ref = os.path.join(REFCOPY, f"{name}.SKILL.md")
-    saved = open(p, encoding="utf-8", errors="replace").read()
-    if os.path.isfile(ref):
-        if norm_skill(saved) == norm_skill(open(ref, encoding="utf-8", errors="replace").read()):
-            line("PASS", "a. skills", name, f"{mt}; same as the pack's copy")
-        else:
-            line("FAIL", "a. skills", name, f"{mt}; old version saved: upload {name}.zip from the pack (Upload new version)")
-        continue
-    gem = [l for l in saved.splitlines() if "gemini" in l.lower() and not BAN.search(l)]
-    if gem: line("WARN", "a. skills", name, f"{mt}; no pack copy to compare ({ref} missing); mentions Gemini outside a ban line ({len(gem)} line(s)): old version, upload the newest")
-    else: line("WARN", "a. skills", name, f"{mt}; no pack copy to compare ({ref} missing: run bootstrap.sh --pack), so an old version cannot be told from the new one")
+    if name == "reference-video-frame-study":
+        continue  # Roblox only: those projects have no repo and keep the uploaded skill
+    rc, main_txt = run(["git", "-C", REPO, "show", f"origin/main:.claude/skills/{name}/SKILL.md"])
+    local = os.path.join(REPO, ".claude", "skills", name, "SKILL.md")
+    if rc != 0:
+        line("FAIL", "a. skills", name, "not in the repo on main (.claude/skills/%s/SKILL.md): merge the skills PR" % name); continue
+    if not os.path.isfile(local):
+        line("WARN", "a. skills", name, "on main, not in this session's clone: a fresh thread loads it"); continue
+    same = open(local, encoding="utf-8", errors="replace").read().strip() == main_txt.strip()
+    line("PASS" if same else "WARN", "a. skills", name,
+         "repo skill, loads as `%s`" % name + ("" if same else "; this clone is older than main: a fresh thread gets main"))
+    if PRIVATE_HINT.search(main_txt) and not os.path.isdir(os.path.join(DST, "skills-private", name)):
+        line("WARN", "a. skills", name + " private files", f"{DST}/skills-private/{name}/ missing: unzip the pack's refs/next-refs-delta-11-skill-files.zip")
+saved = [n for n in SKILLS if glob.glob(os.path.join(A.skills_root, "*", n, "SKILL.md"))]
+if saved:
+    line("PASS", "a. skills", f"{len(saved)} older saved account copies", "not used where the repo is attached; ay may delete them (Roblox ones stay)")
 
 # ---- b. kit tools at dst
 def kit_files():
@@ -321,7 +308,6 @@ else:
     line("PASS", "j. gemini", "text files in dst", "no Gemini mention outside a ban line")
 
 # ---- k. live rules: rules/ALL.md and one rules/<skill>.md per skill, read from main (rules/README.md)
-REPO = os.path.dirname(KIT)
 def rules_text(name):
     rc, out = run(["git", "-C", REPO, "show", f"origin/main:rules/{name}.md"])
     if rc == 0: return "origin/main", out
@@ -331,7 +317,6 @@ def rules_text(name):
         return "raw.githubusercontent.com", urllib.request.urlopen(url, timeout=20).read().decode("utf-8", "replace")
     except Exception as e:
         return None, str(e)
-run(["git", "-C", REPO, "fetch", "-q", "origin", "main"], timeout=60)
 src, txt = rules_text("ALL")
 if src and txt.startswith("# ALL"):
     line("PASS", "k. live rules", "rules/ALL.md", f"read from {src}")
@@ -340,12 +325,6 @@ else:
 missing = [n for n in SKILLS if not rules_text(n)[0]] if src else []
 if src and not missing: line("PASS", "k. live rules", f"rules/<skill>.md for {len(SKILLS)} skills", "all on main")
 elif missing: line("WARN", "k. live rules", "rules/<skill>.md missing on main", ", ".join(missing))
-old = []
-for name in SKILLS:
-    hits = sorted(glob.glob(os.path.join(A.skills_root, "*", name, "SKILL.md"))) or sorted(glob.glob(os.path.join(A.skills_root, name, "SKILL.md")))
-    if hits and "## Live rules" not in open(hits[-1], encoding="utf-8", errors="replace").read(): old.append(name)
-if old:
-    line("WARN", "k. live rules", f"{len(old)} saved skills without the Live rules section", ", ".join(old) + ": the repo's CLAUDE.md still sends threads to rules/, the next weekly skill batch adds the section")
 
 # ---- report
 stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")

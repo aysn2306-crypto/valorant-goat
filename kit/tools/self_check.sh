@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # self_check.sh: prints what a thread is really running on, so ay can check any project with one paste.
 # Shows: where the live rules on main stand (version and date), whether this session started inside the repo
-# (only then does the .claude/settings.json start hook fire), which account skills this session can load, and a
+# (only then does the .claude/settings.json start hook fire), which repo skills this session can load, and a
 # form the thread fills in by hand (skills loaded with the Skill tool, rules files read). Read-only; never fails.
 #   bash kit/tools/self_check.sh               # repo attached
 #   curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/kit/tools/self_check.sh | bash
@@ -32,18 +32,19 @@ else
   echo "   rules/ALL.md itself (git -C <clone> show origin/main:rules/ALL.md)."
 fi
 echo
-echo "3. Account skills this session can load (synced copies; over 20,000 chars is cut after a compaction: load it again)"
-base=$(ls -d "$HOME"/.claude/skills/synced/*/ 2>/dev/null | head -1)
-if [ -n "$base" ]; then
-  core="ay-project-workflow ay-video-rules ay-draft-fix-gate goat-script stats-graph-build stats-video-sound ay-voiceover overnight-run gpt-tandem"
+echo "3. Our skills (repo .claude/skills/, loaded by plain name; the saved anthropic-skills: copies are older)"
+core="ay-project-workflow ay-video-rules ay-draft-fix-gate goat-script stats-graph-build stats-video-sound ay-voiceover overnight-run gpt-tandem"
+if [ -n "$repo" ]; then
   for s in $core; do
-    f="$base$s/SKILL.md"
-    if [ -f "$f" ]; then printf '   ok   %-22s %6s chars\n' "$s" "$(wc -c <"$f")"
-    else printf '   MISS %-22s not in this session (not saved on the account, or saved after it started)\n' "$s"; fi
+    f="$repo/.claude/skills/$s/SKILL.md"
+    if [ -f "$f" ]; then
+      if git -C "$repo" show "origin/main:.claude/skills/$s/SKILL.md" 2>/dev/null | cmp -s - "$f"; then st="same as main"; else st="OLDER than main: read git show origin/main:.claude/skills/$s/SKILL.md"; fi
+      printf '   ok   %-22s %6s chars, %s\n' "$s" "$(wc -c <"$f")" "$st"
+    else printf '   MISS %-22s not in this clone (repo skills PR not merged when this session started?)\n' "$s"; fi
   done
-  echo "   all: $(ls "$base" | grep -v manifest.json | wc -l) skills"
+  echo "   repo skills: $(ls "$repo/.claude/skills" | wc -l) (toolkit ones included)"
 else
-  echo "   no synced skills folder found (not a claude.ai cloud session?)"
+  echo "   repo not attached: load the saved anthropic-skills: copies and say so"
 fi
 echo
 echo "4. Fill in by hand (honest: write NONE where nothing was done)"

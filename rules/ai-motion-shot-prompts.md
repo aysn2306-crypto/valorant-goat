@@ -1,6 +1,6 @@
 # ai-motion-shot-prompts: live rules
 
-Read at the start of any thread that loads `anthropic-skills:ai-motion-shot-prompts`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `ai-motion-shot-prompts`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## How many heroes, and where (ay 14 Dec: "a balance between hero frames and regular stuff")

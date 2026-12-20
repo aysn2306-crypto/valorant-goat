@@ -1,6 +1,6 @@
 # stats-video-sound: live rules
 
-Read at the start of any thread that loads `anthropic-skills:stats-video-sound`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `stats-video-sound`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 1, music choice
@@ -13,7 +13,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   neighbouring chapter's song, drums, brightness and dynamics close to the reference bed, and ay's vetoes (no jazz
   walking bass, flute, pizzicato, comedy or spy feel; ay 14 Dec). (4) The thread downloads the shortlist itself in ONE
   batch (`rules/ALL.md`, downloads) and measures each file against its reference. (5) GPT picks by ear from the
-  files, with ay's complaint restated (`anthropic-skills:gpt-tandem`). (6) Build the swap on the bar grid
+  files, with ay's complaint restated (`gpt-tandem`). (6) Build the swap on the bar grid
   (`<skill>/scripts/songinfo.py`: bar starts, so a cut or jump lands on a downbeat) and check the handover tempo
   (psych 14 Dec: The What at 107.7 BPM cut mid-bar into Radar Focus at 100 BPM, one reason ay heard it as off).
   Say the limit: Epidemic shows no per-track usage counts, so "proven" means curated lists plus a measured match to

@@ -1,0 +1,34 @@
+[
+ {
+  "query": "find the clip of Deft teleporting into the base",
+  "should_trigger": true
+ },
+ {
+  "query": "the gameplay at 19:24 has no context, fix it",
+  "should_trigger": true
+ },
+ {
+  "query": "where should the casters take over in the baron steal clip",
+  "should_trigger": true
+ },
+ {
+  "query": "time the Faker outplay under the narration",
+  "should_trigger": true
+ },
+ {
+  "query": "check every gameplay clip matches its line",
+  "should_trigger": true
+ },
+ {
+  "query": "build the gold per minute graph",
+  "should_trigger": false
+ },
+ {
+  "query": "mix the music under the interview",
+  "should_trigger": false
+ },
+ {
+  "query": "write the upload description",
+  "should_trigger": false
+ }
+]

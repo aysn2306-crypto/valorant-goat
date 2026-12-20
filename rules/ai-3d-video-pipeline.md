@@ -1,6 +1,6 @@
 # ai-3d-video-pipeline: live rules
 
-Read at the start of any thread that loads `anthropic-skills:ai-3d-video-pipeline`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `ai-3d-video-pipeline`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Added 14 Dec

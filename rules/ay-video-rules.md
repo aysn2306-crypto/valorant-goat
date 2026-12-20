@@ -1,6 +1,6 @@
 # ay-video-rules: live rules
 
-Read at the start of any thread that loads `anthropic-skills:ay-video-rules`, after `ALL.md`. Where this file and the skill
+Read at the start of any thread that loads `ay-video-rules`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 7, graphics
@@ -10,8 +10,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   set at most chapter turns, the last one calling back the first); Jxmy's Luka video has 4 showpiece data animations
   (about a third of 16 min, one every 3-4 min, footage between). Psych 12.12 had 2 full heroes, both inside 2:25-4:00.
   Plan heroes in the beat sheet: at least one per chapter, on that chapter's key reveal, never two back to back, about
-  10-30% of the runtime, and the last one calls back the first. Built with `anthropic-skills:ai-motion-shot-prompts`.
-  Measure it on every council (`anthropic-skills:video-council`, hero count).
+  10-30% of the runtime, and the last one calls back the first. Built with `ai-motion-shot-prompts`.
+  Measure it on every council (`video-council`, hero count).
 
 ## Section 8, footage and clips
 - **Practice clips get the screen check too (ay 15 Dec 17:45).** A practice or test clip is checked line by line like a
@@ -46,7 +46,6 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   talk over the clip and then switch to casters"); `gameplay-clip-editing` section 3 has the timing.
 
 ## Compactions (15 Dec)
-- The saved ay-video-rules skill is longer than 20,000 characters, and after a compaction Claude Code re-attaches a
-  skill cut at that length: sections 12, the pre-delivery checklist and the lookup table are gone. Until the slimmer
-  version in the weekly batch is uploaded, load `anthropic-skills:ay-video-rules` again with the Skill tool before any
-  delivery that comes after a compaction, and tick its pre-delivery checklist from that fresh load.
+- After a compaction Claude Code re-attaches a skill cut at 20,000 characters. The repo's ay-video-rules (20 Dec) is
+  under that, with the pre-delivery checklist in `references/PRE-DELIVERY-CHECKLIST.md`: open that file fresh before
+  any delivery that comes after a compaction, and tick it from that read.
