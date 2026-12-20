@@ -13,8 +13,8 @@
 #   refs/*.zip             each checked against refs/REFS-MANIFEST.md first (table rows: | name.zip | files | MB | md5 |),
 #                          then unzipped into <dst> with unzip -n. A zip with a wrong or missing md5 is skipped.
 #   memory/                copied to <dst>/handoff/memory/ (the memory seed; write it into project memory from there)
-#   text files             START-HERE.md, PROJECT-INSTRUCTIONS.txt, memory/*.md, refs/REFS-MANIFEST.md and
-#                          skills-batch/SKILL-BATCH.md are copied to <dst>/handoff/<same path> (never overwritten), so
+#   text files             START-HERE.md, PROJECT-INSTRUCTIONS.txt, SETUP-MAP.md, LEFT-OUT.md, memory/*.md,
+#                          refs/REFS-MANIFEST.md, skills-batch/SKILL-BATCH.md and skills-batch/UPLOAD-ORDER.txt are copied to <dst>/handoff/<same path> (never overwritten), so
 #                          the seed and the setup notes survive the setup thread
 #   skills-batch/zips/*.zip each zip's <name>/SKILL.md is written to <dst>/handoff/skills-batch/<name>.SKILL.md
 #                          (replaced when the pack has a newer one), so setup_check.py can tell an old saved account
@@ -129,7 +129,7 @@ if [[ -n "$PACK" ]]; then
     || echo "WARN: no skills-batch/zips/ in the pack: setup_check cannot tell an old saved skill from the new one"
   # the pack's text files into <dst>/handoff/ (never overwrite)
   hnew=0; hsame=0; hkept=0
-  for rel in START-HERE.md PROJECT-INSTRUCTIONS.txt refs/REFS-MANIFEST.md skills-batch/SKILL-BATCH.md; do
+  for rel in START-HERE.md PROJECT-INSTRUCTIONS.txt SETUP-MAP.md LEFT-OUT.md refs/REFS-MANIFEST.md skills-batch/SKILL-BATCH.md skills-batch/UPLOAD-ORDER.txt; do
     [[ -f "$PACK/$rel" ]] && HLIST+=("$rel")
   done
   if [[ -d "$PACK/memory" ]]; then

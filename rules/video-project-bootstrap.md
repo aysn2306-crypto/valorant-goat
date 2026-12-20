@@ -9,3 +9,14 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   ay's PC, `%USERPROFILE%\Documents\research-share\valorant-recipe\`) into `quality-bar/floor/`. The bootstrap thread then
   runs `bar_check.py --frames quality-bar/floor --fps-step 4 --out /tmp/bar-floor` (zero FAIL proves the tool and the
   floor) and writes the result into `SETUP-CHECK.md`; no video work starts until it passes.
+
+## The pack moved (20 Dec)
+- The pack for a new gaming-video project is now `%USERPROFILE%\Documents\new-gaming-project\` (it replaces
+  `next-video-project-handoff`, which the skill text still names). Stage EVERY file in it, including `refs/` (26 zips,
+  checked by md5 in `refs/REFS-MANIFEST.md`) and `skills-batch/` (20 zips), then run `bash kit/bootstrap.sh --pack
+  <staged folder> --dst /mnt/project-files --install-deps`. The floor frames come with it (`refs/next-refs-delta-07-floors.zip`
+  fills `quality-bar/floor/` with the League final and `quality-bar/floor-psych/` with the psych final), so the
+  research-share recipe folder is no longer needed. Run `bar_check.py` on the floor as the day-one test.
+- The memory seed (`handoff/memory/`, 14 notes) goes into project memory as is; `SETUP-MAP.md` lists every setting
+  (connectors, keys by name, hosts, PC folders) to check, and `LEFT-OUT.md` what stayed in the old project.
+
