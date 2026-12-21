@@ -34,8 +34,9 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `test_pose_view.py` | proof that `pose_match_view` passes the same pose and fails a wrong one through a side-on camera |
 | `foot_checks.py` | foot contacts for any move: each foot planted, sliding or in the air per frame, slides (a foot drawn along the floor instead of stepping), the gather frame, and the new foot contacts between the gather and the jump (more than two is travelling). Plain arrays in, so it runs without Blender; `sample_rig` reads them from a Rigify rig. `python foot_checks.py shot.blend --rig rig --ball ball` exits 1 on a fault |
 | `test_foot_checks.py` | proof that `foot_checks` passes a clean stop, reports a 1.2 m slide and reports a third step (no Blender needed) |
-| `contact_check.py` | physics and contact on any move, per frame, from the evaluated meshes: the ball sinking into a body part (hands get 1 cm, the rest 0.4 cm), the ball's centre inside the body, body parts cutting through each other (legs, hands through head or torso), anything under the floor, the ball into the rim tube, backboard or net strings, a free fall after the release (gravity within 1.5 m/s2), the ball touching a hand every frame while held, a real make through the ring, knees and elbows bending backwards or sideways. `python contact_check.py shot.blend --body Curry_body --ball Ball --rig Curry --catch 33 --release 59 --expect-make` exits 1 on a fault |
-| `test_contact_check.py` | proof that `contact_check` passes a clean held shot that swishes and catches each fault in a faulty one |
+| `contact_check.py` | physics and contact on any move, per frame and between frames, from the evaluated meshes: the ball sinking into a body part, shoe or garment (hands get 1 cm, the rest 0.4 cm, cloth 2.5 cm), body parts cutting through each other, anything under the floor, the ball into the rim, backboard or net cords, the ball speeding up, turning or hanging with nothing touching it, free fall after the release (air drag allowed), the ball on a hand while held, dead or mid-air floor bounces, a foot hovering, a body hanging in the air, the drawn ring's size, the make with its entry angle, the net answering the ball, knees and elbows bending the wrong way. Name every object you have (`--extra` shoes, `--cloth`, `--ring-mesh`, `--board`, `--net`): what was not checked is printed on the SKIP line. Exits 1 on a FAIL; a WARN needs a look. Command below |
+| `test_contact_check.py` | proof that `contact_check` passes a clean held shot that swishes and catches each fault in two faulty scenes, one of them with faults a frame by frame look misses |
+| `net_sim.py` | a cloth net for a made shot: builds a 12-loop net on the ring, lets the keyed ball push through it and bakes it headless into the output blend. See "Net sim" |
 | `grip_kit.py` | hands on the ball, ball first: `hand_on_ball` puts a palm on the ball where a shooter's sits (upper palm by the knuckles, a few mm off, fingers along a chosen direction, through the IK hand control), and `grip` closes every finger from the knuckle out until each segment lies on the ball, undoing any step that would go into it. Finger thickness comes from the mesh (`finger_radii`), the curl direction is read off the rig per control. Use it on every held frame you key, then run `contact_check` |
 | `test_grip_kit.py` | proof that `grip_kit` closes both hands on a ball at the catch and at the set point with no segment inside it and every pad on it |
 | `compare_real_demo.py` | our triangulation against anipose on Pose2Sim's demo, by camera pair |
@@ -55,6 +56,27 @@ $V test_foot_checks.py   # FOOT_CHECKS_TEST PASS (plain numpy, any Python works)
 $V test_contact_check.py # CONTACT_TEST PASS
 $V test_grip_kit.py      # GRIP_TEST PASS
 ```
+
+## Check a shot, then hang a net that moves
+
+```bash
+$V contact_check.py shot.blend --body Body --ball Ball --rig rig --extra Shoe.L,Shoe.R --cloth Jersey,Shorts \
+  --ring-mesh Rim --board Glass --net Net --catch 33 --release 59 --expect-make --json out.json
+$V net_sim.py shot.blend shot_net.blend --replace-net Net     # then run the check again with --net netsim_net
+```
+
+A flag is a frame to look at, not a verdict: render it with a see-through ball before changing keys.
+
+### Net sim
+- The ball stays on its keys and only the net reacts, so the keys must slow the ball in the net. Cords that stretch over
+  about 10% (in the JSON report) mean the ball is not slowed enough: fix the ball, not the net.
+- Blender's cloth ignores the scene's frame rate. At 60 fps a net moves 1.9 times too fast unless the speed multiplier is
+  31.62 x fps_base / fps. The script sets it.
+- Use linear bending (angular crumples a diamond mesh) and 45 steps a frame (at 15, cords end up inside the ball).
+- Key the floor bounce after the net: one parabola per hop, speed x 0.76 at each floor hit.
+- Sources, read 21 Dec 2026: ring 18 in inside, 6 in off the board (NBA Rule 1); bar at most 5/8 in (NCAA 1-14.2); ring
+  450 to 459 mm, 12 loops, net 400 to 450 mm, stiffer at the top (FIBA 2026 equipment 1.2 and 1.3); bounce test, 6 ft drop
+  back to 49 to 54 in at the top of the ball, so 0.74 to 0.79 (NCAA 1-16.7). Cord thickness and net weight are guesses.
 
 ## Pose2Sim with no screen
 
