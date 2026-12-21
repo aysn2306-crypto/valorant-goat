@@ -86,8 +86,8 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 - **Model tiers (ay 3 Dec):** Opus 5.6 by default. Fable 5.2 only for Blender, hero graphics and the final script
   pass. Sonnet 5.6 low only for pure chores (copy/move files, transcript downloads, frame grabs). A cheap-model thread
   that hits judgement work stops and asks to be restarted on Opus. Effort: low chores; medium research, clip logging,
-  studies, upload text; high scripts, graphics, edits, renders, audits; xhigh model/stat maths and final-draft
-  assembly. Never max.
+  studies, upload text; high scripts, graphics, edits, renders, audits, model/stat maths and final-draft
+  assembly. No xhigh or max unless ay asks for it in that message (ay 21 Dec).
 - No subagents or deep research without ay's OK (the council skill counts as OK when ay asks for a council).
 - At most 4 working threads. Cap review loops at about 3 rounds. Never go idle: use waits for prep and reference work.
 - **No length target.** Never cut anything to hit a runtime on your own. A length or trim target only counts when ay
