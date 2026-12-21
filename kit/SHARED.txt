@@ -1,0 +1,28 @@
+# Paths kept identical in valorant-goat (public) and roblox (private). One per line, relative to each repo root.
+# Only things with nothing private or Roblox-only in them belong here (valorant-goat is public).
+rules/ALL.md
+rules/README.md
+rules/ay-project-workflow.md
+rules/gpt-tandem.md
+rules/overnight-run.md
+rules/expert-video-study.md
+rules/video-reference-study.md
+rules/ai-3d-video-pipeline.md
+rules/reference-video-frame-study.md
+.claude/skills/ay-project-workflow
+.claude/skills/gpt-tandem
+.claude/skills/overnight-run
+.claude/skills/expert-video-study
+.claude/skills/video-reference-study
+.claude/skills/ai-3d-video-pipeline
+.claude/skills/blender
+.claude/skills/ffmpeg
+.claude/skills/playwright-recording
+kit/tools/blender-moves
+kit/tools/footage-eyes
+kit/tools/real-page-capture
+kit/tools/skill_lint.py
+tools/contact_sheet.py
+tools/transcript.py
+tools/media_ops.py
+tools/win_encoding.py
