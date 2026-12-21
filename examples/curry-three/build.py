@@ -1,9 +1,10 @@
 import sys
 from pathlib import Path
 
+import bpy  # Initialize embedded Blender before scene_kit imports bmesh.
 import scene_kit as sk
 
-from rig import animate, ball_keys, bpy, configure, create, jk
+from rig import animate, ball_keys, configure, create, jk
 
 out = Path(sys.argv[1]).resolve()
 bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -1,7 +1,7 @@
 """Rigify export. Condense twist segments to the measured two-link chains, bake local transforms."""
 
+import bpy  # Initialize embedded modules first.
 import addon_utils
-import bpy
 import drive_from_points as dp
 import jumpshot_kit as jk
 import numpy as np
