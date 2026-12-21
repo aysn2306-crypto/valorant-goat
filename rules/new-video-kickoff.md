@@ -11,4 +11,10 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 ## Step 6.2, a picture for every line (ay 14 Dec)
 - Every beat sheet row names what is on screen, the reference frame it copies and the clip, photo or page file behind
   it (`kit/quality-bar/RECIPE.md` step 1). "Text card" is only allowed where ay asked for one. Graphs start from the
-  League components (`kit/quality-bar/LEAGUE-CODE-MAP.md`) with the data swapped.
+  League and psych components (`LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` in `kit/quality-bar/`) with the data swapped.
+
+## Before the plan is locked: see the level, plan the pictures (21 Dec)
+- Open both galleries (`quality-bar/league-build/GALLERY.jpg`, `quality-bar/psych-build/GALLERY.jpg`) and the League floor sheet
+  before writing the plan. The Valorant draft that skipped this came out far below both.
+- Player photos and event footage are planned at kickoff, not after draft 1. List every face and clip the beat sheet needs that
+  the project doesn't have, and send ay ONE batched download ask with it.

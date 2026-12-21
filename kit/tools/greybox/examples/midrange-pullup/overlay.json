@@ -1,0 +1,70 @@
+{
+ "scorebug": {
+  "home": "OKC",
+  "away": "DEN",
+  "homeColor": "#1d5fa8",
+  "awayColor": "#0e2240",
+  "period": "PULL-UP",
+  "clock": "REAL SPEED",
+  "venue": "Mid-range lab",
+  "to": 96,
+  "from": 0
+ },
+ "cards": [
+  {
+   "from": 170,
+   "dur": 46,
+   "name": "Shai Gilgeous-Alexander",
+   "number": "#2",
+   "sub": "2024-25 regular season",
+   "rows": [
+    {
+     "label": "Pull-up points",
+     "value": "933"
+    },
+    {
+     "label": "NBA rank",
+     "value": "1st"
+    }
+   ]
+  }
+ ],
+ "captions": [
+  {
+   "from": 0,
+   "to": 22,
+   "text": "size up"
+  },
+  {
+   "from": 22,
+   "to": 40,
+   "text": "jab"
+  },
+  {
+   "from": 40,
+   "to": 52,
+   "text": "crossover"
+  },
+  {
+   "from": 52,
+   "to": 96,
+   "text": "side step, pull up"
+  },
+  {
+   "from": 96,
+   "to": 130,
+   "text": "two feet, ball up"
+  },
+  {
+   "from": 130,
+   "to": 150,
+   "text": "up in a tenth of a second"
+  },
+  {
+   "from": 150,
+   "to": 168,
+   "text": "release at the top"
+  }
+ ],
+ "source": "Stat: NBA tracking via SI, 3 Aug 2025"
+}

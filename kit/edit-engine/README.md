@@ -46,7 +46,7 @@ Items in order. Every media path is `<root>/<file>`, and `roots` says where each
 |---|---|---|---|
 | `talk` | the voice line (plus 0.25 s of air), split over its `shots` by weight | the voice | bed on |
 | `graphic` | the voice line; a graphic drawn in `src/graphics` | the voice | bed on |
-| `clip` | `in` and `out` in the source | the clip's own | `talking: false` (gameplay, casters): no bed. `talking: true` (interview, stream): bed ducked to 0.35 |
+| `clip` | `in` and `out` in the source | the clip's own | no bed under any clip (ay 19 Dec); `music: true` puts it back, ducked to 0.35 |
 | `card` | `dur` | none | the bed alone; the next chapter starts the next track. `hold: true` lifts the bed instead |
 
 The full field list is at the top of `plan.py`. Rules built in, from the last videos: footage never runs past its

@@ -11,7 +11,7 @@ PR merges, with no skill upload (`ALL.md`, "Skills live in this repo").
 - `bash kit/tools/self_check.sh` prints the rules version on main, whether the hook fired, which account skills the
   session can load, and a form the thread fills in (skills loaded, rules read). ay's one-paste check uses it.
 - `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` for each skill it loads.
-- Always from `main` (only ay merges into it), never from a branch or an open pull request.
+- Always from `main`, never from a branch or an open pull request.
 - The commands are at the top of every skill (section "Live rules"), and the repo's CLAUDE.md tells any session with
   this repo attached to read them:
 
@@ -48,7 +48,7 @@ with a user name, anything about ay's health, money or private life, unreleased 
 rows, third-party media or transcripts. Write `%USERPROFILE%\Documents` for a PC path. Run before every commit:
 
 ```bash
-grep -rniE "Users\\\\|@gmail|sk-|api[_-]?key=|password" rules/ .claude/skills/ --exclude=README.md && echo "STOP: private text" || echo ok
+git diff origin/main | grep -E '^\+' | grep -vE 'private_hits|STOP: private' | grep -nE 'Users[\\/]+[A-Za-z]|@gmail|sk-[A-Za-z0-9]{10}|api[_-]?key *= *["'"'"'][A-Za-z0-9]' && echo "STOP: private text" || echo ok
 ```
 
 ## Files

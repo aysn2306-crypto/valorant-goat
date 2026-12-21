@@ -188,7 +188,7 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
   draft's NAMED-PLAYS file (`quality-bar/QA-GATE.md`); a row without a measured clock is UNVERIFIED.
 - Gameplay clips follow `gameplay-clip-editing`: one play uncut with casters, never cut inside a fight,
   never the same play twice in a row. The line names the play, then 2-3 s of gameplay with casters before the event
-  (T609: no back-timing onto the word); no backing music under gameplay (T610); end on the caster beat ("No way!"),
+  (T609: no back-timing onto the word); no backing music under any clip (ay 19 Dec); end on the caster beat ("No way!"),
   found with `caster_words.py`; full broadcast frame, no zoom or push-in even when a review suggests one; the source must run past its slot (no still).
 - B-roll shows the same feeling as the words, literally (better at Worlds = trophy lift; worse at home = losing,
   frustrated). When fans know an iconic moment for the point, use that one.
@@ -204,6 +204,6 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 Open `<skill>/references/SOUND-BUILDS-PACKAGING.md` before any music or sound work, graph timing, build or
 render, and any title, thumbnail or upload text. Key ones: music picked by GPT's ears, never
 by-ear options for ay; no SFX unless ay names one; songs change only at chapter boundaries, no music under
-gameplay clips; never cut a graph before it finishes; drafts half size, 1080p only for the final; only changed
+any clip; never cut a graph before it finishes; drafts half size, 1080p only for the final; only changed
 scenes render and every unflagged scene of a watched draft is LOCKED; never a full render without asking ay. A
 locked title is never re-offered.

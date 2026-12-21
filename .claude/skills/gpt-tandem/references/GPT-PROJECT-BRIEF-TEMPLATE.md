@@ -16,7 +16,7 @@ from.
 ## ay's rules for this video (current)
 Copy the video's live rules in plain words, numbered, e.g.:
 1. One song per chapter; songs change only at chapter turns.
-2. No music bed under gameplay clips (casters and game sound carry them). Music stays under interviews, streams, POV.
+2. No music bed under any clip (gameplay, interview, stream, POV): the clip's own sound carries it.
 3. No sound effects unless ay named one; never suggest whooshes, risers, impacts or meme sounds.
 4. No unplanned silence; planned drops are short (about 1 s; up to 4-6 s for the one biggest reveal).
 5. The mood follows the script: no hype while the subject is losing; payoffs get their moment.

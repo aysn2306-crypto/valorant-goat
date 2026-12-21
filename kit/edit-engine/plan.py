@@ -21,12 +21,12 @@ cut.json
         a graphic drawn in Remotion (src/graphics), timed to the voice. Without "vo", give "dur" in seconds.
     {"kind": "clip", "id": "C1", "src": "clips/play1.mp4", "in": 12.0, "out": 18.5, "talking": false, "vol": 1.0,
      "tag": ["Name", "detail"], "subs": [{"t0": 0.2, "t1": 2.0, "text": "..."}], "tail": 0.15, "fadeOut": 0}
-        footage with its own sound. talking=false (gameplay, casters): no music under it. talking=true (an
-        interview, a stream): the bed stays and dips to "duck" (about -9 dB at 0.35).
+        footage with its own sound. No music under any clip, talking or gameplay (ay 19 Dec). "talking" only labels it.
+        "music": true puts the bed back, dipped to "duck" (about -9 dB at 0.35), when ay asks for one.
     {"kind": "card", "id": "card1", "text": "CHAPTER\\nTWO", "dur": 2.5, "hold": false}
         a chapter card; the music runs alone and the next chapter starts the next track. hold=true is a graph's
         held last beat instead (music lifts, no track change).
-  Optional per item: "music": false (no bed under it), "fadeIn"/"fadeOut" (seconds, picture and clip sound).
+  Optional per item: "music": false (no bed under a line or card), "fadeIn"/"fadeOut" (seconds, picture and clip sound).
   "text" on a talk or graphic item: the line's words. plan.py writes them to lines.json ([{id, text}], one entry per
   scene of the line) for tools/script-screen-check (--lines lines.json --vo public/_local/vo) and line_sheets.py.
   lines   optional path to a lines.json from tools/scratch-vo (relative to cut.json): an item with no "text" takes the
@@ -169,8 +169,7 @@ for it in CUT["items"]:
         if it.get("fadeOut"): seg["fadeOut"] = fr(it["fadeOut"])
         if it.get("tail"): seg["clipAudio"]["tail"] = fr(it["tail"])
         if it.get("adur"): seg["clipAudio"]["aDur"] = fr(it["adur"])  # sound ends before the picture (no next word in the tail)
-        talking = bool(it.get("talking", False))
-        segs.append(seg); music_on.append((t, dur, talking and it.get("music", True))); t += dur
+        segs.append(seg); music_on.append((t, dur, it.get("music", False))); t += dur
     elif k == "card":
         dur = fr(float(it.get("dur", 2.5)))
         vis = dict(type="chapter", text=it["text"]) if "text" in it else place_visual(it["visual"])

@@ -3,20 +3,26 @@
 Written 14 Dec 2026 from the files that made the League video (opened, not remembered): `lol-second-goat/LOCKED-VISUALS.md`
 (about 100 dated decisions from ay over 26 drafts), `lol-second-goat/refs/ANIMATION.md`, `lol-second-goat/refs/pro-craft-rules.md`,
 `lol-second-goat/footage/FOOTAGE-MAP.md`, `quality-bar/QA-GATE.md`, `quality-bar/LEAGUE-VS-DRAFT9.md`, the League final's frames
-(one every 4 s; in a new project at `quality-bar/floor/`, from the private recipe pack), and the League Remotion code on repo branch `claude/project-thread-0s8qzs`.
+(one every 4 s; in a new project at `quality-bar/floor/`, from the private recipe pack), and the League Remotion code.
 
 The League video was not good at draft 1. It got there through 26 drafts, and every note ay gave became a rule. This recipe puts
 those rules before draft 1, so a new video starts where League ended, not where it started.
 
-## 0. Start from the League build, not from an empty Remotion project
+## 0. Start from the builds that run, not from an empty Remotion project
 
-- The code for every League graph is in the repo on branch `claude/project-thread-0s8qzs`, folder
-  `projects/lol-second-goat/video/` (Remotion, 52 files). `LEAGUE-CODE-MAP.md` says which file draws which graph.
-  Fetch it without switching branch:
-  `git fetch origin claude/project-thread-0s8qzs && git checkout FETCH_HEAD -- projects/lol-second-goat/video && git reset -q -- projects/lol-second-goat/video`
-- Copy the parts you need into the new video's own Remotion project and swap the data. Keep the look: near-black ground with a soft
-  vignette, condensed bold titles, one teal accent for the narrated thing, gold only for trophies and #1, round photo rings on data.
+- Both past videos' Remotion projects are in the shared folder, ready to run: `quality-bar/league-build/` and
+  `quality-bar/psych-build/` (private zips delta-12 and delta-13 of the handoff pack). Open `GALLERY.jpg` in each first: that is
+  the level draft 1 has to match. Then follow `RUN.md`: copy the build to the container's disk, `npm ci`, draw a few stills.
+- `LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` say which file draws which graph. Copy the component into the new video's own
+  Remotion project, swap the data and the photos, keep the motion.
+- The code alone is not enough. A bare checkout of the League branch does not compile (its voice timing, faces and logos were
+  never public); found 21 Dec by running it. If the builds are missing, get the delta-12 and delta-13 zips from the pack.
+- Keep the look: near-black ground with a soft vignette, condensed bold titles, one accent for the narrated thing, gold only
+  for trophies and #1, round photo rings on data.
 - Draw with the reference frame open (step 2), never "in the League style" from memory.
+- Why this comes first: Valorant draft 1 (14 Dec) had the references and the rules but built its graphs from nothing. It came out
+  at 2% of frames with footage or photos (League final 12%, psych final 35%) and a median frame use of 0.054 (League 0.116, psych
+  0.224), with no player faces and 4 to 7 second near-empty screens.
 
 ## 1. Plan: a beat sheet where every line has a picture
 
@@ -66,8 +72,9 @@ almost every graph carries faces. The intro, every section opener and every name
 
 ## 5. Sound
 
-- ay picks the music from 2-3 monetisation-safe options per part; songs change only at chapter turns; drops on payoffs only.
-- Voice 13-21 dB over the bed; no music under gameplay; casters about +2 LU over ay's voice. `stats-video-sound`.
+- GPT's listening study picks monetisation-safe music (ay 13 Dec, no by-ear options for ay) and ay can veto it in the draft; songs change
+  only at chapter turns; one or two full drops in the whole video (`rules/stats-video-sound.md`).
+- Voice 13-21 dB over the bed; no music under any clip; casters about +2 LU over ay's voice. `stats-video-sound`.
 
 ## 6. The gate before ay sees anything (all of it, every draft)
 

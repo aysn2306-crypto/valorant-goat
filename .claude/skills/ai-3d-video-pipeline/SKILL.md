@@ -43,7 +43,7 @@ the rules files you read in your first reply. New rules go in the repo, not in t
    render "horrific" next to Chase AI's result). Overlays on the final take: `finish.mjs overlay.json` (scorebug, stat
    card, captions in Remotion); every stat on a card has a real source line; copy-lint every caption. Routes:
    - FREE OPEN MODEL: `render.mjs --pass depth` + the cartoon character sheet into Wan 2.1 VACE on Modal
-     (tools/greybox/modal-wan-vace/app.py; MODAL_TOKEN_ID/SECRET in the environment; Starter without a card = $1/month).
+     (repo `docker/modal-wan-vace/app.py`; MODAL_TOKEN_ID/SECRET in the environment; Starter without a card = $1/month).
    - PAID "Chase finish": reference images in ChatGPT image gen via ay's Chrome (one job per image,
      TEMPLATES.md 3; a recognisable stylised CARTOON of the real player for analysis, never photoreal, no team logos or brand marks; ay 14 Dec), then the video prompt
      (TEMPLATES.md 4: @video1 = the greybox as position marks, "fresh performance between those marks"). Drafts at

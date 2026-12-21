@@ -95,4 +95,4 @@ ones with usernames; group them into liked, disliked, asked for; never invent on
 ## 6. After upload (when ay asks)
 - Stats and comments review at about 48 hours and 7 days (same route as step 1: ay's Studio CSV and yt-dlp comments
   on the PC, or `youtube-stats` once its token is set up); lessons into the next video's plan.
-- Shorts, Reddit, LinkedIn or other posts only when ay asks; the repo's `docs/repurposing.md` covers cut-downs.
+- Shorts, Reddit, X and LinkedIn posts are drafted before the upload and ay posts them (ay 13 Dec); the repo's `docs/repurposing.md` covers cut-downs.

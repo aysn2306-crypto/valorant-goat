@@ -1,0 +1,13 @@
+{
+  "name": "greybox-finish",
+  "private": true,
+  "type": "module",
+  "description": "Free finish for a greybox render: toon video plus broadcast overlays (scorebug, stat card, captions) in Remotion",
+  "dependencies": {
+    "@remotion/bundler": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.544"
+  }
+}

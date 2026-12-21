@@ -1,0 +1,9 @@
+{
+  "name": "greybox",
+  "private": true,
+  "type": "module",
+  "description": "Shot list JSON to a timed block/mannequin motion guide MP4, rendered with Three.js in headless Chromium",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

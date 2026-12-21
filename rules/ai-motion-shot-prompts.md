@@ -10,3 +10,7 @@ Sisyphus painting he opened with). Measured on 14 Dec: MOCH 10-12 heroes in 46 m
 animations in 16 min (about a third), psych 12.12 two (7%), both inside 2:25-4:00. Numbers in
 `psych-video/council-12.12-vs-moch/HERO-BALANCE.md`. Our proven heroes and their recipes: the Rift map still
 (`psych-video/draft-v9/vfinal/round-129/rift-still/RECIPE.md`) and the chess board (`psych-video/chess-anim/`).
+
+## A hero moves from its first frame to its last (21 Dec)
+- Check the first and last 10 frames of every hero shot: a frozen entry or exit reads as a broken render. The camera or one
+  element can carry the movement.

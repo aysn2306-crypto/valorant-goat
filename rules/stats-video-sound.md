@@ -3,6 +3,12 @@
 Read at the start of any thread that loads `stats-video-sound`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
+## Section 2, no music under any clip (ay 19 Dec)
+- ay: "shouldn't that just be for every clip now? That we just get rid of the music?" Music stops under EVERY clip
+  (gameplay, documentary, interview, stream) and comes back with ay's voice. This replaces the older "keep it under
+  interviews, POV and streams".
+- How a clip ends (caster beat, last word, fade) is in `gameplay-clip-editing.md`, section 4.
+
 ## Section 1, music choice
 - **Picks follow a method, never ad-hoc keyword searches (ay 14 Dec 01:10: "u dont just start pulling tracks
   randomly").** (1) Reference first: name the reference bed for each part from ay's creators (MOCH, Jxmy) and measure
@@ -22,3 +28,19 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   cowin.py, grp.py).
 - Licence: Epidemic clears a video only while a plan is active at upload, and the channel must be safelisted in the
   Epidemic account before upload (ay did it 14 Dec for Mister Poppins).
+
+## Section 3, music stops and drops (ay 18 Dec)
+- **A full stop or drop is used once or twice in the whole video, not per chapter** (ay: "the pauses are meant to be
+  dramatic, like once or twice a video type thing"). It sits only on a truly dramatic beat, such as one player far above
+  everyone just before the camera reaches them, never in normal talking and never on a graph where the named player isn't
+  the standout. This replaces "1-3 story drops per chapter" and the dip at each new graph.
+- **Scan the finished music stem for silence before a draft.** A gap between two beds, or a volume curve that touches zero,
+  is heard as a mistake. List every dip under the voice with its time and match each one to a clip or a planned stop.
+  Anything left over is a bug.
+
+## Section 1, mood (ay 14 Dec)
+- **Upbeat and simple by default.** Tense parts sound like an investigation, not sad ("it's more of like a detective
+  investigation type music"). A soundtrack that feels downbeat overall is a FAIL even when each song fits its own part.
+- Judge a song against the picture it plays under, not alone. Compare the bed's level with our last published video as well
+  as with the references: ay notices a louder bed.
+- GPT's listening study makes the pick (ay 13 Dec: no by-ear options for ay). ay can veto it in the draft.

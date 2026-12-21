@@ -12,5 +12,6 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
      reads every thread's checklist; a thread whose checklist didn't move gets its next queue item by message, and a
      finished thread gets a new queue item or is resolved with its work listed for the morning.
    - A thread never ends a turn idle while its queue has items. Long jobs (renders, separations, downloads) run
-     detached (`setsid nohup ... &`) with a send_later to come back when they should be done, never a sleep loop.
+     through the shell tool's background option, split into parts that finish while the turn is still open, never a sleep
+     loop. A 20 Dec handoff reports that detached `nohup` jobs were stopped after the turn ended.
    - Hours used and what each thread did go in the morning post, so ay can see the night was used.
