@@ -115,12 +115,14 @@ the next "update" post, never as a separate ask.
   ay for the word. ay's own typed "merge it", passed to the thread, was enough on 21 Dec.
 
 ## Models and usage (ay-project-workflow section 6)
-- Opus 5.6 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.6 low only for pure
-  chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
-  and studies; high builds, edits, audits, hardest maths and final assembly. No xhigh, max or swarms
-  unless ay asks for it in that message (ay 21 Dec).
-- Fable weekly used up: that work runs on Opus 5.6 high. The main chat sets model and effort itself when it starts a
-  thread, by the hardest part of the job, without asking ay.
+- **Opus 5.6 (`claude-opus-5-6`) for every thread and main chat in every project (ay 21 Dec 22:50: "never use Fable 5.2
+  again", "use 5.6 in every project").** Never Fable 5.2, not even for Blender, hero graphics or scripts. Never Opus 5.5.
+  This replaces every older line, in any skill, brief, pack or RULES.md, that names another model for our work.
+- Whoever starts a thread sets the model to `claude-opus-5-6` by name, and the thread checks which model it runs on before
+  any work. On another model it stops and tells the main chat, which restarts it on Opus 5.6.
+- Effort: low chores; medium research and studies; high builds, edits, audits, hardest maths and final assembly. No
+  xhigh, max or swarms unless ay asks for it in that message (ay 21 Dec). The main chat sets the effort itself when it
+  starts a thread, by the hardest part of the job, without asking ay.
 - No subagents, workflows or deep research without ay's OK. Keep test runs minimal. Warn ay before a job could eat a
   big share of the weekly limit.
 - Near the 5-hour limit (about 98%, or as soon as a limit warning shows), finish the step, save HANDOFF.md and pause (ay 15
