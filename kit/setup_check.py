@@ -85,7 +85,7 @@ BAN = re.compile(r"never (?:use|suggest|mention)[^.\n]*gemini|gemini[^.\n]*\b(?:
 # ---- a. skills: they live in the repo at .claude/skills/<name>/ and load by plain name (rules/ALL.md, 20 Dec)
 REPO = os.path.dirname(KIT)
 run(["git", "-C", REPO, "fetch", "-q", "origin", "main"], timeout=60)
-PRIVATE_HINT = re.compile(r"references/(?:images|transcripts)/|\.mp3\b")
+PRIVATE_HINT = re.compile(r"references/(?:images|transcripts|audio)/|skills-private/[\w-]+/references|references/[\w./-]+\.mp3\b")
 for name in SKILLS:
     if name == "reference-video-frame-study":
         continue  # Roblox only: those projects have no repo and keep the uploaded skill
@@ -287,6 +287,22 @@ if os.path.isfile(man):
     if not notdone: line("PASS", "i. paths", f"reference zips unpacked: {len(want)} of {len(want)}", "handoff/refs/UNPACKED.txt matches REFS-MANIFEST.md")
 else:
     line("WARN", "i. paths", "handoff/refs/REFS-MANIFEST.md", "missing: cannot check the reference zips were unpacked")
+
+# ---- i2. the past videos' Remotion projects can run (21 Dec: the League branch alone never compiled in a new project)
+BUILDS = {
+    "league-build": ["RUN.md", "GALLERY.jpg", "gallery.mjs", "package-lock.json", "src/draft/Draft.tsx", "src/data/vo-timing.json",
+                     "public/_local/logos", "public/players"],
+    "psych-build": ["RUN.md", "GALLERY.jpg", "gallery.mjs", "package-lock.json", "src/indexP9.ts", "src/data/vo_p9.json",
+                    "public/logos", "public/players"],
+}
+for b, need in BUILDS.items():
+    base = os.path.join(DST, "quality-bar", b)
+    if not os.path.isdir(base):
+        line("WARN", "i. paths", f"quality-bar/{b}/", "missing: graphs would start from nothing; get the pack's refs/next-refs-delta-12* and 13* zips, run bootstrap.sh --pack again")
+        continue
+    lost = [n for n in need if not os.path.exists(os.path.join(base, n))]
+    if lost: line("FAIL", "i. paths", f"quality-bar/{b}/", "will not run, missing: " + ", ".join(lost) + " (one of its zips was not unpacked)")
+    else: line("PASS", "i. paths", f"quality-bar/{b}/", "all its parts are here; RUN.md says how to draw stills from it")
 
 # ---- j. Gemini in the shared folder's text files (ban lines allowed)
 gem_files = []
