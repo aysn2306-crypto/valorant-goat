@@ -8,7 +8,7 @@
      "visual": {"type": "bars", "title": "Demo bars", "sub": "A graphic drawn in Remotion, timed to line L1", "unit": "%",
                 "bars": [{"label": "Alpha", "value": 42}, {"label": "Bravo", "value": 61}, {"label": "Charlie", "value": 35}], "hi": 1}},
     {"kind": "clip", "id": "C1", "src": "clips/test.mp4", "in": 0, "out": 1.5, "talking": false, "tag": ["Test source", "gameplay clip, no music"]},
-    {"kind": "clip", "id": "C2", "src": "clips/test.mp4", "in": 1.5, "out": 3.0, "talking": true,
+    {"kind": "clip", "id": "C2", "src": "clips/test.mp4", "in": 1.5, "out": 3.0, "talking": true, "music": true,
      "subs": [{"t0": 0.1, "t1": 1.4, "text": "A talking clip: the music dips under it"}]},
     {"kind": "talk", "id": "L2", "vo": "vo/L2.wav", "text": "So Bravo wins it at 61 percent.",
      "shots": [{"visual": {"type": "video", "src": "clips/test.mp4", "start": 0.5}, "weight": 1},
