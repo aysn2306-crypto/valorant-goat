@@ -1,0 +1,34 @@
+[
+ {
+  "query": "study how Jxmy animates his bar charts",
+  "should_trigger": true
+ },
+ {
+  "query": "pull the panel transitions from MachineLoLing's video",
+  "should_trigger": true
+ },
+ {
+  "query": "rebuild Moch's ranking table in our style",
+  "should_trigger": true
+ },
+ {
+  "query": "frame-study the reference ay sent for the new graphic",
+  "should_trigger": true
+ },
+ {
+  "query": "measure the timing of the top creator's chart reveal",
+  "should_trigger": true
+ },
+ {
+  "query": "learn Jax builds from xPetu's videos",
+  "should_trigger": false
+ },
+ {
+  "query": "study squat form from coaches",
+  "should_trigger": false
+ },
+ {
+  "query": "cut the Faker clip",
+  "should_trigger": false
+ }
+]

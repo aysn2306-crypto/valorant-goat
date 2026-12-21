@@ -1,6 +1,6 @@
 ---
 name: "ay-video-rules"
-description: "Use at the start of every Mister Poppins video thread (League, psych, Valorant, gear, any topic) and again before any draft, script copy, graphic or clip goes to ay: ay's standing video rules as steps, with the pre-delivery checklist in references/."
+description: "Load with the job's own skill in every Mister Poppins video thread (League, psych, Valorant, gear, any topic), whatever the job (draft, rebuild, scene fix, ay's notes, clips, graphs, music, script), and again before anything goes to ay: ay's standing video rules as steps, with the pre-delivery checklist in references/."
 ---
 
 > Lives in the repo at `.claude/skills/ay-video-rules/`: load it as `ay-video-rules` (the saved `anthropic-skills:ay-video-rules` is older).
@@ -33,6 +33,8 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 ## Files, tools and the pre-delivery checklist (in references/, read fresh at the step that needs them)
 - `<skill>/references/PRE-DELIVERY-CHECKLIST.md`: open it and tick every line before ANY draft or script copy reaches
   ay. It lives in its own file so a compaction can't cut it off.
+- `<skill>/references/SOUND-BUILDS-PACKAGING.md`: sections 9-12 (sound, graph timing, builds and renders,
+  packaging), read at those steps.
 - `<skill>/references/TOOLBOX.md`: the files bundled in this skill, the measuring tools and which skill carries each,
   and where to look things up. Open it before picking a tool or a reference.
 
@@ -196,51 +198,11 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
   at the end of the video or of a clip (ay 13 Dec 21:40: it "looked weird").
 - Credit other creators on screen when we use their idea.
 
-## 9. Sound
+## 9-12. Sound, graph timing, builds and packaging (in references/)
 
-- Music is picked by GPT's ears, not ay's (ay 13 Dec 10:38-11:00: "Why are you giving me sound and music by ear
-  options? Then we just run a GPT study"): never send ay by-ear options. Picks follow the method in `stats-video-sound`
-  step 1 (references measured, curated pools, GPT listens to the files); ay gets the verdict and can veto a song (ay
-  vetoed one on 14 Dec: "sounds like Pink Panther"). For a video meant to earn: monetisation-safe first (Riot's
-  creator-safe playlists and Sessions albums with their credit line, YouTube Audio Library, StreamBeats); Suno free-plan
-  songs can't be monetised. One song per part, its mood following the script inside the part (no triumphant music while
-  the team is still losing), musical moments placed on story beats (`stats-video-sound` step 1b).
-- Songs change only at chapter boundaries (Jxmy; ay 12 Dec T585). No backing music under gameplay clips; keep it under
-  interviews, POV and stream clips (T610). No unplanned silences.
-- Low under the voice (voice 13-21 dB over music), ducked under talking clips, fading back in ~1.5 s after a clip. Song switches crossfade; no accidental silence or music cut-outs. Drops only on
-  payoffs (~1 s). Check no bed runs past the end of its track.
-- Sound effects: only what ay asks for by name, taken from myinstants.com (PC download in the batch), never one picked
-  unheard (ay, or a GPT ear pass that passed the gpt-tandem ear test, auditions it first). The video skill says
-  whether a video uses any.
-- Clips within -4..+4 LU of ay's voice (casters about +2); 0.2-0.5 s from a clip's last sound to ay's first word.
-
-## 10. Graph timing
-
-- Never cut a graph, clip, quote or side-by-side before it finishes; give the narrator a pause instead.
-- A graph that runs after the voice stops plays only until its animation ends, then a short hold (about 0.7 s).
-  Never jump to the next graphic the instant an animation lands while the line continues.
-- No title over an empty graph for over ~3 s while ay talks; a graph held still 10 s+ gets states on the narrated words.
-
-## 11. Builds and renders
-
-- Drafts are half size; 1080p only when ay asks for the final.
-- A new video builds its drafts with `edit-engine/` (from kit; read its README.md and TESTED.md): copy it to a work
-  folder, `npm install`, `python3 plan.py cut.json`, `node tools/scene_render.mjs --dry-run`, then the half-size
-  build. The psych `scene_render.mjs` (`psych-video/tools/`; ay-draft-fix-gate, `EDIT-WORKFLOW.md`) is only the old
-  worked example. Either way: dry run first; only new
-  or changed scenes render; sound in one pass; never join chunks that carry sound.
-- **Once ay has watched a draft it is the master and every unflagged scene is LOCKED.** Change it only with
-  `swap_scene.sh` on the delivered file + `check_swap.py` proof, and `quality-bar/tools/locked_diff.py --allowed <fix
-  ids>`. Any frame outside the fix list that moved fails the draft.
-- Never a full render (or a change to shared drawing code) without asking ay.
-- The delivery message says how many scenes were re-rendered and how long it took.
-- Before the delivery message: open `<skill>/references/PRE-DELIVERY-CHECKLIST.md` from disk and tick every line.
-
-## 12. Packaging
-
-- Titles: once ay locks one, never propose others. Upload text goes through `uv run tools/copy_lint.py`; the
-  description and end card carry the publisher's fan-content line where the game has one (Riot: "not endorsed by
-  Riot"); chapters measured from the real render. Full steps: `ay-video-packaging`.
-- Thumbnails: ay makes the images in ChatGPT; Claude finds references and writes the prompts. Never AI-made faces of
-  real players.
-
+Open `<skill>/references/SOUND-BUILDS-PACKAGING.md` before any music or sound work, graph timing, build or
+render, and any title, thumbnail or upload text. Key ones: music picked by GPT's ears, never
+by-ear options for ay; no SFX unless ay names one; songs change only at chapter boundaries, no music under
+gameplay clips; never cut a graph before it finishes; drafts half size, 1080p only for the final; only changed
+scenes render and every unflagged scene of a watched draft is LOCKED; never a full render without asking ay. A
+locked title is never re-offered.

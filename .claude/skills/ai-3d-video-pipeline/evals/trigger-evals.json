@@ -1,0 +1,34 @@
+[
+ {
+  "query": "make a 3D shot of SGA's pull-up jumper for a Hoops Short",
+  "should_trigger": true
+ },
+ {
+  "query": "build a greybox for the Shaco box-throw insert",
+  "should_trigger": true
+ },
+ {
+  "query": "the 3D dunk clip drifts off the real frames, redo the timing",
+  "should_trigger": true
+ },
+ {
+  "query": "plan a 3D insert of the Rift for the League video",
+  "should_trigger": true
+ },
+ {
+  "query": "write the video-model prompt for the basketball crossover shot",
+  "should_trigger": true
+ },
+ {
+  "query": "animate the bar chart of Worlds titles",
+  "should_trigger": false
+ },
+ {
+  "query": "edit Roblox character animations in Studio",
+  "should_trigger": false
+ },
+ {
+  "query": "render the brand logo ident in Blender",
+  "should_trigger": false
+ }
+]

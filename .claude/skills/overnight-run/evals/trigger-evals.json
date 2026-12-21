@@ -1,0 +1,34 @@
+[
+ {
+  "query": "ay is going to sleep, keep everything moving",
+  "should_trigger": true
+ },
+ {
+  "query": "I'm heading off for the night",
+  "should_trigger": true
+ },
+ {
+  "query": "ay will be away for 8 hours, keep the threads going",
+  "should_trigger": true
+ },
+ {
+  "query": "overnight",
+  "should_trigger": true
+ },
+ {
+  "query": "ay: off to bed, do what you can",
+  "should_trigger": true
+ },
+ {
+  "query": "schedule a daily stats check at 9am",
+  "should_trigger": false
+ },
+ {
+  "query": "ay is back, what happened overnight in the League stats",
+  "should_trigger": false
+ },
+ {
+  "query": "render the video in the background",
+  "should_trigger": false
+ }
+]

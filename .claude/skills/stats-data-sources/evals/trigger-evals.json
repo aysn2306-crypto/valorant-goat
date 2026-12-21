@@ -1,0 +1,34 @@
+[
+ {
+  "query": "where can we get Valorant pro stats the cloud can reach",
+  "should_trigger": true
+ },
+ {
+  "query": "fact-check every number in the psych script",
+  "should_trigger": true
+ },
+ {
+  "query": "pull Chovy's Worlds games from gol.gg",
+  "should_trigger": true
+ },
+ {
+  "query": "is this clutch rating method credible",
+  "should_trigger": true
+ },
+ {
+  "query": "check the player names against Liquipedia",
+  "should_trigger": true
+ },
+ {
+  "query": "build the bar chart for the win rates",
+  "should_trigger": false
+ },
+ {
+  "query": "write the hook for the video",
+  "should_trigger": false
+ },
+ {
+  "query": "pick music for the stats section",
+  "should_trigger": false
+ }
+]

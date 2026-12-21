@@ -1,6 +1,6 @@
 ---
 name: new-video-kickoff
-description: Start a new Mister Poppins video on any topic (League, Valorant, another game, gaming gear, anything) and take it from ay's idea to a locked plan: the one question, niche references as images, data plan, last video's comments, video folder with ledger, beat sheet, then the per-video skill. Use when ay names a new video, topic or idea to make next, or a project has no video folder yet.
+description: "Start a new Mister Poppins video on any topic (League, Valorant, another game, gaming gear, anything) and take it from ay's idea to a locked plan: the one question, niche references as images, data plan, last video's comments, video folder with ledger, beat sheet, then the per-video skill. Use when ay names a new video, topic or idea to make next, or a project has no video folder yet."
 ---
 
 > Lives in the repo at `.claude/skills/new-video-kickoff/`: load it as `new-video-kickoff` (the saved `anthropic-skills:new-video-kickoff` is older).

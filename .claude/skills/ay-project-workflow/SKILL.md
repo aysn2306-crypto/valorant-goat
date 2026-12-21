@@ -1,6 +1,6 @@
 ---
 name: "ay-project-workflow"
-description: "ay's rules for every project (video, Roblox, any other): talking to ay, questions and approvals, honesty, handoffs and compactions, files, GPT in tandem, PC safety, references; models, past mistakes and every newer rule live in the repo's rules/ folder, read at the start. Load first in every thread and main chat."
+description: "Load first whenever a thread, main chat or project starts (video, Roblox, any other) and for any question on how work with ay runs: talking to ay, questions and approvals, honesty, handoffs and compactions, files, GPT in tandem, PC safety, references; models, past mistakes and every newer rule live in the repo's rules/ folder, read at the start."
 ---
 
 > Lives in the repo at `.claude/skills/ay-project-workflow/`: load it as `ay-project-workflow` (the saved `anthropic-skills:ay-project-workflow` is older).

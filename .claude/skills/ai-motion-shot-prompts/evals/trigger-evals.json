@@ -1,0 +1,34 @@
+[
+ {
+  "query": "plan an animated documentary shot of Faker's trophies",
+  "should_trigger": true
+ },
+ {
+  "query": "ay liked the map flyover, save its prompt for reuse",
+  "should_trigger": true
+ },
+ {
+  "query": "design a new motion-graphic style for the chapter transitions",
+  "should_trigger": true
+ },
+ {
+  "query": "make a Zane Hoyer style opener for the psych video",
+  "should_trigger": true
+ },
+ {
+  "query": "build the animated newspaper headline shot",
+  "should_trigger": true
+ },
+ {
+  "query": "build the CS per minute bar chart",
+  "should_trigger": false
+ },
+ {
+  "query": "cut the baron steal clip",
+  "should_trigger": false
+ },
+ {
+  "query": "mix the music under chapter 2",
+  "should_trigger": false
+ }
+]

@@ -1,6 +1,6 @@
 ---
 name: ay-video-packaging
-description: Everything after the final render of a Mister Poppins video on any topic: title options from research (ay picks), description with sources, music credits and the publisher's fan-content line, chapters measured from the real render, pinned comment, tags, ChatGPT thumbnail prompts with 3+ real reference thumbnails, copy lint on all text, and the comments and stats review of the last upload. Use for any title, thumbnail, description, chapters, upload text or comments work.
+description: "Everything after the final render of a Mister Poppins video on any topic: title options from research (ay picks), description with sources, music credits and the publisher's fan-content line, chapters measured from the real render, pinned comment, tags, ChatGPT thumbnail prompts with 3+ real reference thumbnails, copy lint on all text, and the comments and stats review of the last upload. Use for any title, thumbnail, description, chapters, upload text or comments work."
 ---
 
 > Lives in the repo at `.claude/skills/ay-video-packaging/`: load it as `ay-video-packaging` (the saved `anthropic-skills:ay-video-packaging` is older).
@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
 If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
 the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
 
-Load with `ay-video-rules` (section 12 holds the rules; this skill is the how). Opus 5.5, medium
+Load with `ay-video-rules` (its section 12, in `references/SOUND-BUILDS-PACKAGING.md`, holds the rules; this skill is the how). Opus 5.5, medium
 effort for research and upload text. Everything is a draft until ay picks: never lock a title or a thumbnail for ay.
 
 Why this exists: the packaging know-how lived in League and psych files (`lol-second-goat/upload/`,
