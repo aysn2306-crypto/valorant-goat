@@ -41,7 +41,7 @@ Then `python3 plan.py cut.json` and build as usual (`edit-engine/README.md`). `d
 ## ay's voice notes
 
 ay records voice notes on the phone or PC and saves them to
-`C:\Users\Jet Set\Videos\voiceover-takes\voice-notes\<video>\` (Videos is approved on day one). A thread then:
+`%USERPROFILE%\Videos\voiceover-takes\voice-notes\<video>\` (Videos is approved on day one). A thread then:
 1. lists the folder with `device_list_dir` and stages the files with `device_stage_files` into the container;
 2. transcribes them with ElevenLabs Scribe (key `ELEVENLABS_API_KEY`, the pattern in
    `tools/script-screen-check/words.py` and `skills/refresh-12dec/tools/caster_words.py`); if the credits are out, with the repo's whisper

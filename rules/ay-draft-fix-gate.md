@@ -21,3 +21,16 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   that is not MATCH, or a footage segment with no row, blocks the draft like a qa_gate FAIL. Re-check every row when
   a line is re-voiced or a clip moves. A GPT whole-video pass with picture (`gpt-tandem`) may be added as a second
   eye; its flags count only after you see them on the frames.
+
+## Late notes on a finished draft (21 Dec, from the last week of the December video)
+- **Patch only the named ranges.** For a few late notes, render just those frames and sound spans and put them into the
+  delivered master. End each range before the first frame of the next shot, then compare the frames outside the ranges with
+  the old master: they must match.
+- **Known ffmpeg patch traps.** `-ss 0.001` skips frame 0. A fractional seek can land one frame late, so cut by frame number.
+  A full range (`yuvj420p`) overlay washes out blacks, so convert it first. Patching again and again at high quality grows the
+  file, so encode a separate watch copy. Prove each join with frames from both sides of it.
+- **Show "now, then new" for a taste choice (ay 20 Dec).** One short clip: the current version, then the proposed one, same
+  moment and same sound, numbered. ay can answer several with a list of numbers, and the master stays as it is until ay
+  picks ("don't go and start re-rendering stuff I never asked you to change").
+- After a render, `kit/quality-bar/tools/voice_present.py` proves every voice line plays its own file, and before one
+  `src_collisions.py` finds two files Remotion would confuse.

@@ -1,5 +1,15 @@
 # AGENTS.md
 
+> **This fork is used for one YouTube channel's videos.** For that work, read these before the toolkit text below:
+> 1. The banner at the top of `CLAUDE.md`.
+> 2. The live rules on `main`: `rules/ALL.md`, then `rules/<skill>.md` for each skill the job names.
+> 3. The skills themselves. They are plain folders: open `.claude/skills/<name>/SKILL.md` (start with
+>    `ay-project-workflow`; `gpt-tandem` says how GPT and Claude split the work). No install or migration is needed.
+> 4. `kit/README.md` for our own tools, and the project's own rules in its shared folder if you can reach it.
+>
+> This repo is public. Never add keys, PC paths with a user name, unreleased script lines, or other people's footage,
+> audio or transcripts. `rules/README.md` has the check to run before a commit.
+
 This is the [claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) — an AI-native video production workspace. It's built around [Claude Code](https://claude.ai/code) and `CLAUDE.md`, with experimental bridges to other agent runtimes.
 
 For full toolkit guidance — workflow, conventions, timing rules, design patterns, tool catalog — read **[CLAUDE.md](./CLAUDE.md)**. Everything in there applies equally to a Codex (or other-agent) session.

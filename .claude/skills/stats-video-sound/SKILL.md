@@ -110,8 +110,8 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 ## 2. The bed under ay's voice
 
-- Music plays almost the whole video (ay 4 Dec), except under gameplay clips (casters and game sound only; ay 12 Dec
-  T610) and planned drops. No unplanned silence: a drop is a ~1 s punch on a payoff, never a bed gap under a line.
+- Music plays almost the whole video (ay 4 Dec), except under clips of any kind (the clip's own sound only; ay 19 Dec
+  T751) and planned drops. No unplanned silence: a drop is a ~1 s punch on a payoff, never a bed gap under a line.
 - Voice 13-21 dB over the music (Jxmy about 13, documentary up to 20). Steady, not pumping: it lifts only 1-3 dB
   between sentences.
 - Song switches crossfade. Never an accidental music cut-out or a silent gap between tracks (ay flagged 6:14 and 8:29 in
@@ -124,8 +124,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 - Punch line: hard cut out (1-2 frames), about 1 s of silence (0.7-1.9), hard back.
 - Climb to an outlier: the beat keeps playing on the way up and cuts the instant the camera lands; payoff said in
   silence (2-6 s for the biggest reveal only), then back by a slow fade (4-10 s) or a hard slam a few dB louder.
-- New graph: a V dip, down over about 1.5 s, under 1 s of silence as it appears, straight back.
-- Rare: 1-3 story drops per chapter, total silence 1-5% of the video. Never under a list of numbers or a method.
+- Rare: once or twice in the whole video (ay 18 Dec), never at each new graph. Never under a list of numbers or a method.
 - Before a video's biggest clip, one black + about 0.9 s silence is allowed.
 
 ## 4. Clips into ay's voice and back
@@ -138,8 +137,8 @@ the fallback only when the shared-folder file is missing. The two copies are the
 2. Gap from the clip's last sound to ay's first word: 0.2-0.5 s (never under 0.15 or over 0.7). With the +0.5 s clip
    tail rule, ay starts within about 0.1 s of the cut.
 3. A 0.1-0.2 s fade on the clip's audio tail, never on a word or mid-shout. The picture cut stays put.
-4. Talking clip: the bed keeps playing under it at its normal level (ducked under the speech), no stop and no restart.
-5. Hype or caster clip: music out over 0.5-1 s before it, gone by the clip's first frame; back with ay's first word
+4. Talking clip (interview, documentary, stream): no bed under it either (ay 19 Dec), same handover as step 5.
+5. Every clip: music out over 0.5-1 s before it, gone by the clip's first frame; back with ay's first word
    at the normal level or about 1 s after with a 1 s fade, never louder than before.
 6. Into a clip: ay's last word, 0-0.3 s, then the clip.
 7. Casters over a named play that ay talks over (only when ay asks): the clip sound sits about 8 dB under ay and rises

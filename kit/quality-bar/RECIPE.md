@@ -72,8 +72,9 @@ almost every graph carries faces. The intro, every section opener and every name
 
 ## 5. Sound
 
-- ay picks the music from 2-3 monetisation-safe options per part; songs change only at chapter turns; drops on payoffs only.
-- Voice 13-21 dB over the bed; no music under gameplay; casters about +2 LU over ay's voice. `stats-video-sound`.
+- GPT's listening study picks monetisation-safe music (ay 13 Dec, no by-ear options for ay) and ay can veto it in the draft; songs change
+  only at chapter turns; one or two full drops in the whole video (`rules/stats-video-sound.md`).
+- Voice 13-21 dB over the bed; no music under any clip; casters about +2 LU over ay's voice. `stats-video-sound`.
 
 ## 6. The gate before ay sees anything (all of it, every draft)
 

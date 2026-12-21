@@ -38,8 +38,10 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
      a half-size cut names the file it was made from. Nothing is deleted from the PC before the video ships.
   2. Hero graphics and Blender shots render at 1920x1080 from the start; drafts may be half size only as a downscale
      of a full-size master that is kept.
-  3. Early in the build (first full draft), render one true-1080p test of the whole video and check it: every frame
-     comes from a 1920 source (no upscale), with a per-frame report. Fix anything that fails before the final draft.
+  3. Drafts stay half size; only the final is built at 1080, from the kept 1920 clips (ay 20 Dec: "U DONT HAVE TO 1080P
+     EVERY DRAFT NOW ONLY FOR FINAL"). Before that build, check that every clip in `SOURCES.csv` has its 1920 original,
+     then give the final a per-frame report (no upscale). Small fixes to a finished 1080 master are patched in place,
+     never a full re-render.
   4. The final draft is never an upscale, in whole or in part. If a source can't be found at full size, say so to ay
      before the build, with the shot and its time.
 - A named play can carry narration over its build-up and then hand over to the casters for the payoff (ay: "we can
@@ -49,3 +51,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - After a compaction Claude Code re-attaches a skill cut at 20,000 characters. The repo's ay-video-rules (20 Dec) is
   under that, with the pre-delivery checklist in `references/PRE-DELIVERY-CHECKLIST.md`: open that file fresh before
   any delivery that comes after a compaction, and tick it from that read.
+
+## Section 10, chapter turns (ay 18 Dec)
+- A new section or graph breathes before ay talks (ay: "my voice comes in too fast with the new graph"). Jxmy leaves 0.7 to
+  3.2 s at chapter changes, median 1.4 s: start at 1.4 s. A chapter card goes in only where the turn needs one; ay cut one as
+  "useless".

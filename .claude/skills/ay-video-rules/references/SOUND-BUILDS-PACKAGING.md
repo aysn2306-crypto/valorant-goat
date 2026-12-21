@@ -13,9 +13,9 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
   creator-safe playlists and Sessions albums with their credit line, YouTube Audio Library, StreamBeats); Suno free-plan
   songs can't be monetised. One song per part, its mood following the script inside the part (no triumphant music while
   the team is still losing), musical moments placed on story beats (`stats-video-sound` step 1b).
-- Songs change only at chapter boundaries (Jxmy; ay 12 Dec T585). No backing music under gameplay clips; keep it under
-  interviews, POV and stream clips (T610). No unplanned silences.
-- Low under the voice (voice 13-21 dB over music), ducked under talking clips, fading back in ~1.5 s after a clip. Song switches crossfade; no accidental silence or music cut-outs. Drops only on
+- Songs change only at chapter boundaries (Jxmy; ay 12 Dec T585). No backing music under any clip
+  (gameplay, interview, documentary, stream; ay 19 Dec, T751): it comes back with ay's voice. No unplanned silences.
+- Low under the voice (voice 13-21 dB over music). Song switches crossfade; no accidental silence or music cut-outs. Drops only on
   payoffs (~1 s). Check no bed runs past the end of its track.
 - Sound effects: only what ay asks for by name, taken from myinstants.com (PC download in the batch), never one picked
   unheard (ay, or a GPT ear pass that passed the gpt-tandem ear test, auditions it first). The video skill says
@@ -47,7 +47,7 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
 ## 12. Packaging
 
 - Titles: once ay locks one, never propose others. Upload text goes through `uv run tools/copy_lint.py`; the
-  description and end card carry the publisher's fan-content line where the game has one (Riot: "not endorsed by
+  description (not the end card, ay 15 Dec) carries the publisher's fan-content line where the game has one (Riot: "not endorsed by
   Riot"); chapters measured from the real render. Full steps: `ay-video-packaging`.
 - Thumbnails: ay makes the images in ChatGPT; Claude finds references and writes the prompts. Never AI-made faces of
-  real players.
+  real players. Each concept starts from a real graph or frame of the video (`rules/ay-video-packaging.md`).

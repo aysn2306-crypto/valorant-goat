@@ -5,7 +5,7 @@
 > older) and the project's own files win over the toolkit defaults below: load `ay-project-workflow` first, then
 > read the live rules in this repo's `rules/` on `main` (`rules/ALL.md`, then `rules/<skill>.md` for every skill you
 > load; they are newer than the saved skills and win over them; `rules/README.md` says how to read and add them), then
-> read `/mnt/project-files/RULES.md` (and `STATE.md` and `QUESTIONS.md` where they exist). Name the rules files you read in your first reply. The start hook does not fire in project threads (they start outside the repo), so read them yourself; `bash kit/tools/self_check.sh` prints the rules version and the skills this session can load. A project with
+> read `/mnt/project-files/INDEX.md` and `RULES.md` (and `KNOW-HOW.md`, `STATE.md` and `QUESTIONS.md` where they exist). Name the rules files you read in your first reply. The start hook does not fire in project threads (they start outside the repo), so read them yourself; `bash kit/tools/self_check.sh` prints the rules version and the skills this session can load. A project with
 > no `RULES.md` and no `SETUP-CHECK.md` in `/mnt/project-files/` is new: run the `video-project-bootstrap` skill before any video work. Our own tools are in `kit/` (see
 > `kit/README.md`). Toolkit defaults that do not apply there: the voice is recorded by a person (no AI voiceover),
 > thumbnails are made outside the toolkit (no Ideogram), and third-party footage, frames or audio never go in this

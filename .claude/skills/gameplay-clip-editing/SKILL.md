@@ -57,7 +57,7 @@ this thread, and you write one line of what you saw before using it. Files opene
 ## 1. Decide what the clip is for (MOCH's three uses)
 - **(a) Illustration, 2-7 s:** a general line over short pieces of the subject (a result line over the nexus). No
   casters. We're a graph channel, so only when the line is about that exact player or result.
-- **(b) One named play, 10-30 s, uncut:** setup sentence, narration over the build-up of the SAME feed (no backing music under gameplay, T610),
+- **(b) One named play, 10-30 s, uncut:** setup sentence, narration over the build-up of the SAME feed (no backing music under any clip),
   stop on the question the play answers or on the words that name the action, then the casters take the payoff,
   then about 1.5 s more.
 - **(c) A game told as a story, 60-137 s:** narration and caster bites alternate over one game, jumping forward only
@@ -82,7 +82,7 @@ this thread, and you write one line of what you saw before using it. Files opene
 ## 3. Lead into the play, then let it breathe (ay 12 Dec T609; replaces landing the event on the word)
 The line names the moment, then 2-3 s of gameplay with casters run before the event; never narrate over the caster
 call. Start on the play's decisive setup (the Taliyah wall with Peyz beside it), not an earlier pick ay didn't ask for.
-No backing music under gameplay: casters and game sound only; music stays under interviews, POV and streams (T610).
+No backing music under any clip (gameplay, interview, documentary, stream): the clip's own sound only (ay 19 Dec, T751).
 The steps below still find the second.
 1. Get the event's second in the source file (the flash, the kill, the steal): frame strip at 0.25 s around it.
 2. Split the narration line at its natural pause so one piece names the action ("Then Faker flashed onto knight and

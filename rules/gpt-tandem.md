@@ -41,3 +41,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   Candidates come from what the reference does, never from a library search by name (the 15 Dec Epidemic SFX pack broke
   this and was dropped). Same method as the Jxmy and MOCH sound studies. If the reference file was deleted after a frame
   study, put its re-download in the one batched download ask before building the pack.
+
+## One whole-file pass before the last recording session (21 Dec)
+- Send the complete draft with picture and sound and a fixed question list: slow starts, badly timed subtitles, repeated
+  points, music against picture. Ask for times. Check every claim on the file before acting on it, since some will be wrong.
+  Music alone is not enough to judge music.

@@ -15,3 +15,12 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - **The title is a promise (ay 14 Dec 01:52: "the viewer's clicking for the title, and if they're not getting it,
   then they might be a bit annoyed").** The hook may open on one player (Jxmy's thumbnails point at one segment), but
   the title's question is said in the first 60 s and every chapter visibly feeds it. Check it in the cold read.
+
+## Lines that ay cut or fixed in December (21 Dec)
+- **Cut straight into a quote (ay 19 Dec).** Drop lines that only announce it ("here is what they said"). The line before the
+  clip makes the point and the clip answers it.
+- **Explain a term once, and say a count one way.** After the first explanation only use the term. Pick one form for each
+  number that returns and search the script for the others.
+- **A meme keeps the tone fans use it in.** Check when fans say it, not only that it exists.
+- **A summary card states the finding, not its topic.** "Win rate" is a label. "They win more when behind" is a finding
+  (invented example). Near the end, each main player gets a short send off.

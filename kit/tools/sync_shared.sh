@@ -17,7 +17,7 @@ for a in "$@"; do case $a in --dry) dry=1;; --all) all=1;; *) paths+=("$a");; es
 shared=$(grep -v -e '^#' -e '^\s*$' "$LIST")
 last() { git -C "$1" log -1 --format=%ct -- "$2" 2>/dev/null || echo 0; }
 differs() { ! diff -rq --exclude=__pycache__ --exclude='.venv*' --exclude=third_party "$GOAT/$1" "$ROBLOX/$1" >/dev/null 2>&1; }
-private_hits() { grep -rnIE 'Users\\\\|Users/[A-Z]|@gmail|sk-[A-Za-z0-9]{10}|api[_-]?key *= *["'"'"'][A-Za-z0-9]' "$1" 2>/dev/null | grep -v README.md | head -5; }
+private_hits() { grep -rnIE 'Users\\\\|Users/[A-Z]|@gmail|sk-[A-Za-z0-9]{10}|api[_-]?key *= *["'"'"'][A-Za-z0-9]' "$1" 2>/dev/null | grep -v 'STOP: private text' | head -5; }
 if [ "$mode" = status ]; then
   for p in $shared; do
     if [ ! -e "$GOAT/$p" ] || [ ! -e "$ROBLOX/$p" ]; then echo "MISSING  $p (goat:$( [ -e "$GOAT/$p" ] && echo y || echo n) roblox:$( [ -e "$ROBLOX/$p" ] && echo y || echo n))"

@@ -9,8 +9,9 @@ folder on `main`, then the skill's text. How rules get here: `README.md`.
 ay 20 Dec: "So why are you talking about uploading skills if we already fixed that problem by merging our repo?"
 - Our video skills live in this repo at `.claude/skills/<name>/` (full SKILL.md, scripts, evals). A project with the
   repo attached loads them by their plain name with the Skill tool (`ay-project-workflow`, `ay-video-rules`, ...).
-  The saved `anthropic-skills:<name>` copies are older: never load them where the repo skill is listed. Only where
-  the repo is not attached (Roblox projects) do the account skills stay in use.
+  The saved `anthropic-skills:<name>` copies are older: never load them where the repo skill is listed. Roblox projects
+  attach the private Roblox repo instead (since 21 Dec), which holds the Roblox skills and copies of the shared ones
+  (`kit/SHARED.txt`). Only a project with neither repo attached uses the account skills.
 - Images, transcripts and audio the skills name are not in this public repo: they are in
   `/mnt/project-files/skills-private/<name>/` at the same relative paths (the pack's `refs/next-refs-delta-11-skill-files.zip`).
 - A change to a skill or a rule is a small PR to this repo that we merge ourselves (ay 15 Dec: "you don't have to keep
@@ -51,6 +52,11 @@ thinking the left column, do the right column.
   is in the main-chat post itself.
 - Code word "update" (ay 14 Dec): one post in the main chat covering everything: every open thread and side study,
   what's done, what needs ay (with links), and the open picks with a recommendation. Check the thread list first.
+- Attach the file itself, and only the files ay must use (ay 17 Dec). A PC path is for something ay picks in a file window or
+  drags into GPT. Never "record 6 lines" without the full text of the lines, and show a clip for any visual pick ay hasn't
+  seen.
+- Known dictation slips: "trophy" or "Trovy" is usually Chovy, "Death" is Deft, "Jimmy" is JxmyHighroller, "waiting" can be
+  weighting. Read the message in context before acting on the odd word.
 
 ## Downloads and fetching
 - **Claude does the fetching, never ay (ay 14 Dec 01:42-01:43: "Why am I downloading songs? ... I was never part of
@@ -62,6 +68,14 @@ thinking the left column, do the right column.
   press "I'll do this later" on the channel prompt. ay's only steps are typed OKs, dragging files into GPT and real
   creative picks. Before any "for ay" step reaches the main chat, the coordinator checks how the same step was done
   before and sends it back to the thread if Claude did it last time.
+
+- Before a download ask, check what is already installed or saved and leave it off the list (ay 21 Dec: "are u sure i dont
+  already have some of the stuff ur downloading").
+
+## Taking over ay's screen (ay 21 Dec)
+- Background work stays the default. Moving the mouse, typing or opening windows on ay's PC happens only when ay has allowed
+  it for that job ("It's only if you get my permission"). Say when it starts and when it is finished. The permission ends with
+  the job. When ay says stop, stop everything and say what was left half done.
 
 ## Real people in any image (ay 14 Dec)
 - Any image of a real person (a player's face or body for a character or cartoon, a thumbnail) is built from SHARP
@@ -91,12 +105,14 @@ use them. These are hard blocks in every video project, from draft 1:
 ## 3D moves of real players in Blender (15 Dec)
 - Any thread animating a real player's move in Blender starts from `kit/tools/blender-moves/` (README there):
   install with its `install.sh`, use Pose2Sim with the court line calibration from 2+ angles about 90 degrees apart,
-  and gate every shot with `qa_report` plus the el4cteo checks before ay sees it.
+  and gate every shot with `qa_report`, the el4cteo checks, `foot_checks.py` and `contact_check.py` before ay sees it.
 
 ## Merging rule and kit PRs (ay 15 Dec)
 ay: "Just merge them yourself. You don't have to keep telling me." Small rule and kit PRs (changes under `rules/` and
 `kit/`) are merged by Claude once they merge cleanly with main; fix trivial conflicts first. They are reported only in
 the next "update" post, never as a separate ask.
+- If a session's permission check refuses the merge, don't look for a way round it: give the PR link in the main chat and ask
+  ay for the word. ay's own typed "merge it", passed to the thread, was enough on 21 Dec.
 
 ## Models and usage (ay-project-workflow section 6)
 - Opus 5.5 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.5 low only for pure
@@ -104,6 +120,8 @@ the next "update" post, never as a separate ask.
   and studies; high builds, edits, audits; xhigh hardest maths and final assembly. Never max.
 - No subagents, workflows or deep research without ay's OK. Keep test runs minimal. Warn ay before a job could eat a
   big share of the weekly limit.
+- Near the 5-hour limit (about 98%, or as soon as a limit warning shows), finish the step, save HANDOFF.md and pause (ay 15
+  Dec). A long render or build does not start when it can't finish inside the window.
 - Claude Design: fresh chat per item, 1-3 rounds, 10+ reference images attached before the text.
 
 ## Past mistakes: never again (ay-project-workflow section 10; first video projects, Nov-Dec 2026)

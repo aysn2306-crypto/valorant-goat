@@ -36,7 +36,7 @@ nothing to start from.
 ## 1. Sources by field (test reachability on day one; the cloud proxy refuses some hosts)
 | Field | Data and facts | From the cloud |
 |---|---|---|
-| League pro play | Leaguepedia (lol.fandom.com, its API: results, rosters, logos), Oracle's Elixir (match CSVs), gol.gg, Riot match data, Liquipedia | Leaguepedia API works. Some news sites refuse (invenglobal, dotesports, khan.co.kr gave 403): read them on ay's PC built-in browser as text, or say they weren't checked |
+| League pro play | Leaguepedia (lol.fandom.com, its API: results, rosters, logos), Oracle's Elixir (match CSVs), gol.gg, Riot match data, Liquipedia | Leaguepedia API works. Oracle's Elixir gives 403 (its files come through ay's PC) and gol.gg often resets. Some news sites refuse (invenglobal, dotesports, khan.co.kr gave 403): read them on ay's PC built-in browser as text, or say they weren't checked |
 | League solo queue, builds | Riot patch notes, lolalytics, u.gg, op.gg | write the patch and rank filter with every number |
 | Valorant | vlr.gg (matches, round by round, stats), Liquipedia, Riot patch notes | vlr.gg works and `tools/real-page-capture/` can screenshot it; Liquipedia blocks page capture (capture on ay's PC) |
 | CS | HLTV, Liquipedia | hltv.org was refused (13 Dec): see the blocked list below |

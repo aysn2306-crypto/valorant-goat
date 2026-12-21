@@ -20,6 +20,8 @@ rules/reference-video-frame-study.md
 .claude/skills/playwright-recording
 kit/tools/blender-moves
 kit/tools/footage-eyes
+kit/tools/greybox
+docker/modal-wan-vace
 kit/tools/real-page-capture
 kit/tools/skill_lint.py
 tools/contact_sheet.py

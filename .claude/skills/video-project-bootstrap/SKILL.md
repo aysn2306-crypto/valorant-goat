@@ -32,10 +32,10 @@ Where things come from:
   (`kit/quality-bar/tools/qa_gate.py` becomes `/mnt/project-files/quality-bar/tools/qa_gate.py`, and so on), so every
   path a skill names keeps working. Threads run the shared-folder copy; a skill's bundled `scripts/` copy is the
   fallback only when the shared-folder file is missing (they are the same files).
-- **The pack** (rules, starter files, memory seed, reference zips with images and study notes, the skill zips): on
+- **The pack** (rules, starter files, memory seed, reference zips with images and study notes): on
   ay's PC at `%USERPROFILE%\Documents\new-gaming-project\`. Its `START-HERE.md` lists the files; where it
   and this skill differ on a file name, START-HERE.md wins.
-- **Account skills**: saved on ay's account, loaded with the Skill tool in every project.
+- **Skills**: in this repo at `.claude/skills/`, loaded by plain name with the Skill tool. Nothing is uploaded (ay 20 Dec).
 
 ## 1. Check before copying anything (write each result down for step 7)
 1. Skills: load each with the Skill tool and note any that fail: ay-project-workflow, ay-video-rules,
@@ -71,8 +71,8 @@ Where things come from:
 - `device_list_dir` (recursive) on `%USERPROFILE%\Documents\new-gaming-project`. Stage EVERY file in it
   with `device_stage_files`, in batches of at most 50 files and 500 MB per call (the reference zips are about 23 MB
   each, so about 20 a call). What is there: `START-HERE.md`, `PROJECT-INSTRUCTIONS.txt`, `starter.zip`, `memory/*.md`,
-  `refs/REFS-MANIFEST.md` and `refs/*.zip`, `skills-batch/SKILL-BATCH.md` and `skills-batch/zips/*.zip`. Compare the
-  `refs\` listing with REFS-MANIFEST.md (16 zips) before telling ay setup is ready, and name any zip that is missing.
+  `refs/REFS-MANIFEST.md` and `refs/*.zip` (an old `skills-batch/` folder is ignored). Compare the
+  `refs\` listing with every zip REFS-MANIFEST.md names before telling ay setup is ready, and name any zip that is missing.
 - Where the files land: `/mnt/user-data/uploads/<connected folder name>/<relative path>`, so with Documents approved:
   `.../uploads/Documents/new-gaming-project/...`. Don't assume: read the `stagedPath`
   that `device_stage_files` returns for `START-HERE.md`, and use its folder as the pack:

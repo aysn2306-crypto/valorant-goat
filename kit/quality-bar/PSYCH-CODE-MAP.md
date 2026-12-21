@@ -10,7 +10,7 @@ Each component's header comment names the reference frames it copies and its dat
 | One match minute by minute, with notes on the line | G10.tsx WinLine | G10-P1n-winline |
 | Gains and losses from a zero line, faces on the bars | G10.tsx WpaBars | G10-P2n-wpa-bars |
 | Two players, stat by stat, ticks for the winner | G97.tsx (lane board), G10.tsx Board | G97-LN1-lane-board |
-| Few out of many (57 of 742) | G124.tsx UnitZeroTwo | G124-m54n-unit-742 |
+| Few out of many | G124.tsx UnitZeroTwo | G124-m54n-unit-742 |
 | Two or three samples side by side in unit grids | G912.tsx ChovyThree | in RootP9.tsx, G912 |
 | Everyone on one number line, then luck taken out | G912b.tsx ClutchShrink, G92.tsx AllPlayers | G912-CL1-clutch-shrink, G92-8d-all-players |
 | A swarm of players with one lit | P9.tsx | P9-C6-worlds-swarm |
