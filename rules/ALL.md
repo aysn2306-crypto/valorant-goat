@@ -101,7 +101,8 @@ the next "update" post, never as a separate ask.
 ## Models and usage (ay-project-workflow section 6)
 - Opus 5.6 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.6 low only for pure
   chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
-  and studies; high builds, edits, audits; xhigh hardest maths and final assembly. Never max.
+  and studies; high builds, edits, audits, hardest maths and final assembly. No xhigh, max or swarms
+  unless ay asks for it in that message (ay 21 Dec).
 - Fable weekly used up: that work runs on Opus 5.6 high. The main chat sets model and effort itself when it starts a
   thread, by the hardest part of the job, without asking ay.
 - No subagents, workflows or deep research without ay's OK. Keep test runs minimal. Warn ay before a job could eat a

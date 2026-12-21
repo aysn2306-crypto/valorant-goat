@@ -26,7 +26,7 @@ If neither works, say so in your first reply and work from this file; never carr
 the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
 
 Load with `ay-video-rules` (section 6 holds ay's rules on data; this skill is the how). Opus 5.6,
-xhigh for model maths, high for data pulls. Facts about one video's model live in that video's folder
+high effort for model maths and data pulls. Facts about one video's model live in that video's folder
 (`<video>/MODEL-CURRENT.md` or similar), never here.
 
 Why this exists: the data know-how sat in one video's files (League `lol-second-goat/MODEL-CURRENT.md`, psych
