@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
 If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
 the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
 
-Load with `ay-video-rules` (its section 12, in `references/SOUND-BUILDS-PACKAGING.md`, holds the rules; this skill is the how). Opus 5.5, medium
+Load with `ay-video-rules` (its section 12, in `references/SOUND-BUILDS-PACKAGING.md`, holds the rules; this skill is the how). Opus 5.6, medium
 effort for research and upload text. Everything is a draft until ay picks: never lock a title or a thumbnail for ay.
 
 Why this exists: the packaging know-how lived in League and psych files (`lol-second-goat/upload/`,

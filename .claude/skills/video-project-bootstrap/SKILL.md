@@ -10,7 +10,7 @@ description: "First day of a new ay video project (any topic): copy the handoff 
 # video-project-bootstrap: make an empty project work like the last one
 
 Load `ay-project-workflow` first (its section 0 is the why; this skill is the how). One thread does
-this once, on Opus 5.5 at medium effort, before any video work. ay doesn't need to prompt it: the project
+this once, on Opus 5.6 at medium effort, before any video work. ay doesn't need to prompt it: the project
 instructions say to run it when `/mnt/project-files/SETUP-CHECK.md` is missing.
 
 ## Live rules (read before anything else in this skill)

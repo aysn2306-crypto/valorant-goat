@@ -11,7 +11,7 @@ description: "Start a new Mister Poppins video on any topic (League, Valorant, a
 
 Load first: `ay-project-workflow`, then `ay-video-rules`. The project must be set up
 (`/mnt/project-files/SETUP-CHECK.md` exists; if not, run `video-project-bootstrap` first).
-Nothing here builds a graphic or renders anything: the output is a plan ay locks. Opus 5.5, high effort.
+Nothing here builds a graphic or renders anything: the output is a plan ay locks. Opus 5.6, high effort.
 Router row: `kickoff` in KNOW-HOW.md (must open STATE.md, QUESTIONS.md, BACKLOG.md, `templates/`, the last video's
 comments file; the coordinator runs `check_router.py --row kickoff` on the final proof line).
 

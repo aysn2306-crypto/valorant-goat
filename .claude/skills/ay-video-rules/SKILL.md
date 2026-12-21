@@ -83,8 +83,8 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 
 ## 2. Working rules
 
-- **Model tiers (ay 3 Dec):** Opus 5.5 by default. Fable 5.2 only for Blender, hero graphics and the final script
-  pass. Sonnet 5.5 low only for pure chores (copy/move files, transcript downloads, frame grabs). A cheap-model thread
+- **Model tiers (ay 3 Dec):** Opus 5.6 by default. Fable 5.2 only for Blender, hero graphics and the final script
+  pass. Sonnet 5.6 low only for pure chores (copy/move files, transcript downloads, frame grabs). A cheap-model thread
   that hits judgement work stops and asks to be restarted on Opus. Effort: low chores; medium research, clip logging,
   studies, upload text; high scripts, graphics, edits, renders, audits; xhigh model/stat maths and final-draft
   assembly. Never max.
