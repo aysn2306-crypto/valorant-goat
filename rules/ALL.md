@@ -99,24 +99,11 @@ ay: "Just merge them yourself. You don't have to keep telling me." Small rule an
 the next "update" post, never as a separate ask.
 
 ## Models and usage (ay-project-workflow section 6)
-- **Every thread gets its model and effort from its task (ay 21 Dec 2026, every project; replaces every older tier list,
-  including any that names Opus 5.5 or Sonnet 5.5).** Opus or Fable only, the newest of each on offer (today Opus 5.6,
-  `claude-opus-5-6`, and Fable 5.2, `claude-fable-5-2`). Go by the hardest part of the job:
-
-  | Model and effort | Use it for |
-  |---|---|
-  | Opus, low | chores: moving files, downloads, frame grabs, index and memory updates |
-  | Opus, medium | research, studies, clip logging, plans, design docs, skills, upload text |
-  | Opus, high | code, UI, maps, graphs, edits, renders, audits, tuning, script drafts |
-  | Opus, xhigh | hard bugs, networking, data saving, security, stat model maths, final assembly |
-  | Fable, high | Blender models and animation, hero graphics, the final script pass |
-
-  Fable weekly limit used up: that work runs on Opus high. Never max.
-- **Who sets it:** the main chat (coordinator) picks both when it starts a thread, a worker or a scheduled task, without
-  asking ay, and writes them on the brief's first line ("Model: Opus 5.6, high, because ..."). A project's default
-  model is Opus 5.6. A thread names its model in its first reply. If the job turns out to need another model or
-  effort, it tells the coordinator, which starts a fresh thread from HANDOFF.md at the next clean point; a thread
-  changes its own setting only when ay asks for that in the thread.
+- Opus 5.6 by default. Fable 5.2 only for Blender, hero graphics and final script passes. Sonnet 5.6 low only for pure
+  chores; a cheap thread that hits judgement work asks to be restarted on Opus. Effort: low chores; medium research
+  and studies; high builds, edits, audits; xhigh hardest maths and final assembly. Never max.
+- Fable weekly used up: that work runs on Opus 5.6 high. The main chat sets model and effort itself when it starts a
+  thread, by the hardest part of the job, without asking ay.
 - No subagents, workflows or deep research without ay's OK. Keep test runs minimal. Warn ay before a job could eat a
   big share of the weekly limit.
 - Claude Design: fresh chat per item, 1-3 rounds, 10+ reference images attached before the text.
