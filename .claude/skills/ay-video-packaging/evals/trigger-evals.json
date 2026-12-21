@@ -1,0 +1,34 @@
+[
+ {
+  "query": "write the YouTube description and chapters for the psych video",
+  "should_trigger": true
+ },
+ {
+  "query": "give ay title options for the clutch video",
+  "should_trigger": true
+ },
+ {
+  "query": "make ChatGPT thumbnail prompts with reference thumbnails",
+  "should_trigger": true
+ },
+ {
+  "query": "draft the pinned comment and tags",
+  "should_trigger": true
+ },
+ {
+  "query": "review the comments on the last upload",
+  "should_trigger": true
+ },
+ {
+  "query": "render the final video at 1080p",
+  "should_trigger": false
+ },
+ {
+  "query": "write the script conclusion",
+  "should_trigger": false
+ },
+ {
+  "query": "set up the YouTube upload API credentials",
+  "should_trigger": false
+ }
+]

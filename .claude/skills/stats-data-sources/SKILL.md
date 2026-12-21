@@ -1,6 +1,6 @@
 ---
 name: stats-data-sources
-description: Where the numbers in ay's videos come from and how they are made credible, for any field (League, Valorant, CS, gaming gear, anything): source table with cloud reachability, the named methods we have validated with the check each needs, fact and name checks, fan sanity check, and which model choices go to ay first. Use for any data pull, model, stat, claim or fact check in a video.
+description: "Where the numbers in ay's videos come from and how they are made credible, for any field (League, Valorant, CS, gaming gear, anything): source table with cloud reachability, the named methods we have validated with the check each needs, fact and name checks, fan sanity check, and which model choices go to ay first. Use for any data pull, model, stat, claim or fact check in a video."
 ---
 
 > Lives in the repo at `.claude/skills/stats-data-sources/`: load it as `stats-data-sources` (the saved `anthropic-skills:stats-data-sources` is older).

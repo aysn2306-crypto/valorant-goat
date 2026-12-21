@@ -1,0 +1,34 @@
+[
+ {
+  "query": "run the council on draft 12.21",
+  "should_trigger": true
+ },
+ {
+  "query": "get an unbiased review of the full draft before ay records",
+  "should_trigger": true
+ },
+ {
+  "query": "second opinion on the whole video",
+  "should_trigger": true
+ },
+ {
+  "query": "blind review of script, stats and pacing",
+  "should_trigger": true
+ },
+ {
+  "query": "is this draft ready to upload, judge it like a viewer",
+  "should_trigger": true
+ },
+ {
+  "query": "review my pull request",
+  "should_trigger": false
+ },
+ {
+  "query": "check this one graph against the reference",
+  "should_trigger": false
+ },
+ {
+  "query": "fix the scene ay flagged",
+  "should_trigger": false
+ }
+]

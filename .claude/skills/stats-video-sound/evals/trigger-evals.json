@@ -1,0 +1,34 @@
+[
+ {
+  "query": "duck the music under the voice in chapter 2",
+  "should_trigger": true
+ },
+ {
+  "query": "the drop at 0:38 is late, fix it",
+  "should_trigger": true
+ },
+ {
+  "query": "level the caster audio against ay's voice",
+  "should_trigger": true
+ },
+ {
+  "query": "bring the whole mix to -14 LUFS",
+  "should_trigger": true
+ },
+ {
+  "query": "where should the music cut out for the reveal",
+  "should_trigger": true
+ },
+ {
+  "query": "generate a new song with ACE-Step",
+  "should_trigger": false
+ },
+ {
+  "query": "record ay's voiceover",
+  "should_trigger": false
+ },
+ {
+  "query": "convert the audio file to mp3",
+  "should_trigger": false
+ }
+]

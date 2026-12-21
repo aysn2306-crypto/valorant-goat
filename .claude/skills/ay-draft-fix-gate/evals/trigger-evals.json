@@ -1,0 +1,34 @@
+[
+ {
+  "query": "ay's notes on 12.21 are in, fix the scenes and send the new draft",
+  "should_trigger": true
+ },
+ {
+  "query": "rebuild the 4:07 scene ay flagged",
+  "should_trigger": true
+ },
+ {
+  "query": "re-voice the Chovy line and splice it in",
+  "should_trigger": true
+ },
+ {
+  "query": "prove the fixes from last round still hold before sending",
+  "should_trigger": true
+ },
+ {
+  "query": "log ay's notes in the ledger and redo the graph scene",
+  "should_trigger": true
+ },
+ {
+  "query": "write the first draft of the script",
+  "should_trigger": false
+ },
+ {
+  "query": "pick a thumbnail",
+  "should_trigger": false
+ },
+ {
+  "query": "download the Worlds final VOD",
+  "should_trigger": false
+ }
+]

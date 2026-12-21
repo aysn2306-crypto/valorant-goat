@@ -1,0 +1,34 @@
+[
+ {
+  "query": "ay recorded the new takes, assemble the clean VO track",
+  "should_trigger": true
+ },
+ {
+  "query": "check the voiceover for repeats and stumbles",
+  "should_trigger": true
+ },
+ {
+  "query": "set up OBS for ay's mic",
+  "should_trigger": true
+ },
+ {
+  "query": "make the re-record sheet for the three lines",
+  "should_trigger": true
+ },
+ {
+  "query": "the voice track sounds boomy, fix the post chain",
+  "should_trigger": true
+ },
+ {
+  "query": "generate an AI voiceover with ElevenLabs for a demo",
+  "should_trigger": false
+ },
+ {
+  "query": "transcribe the Jxmy video",
+  "should_trigger": false
+ },
+ {
+  "query": "write the recording script",
+  "should_trigger": false
+ }
+]

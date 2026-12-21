@@ -6,6 +6,8 @@ Checks each SKILL.md (a folder, a zip, or a folder of zips):
          so anything later is lost (obra/superpowers tests/skill-size); WARN from 17,000
   lines  under 500 (anthropics skill-creator)
   front  name and description present, description under 1024 characters
+  yaml   the front matter parses as YAML (an unquoted description with ": " in it does not; strict loaders and
+         skill-creator's quick_validate.py reject it)
   when   the description says when to use it ("Use when", "Use for", "Load ...")
   rules  a "Live rules" pointer to rules/ (our own rule, 14 Dec)
   files  every scripts/... and references/... path the text names exists in the skill (or, for images, transcripts
@@ -61,6 +63,15 @@ def check(label, files):
     desc = re.search(r"^description:\s*(.+)$", fm.group(1), re.M) if fm else None
     d = desc.group(1).strip().strip('"') if desc else ""
     out.append(("ok" if name and d and len(d) <= 1024 else "FAIL", "front", f"description {len(d)} chars"))
+    try:
+        import yaml
+        try:
+            yaml.safe_load(fm.group(1) if fm else "")
+            out.append(("ok", "yaml", "front matter parses"))
+        except yaml.YAMLError as e:
+            out.append(("FAIL", "yaml", "front matter is not valid YAML (quote the description): " + str(e).splitlines()[0]))
+    except ImportError:
+        out.append(("WARN", "yaml", "PyYAML not installed, front matter not parsed"))
     out.append(("ok" if re.search(r"\b(use (it )?(when|for|whenever|with|before|at)|load (it )?(first|at|with|when|for))\b", d, re.I) else "WARN",
                 "when", "description says when to use it" if d else "no description"))
     out.append(("ok" if "rules/" in t else "WARN", "rules", "Live rules pointer" if "rules/" in t else "no pointer to rules/"))

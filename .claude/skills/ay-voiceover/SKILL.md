@@ -1,6 +1,6 @@
 ---
 name: "ay-voiceover"
-description: "ay's voiceover from recording sheet to clean track: mic and OBS setup, the post chain, assembling ay's one take (last take wins), repeat and stumble checks, re-records. Use for any recording, take or VO work."
+description: "ay's voiceover from recording sheet to clean track: mic and OBS setup, the post chain, assembling ay's one take (last take wins), repeat and stumble checks, re-records. Use for any recording, take or VO work. Writing or checking the script's words is goat-script."
 ---
 
 > Lives in the repo at `.claude/skills/ay-voiceover/`: load it as `ay-voiceover` (the saved `anthropic-skills:ay-voiceover` is older).

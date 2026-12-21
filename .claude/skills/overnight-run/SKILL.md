@@ -1,6 +1,6 @@
 ---
 name: "overnight-run"
-description: "Use when ay says \"overnight\" or is going to sleep/away for hours and wants the project to keep moving without them."
+description: "Use when ay says \"overnight\" or is going to sleep, heading off or away for hours and wants the project to keep moving without them. Not for questions that only mention what happened overnight."
 ---
 
 > Lives in the repo at `.claude/skills/overnight-run/`: load it as `overnight-run` (the saved `anthropic-skills:overnight-run` is older).

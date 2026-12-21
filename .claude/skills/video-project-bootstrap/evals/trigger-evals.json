@@ -1,0 +1,34 @@
+[
+ {
+  "query": "new project, run the bootstrap",
+  "should_trigger": true
+ },
+ {
+  "query": "the shared folder is empty, set everything up",
+  "should_trigger": true
+ },
+ {
+  "query": "SETUP-CHECK.md is missing, set up the project",
+  "should_trigger": true
+ },
+ {
+  "query": "copy the handoff pack from ay's PC and install the tools",
+  "should_trigger": true
+ },
+ {
+  "query": "set up the poker video project's toolkit",
+  "should_trigger": true
+ },
+ {
+  "query": "plan the first video's beat sheet",
+  "should_trigger": false
+ },
+ {
+  "query": "install Remotion in an existing project",
+  "should_trigger": false
+ },
+ {
+  "query": "bootstrap a React app",
+  "should_trigger": false
+ }
+]

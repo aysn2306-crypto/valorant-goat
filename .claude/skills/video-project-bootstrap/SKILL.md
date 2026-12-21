@@ -1,6 +1,6 @@
 ---
 name: video-project-bootstrap
-description: First day of a new ay video project (any topic): copy the handoff pack from ay's PC, run kit/bootstrap.sh from the repo so every tool lands at the shared-folder path the skills name, run setup_check.py, seed memory and report what failed. Use when a project's shared folder is empty, SETUP-CHECK.md is missing, or ay says new project, set up the project or run the bootstrap.
+description: "First day of a new ay video project (any topic): copy the handoff pack from ay's PC, run kit/bootstrap.sh from the repo so every tool lands at the shared-folder path the skills name, run setup_check.py, seed memory and report what failed. Use when a project's shared folder is empty, SETUP-CHECK.md is missing, or ay says new project, set up the project or run the bootstrap."
 ---
 
 > Lives in the repo at `.claude/skills/video-project-bootstrap/`: load it as `video-project-bootstrap` (the saved `anthropic-skills:video-project-bootstrap` is older).

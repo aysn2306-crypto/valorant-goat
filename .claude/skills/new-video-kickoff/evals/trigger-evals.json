@@ -1,0 +1,34 @@
+[
+ {
+  "query": "ay wants the next video to be about the best gaming mice",
+  "should_trigger": true
+ },
+ {
+  "query": "start the Valorant GOAT video from scratch",
+  "should_trigger": true
+ },
+ {
+  "query": "ay has an idea for a video on Shaco lore, plan it",
+  "should_trigger": true
+ },
+ {
+  "query": "what should the beat sheet be for the new CS video",
+  "should_trigger": true
+ },
+ {
+  "query": "this project has no video folder yet, set up the first video",
+  "should_trigger": true
+ },
+ {
+  "query": "set up the brand new project's shared folder from the handoff pack",
+  "should_trigger": false
+ },
+ {
+  "query": "fix the graph in draft 3",
+  "should_trigger": false
+ },
+ {
+  "query": "write the description for the upload",
+  "should_trigger": false
+ }
+]

@@ -1,6 +1,6 @@
 ---
 name: ai-3d-video-pipeline
-description: ay's standard 3D video pipeline (Chase AI method, cloud greybox): shot list, timed greybox from real frames, side-by-side, reference images, video prompt, 480p drafts and pickups. The greybox is a guide only, never the finished look. Use for any 3D shot, sports motion, Hoops Short, Shaco or League 3D insert.
+description: "ay's standard 3D video pipeline (Chase AI method, cloud greybox): shot list, timed greybox from real frames, side-by-side, reference images, video prompt, 480p drafts and pickups. The greybox is a guide only, never the finished look. Use for any 3D shot, sports motion, Hoops Short, Shaco or League 3D insert."
 ---
 
 > Lives in the repo at `.claude/skills/ai-3d-video-pipeline/`: load it as `ai-3d-video-pipeline` (the saved `anthropic-skills:ai-3d-video-pipeline` is older).

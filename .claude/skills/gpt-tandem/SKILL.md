@@ -1,6 +1,6 @@
 ---
 name: gpt-tandem
-description: How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos and other projects (sales, health, any study): set up the ChatGPT Project brief, build packs of at most 20 files with PROMPT.txt for ay to drag in, talk to GPT in ay's Chrome in a new chat, read and score its answers, and test whether it really hears audio. Use whenever a job needs GPT to watch or listen (sound, reference shot logs, draft checks) or ay mentions GPT, ChatGPT or Astra.
+description: "How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos and other projects (sales, health, any study): set up the ChatGPT Project brief, build packs of at most 20 files with PROMPT.txt for ay to drag in, talk to GPT in ay's Chrome in a new chat, read and score its answers, and test whether it really hears audio. Use whenever a job needs GPT to watch or listen (sound, reference shot logs, draft checks) or ay mentions GPT, ChatGPT or Astra."
 ---
 
 > Lives in the repo at `.claude/skills/gpt-tandem/`: load it as `gpt-tandem` (the saved `anthropic-skills:gpt-tandem` is older).
