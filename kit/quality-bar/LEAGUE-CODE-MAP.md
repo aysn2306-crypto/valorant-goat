@@ -1,12 +1,9 @@
 # League GOAT video: which code draws which graph
 
-Repo `aysn2306-crypto/valorant-goat`, branch `claude/project-thread-0s8qzs` (last League commit 28 Nov 2026, the final's
-fixes), folder `projects/lol-second-goat/video/` (Remotion). Fetch without switching branch:
-
-```bash
-git fetch origin claude/project-thread-0s8qzs
-git checkout FETCH_HEAD -- projects/lol-second-goat/video && git reset -q -- projects/lol-second-goat/video
-```
+The build that runs is `quality-bar/league-build/` in the project's shared folder (private: faces, logos and the final voice
+timing; it comes from the handoff pack's `next-refs-delta-12*` zips). Read its `RUN.md` and open its `GALLERY.jpg`. The same code
+without those files is on repo branch `claude/project-thread-0s8qzs`, folder `projects/lol-second-goat/video/`, for reading
+only: it stops at `Cannot find module './vo-timing.json'`.
 
 The whole cut is `src/draft/Draft.tsx` (component `Draft`): one timeline of every line and what it shows. Copy a component,
 swap its data, keep its motion and look, and still build it next to the reference frame it copies (RECIPE.md step 2).
