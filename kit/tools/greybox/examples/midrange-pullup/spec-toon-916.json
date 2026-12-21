@@ -1,0 +1,665 @@
+{
+ "title": "Mid-range pull-up (generic guard), timed from a real rep",
+ "fps": 24,
+ "width": 720,
+ "height": 1280,
+ "set": "court",
+ "frames": 216,
+ "hud": false,
+ "actors": {
+  "p1": {
+   "height": 1.98,
+   "shirt": "#2f8fd8",
+   "number": 2,
+   "track": [
+    {
+     "t": 0.0,
+     "pose": "dribble_r",
+     "stance": [
+      3.4,
+      6.6,
+      0.62,
+      0.15
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.6,
+     "spine_pitch": 24,
+     "head_pitch": -50,
+     "pelvis_pitch": 18
+    },
+    {
+     "t": 0.9,
+     "pose": "dribble_r",
+     "stance": [
+      3.4,
+      6.6,
+      0.62,
+      0.15
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.6,
+     "spine_pitch": 24,
+     "head_pitch": -50,
+     "pelvis_pitch": 18
+    },
+    {
+     "t": 1.15,
+     "pose": "dribble_r",
+     "stance": [
+      3.05,
+      5.85,
+      0.95,
+      1.1
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.8,
+     "spine_pitch": 30,
+     "ease": "out",
+     "head_pitch": -50,
+     "pelvis_pitch": 25
+    },
+    {
+     "t": 1.45,
+     "pose": "dribble_r",
+     "stance": [
+      3.3,
+      6.25,
+      0.7,
+      0.2
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.6,
+     "spine_pitch": 22,
+     "head_pitch": -50,
+     "pelvis_pitch": 18
+    },
+    {
+     "t": 1.75,
+     "pose": "dribble_l",
+     "stance": [
+      3.15,
+      6.05,
+      0.95,
+      0.7
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.8,
+     "spine_pitch": 30,
+     "head_pitch": -50,
+     "pelvis_pitch": 25
+    },
+    {
+     "t": 1.95,
+     "pose": "dribble_l",
+     "stance": [
+      3.1,
+      6.05,
+      0.75,
+      0.05
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.7,
+     "spine_pitch": 30,
+     "pelvis_pitch": 15,
+     "head_pitch": -50
+    },
+    {
+     "t": 2.25,
+     "pose": "dribble_r",
+     "stance": [
+      2.65,
+      5.85,
+      0.85,
+      0.0
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.6,
+     "spine_pitch": 30,
+     "pelvis_pitch": 8
+    },
+    {
+     "t": 2.45,
+     "pose": "dribble_r",
+     "stance": [
+      2.3,
+      5.6,
+      0.55,
+      0.05
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.55,
+     "spine_pitch": 24,
+     "pelvis_pitch": 8
+    },
+    {
+     "t": 2.57,
+     "pose": "gather",
+     "stance": [
+      2.22,
+      5.52,
+      0.45,
+      0.1
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 2.65,
+     "pose": "pocket",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.1
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 2.7,
+     "pose": "pocket",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.1
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "sh_fwd_r": 95,
+     "elbow_r": 125,
+     "sh_fwd_l": 90,
+     "elbow_l": 110,
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 2.75,
+     "pose": "pocket",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.1
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.04,
+     "crouch": 0.35,
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 2.84,
+     "pose": "set",
+     "stance": [
+      2.2,
+      5.5,
+      0.42,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.36,
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 2.95,
+     "pose": "set",
+     "stance": [
+      2.2,
+      5.5,
+      0.42,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.46,
+     "sh_fwd_r": 140,
+     "elbow_r": 60,
+     "ease": "out",
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 3.0,
+     "pose": "release",
+     "stance": [
+      2.2,
+      5.5,
+      0.42,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.48,
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 3.1,
+     "pose": "follow",
+     "stance": [
+      2.2,
+      5.5,
+      0.42,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.42,
+     "ease": "out",
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 3.45,
+     "pose": "follow",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "jump": 0.0,
+     "ease": "in",
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 3.6,
+     "pose": "follow",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "crouch": 0.3,
+     "pelvis_pitch": 0
+    },
+    {
+     "t": 4.4,
+     "pose": "land",
+     "stance": [
+      2.2,
+      5.5,
+      0.45,
+      0.08
+     ],
+     "face_to": [
+      0,
+      0
+     ],
+     "pelvis_pitch": 0
+    }
+   ],
+   "color": "#8a5a3c",
+   "skin": "#8a5a3c",
+   "left": "#f4f4f4",
+   "right": "#f4f4f4"
+  },
+  "p2": {
+   "height": 1.98,
+   "shirt": "#f2f2f2",
+   "color": "#e2b48e",
+   "left": "#2a3a6a",
+   "right": "#2a3a6a",
+   "track": [
+    {
+     "t": 0.0,
+     "pose": "guard",
+     "stance": [
+      2.7,
+      5.3,
+      0.75,
+      0.1
+     ],
+     "face_to": [
+      3.4,
+      6.6
+     ]
+    },
+    {
+     "t": 1.0,
+     "pose": "guard",
+     "stance": [
+      2.7,
+      5.3,
+      0.75,
+      0.1
+     ],
+     "face_to": [
+      3.4,
+      6.6
+     ]
+    },
+    {
+     "t": 1.3,
+     "pose": "guard",
+     "stance": [
+      2.6,
+      4.8,
+      0.85,
+      0.0
+     ],
+     "face_to": [
+      3.2,
+      6.1
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1.9,
+     "pose": "guard",
+     "stance": [
+      2.75,
+      5.1,
+      0.8,
+      0.0
+     ],
+     "face_to": [
+      3.1,
+      6.05
+     ]
+    },
+    {
+     "t": 2.5,
+     "pose": "guard",
+     "stance": [
+      3.05,
+      5.2,
+      0.8,
+      0.0
+     ],
+     "face_to": [
+      2.3,
+      5.6
+     ]
+    },
+    {
+     "t": 2.7,
+     "pose": "guard",
+     "stance": [
+      3.05,
+      5.05,
+      0.7,
+      0.1
+     ],
+     "face_to": [
+      2.2,
+      5.5
+     ]
+    },
+    {
+     "t": 2.85,
+     "pose": "contest",
+     "stance": [
+      2.9,
+      5.1,
+      0.8,
+      0.45
+     ],
+     "face_to": [
+      2.2,
+      5.5
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 3.4,
+     "pose": "contest",
+     "stance": [
+      2.85,
+      5.15,
+      0.8,
+      0.45
+     ],
+     "face_to": [
+      2.2,
+      5.5
+     ]
+    },
+    {
+     "t": 4.4,
+     "pose": "stand",
+     "stance": [
+      2.9,
+      5.1,
+      0.5,
+      0.0
+     ],
+     "face_to": [
+      0,
+      0
+     ]
+    }
+   ],
+   "skin": "#e2b48e"
+  },
+  "ball": {
+   "type": "ball",
+   "track": [
+    {
+     "t": 0.0,
+     "attach": "p1.hand_r"
+    },
+    {
+     "t": 0.22,
+     "bounce": "p1.hand_r"
+    },
+    {
+     "t": 0.45,
+     "attach": "p1.hand_r"
+    },
+    {
+     "t": 0.68,
+     "bounce": "p1.hand_r"
+    },
+    {
+     "t": 0.9,
+     "attach": "p1.hand_r"
+    },
+    {
+     "t": 1.18,
+     "bounce": "p1.hand_r"
+    },
+    {
+     "t": 1.42,
+     "attach": "p1.hand_r"
+    },
+    {
+     "t": 1.72,
+     "bounce": "p1.center"
+    },
+    {
+     "t": 1.92,
+     "attach": "p1.hand_l"
+    },
+    {
+     "t": 2.15,
+     "bounce": "p1.center"
+    },
+    {
+     "t": 2.35,
+     "attach": "p1.hand_r"
+    },
+    {
+     "t": 2.57,
+     "attach": "p1.hands"
+    },
+    {
+     "t": 3.0,
+     "attach": "p1.hands"
+    },
+    {
+     "t": 4.11,
+     "shot": {
+      "to": [
+       0,
+       3.0,
+       0
+      ],
+      "apex": 4.5
+     }
+    },
+    {
+     "t": 4.41,
+     "at": [
+      0,
+      1.7,
+      0.05
+     ]
+    },
+    {
+     "t": 4.71,
+     "at": [
+      0,
+      0.12,
+      0.35
+     ]
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": 1,
+   "start": 0,
+   "end": 96,
+   "label": "real time, sideline",
+   "src": [
+    0.0,
+    4.0
+   ],
+   "cam": {
+    "pos": [
+     8.2,
+     1.6,
+     7.6
+    ],
+    "look": "p1.center",
+    "lens": 42,
+    "to": {
+     "pos": [
+      8.2,
+      1.65,
+      6.2
+     ],
+     "lens": 38,
+     "ease": "inOut"
+    }
+   },
+   "action": "size-up dribbles, jab, crossover, side-step, pull-up",
+   "learn": "the whole rep at game speed"
+  },
+  {
+   "id": 2,
+   "start": 96,
+   "end": 168,
+   "label": "0.5x, behind",
+   "src": [
+    1.9,
+    3.4
+   ],
+   "cam": {
+    "pos": [
+     3.8,
+     2.0,
+     11.0
+    ],
+    "look": "p1.chest",
+    "lens": 40,
+    "to": {
+     "pos": [
+      3.5,
+      2.1,
+      10.2
+     ],
+     "lens": 42
+    }
+   },
+   "action": "crossover to side-step, two-foot pickup, rise",
+   "learn": "footwork into the pickup"
+  },
+  {
+   "id": 3,
+   "start": 168,
+   "end": 216,
+   "label": "0.75x, baseline",
+   "src": [
+    2.85,
+    4.35
+   ],
+   "cam": {
+    "pos": [
+     -5.2,
+     1.7,
+     6.2
+    ],
+    "look": [
+     1.2,
+     2.5,
+     3.4
+    ],
+    "lens": 20,
+    "to": {
+     "pos": [
+      -5.0,
+      1.8,
+      5.8
+     ],
+     "lens": 19
+    }
+   },
+   "action": "release at the top, ball into the rim",
+   "learn": "release point and arc"
+  }
+ ],
+ "look": "toon",
+ "background": "#1a1f2e"
+}

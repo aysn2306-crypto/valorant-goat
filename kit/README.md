@@ -132,6 +132,16 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `tools/council/scribe_full.py`, `scribe_to_txt.py` | whole-video transcript with speakers and times (ElevenLabs Scribe, one call), as readable lines | `ELEVENLABS_API_KEY` | `python3 scribe_full.py a.mp3 a.json` |
 | `tools/council/condense.py`, `cuts.py` | survey sheets (a frame every N s) for counting hero moments; hard cuts per minute for two videos measured the same way | Pillow; ffmpeg scdet | `python3 condense.py sheets/ out 4 1200` |
 
+### AI 3D pipeline (the standard for 3D shots since 14 Dec 2026)
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `tools/greybox/render.mjs` | shot list spec to a timed block and mannequin motion guide MP4 (Three.js in headless Chromium, frame stepped); `--check`, `--shot`, `--look toon`, `--stills` | Node, `npm install` in the folder (three.js); Playwright Chromium | `node render.mjs examples/midrange-pullup/spec.json guide.mp4` |
+| `tools/greybox/sbs_rep.py` | real rep next to the greybox at matched action times, the proof sheet | ffmpeg, pillow | `python3 sbs_rep.py --real clip.mp4 --offset 52 --greybox guide.mp4 --spec spec.json --moments "2.65@2:pickup" --out sbs.jpg` |
+| `tools/greybox/vidfix.py` | contact sheet, first/last frames around broken seconds, frame-exact splice of a pickup | ffmpeg | `python3 vidfix.py splice take.mp4 pickup.mp4 6.0 fixed.mp4` |
+| `tools/greybox/finish.mjs` | overlays on the final video-model take: scorebug, stat card and captions | `npm install` in `finish/` (Remotion 4.0.544) | `node finish.mjs overlay.json take.mp4 out.mp4` |
+| `tools/greybox/TEMPLATES.md` | shot list, greybox brief, reference image and video prompt templates, pickups | | read before the first spec |
+
 ### Reference study
 
 | Path | What it does | Setup | Example |
