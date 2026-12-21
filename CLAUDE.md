@@ -1,5 +1,8 @@
 # claude-code-video-toolkit
 
+> **Model: Opus 5.6 (`claude-opus-5-6`) for every thread in every project, Blender included. Never Fable 5.2, never Opus 5.5**
+> (21 Dec; `rules/ALL.md`, Models). Where a toolkit doc says it was tested with another model, that is history, not a pick.
+>
 > **This fork is used for one YouTube channel's videos (Mister Poppins).** In those projects our skills (in this repo's
 > `.claude/skills/`, loaded by plain name; since 20 Dec nothing is uploaded and the saved `anthropic-skills:` copies are
 > older) and the project's own files win over the toolkit defaults below: load `ay-project-workflow` first, then

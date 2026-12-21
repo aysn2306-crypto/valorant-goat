@@ -56,4 +56,4 @@ the rules files you read in your first reply. New rules go in the repo, not in t
 ## Blender's place now
 Greybox + finish replaces Blender for sports and motion shots (seconds to render, cloud only, timed from frames).
 Blender (headless only) stays for hero product/device shots, logo idents and rigged character acting where exact
-geometry matters, on Fable 5.2 per the model tiers.
+geometry matters, on Opus 5.6 high like all our work (never Fable, ay 21 Dec).
