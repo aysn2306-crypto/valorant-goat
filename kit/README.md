@@ -155,3 +155,10 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 Not in the kit: `video-to-skill` (a third party tool; its setup notes stayed in the first project, not in a new
 one), the footage-eyes index (built per project), the psych cut lists (they hold quoted
 speech), the Gemini helpers (Gemini is no longer used) and every sample image.
+
+## Shared with the private Roblox repo
+
+`aysn2306-crypto/roblox` (private) keeps copies of the non-editing skills, rules and tools listed in
+`kit/SHARED.txt`. Improve one in either repo, then `bash kit/tools/sync_shared.sh status` and `to-goat <path>` or
+`to-roblox <path>` (both clones checked out; it refuses private-looking text going into this public repo), and open a
+small PR on the other side.
