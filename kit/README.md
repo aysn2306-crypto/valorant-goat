@@ -7,28 +7,25 @@ they were made for, which is how the skills describe them.
 
 ## The path rule
 
-`kit/` mirrors the shared folder. A file at `kit/<path>` belongs at `/mnt/project-files/<path>`, because the saved
-account skills name tools by their shared folder path (for example `quality-bar/tools/qa_gate.py`,
+`kit/` mirrors the shared folder. A file at `kit/<path>` belongs at `/mnt/project-files/<path>`, because our
+skills name tools by their shared folder path (for example `quality-bar/tools/qa_gate.py`,
 `tools/script-screen-check/run.sh`, `psych-video/tools/scene_render.mjs`). Keep that: add a new tool under the path a
 skill will name, and never move one without updating the skills that point at it.
 
 Which copy to run: run the shared-folder copy (from kit); a skill's bundled copy in its `scripts/` is the fallback
-only when the shared-folder file is missing. The two copies are kept identical: when a tool changes here, copy it into
-every skill zip that bundles it in the same batch (13 Dec: voice_gaps.py, hold_check.py, check.py, cut.py, scan.py and
-yt_storyboard.py were synced).
+only when the shared-folder file is missing. The two copies are kept identical: when a tool changes here, change the
+copy in every `.claude/skills/<name>/scripts/` that bundles it in the same PR.
 
 ## Live rules live in `rules/`, not in kit
 
 The rules that change week to week are in the repo's `rules/` folder (`rules/README.md`), read from `main` at the start
-of every thread; the account skills keep only the stable steps. `setup_check.py` section k checks that `rules/ALL.md`
+of every thread; the skills keep only the stable steps. `setup_check.py` section k checks that `rules/ALL.md`
 and one `rules/<skill>.md` per skill can be read from `main`.
 
 ## Setting up a new project
 
 ```bash
 git clone https://github.com/aysn2306-crypto/valorant-goat && cd valorant-goat
-# kit/ missing on main (kit PR not merged yet)? take it from the kit branch without switching branch:
-#   git fetch origin claude/project-thread-gqvkh2 && git checkout FETCH_HEAD -- kit && git reset -q -- kit
 bash kit/bootstrap.sh --pack <private pack folder> --dst /mnt/project-files [--install-deps]
 python3 kit/setup_check.py --dst /mnt/project-files      # writes /mnt/project-files/SETUP-CHECK.md
 ```
@@ -41,8 +38,7 @@ python3 kit/setup_check.py --dst /mnt/project-files      # writes /mnt/project-f
   zip REFS-MANIFEST.md names that the pack lacks, and re-reads what it wrote after 10 s (the shared folder is a network
   mount). `--install-deps` pip installs the OCR packages (rapidocr-onnxruntime, opencv-python-headless) that qa_gate
   and script-screen-check need; every new container starts without them.
-- `setup_check.py` checks the account skills (FAIL when a saved SKILL.md differs from the pack's copy: an old version is
-  saved), every kit tool at its path, Python modules,
+- `setup_check.py` checks the repo's skills in `.claude/skills/`, every kit tool at its path, Python modules,
   ffmpeg and node, key names (never values), the hosts we use (the data sites a gear video needs only WARN), the
   shared folder (free space, a write and re-read after 10 s), the starter and handoff files, and that every
   shared-folder path in KNOW-HOW.md exists (plus `know-how/check_router.py` and the folders each REFS-MANIFEST.md zip
@@ -84,6 +80,9 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `quality-bar/tools/screen_text.py` | OCR of frames: clutter, small text, text off the edge, overlaps | opencv-python-headless, rapidocr_onnxruntime | `python3 screen_text.py draft.mp4 --every 10` |
 | `quality-bar/tools/hold_check.py` | a graph sits still at least 0.7 s before the cut; edit-engine graphics are measured on the render; exit 1 when a graphic could not be measured | numpy | `python3 hold_check.py timeline.json public/ --render draft.mp4` |
 | `quality-bar/tools/locked_diff.py` | scenes ay did not flag are unchanged between drafts | numpy | `python3 locked_diff.py --help` |
+| `quality-bar/tools/src_collisions.py` | before a render: two files Remotion would play as one (its asset names are a 32-bit hash of the URL, so `BRn.mp3` and `C3n.mp3` collide); exit 1 on a hit, fix by renaming | none | `python3 -I src_collisions.py src/timeline.json` |
+| `quality-bar/tools/voice_present.py` | after a render: every voice line really plays its own file, by matching the sound (voice_gaps.py only sees a drop in level, not the wrong line); exit 1 | numpy | `python3 -I voice_present.py draft.mp4 timeline.json public/` |
+| `quality-bar/tools/clip_tails.py` | seconds of air between the last loud sound in each talking clip and the cut; SHORT = the speaker may be cut off; a list for the ear, loud crowds read SHORT too | numpy | `python3 -I clip_tails.py timeline.json public/` |
 | `skills/refresh-12dec/tools/voice_gaps.py` | stretches where the voice should play but only music does | ffmpeg | `python3 voice_gaps.py draft.mp4 timeline.json` |
 | `skills/refresh-12dec/tools/footage_freeze.py` | footage that turned into a still | ffmpeg | `python3 footage_freeze.py draft.mp4 timeline.json` |
 | `skills/refresh-12dec/tools/caster_words.py` | what the casters say in a clip, word by word, and where it can end | `ELEVENLABS_API_KEY` | `python3 caster_words.py clip.mp4 1:20 1:45` |
@@ -122,6 +121,12 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 | `voice-setup/tools/measure.py` | loudness, noise floor, plosives, sibilance, pacing of a recording | numpy | `python3 measure.py take.wav` |
 | `voice-setup/tools/chain.sh` | the voice post chain (EQ, de-esser, compressor, limiter) | ffmpeg | `bash chain.sh in.wav out.wav` |
 | `voice-setup/tools/pitch.py`, `spec.py` | pitch range and spectrum of takes | numpy | `python3 pitch.py a.wav b.wav` |
+| `voice-setup/tools/chain_lines.py` | the PD300X voice chain on a folder of voice lines with one gain for the whole track; prints the gain a re-record needs (`chain.sh` is the older Seiren chain, and ends at -14) | numpy, soundfile, pyloudnorm | `python3 -I chain_lines.py lines/ lines_chain/` |
+| `voice-setup/tools/breath_pass.py` | breaths and mouth clicks in the pauses 10 dB down, the words left alone; run after the chain | numpy, soundfile, pyloudnorm | `python3 -I breath_pass.py voice.wav words.json out.wav` |
+| `voice-setup/tools/rerecord_intake.py` | a re-record take into finished lines: last clean read of each phrase, level matched to the first take, same chain and gain, unread phrases kept from the old line; writes REPORT.md, `--apply` swaps the lines in | numpy, soundfile, pyloudnorm; chain_lines.py and breath_pass.py beside it | `python3 -I rerecord_intake.py --take new.mkv --words words.json --units units.json --lines lines_chain --line-words line_words.json --old-take take.wav --gain-db 6.2 --out rr1` |
+| `lol-second-goat/tools/vo_edit.py` | move, drop or space out pieces of a finished voiceover and remap every word time (timing.json of `assemble_take.py`) | ffmpeg | `python3 -I vo_edit.py vo.wav timing.json out.wav out.json pieces.json` |
+| `tools/stem-cut/stem_cut.py` | take a passage out of a finished mix (separate stems): voice, clips and effects cut with the picture, music spliced nearby where the waveform matches | numpy, soundfile | `python3 -I stem_cut.py --cuts cuts.json --out cut vo=vo.wav clip=clip.wav music=music.wav` |
+| `voice-setup/tools/test_voice_tools.py` | synthetic test of all eight (fake words, music and a render; no real voice, no network, about 10 s) | as above | `python3 -I test_voice_tools.py` |
 | `lol-second-goat/voiceover/tools/assemble_take.py` | one long take into a clean line by line voiceover, restarts fixed (last take wins) | numpy, soundfile, Whisper | `python assemble_take.py take.mkv SCRIPT.md` |
 | `lol-second-goat/voiceover/tools/assemble.py`, `build_edl.py` | voiceover from several takes (config) or an edit list | numpy, soundfile, faster-whisper; copy `config.example.json` to `config.json` | `python assemble.py` |
 | `lol-second-goat/voiceover/tools/doubles_check.py`, `repeat_check.py`, `audit.py` | lines said twice, restarts, unclear words, speed | faster-whisper | `python doubles_check.py` |
