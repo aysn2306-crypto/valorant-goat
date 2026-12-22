@@ -67,14 +67,16 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 - GPT picks the music by ear from the files; ay gets the verdict and can veto (ay 13 Dec 10:38-11:00: no by-ear
   options for ay, "we just run a GPT study"; GPT leads all music and sound, Claude builds what GPT specifies and
-  measures it). Monetisation-safe options first; a paid library or plan is fine when the track is right (ay 12 Dec
-  10:27, say the cost; psych uses Epidemic Sound). No type beats with voice tags.
+  measures it). No type beats with voice tags.
+- **Source: ay's Epidemic Sound account, always first (ay 22 Dec: "We have epidemic sound").** The thread downloads the
+  shortlist through ay's signed-in Chrome (`rules/ALL.md`, "Downloads and fetching"). It clears a video only while a plan
+  is active at upload and the channel is covered, so check both before posting.
 - **Monetisation (ay 11 Dec): ay wants to monetise soon.** Songs made on Suno's free plan can't be monetised, even after
-  upgrading (the psych beds are free-plan Suno). For a video meant to earn, offer monetisation-safe options first:
+  upgrading (the psych beds are free-plan Suno). Fallbacks, only when ay asks or Epidemic has nothing that fits:
   - **Riot's creator-safe music** (checked 11 Dec, riotgames.com/en/riot-music-creator-safe-guidelines): the Riot Games
     and VALORANT playlists and the Sessions creator-safe albums may be used in monetised YouTube videos. Credit in the
     description: song title, artist, link, "Courtesy of Riot Games". Never Content-ID claim it; songs made with outside
-    partners often aren't covered, so only tracks on those playlists. The natural fit for a Valorant or League video.
+    partners often aren't covered, so only tracks on those playlists.
   - **YouTube Audio Library** (no attribution for most; 15 tracks already measured in
     `valorant-goat-research/music/music_report.md`) and **StreamBeats** (free, monetisable). Check each track's licence
     line before offering it.

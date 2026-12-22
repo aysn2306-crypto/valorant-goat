@@ -9,10 +9,10 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
 - Music is picked by GPT's ears, not ay's (ay 13 Dec 10:38-11:00: "Why are you giving me sound and music by ear
   options? Then we just run a GPT study"): never send ay by-ear options. Picks follow the method in `stats-video-sound`
   step 1 (references measured, curated pools, GPT listens to the files); ay gets the verdict and can veto a song (ay
-  vetoed one on 14 Dec: "sounds like Pink Panther"). For a video meant to earn: monetisation-safe first (Riot's
-  creator-safe playlists and Sessions albums with their credit line, YouTube Audio Library, StreamBeats); Suno free-plan
-  songs can't be monetised. One song per part, its mood following the script inside the part (no triumphant music while
-  the team is still losing), musical moments placed on story beats (`stats-video-sound` step 1b).
+  vetoed one on 14 Dec: "sounds like Pink Panther"). Source: ay's Epidemic Sound account first (ay 22 Dec),
+  with an active plan at upload and the channel covered; another library only if ay asks or Epidemic has nothing that
+  fits; Suno free-plan songs can't be monetised. One song per part, its mood following the script inside the part (no
+  triumphant music while the team is still losing), musical moments placed on story beats (`stats-video-sound` step 1b).
 - Songs change only at chapter boundaries (Jxmy; ay 12 Dec T585). No backing music under any clip
   (gameplay, interview, documentary, stream; ay 19 Dec, T751): it comes back with ay's voice. No unplanned silences.
 - Low under the voice (voice 13-21 dB over music). Song switches crossfade; no accidental silence or music cut-outs. Drops only on

@@ -93,6 +93,14 @@ and folder prompts, typed OKs, sign-ins, files to drag in, a PR only ay can clea
 - Before a download ask, check what is already installed or saved and leave it off the list (ay 21 Dec: "are u sure i dont
   already have some of the stuff ur downloading").
 
+## Music comes from Epidemic Sound first (ay 22 Dec)
+- ay: "We have epidemic sound." Every video's music comes from ay's Epidemic Sound account, through ay's signed-in Chrome
+  (steps in "Downloads and fetching" above; how to choose in `stats-video-sound.md`). This replaces every older line that
+  puts free or "monetisation-safe" libraries first. Another library only when ay asks for it or Epidemic has nothing that
+  fits. Never ask ay to open a cloud environment to a music site.
+- Before an upload, check that an Epidemic plan is active and that the channel being posted to is covered. Songs from
+  Suno's free plan are never used in a video meant to earn.
+
 ## Taking over ay's screen (ay 21 Dec)
 - Background work stays the default. Moving the mouse, typing or opening windows on ay's PC happens only when ay has allowed
   it for that job ("It's only if you get my permission"). Say when it starts and when it is finished. The permission ends with

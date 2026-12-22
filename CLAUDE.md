@@ -11,6 +11,7 @@
 > read `/mnt/project-files/INDEX.md` and `RULES.md` (and `KNOW-HOW.md`, `STATE.md` and `QUESTIONS.md` where they exist). Name the rules files you read in your first reply. The start hook does not fire in project threads (they start outside the repo), so read them yourself; `bash kit/tools/self_check.sh` prints the rules version and the skills this session can load. A project with
 > no `RULES.md` and no `SETUP-CHECK.md` in `/mnt/project-files/` is new: run the `video-project-bootstrap` skill before any video work. Our own tools are in `kit/` (see
 > `kit/README.md`). Toolkit defaults that do not apply there: the voice is recorded by a person (no AI voiceover),
+> music comes from ay's Epidemic Sound account first (no AI or free-library music by default),
 > thumbnails are made outside the toolkit (no Ideogram), and third-party footage, frames or audio never go in this
 > public repo.
 

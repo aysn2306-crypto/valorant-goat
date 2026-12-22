@@ -34,9 +34,9 @@ top video essays) refines the cue sheet at the bottom; until it lands those cues
 | Need | Source | Tool |
 | --- | --- | --- |
 | Specific SFX (whoosh, card slide, impact, riser, shimmer, ticks) | Freesound, CC0 | `tools/audio/sfx_source.py search "short soft whoosh" --max-duration 1` then `get fs:<id> --out-dir video/public/sfx` |
-| Music beds, extra SFX | Mixkit (free licence) | `tools/audio/mixkit_fetch.py list music cinematic`, then `get <url> --out video/public/music` |
+| Music beds | ay's Epidemic Sound account, always first (ay 22 Dec) | ay's signed-in Chrome, steps in `rules/ALL.md` |
+| Extra SFX; music only if Epidemic has nothing that fits | Mixkit (free licence) | `tools/audio/mixkit_fetch.py list music cinematic`, then `get <url> --out video/public/music` |
 | Already in the project | Pixabay SFX pack | `video/public/sfx/` (CREDITS.md) |
-| Optional upgrade | YouTube Audio Library (ay's Studio login) | only if ay wants a specific track |
 
 Both fetchers need freesound.org / mixkit.co, which the cloud can't reach, so they run on ay's PC through Remote
 Control. Search by the real sound source and length ("dry paper slide 0.3 s"), not by mood words alone.

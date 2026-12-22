@@ -72,7 +72,7 @@ almost every graph carries faces. The intro, every section opener and every name
 
 ## 5. Sound
 
-- GPT's listening study picks monetisation-safe music (ay 13 Dec, no by-ear options for ay) and ay can veto it in the draft; songs change
+- GPT's listening study picks the music from ay's Epidemic Sound account (ay 13 and 22 Dec, no by-ear options for ay) and ay can veto it in the draft; songs change
   only at chapter turns; one or two full drops in the whole video (`rules/stats-video-sound.md`).
 - Voice 13-21 dB over the bed; no music under any clip; casters about +2 LU over ay's voice. `stats-video-sound`.
 

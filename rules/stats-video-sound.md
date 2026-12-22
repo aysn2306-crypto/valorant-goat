@@ -10,6 +10,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - How a clip ends (caster beat, last word, fade) is in `gameplay-clip-editing.md`, section 4.
 
 ## Section 1, music choice
+- **Source: ay's Epidemic Sound account, always first (ay 22 Dec).** The rule is in `rules/ALL.md`, "Music comes from Epidemic
+  Sound first".
 - **Picks follow a method, never ad-hoc keyword searches (ay 14 Dec 01:10: "u dont just start pulling tracks
   randomly").** (1) Reference first: name the reference bed for each part from ay's creators (MOCH, Jxmy) and measure
   it (`<skill>/scripts/reffeat.py`: tempo, drum share, brightness, dynamic spread). (2) Proven pool before search:
@@ -27,7 +29,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   (offline mixer, song swap, cold-open level check) in `psych-video/draft12/code/d1212/` (mixer.py, songswap.py,
   cowin.py, grp.py).
 - Licence: Epidemic clears a video only while a plan is active at upload, and the channel must be safelisted in the
-  Epidemic account before upload (ay did it 14 Dec for Mister Poppins).
+  Epidemic account before upload (ay did it 14 Dec for Mister Poppins; check any other channel before
+  posting there).
 
 ## Section 3, music stops and drops (ay 18 Dec)
 - **A full stop or drop is used once or twice in the whole video, not per chapter** (ay: "the pauses are meant to be

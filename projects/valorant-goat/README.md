@@ -43,4 +43,4 @@ python -m edit.rough_cut edit/timeline.example.yaml   # 14 s demo rough cut -> e
 - Liquipedia: max one request per 2 s, gzip, generic user agent, wikitext only (no bulk `action=parse`).
   Credit "Data: Liquipedia (CC-BY-SA)" on screen when showing its data.
 - Footage: only clips you have rights to use (your own recordings, VODs within Riot's
-  community content rules). Music: royalty-free only.
+  community content rules). Music: ay's Epidemic Sound account first.

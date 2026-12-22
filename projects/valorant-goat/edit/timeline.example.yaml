@@ -4,7 +4,7 @@
 output: edit/out/rough_cut.mp4
 fps: 30
 voiceover: edit/assets/voiceover.wav     # ay's narration (optional)
-music: null                               # e.g. edit/assets/music.mp3 (royalty-free only)
+music: null                               # e.g. edit/assets/music.mp3 (from Epidemic Sound)
 music_volume: 0.12
 segments:
   - image: graphics/out/chapter_01.png
