@@ -10,7 +10,7 @@ This does three things:
 
 1. **Copies the toolkit skills into `~/.kiro/skills/`** — Kiro uses the same `SKILL.md` frontmatter format as Claude Code, so the domain-knowledge skills (remotion, ltx2, ideogram4, acestep, …) copy verbatim. The set is discovered dynamically from `_internal/toolkit-registry.json`, so newly added skills are picked up on the next run.
 2. **Generates a wrapper skill per slash command** — Kiro invokes skills as `/name` slash commands with the same `$ARGUMENTS` placeholder Claude Code uses, so `/video`, `/setup`, `/scene-review`, etc. work identically. Each wrapper points at the original `.claude/commands/*.md` file (by absolute path) as the source of truth, so upstream command updates flow through without re-running the script.
-3. **Generates `.kiro/steering/video-toolkit.md` from `docs/toolkit-guide.md`** — Kiro steering files are always-loaded context, the equivalent of `CLAUDE.md` in Claude Code. The content lives inside a managed marker block; manual content outside the block is preserved.
+3. **Generates `.kiro/steering/video-toolkit.md` from `docs/toolkit-guide.md`:** Kiro steering files are always-loaded context, the equivalent of `CLAUDE.md` in Claude Code. The content lives inside a managed marker block; manual content outside the block is preserved.
 
 ## Why skills install globally (Claude Code parity)
 
