@@ -67,13 +67,13 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 
 ## 1. Talking to ay
 
-- Questions, judgement calls and answers go to the **main project chat through the coordinator**, never inside a thread.
+- Questions, judgement calls and answers reach the **main project chat through the coordinator** the same turn, never only inside a thread.
 - Always answer in words. Never an emoji alone.
 - Honest verdict first on ay's ideas (good / weak / wait, and why). Once ay decides, do it; don't argue it back down.
 - Only real creative choices go to ay, with a recommendation. Never ask "go" on a process step.
-- **Approvals list:** whenever anything needs ay, the coordinator posts ONE numbered list in the main chat of every open
-  approval: decision cards, typed download OKs (exact words to type + link to the thread), connect prompts, keep/cut
-  calls. Give the coordinator your items in that shape.
+- **"Waiting on you" list:** every open question, card, pop-up, typed OK and keep/cut call is on the main chat's one
+  numbered list, with a thread link, until ay answers (`rules/ALL.md`, "Nothing waiting on ay gets missed"). Give the
+  coordinator your items in that shape, the same turn.
 - When a reference is discussed, show the reference image.
 - Never say done, used or studied unless the file is in `/mnt/project-files` and you opened it. Say where every input came from.
 - Shortcuts: take a clearly better route without asking, but say up front what you did differently from the ask and
