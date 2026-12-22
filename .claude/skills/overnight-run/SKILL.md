@@ -27,9 +27,10 @@ the rules files you read in your first reply. New rules go in the repo, not in t
 
 1. Take the current goal from the latest chat and project memory. Don't ask ay to restate it.
 2. Tell every working thread to go as far as it can without ay: do all work that needs no judgement call and no new recording; build scratch drafts on the existing voiceover; write any lines ay must record onto one recording sheet.
-3. ay's ideas and clear asks are applied by default (ay 12 Dec): if a fact blocks one as said, build the closest true version and say so in one line. Only a real fork (two directions ay hasn't chosen between, a rule change, a model weight) becomes a question, with a pick and the thread link, sent to the coordinator the same round. A question still unanswered after one round is applied as a switch (easy to undo) and named in the morning post.
+3. ay's ideas and clear asks are applied by default (ay 12 Dec): if a fact blocks one as said, build the closest true version and say so in one line. Only a real fork (two directions ay hasn't chosen between, a rule change, a model weight) becomes a question, with a pick and the thread link, sent to the coordinator the same round. A question still unanswered after one round is applied as a switch (easy to undo) and stays on the "Waiting on you" list in the morning post.
 4. Follow every standing rule as normal: Opus 5.6 with effort by task, partial renders only (no full render), never take focus on ay's PC, everything in the shared folder and INDEX.md. Each thread writes or updates HANDOFF.md after each round and at every compaction; after its second compaction it hands off to a fresh thread at the next clean point.
-5. Hold all updates until ay is back. Then send ONE morning post that opens with every open ledger row and every GPT
+5. Hold all updates until ay is back. Then send ONE morning post that opens with the "Waiting on you"
+   list (every open question and approval, with links: `rules/ALL.md`), then every open ledger row and every GPT
    pack waiting for ay (folder, file count, prompt), then what's done (with files and the thread link for each),
    the recording sheet, and the questions as decision cards, each with a recommendation. Skill updates are repo PRs we merge
    ourselves; name them once in the post, never as a card or zip for ay.

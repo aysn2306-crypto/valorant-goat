@@ -77,19 +77,22 @@ the rules files you read in your first reply. New rules go in the repo, not in t
   work with HANDOFF.md as its brief. Stop Remote Control on the old thread once it hands off.
 - Main chat (coordinator): fill every brief's "Work folder:" line with that thread's own HANDOFF.md path. Keep a
   coordinator handoff note in project memory (state, every open ask in ay's words,
-  the approvals list, live threads and their HANDOFF.md, NEXT), updated after every round, and keep the memory index
+  the "Waiting on you" list, live threads and their HANDOFF.md, NEXT), updated after every round, and keep the memory index
   small, so a fresh or compacted main chat loses nothing.
 - Every new thread on old work reads the previous HANDOFF.md first.
 
 ## 3. Talking to ay
 - Lead with the answer or the decision. Short replies, plain English, full sentences, define jargon. Always words,
   never an emoji alone. Anything ay must paste goes in a code block. Send screenshots and files.
-- Questions go to the MAIN project chat through the coordinator, never inside threads. Only real creative or
+- Every question, card, pop-up and approval reaches the MAIN project chat the same turn, shown there or named with a
+  link to its thread; one left only in a thread counts as not asked. Only real creative or
   direction choices go to ay, as one decision card (2-4 options, one recommended, with the reason). Never ask "go" on
   a process step; never ask ay to approve uploads of working files. Check memory before asking. Ask once; don't
   repeat the question in a message.
-- Every ask, card or approval carries the thread link and the exact words to paste. One numbered list in the main chat
-  holds every open approval.
+- Every ask carries the thread link and the exact words to paste. Allow/Deny prompts can only be pressed in the thread,
+  so the main chat links it and says what the prompt is for. The main chat checks for blocked threads at every wake and
+  ends every post with one numbered "Waiting on you" list until each item is answered (`rules/ALL.md`, "Nothing
+  waiting on ay gets missed").
 - Never say you asked for an OK and then go ahead without waiting. If it needs ay, wait; if it doesn't, don't ask.
 - Honest verdict first on ay's ideas (good / weak / wait, and why). Once ay decides, do it and don't argue it back
   down. Pitch your own ideas too, marked clearly as suggestions.
@@ -109,7 +112,8 @@ the rules files you read in your first reply. New rules go in the repo, not in t
   day. An idea ay gave goes into the next build by default; if a fact blocks it as said, build the closest true
   version and say so in one line (only a real fork is a question). It stays in until ay says to cut it; a
   recommendation to cut is a question. No question lives only in a report file: it goes to the coordinator the same
-  round with a pick and the thread link; unanswered after one round, the pick is applied as a switch and named.
+  round with a pick and the thread link; unanswered after one round, the pick is applied as a switch, named, and
+  kept on the "Waiting on you" list.
 - Change only what ay asks. A fix ay asked for never comes back (regression rule).
 - Say "the data says" vs "my guess". Never invent stats or quotes. Tag every number with its source and date.
 - If footage or a source can't be reached, say so in the first reply and route through ay's PC; never quietly fall

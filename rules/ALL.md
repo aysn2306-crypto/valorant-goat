@@ -46,6 +46,27 @@ thinking the left column, do the right column.
 | "I'll ask ay to download or upload it" | Claude does the fetching; skills change by a repo PR we merge, never an upload ask. |
 | "The checks are slow, ay is waiting" | A draft that skips a gate is not sent. Say it is late rather than send it unchecked. |
 
+## Nothing waiting on ay gets missed (ay 22 Dec)
+ay: "If there's any unanswered questions, I never want to miss them. Or approvals that I need to accept."
+This covers every question, decision card, pop-up and approval in any thread: Allow/Deny permission prompts, connect
+and folder prompts, typed OKs, sign-ins, files to drag in, a PR only ay can clear.
+- **It reaches the main chat the same turn.** The main chat shows the thread's decision card, or names the ask in one
+  line: what it is, what it is for, the pick, the exact words to type if any, and a link to the thread. A question that
+  sits only in a thread, a report or a file has not been asked.
+- **Allow/Deny prompts can only be pressed inside the thread.** The main chat can't show the buttons, so it gives the
+  link and says what the prompt allows and why the work needs it.
+- **Threads:** tell the main chat about every ask in the turn it comes up. A thread stuck on a prompt can't send
+  anything, so tell the main chat BEFORE a step that will probably raise one (first use of ay's PC, a new folder,
+  Remote Control, a new connector). When the ask is answered or no longer needed, say so and close its card.
+- **Main chat:** at every wake, and before every post to ay, check the thread list for blocked threads and open their
+  latest messages. Don't wait for a thread to report. After starting work that may raise a prompt, schedule a check
+  a few minutes later.
+- **One "Waiting on you" list**, numbered, one line and one link each, oldest first. It is kept in project memory and
+  ends every main-chat post while anything is open. An item leaves only when ay answers it or it is no longer needed
+  (say which). An ask left unanswered stays on the list even when the pick was applied meanwhile (mark it "went with
+  X, easy to undo"). Approvals and steps that can't be undone always wait for ay, never a default. Listing an open ask again is not asking twice; asking again after ay answered is.
+- "update", ay coming back after hours away, and a morning post all open with this list.
+
 ## Talking to ay
 - ay doesn't read report files (ay 13 Dec 10:38: "why would you put the questions inside a report? Like, I'm not going
   to go through these files"). Reports, WHAT-CHANGED and audit files are for Claude; everything ay must know or answer
@@ -152,7 +173,7 @@ Each line: what went wrong, how, and the rule that stops it.
 9. ay's ideas dropped and proposed cuts left cut. Ideas log; ideas built by default; a cut is a question until ay
    answers.
 10. Decisions mishandled: judgement calls applied without ay, or re-asked after ay had decided. Open calls sit on the
-    one approvals list until answered; once ay answers, apply it and never ask again.
+    "Waiting on you" list until answered; once ay answers, apply it and never ask again.
 11. Labels trusted: a "Faker walkout" clip was another player; named plays not shown when said. Check every clip by
     eye (frame sheet + transcript) and prove each named moment with a measured time.
 12. Sound slips: hard music cuts, silent gaps, beds running past their track. Crossfade, and run the music checks on
