@@ -53,6 +53,20 @@ merged skill reaches the next fresh thread; a running thread reads `git show ori
    FAIL (size under the 20,000-character compaction cut, description says when to use it, bundled files present).
    Images, transcripts and audio go in `/mnt/project-files/skills-private/<name>/`, never in the repo.
 
+## Writing a recipe (ay 22 Dec: "how is it being contained so it can be replicated and used?")
+A recipe is how we made something good, as steps a fresh thread can follow. The thread that made it writes it, in the same piece of work.
+1. **When:** ay approves a result; a method worked and will be needed again; or ay rejects one, which changes what the recipe says.
+2. **Where:** first look for a recipe or skill that covers this kind of work and improve it. Only a new kind of work gets a new skill,
+   `.claude/skills/<kind>-recipe/SKILL.md`, with a row in the start page's table. A one-off gets a few lines in its HANDOFF.md, no skill.
+3. **From what:** the real files (brief, code, film, handoff), opened again. Measure the good result. Don't write it from memory.
+4. **What is in it:** the approved example and where it is; what stays the same and what changes next time; the steps in order; the numbers;
+   what ay rejected and why (point to MISTAKES.md); the checks; an empty card to plan the next one.
+5. **How sure:** mark each part as proven (ay said yes), suggested or untested. A method nobody has finished yet says DRAFT at the top.
+6. **Try it:** plan a new case from the recipe alone and fix what is unclear. A fresh thread does it best, when ay allows one.
+7. **Keep it alive:** the thread that owns the work changes it with every new approval or rejection. HANDOFF.md has a line `Recipe: <path>`,
+   or `Recipe: nothing new`. When the main chat passes on ay's yes, it asks for that line.
+8. Pictures, footage, other people's characters and anything private stay in the shared folder. The recipe only points to them.
+
 ## The public check (this repo is public)
 Never put in this folder: keys, tokens, passwords, email addresses, real names other than public figures, PC paths
 with a user name, anything about ay's health, money or private life, unreleased scripts or narration lines, ledger

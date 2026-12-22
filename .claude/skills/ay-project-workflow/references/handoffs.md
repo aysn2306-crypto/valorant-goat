@@ -4,7 +4,7 @@
 - Threads: after each finished round (draft, study, render, audit) and at every compaction, write or update your
   OWN HANDOFF.md at `<video>/threads/<short-thread-slug>/HANDOFF.md` (setup work: `setup/threads/<slug>/HANDOFF.md`),
   the path on the brief's "Work folder:" line: goal, ay's open asks in ay's words, rules for this job, files, what
-  was tried and what failed and why, NEXT. Never write another thread's HANDOFF.md. Add one INDEX.md line per
+  was tried and what failed and why, `Recipe:` (path or "nothing new", see `rules/README.md`), NEXT. Never write another thread's HANDOFF.md. Add one INDEX.md line per
   HANDOFF.md.
 - One job may go through up to 2 compactions, with HANDOFF.md updated at each. After the second, hand off at the
   next clean point (a finished render, study or round): tell the coordinator, which starts a FRESH thread on the same

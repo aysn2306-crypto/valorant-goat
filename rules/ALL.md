@@ -52,6 +52,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   and check all of them again on the new output: a fixed thing never comes back broken.
 - ay's idea goes into the next build. If a fact blocks it, build the closest true version and say so. Cutting it is a question.
 - When ay names a method, use that method. Otherwise take the clearly better route and say up front what you did differently.
+- **Good work becomes a recipe** (ay 22 Dec). When ay approves something, or a method turns out to work, write how to make it again before
+  that piece of work counts as finished (`README.md` here, "Writing a recipe"). A new job of the same kind starts from the recipe, not from memory.
 - Checks run on every output before ay sees it, tests and practice pieces too. Late is better than unchecked. A rule a script can
   test becomes a script. At most about 3 review rounds.
 
