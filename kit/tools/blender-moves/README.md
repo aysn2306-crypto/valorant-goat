@@ -37,7 +37,7 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `contact_check.py` | physics and contact on any move, per frame and between frames, from the evaluated meshes: the ball sinking into a body part, shoe or garment (hands get 1 cm, the rest 0.4 cm, cloth 2.5 cm), body parts cutting through each other, anything under the floor, the ball into the rim, backboard or net cords, the ball speeding up, turning or hanging with nothing touching it, free fall after the release (air drag allowed), the ball on a hand while held, dead or mid-air floor bounces, a foot hovering, a body hanging in the air, the drawn ring's size, the make with its entry angle, the net answering the ball, knees and elbows bending the wrong way. Name every object you have (`--extra` shoes, `--cloth`, `--ring-mesh`, `--board`, `--net`): what was not checked is printed on the SKIP line. Exits 1 on a FAIL; a WARN needs a look. Command below |
 | `test_contact_check.py` | proof that `contact_check` passes a clean held shot that swishes and catches each fault in two faulty scenes, one of them with faults a frame by frame look misses |
 | `net_sim.py` | a cloth net for a made shot: builds a 12-loop net on the ring, lets the keyed ball push through it and bakes it headless into the output blend. See "Net sim" |
-| `grip_kit.py` | hands on the ball, ball first: `hand_on_ball` puts a palm on the ball where a shooter's sits (upper palm by the knuckles, a few mm off, fingers along a chosen direction, through the IK hand control), and `grip` closes every finger from the knuckle out until each segment lies on the ball, undoing any step that would go into it. Finger thickness comes from the mesh (`finger_radii`), the curl direction is read off the rig per control. Use it on every held frame you key, then run `contact_check` |
+| `grip_kit.py` | hands on the ball, ball first: `hand_on_ball` puts a palm on the ball where a shooter's sits (upper palm by the knuckles, a few mm off, fingers along a chosen direction, through the IK hand control), and `grip` closes every finger from the knuckle out until each segment lies on the ball, undoing any step that would go into it. Finger thickness comes from the mesh (`finger_radii`), the curl direction is read off the rig per control. Use it on every held frame you key, then run `contact_check`. `grip` measures distance only: `pad_angles` says how far each pad is turned off the ball, and `flat_thumb` turns a thumb that touches with its edge until its pad lies flat |
 | `test_grip_kit.py` | proof that `grip_kit` closes both hands on a ball at the catch and at the set point with no segment inside it and every pad on it |
 | `compare_real_demo.py` | our triangulation against anipose on Pose2Sim's demo, by camera pair |
 | `data/pose2sim_demo_filt.trc` | filtered 3D points from Pose2Sim's demo (BSD 3 Clause, see `data/README.md`) |
@@ -107,6 +107,14 @@ For broadcast footage skip `P.calibration()` and put the `Calib.toml` from `writ
   fps: a real foot can skim the floor for a tenth of a second, and the same move at half speed reads as a slide.
 - One rep is one stop. Read the feet on 8 or more of the player's possessions (full-size crops, every frame) before
   keying a stop, a step back or a landing from a single rep.
+- Never make up a run. A run cycle built from step times reads as high knees at full speed. Fit the player's own run
+  from one calibrated broadcast camera, drive the rig with it, then render through that same camera beside the frames.
+- One camera cannot tell a chest turned 20 degrees left of it from one turned 20 degrees right of it. Read the side off
+  the shirt number and the nearer hip, give it to the fit as a starting point, and let the shoulder width set the rest.
+- In a swing, let the real ankle lead and spread the plant's correction over the whole swing. Blending the foot onto
+  its spot in the last tenth of a second snaps (accelerations over 1000 m/s2; about 200 to 400 after the change).
+- A shot leaves the fingertips, not the palm. From the moment the guide hand is off, move the ball along the hand to
+  the middle fingertip while the wrist turns, with the last touch straight behind the flight line.
 
 ## Licences
 

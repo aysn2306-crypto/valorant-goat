@@ -53,6 +53,12 @@ gL2 = gk.grip(rig, "L", C2, 2, radii, spread={"index": 10, "ring": -5, "pinky": 
 check("set R", gR2, ("index", "middle", "ring"))
 check("set L", gL2, ("index", "middle"))
 
+# 2b. the thumb's pad, not its edge, on the ball
+a, g = gk.flat_thumb(rig, "R", C2, 2, radii)
+print("flat thumb R: pad off the ball", [round(x) for x in a], "deg, gaps", [round(x * 1000, 1) for x in g], "mm")
+if a[2] > 15 or g[2] > .003 or min(g) < -.001:
+    fails.append("flat thumb R")
+
 # 3. keys landed on the FK controls (the grip is animation, not a one-off pose)
 def fcurve_paths(obj):
     act = obj.animation_data.action if obj.animation_data else None
