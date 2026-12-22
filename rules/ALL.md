@@ -126,8 +126,9 @@ use them. These are hard blocks in every video project, from draft 1:
 ## 3D moves of real players in Blender (15 Dec)
 - Any thread animating a real player's move in Blender starts from `kit/tools/blender-moves/` (README there):
   install with its `install.sh`, use Pose2Sim with the court line calibration from 2+ angles about 90 degrees apart,
-  and gate every shot with `qa_report`, the el4cteo checks, `foot_checks.py`, `contact_check.py` and `wrist_checks.py`
-  before ay sees it.
+  and gate every shot with `qa_report`, the el4cteo checks, `foot_checks.py`, `contact_check.py`, `wrist_checks.py`
+  and `arm_checks.py`, over every frame with the run up included, before ay sees it. A tracker guesses an arm it can't see: look
+  at both arms from the front, both sides and above next to the real frames, not only from the camera the clip used.
 
 ## Merging rule and kit PRs (ay 15 Dec)
 ay: "Just merge them yourself. You don't have to keep telling me." Small rule and kit PRs (changes under `rules/` and
