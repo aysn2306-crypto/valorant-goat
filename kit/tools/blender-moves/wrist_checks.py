@@ -54,9 +54,9 @@ def wrist_report(track, first_frame=1, limit=35.0):
                     "worst": worst + first_frame, "degrees": float(sideways[worst])}
             spans.append(span)
             report["faults"].append(
-                "%s wrist bent up to %.0f degrees toward the %s, frames %d to %d (worst at %d)"
-                % (side, abs(span["degrees"]), "little finger" if span["degrees"] > 0 else "thumb",
-                   span["first"], span["last"], span["worst"])
+                f"{side} wrist bent up to {abs(span['degrees']):.0f} degrees toward the "
+                f"{'little finger' if span['degrees'] > 0 else 'thumb'}, "
+                f"frames {span['first']} to {span['last']} (worst at {span['worst']})"
             )
         report[side] = {"sideways": sideways, "back": back, "spans": spans}
     return report
@@ -82,11 +82,11 @@ def print_report(report, first_frame, limit):
     for side in "LR":
         sideways = report[side]["sideways"]
         worst = int(np.argmax(np.abs(sideways)))
-        print("%s wrist: most sideways bend %.0f degrees at frame %d" % (side, abs(sideways[worst]), worst + first_frame))
+        print(f"{side} wrist: most sideways bend {abs(sideways[worst]):.0f} degrees at frame {worst + first_frame}")
     for fault in report["faults"]:
         print("FAULT: " + fault)
     if not report["faults"]:
-        print("no wrist bent sideways past %.0f degrees" % limit)
+        print(f"no wrist bent sideways past {limit:.0f} degrees")
 
 
 def main(argv):
