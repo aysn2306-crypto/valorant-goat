@@ -66,7 +66,7 @@ What we know (12-13 Dec 2026):
   from a `DataTransfer` of `new File([text], name)` and dispatch `change`; reopen the dialog before each upload).
   Project instructions only save through real typing and the Save button (a JS value change doesn't save).
   Take a fresh screenshot before every click: the layout and coordinates move.
-- Never press play on any media in ay's browser (sound on ay's PC). YouTube and TikTok stay closed there too unless ay or the project's rules allow it for a study, muted first.
+- Never press play on any media in ay's browser (sound on ay's PC). YouTube and TikTok stay closed there too unless ay allowed them in that project; then mute the tab before it plays.
 ## 4. Test that it hears before an ear pass counts (once per project, cheap)
 Send one short audio file whose answer numbers can't give away: "What instrument plays the melody at 0:30? Is the
 voice male or female at 0:45? What word is said at 1:10?" Check against the file (your own transcript and band levels).
