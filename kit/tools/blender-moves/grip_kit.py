@@ -285,6 +285,87 @@ def grip(rig, side, c, frame, radii, R=BALL_R, fingers=FINGERS, spread=None, thu
     return gaps
 
 
+PAD = Vector((0.0, 0.0, 1.0))            # pad side of a finger's DEF bone on MPFB/Rigify bodies; the nail is on -Z
+
+
+def pad_angles(rig, side, c, fingers=FINGERS, pad=PAD):
+    """{finger: [degrees per segment]}: how far the pad of each segment is turned away from the ball. 0 = pad flat on
+    the ball, 90 = lying on its side. grip() only measures distance, so a thumb can pass it while twisted: look at
+    the last thumb segment here as well."""
+    out = {}
+    for f in fingers:
+        o = []
+        for n in def_names(side, f):
+            pb = rig.pose.bones[n]
+            h, t = rig.matrix_world @ pb.head, rig.matrix_world @ pb.tail
+            ax = (t - h).normalized()
+            v = c - (h + t) / 2
+            v = v - ax * v.dot(ax)
+            o.append(math.degrees((rig.matrix_world.to_3x3() @ pb.matrix.to_3x3() @ pad).angle(v)))
+        out[f] = o
+    return out
+
+
+def flat_thumb(rig, side, c, frame, radii, spread_deg=55.0, R=BALL_R, pad=PAD, key=True):
+    """Turn the thumb until its pad, not its edge, lies on the ball. Run it after grip().
+
+    spread_deg: angle round the ball from the index fingertip to the thumb tip (Curry about 55, off close-ups).
+    Returns (pad angles per thumb segment, gaps per segment in metres)."""
+    from scipy.optimize import minimize
+    bpy.context.scene.frame_set(frame)
+    pbs = rig.pose.bones
+    ctl, dfn = ctrl_names(side, "thumb"), def_names(side, "thumb")
+    mir = 1 if side == "R" else -1
+    sg = []
+    for k, n in enumerate(ctl):             # bend sign asked of the thumb's own pad: "toward the palm" is wrong for a thumb
+        pb = pbs[n]
+        pb.rotation_mode = "XYZ"
+        d = pbs[dfn[k]]
+        bpy.context.view_layer.update()
+        ax, p = (d.tail - d.head).copy(), d.matrix.to_3x3() @ pad
+        old = pb.rotation_euler.copy()
+        pb.rotation_euler.x += .15
+        bpy.context.view_layer.update()
+        sg.append(1 if ((d.tail - d.head) - ax).dot(p) > 0 else -1)
+        pb.rotation_euler = old
+        bpy.context.view_layer.update()
+    tip = rig.matrix_world @ pbs[def_names(side, "index")[2]].tail - c
+
+    def put(q):
+        pbs[ctl[0]].rotation_euler = (sg[0] * q[0], mir * q[1], mir * q[2])
+        pbs[ctl[1]].rotation_euler = (sg[1] * q[3], mir * q[1] * .35, 0)
+        pbs[ctl[2]].rotation_euler = (sg[2] * q[4], mir * q[1] * .2, 0)
+        bpy.context.view_layer.update()
+
+    def read():
+        return (pad_angles(rig, side, c, ("thumb",), pad)["thumb"],
+                [seg_gap(rig, n, c, radii["thumb"][k], R) for k, n in enumerate(dfn)],
+                math.degrees((rig.matrix_world @ pbs[dfn[2]].tail - c).angle(tip)))
+
+    lim = np.array([(-.5, .7), (-1.1, 1.1), (-1.1, 1.1), (-.15, .7), (-.15, .6)])
+
+    def cost(q):
+        put(q)
+        a, g, sp = read()
+        out = np.maximum(0, np.maximum(lim[:, 0] - q, q - lim[:, 1])).sum()
+        return ((a[2] / 12) ** 2 + (a[1] / 18) ** 2 + (a[0] / 45) ** 2 + .5 * (max(0, g[2]) / .001) ** 2
+                + (max(0, g[1] - .002) / .003) ** 2 + sum((min(0, x) / .0004) ** 2 for x in g)
+                + ((sp - spread_deg) / 5) ** 2 + 60 * out + .3 * (q[1] ** 2 + q[3] ** 2 + q[4] ** 2))
+
+    best = None
+    for y0 in (-.6, .6):
+        for z0 in (.1, .5):
+            r = minimize(cost, [.17, y0, z0, .15, .15], method="Nelder-Mead", options=dict(maxfev=260))
+            best = r if best is None or r.fun < best.fun else best
+    best = minimize(cost, best.x, method="Nelder-Mead", options=dict(maxfev=250))
+    put(best.x)
+    if key:
+        for n in ctl:
+            pbs[n].keyframe_insert("rotation_euler", frame=frame)
+    a, g, _ = read()
+    return a, g
+
+
 def check_grip(gaps, touching=("index", "middle", "ring"), tol=0.003):
     """(ok, notes): no segment inside the ball by more than tol, and the distal pad of each touching finger
     within tol of the surface."""
