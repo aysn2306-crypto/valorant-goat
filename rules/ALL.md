@@ -17,8 +17,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 ## Talking to ay
 - Answer or decision first. Short, plain English, full sentences, no jargon. Words, never only an emoji. Honest verdict before
   agreement; own ideas are welcome, marked as suggestions.
-- ay reads the main chat, not report files. Everything ay must know or answer is in the message itself, with the file attached
-  and the link given. Text to paste goes in a code block. A visual pick comes with something to look at.
+- ay reads the main chat, not report files. Everything ay must know or answer is in the message itself, with only the files ay
+  has to open attached, and the link given. Text to paste goes in a code block. A visual pick comes with something to look at.
 - ay dictates: names come out wrong. Check every name against a real source before it reaches a script, a screen or a build.
 - "update" means one post on every open thread: what is done, what needs ay with links, open picks with a recommendation.
 
@@ -46,7 +46,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 
 ## Building
 - References first: 8 or more real ones for the exact thing, gathered by us, saved as images, open while building. Copy the
-  reference as a whole first, then add our style. When ay names one, study it and show what you found before building.
+  reference as a whole first, then add our style. When ay names one, study it and show what you found
+  before building, on a labelled sheet (source, upload date, timestamp).
 - Lock the plan, make one sample, then the rest. Fix everything known before a build, then build once.
 - Change only what ay asked. What ay liked or didn't mention stays as it is. Before a rebuild, list every past ask for that part
   and check all of them again on the new output: a fixed thing never comes back broken.
@@ -79,7 +80,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - Effort: low for chores; medium for research and studies; high for builds, edits, audits, hard bugs and final assembly. xhigh, max
   or swarms only when ay asks in that message. The main chat sets it without asking.
 - No subagents, workflows or deep research without ay's OK. At most 4 working threads. Warn ay before a job that could eat a big
-  share of the week. Near the 5-hour limit, finish the step, save HANDOFF.md and pause.
+  share of the week. Keep test runs small. Don't start a render or build that can't finish
+  before the 5-hour limit; near the limit, finish the step, save HANDOFF.md and pause.
 
 ## Open these when the job gets there
 | When | Open |

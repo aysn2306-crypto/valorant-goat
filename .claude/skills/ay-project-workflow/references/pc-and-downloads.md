@@ -5,8 +5,8 @@
   without ay.
 - Downloads onto the PC need ay's TYPED OK in the thread (a card tap doesn't count), batched into ONE ask per job with
   the exact words to type and the link.
-- YouTube, TikTok and other video tabs stay closed in ay's browsers (one played sound at ay) unless ay allowed them for this study
-  or the project's rules do; then mute the tab before it plays. Otherwise download in the background with yt-dlp + ffmpeg and
+- YouTube, TikTok and other video tabs stay closed in ay's browsers (one played sound at ay) unless ay allowed them in that
+  project; then mute the tab before it plays. Otherwise download in the background with yt-dlp + ffmpeg and
   delete reference videos after the study. Claude in Chrome: one reused tab per thread, close
   every tab you opened.
 - Blender only headless (`blender.exe -b -P script.py`), never ay's open Blender.
