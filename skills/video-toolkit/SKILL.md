@@ -362,7 +362,7 @@ One `.txt` per scene in `--scene-dir`, one MP3 back per scene with `duration_sec
 label. A brand's voice: `--brand <name>` reads `brands/<name>/voice.json`. `--max-wpm 165` slows rushed takes with pitch-preserving atempo; a cloned voice copies its reference
 clip's pace, so a flat or fast clone needs a better reference (`voice_prosody.py expand`), not a higher
 temperature. For a cloned voice, generate one `.txt` per sentence three times and let `pick_takes.py` choose each
-sentence by pace and pitch spread (the toolkit's CLAUDE.md, "Clone Prosody", has the loop). Speakers: Ryan, Aiden, Vivian, Serena, Uncle_Fu, Dylan, Eric, Ono_Anna, Sohee. Tones: neutral,
+sentence by pace and pitch spread (`docs/voiceover.md` has the loop). Speakers: Ryan, Aiden, Vivian, Serena, Uncle_Fu, Dylan, Eric, Ono_Anna, Sohee. Tones: neutral,
 warm, professional, excited, calm, serious, storyteller, tutorial.
 
 ### Images
@@ -461,7 +461,7 @@ missing and how to fix it; `docs/youtube-upload.md`). `publish_kit.py` writes th
 The routes table at the top says which template fits. Copy to `projects/<name>`, `npm install`, write the config,
 generate per-scene audio, update each scene's `durationSeconds` to `ceil(audio + 2)` (or run
 `uv run tools/sync_timing.py --apply`), `npm run render` from the project directory, then `qc.py --render`.
-Always `<OffthreadVideo>` and `<Audio>` from `remotion`, never a raw `<video>` tag. The toolkit's CLAUDE.md
+Always `<OffthreadVideo>` and `<Audio>` from `remotion`, never a raw `<video>` tag. The toolkit's `docs/toolkit-guide.md`
 holds the full workflow. Cloud GPU setup and endpoint trouble: `.claude/skills/runpod/`, `docs/modal-setup.md`.
 Image edit prompting: `.claude/skills/qwen-edit/`.
 

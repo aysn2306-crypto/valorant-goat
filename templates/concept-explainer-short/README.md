@@ -83,7 +83,7 @@ Generate assets at the matching size: Ideogram `--resolution 1280x720`, LTX `102
 ## Visuals
 
 Generate from the **toolkit root**, save into the project's `images/` and
-`clips/`. The intended split (see CLAUDE.md "FLUX.2 vs Ideogram 4"):
+`clips/`. The intended split (see `docs/image-tools.md`):
 
 ```bash
 # Text-bearing cards (Ideogram 4, JSON captions; 9:16 = --resolution 1440x2560)

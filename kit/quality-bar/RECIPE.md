@@ -68,7 +68,7 @@ almost every graph carries faces. The intro, every section opener and every name
 - No source lines, method lines or codes on screen (they go in the description).
 - Player names always come with their photo: a name alone can read as a placeholder (Valorant draft 1: "something" is a real
   Paper Rex player, but in a text chip it looks unfinished).
-- Photos: sharp press or stock photos from the right team and era, never frames from match video (`rules/ALL.md` real people rule).
+- Photos: sharp press or stock photos from the right team and era, never frames from match video (`rules/VIDEO.md` real people rule).
 
 ## 5. Sound
 

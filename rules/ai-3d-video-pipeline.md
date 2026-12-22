@@ -7,4 +7,4 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - AI 3D sports breakdowns (ay 14 Dec 12:40): the player is a recognisable STYLISED CARTOON of the real player (like
   the Rim & Reason LaMelo reel), never a generic player and never photoreal. Motion is copied from his real reps. Real
   NBA clips are references only and never go in the final video (copyright). No team logos or brand marks.
-- Character likeness comes from sharp still photos (`rules/ALL.md`, real people), fed to the image model as images.
+- Character likeness comes from sharp still photos (`rules/VIDEO.md`, real people), fed to the image model as images.

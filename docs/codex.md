@@ -23,7 +23,7 @@ This does two things:
 
 - The script manages **only** its generated block inside `AGENTS.md`.
 - Manual `AGENTS.md` content outside that block is preserved.
-- The block is derived from `CLAUDE.md` — after `CLAUDE.md` changes, re-run
+- The block is derived from `docs/toolkit-guide.md` — after `docs/toolkit-guide.md` changes, re-run
   `uv run scripts/migrate_to_codex.py --force` to refresh it.
 
 ## Removing

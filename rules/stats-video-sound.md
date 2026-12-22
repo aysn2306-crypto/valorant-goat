@@ -10,7 +10,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - How a clip ends (caster beat, last word, fade) is in `gameplay-clip-editing.md`, section 4.
 
 ## Section 1, music choice
-- **Source: ay's Epidemic Sound account, always first (ay 22 Dec).** The rule is in `rules/ALL.md`, "Music comes from Epidemic
+- **Source: ay's Epidemic Sound account, always first (ay 22 Dec).** The rule is in `rules/VIDEO.md`, "Music comes from Epidemic
   Sound first".
 - **Picks follow a method, never ad-hoc keyword searches (ay 14 Dec 01:10: "u dont just start pulling tracks
   randomly").** (1) Reference first: name the reference bed for each part from ay's creators (MOCH, Jxmy) and measure
@@ -20,7 +20,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   search; a track's Popular Segments shows the part creators use). (3) Fit filter: tempo and palette next to the
   neighbouring chapter's song, drums, brightness and dynamics close to the reference bed, and ay's vetoes (no jazz
   walking bass, flute, pizzicato, comedy or spy feel; ay 14 Dec). (4) The thread downloads the shortlist itself in ONE
-  batch (`rules/ALL.md`, downloads) and measures each file against its reference. (5) GPT picks by ear from the
+  batch (`ay-project-workflow`, section 8) and measures each file against its reference. (5) GPT picks by ear from the
   files, with ay's complaint restated (`gpt-tandem`). (6) Build the swap on the bar grid
   (`<skill>/scripts/songinfo.py`: bar starts, so a cut or jump lands on a downbeat) and check the handover tempo
   (psych 14 Dec: The What at 107.7 BPM cut mid-bar into Radar Focus at 100 BPM, one reason ay heard it as off).

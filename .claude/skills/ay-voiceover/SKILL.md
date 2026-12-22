@@ -11,19 +11,10 @@ description: "ay's voiceover from recording sheet to clean track: mic and OBS se
 
 Paths under psych-video/ and lol-second-goat/ are worked examples from the first two videos; the pack carries them at the same paths (refs delta-03). Copy the method, not the content.
 
-## Live rules (read before anything else in this skill)
-This skill holds the stable steps. Newer rules for it live in the public repo `aysn2306-crypto/valorant-goat`, folder
-`rules/`, on `main` (we merge every change ourselves). At the start of every thread that uses this skill, read `rules/ALL.md`
-and `rules/ay-voiceover.md` and follow them: where they and this file differ, the repo file wins; ay's newest message and
-the project's own RULES.md win over both.
-```bash
-# with the repo clone (usually /home/user/valorant-goat), latest main even if the clone is older:
-git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/ay-voiceover.md
-# no clone in this project:
-curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ay-voiceover.md
-```
-If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
-the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
+## Live rules
+What is newer than this file is in `rules/ay-voiceover.md` of this repo and wins over it. Read it with the skill, from `main`:
+`git -C <clone> show origin/main:rules/ay-voiceover.md` (no clone: the same path on raw.githubusercontent.com, repo
+`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
 Load first: `ay-video-rules` and the current video's skill. Script writing itself is `goat-script`.
 Paths are relative to `/mnt/project-files/`. Full background: `voice-setup/VOICE-PLAN.md` (sections 4, 6, 7).
