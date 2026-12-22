@@ -36,6 +36,8 @@ clones EL4CTEO/blender-skills at commit `ab56338` (v2.0.0) into `third_party/` (
 | `test_foot_checks.py` | proof that `foot_checks` passes a clean stop, reports a 1.2 m slide and reports a third step (no Blender needed) |
 | `wrist_checks.py` | how far each wrist is bent sideways, per frame: a hand can touch the ball with every finger and still look broken because the forearm meets it from an angle a wrist can't reach, and `contact_check` passes it. Plain arrays in, so it runs without Blender; `sample_rig` reads them from a Rigify rig. `python wrist_checks.py shot.blend --rig rig` exits 1 past 35 degrees. Run it over the whole move, then look at each span it names next to real frames |
 | `test_wrist_checks.py` | proof that `wrist_checks` flags a 55 degree sideways bend on either hand in either direction, and passes a wrist bent 70 back (no Blender needed) |
+| `arm_checks.py` | shoulders and elbows past what a body can do, per frame: the upper arm in across the chest or too far behind, the forearm swung further than the upper arm turns, the elbow folded too tight. A tracker that loses an arm behind the body often puts the elbow through the chest while the hand stays in the right place, and the contact and wrist checks pass it. Plain arrays in, so it runs without Blender; `sample_rig` reads them from a Rigify rig. `python arm_checks.py shot.blend --rig rig` exits 1 on a fault. Run it over the whole move, the run up included |
+| `test_arm_checks.py` | proof that `arm_checks` flags each fault on either arm and passes seven real arm positions (no Blender needed) |
 | `contact_check.py` | physics and contact on any move, per frame and between frames, from the evaluated meshes: the ball sinking into a body part, shoe or garment (hands get 1 cm, the rest 0.4 cm, cloth 2.5 cm), body parts cutting through each other, anything under the floor, the ball into the rim, backboard or net cords, the ball speeding up, turning or hanging with nothing touching it, free fall after the release (air drag allowed), the ball on a hand while held, dead or mid-air floor bounces, a foot hovering, a body hanging in the air, the drawn ring's size, the make with its entry angle, the net answering the ball, knees and elbows bending the wrong way. Name every object you have (`--extra` shoes, `--cloth`, `--ring-mesh`, `--board`, `--net`): what was not checked is printed on the SKIP line. Exits 1 on a FAIL; a WARN needs a look. Command below |
 | `test_contact_check.py` | proof that `contact_check` passes a clean held shot that swishes and catches each fault in two faulty scenes, one of them with faults a frame by frame look misses |
 | `net_sim.py` | a cloth net for a made shot: builds a 12-loop net on the ring, lets the keyed ball push through it and bakes it headless into the output blend. See "Net sim" |
@@ -56,6 +58,7 @@ $V test_v4_faults.py     # V4_TEST PASS = every check catches its fault
 $V test_pose_view.py     # POSE_VIEW_TEST PASS
 $V test_foot_checks.py   # FOOT_CHECKS_TEST PASS (plain numpy, any Python works)
 $V test_wrist_checks.py  # WRIST_CHECKS_TEST PASS (plain numpy, any Python works)
+$V test_arm_checks.py    # ARM_CHECKS_TEST PASS (plain numpy, any Python works)
 $V test_contact_check.py # CONTACT_TEST PASS
 $V test_grip_kit.py      # GRIP_TEST PASS
 ```
