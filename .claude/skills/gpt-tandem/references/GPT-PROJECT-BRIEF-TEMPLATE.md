@@ -21,7 +21,7 @@ Copy the video's live rules in plain words, numbered, e.g.:
 4. No unplanned silence; planned drops are short (about 1 s; up to 4-6 s for the one biggest reveal).
 5. The mood follows the script: no hype while the subject is losing; payoffs get their moment.
 6. Voice 13-21 dB over the music; talking clips level with the narration, casters about +2 LU.
-7. Monetisation-safe music only.
+7. Music comes from ay's Epidemic Sound account; suggest tracks from there.
 
 ## Domain primer
 The names, terms and numbers a viewer of this niche knows (from `<video>/PRIMER.md`): players and teams, or products,
