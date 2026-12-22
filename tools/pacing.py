@@ -16,7 +16,7 @@ This module provides the two halves of that fix:
     `--min-tempo` lowers it to as far as 0.7x for voices that rush harder)
 
 Used by voiceover.py and qwen3_tts.py (`--max-wpm`, `--min-tempo`). Comfortable narration
-is ~140-160 wpm; see CLAUDE.md "Speaking Rate Tiers".
+is ~140-160 wpm; see docs/timing.md.
 """
 from __future__ import annotations
 

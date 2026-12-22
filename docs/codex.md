@@ -17,13 +17,13 @@ This does two things:
    discovered dynamically, so newly added toolkit skills are picked up on the next run;
    the script prints exactly what it installed.
 2. **Generates a Codex block in the repository root `AGENTS.md`**, derived from
-   `CLAUDE.md`.
+   `docs/toolkit-guide.md`.
 
 ## The AGENTS.md block
 
 - The script manages **only** its generated block inside `AGENTS.md`.
 - Manual `AGENTS.md` content outside that block is preserved.
-- The block is derived from `CLAUDE.md` — after `CLAUDE.md` changes, re-run
+- The block is derived from `docs/toolkit-guide.md`: after `docs/toolkit-guide.md` changes, re-run
   `uv run scripts/migrate_to_codex.py --force` to refresh it.
 
 ## Removing

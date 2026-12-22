@@ -57,7 +57,7 @@ Every session teaches the toolkit something:
 | **Bugs** | Fix immediately or document in BACKLOG.md |
 | **Ideas** | Capture in BACKLOG.md under appropriate section |
 | **Documentation** | Update relevant skill, command, or docs/ |
-| **Workflow** | Update commands or CLAUDE.md |
+| **Workflow** | Update commands or `docs/toolkit-guide.md` |
 | **Templates** | Add to BACKLOG.md → Templates section |
 
 **Important:** When adding commands, skills, or templates, follow the [Documentation Checklist](../CONTRIBUTING.md#documentation-checklist) to ensure all docs stay in sync.

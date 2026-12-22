@@ -15,19 +15,10 @@ Was `league-clip-editing` (never saved under that name). Built from measured stu
 (ay's notes 11 Dec 21:53, ledger rows T518-T551). Load with `ay-video-rules` and the video's own skill. Open the study
 files; don't work from this summary alone.
 
-## Live rules (read before anything else in this skill)
-This skill holds the stable steps. Newer rules for it live in the public repo `aysn2306-crypto/valorant-goat`, folder
-`rules/`, on `main` (we merge every change ourselves). At the start of every thread that uses this skill, read `rules/ALL.md`
-and `rules/gameplay-clip-editing.md` and follow them: where they and this file differ, the repo file wins; ay's newest message and
-the project's own RULES.md win over both.
-```bash
-# with the repo clone (usually /home/user/valorant-goat), latest main even if the clone is older:
-git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/gameplay-clip-editing.md
-# no clone in this project:
-curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/gameplay-clip-editing.md
-```
-If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
-the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
+## Live rules
+What is newer than this file is in `rules/gameplay-clip-editing.md` of this repo and wins over it. Read it with the skill, from `main`:
+`git -C <clone> show origin/main:rules/gameplay-clip-editing.md` (no clone: the same path on raw.githubusercontent.com, repo
+`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
 ## Files in this skill (open them: they are part of the skill)
 

@@ -2,18 +2,25 @@
 
 Since 20 Dec the skills themselves live in this repo (`.claude/skills/<name>/`, loaded by plain name in any project with
 the repo attached), and the rules that change from week to week live here. A fix reaches every project as soon as the
-PR merges, with no skill upload (`ALL.md`, "Skills live in this repo").
+PR merges, with no skill upload.
+
+## How it is laid out (slimmed 22 Dec: ay "I agree to slim down rules")
+- Each repo's `CLAUDE.md` is the start page: what to read, and which skill for which job. Under 200 lines, no rule text that lives elsewhere.
+- `ALL.md` holds only what every thread needs. `ROBLOX.md` (roblox repo) and `VIDEO.md` (valorant-goat) add what every thread of that
+  kind needs. Together with the start page they stay under about 20,000 characters: a new line replaces an old one or goes in a job's file.
+- Each rule has one home. Other files point to it; they don't repeat it.
+- `PAST-MISTAKES.md`: read before building when the project has no MISTAKES.md.
+- `history/`: old wording, kept and never in force. When you replace a rule's wording, the old line goes there if git alone would hide it.
 
 ## How a thread reads them
 - A start-of-session hook (`.claude/settings.json`, `kit/hooks/live-rules.sh`) prints `ALL.md` from main, but only
   in a session that starts inside the repo. Project threads on claude.ai start one folder up (17 Dec check: no thread
-  got the block), so there the repo CLAUDE.md banner is the route and the thread reads the files itself.
+  got the block), so there the repo CLAUDE.md start page is the route and the thread reads the files itself.
 - `bash kit/tools/self_check.sh` prints the rules version on main, whether the hook fired, which account skills the
   session can load, and a form the thread fills in (skills loaded, rules read). ay's one-paste check uses it.
-- `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` for each skill it loads.
+- `ALL.md` first, in every thread and main chat of every project, then `<skill>.md` with each skill the job needs.
 - Always from `main`, never from a branch or an open pull request.
-- The commands are at the top of every skill (section "Live rules"), and the repo's CLAUDE.md tells any session with
-  this repo attached to read them:
+- The repo's CLAUDE.md tells any session with this repo attached to read them:
 
 ```bash
 # repo attached (latest main even if the clone is older)
@@ -31,6 +38,10 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
 4. The skill's own text.
 
 ## Adding or changing a rule
+Skills and rules change by a small PR that we merge ourselves, never an upload, and ay hears of it only in an "update". If the session's
+permission check refuses the merge, don't look for a way round it: give the PR link in the main chat and ask ay for "merge it". A
+merged skill reaches the next fresh thread; a running thread reads `git show origin/main:.claude/skills/<name>/SKILL.md`.
+
 1. Put ay's rule in the project's RULES.md the same turn (ay's words, date and time).
 2. If it applies beyond one project and passes the public check below, add it here the same day: a dated bullet in
    `ALL.md` (cross-project) or `<skill>.md` (one job), under the section of the skill it changes. Change an old rule in
@@ -52,5 +63,5 @@ git diff origin/main | grep -E '^\+' | grep -vE 'private_hits|STOP: private' | g
 ```
 
 ## Files
-- `ALL.md`: every project, every thread (talking to ay, downloads, real-person images, models, past mistakes).
+- `ALL.md`: every project, every thread (talking to ay, asking, honesty, building, files, ay's PC, models).
 - `<skill>.md`: one per skill (the skills are in `.claude/skills/`), named exactly like the skill. A skill with nothing new says so.

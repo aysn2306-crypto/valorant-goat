@@ -13,19 +13,10 @@ The rule is in `ay-project-workflow` section 8b; this skill is the how. Claude c
 sees the frames it opens, so GPT watches and listens to files and points; Claude checks every point on a frame, a
 transcript or a measurement before it counts. GPT is never proof.
 
-## Live rules (read before anything else in this skill)
-This skill holds the stable steps. Newer rules for it live in the public repo `aysn2306-crypto/valorant-goat`, folder
-`rules/`, on `main` (we merge every change ourselves). At the start of every thread that uses this skill, read `rules/ALL.md`
-and `rules/gpt-tandem.md` and follow them: where they and this file differ, the repo file wins; ay's newest message and
-the project's own RULES.md win over both.
-```bash
-# with the repo clone (usually /home/user/valorant-goat), latest main even if the clone is older:
-git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/gpt-tandem.md
-# no clone in this project:
-curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/gpt-tandem.md
-```
-If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
-the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
+## Live rules
+What is newer than this file is in `rules/gpt-tandem.md` of this repo and wins over it. Read it with the skill, from `main`:
+`git -C <clone> show origin/main:rules/gpt-tandem.md` (no clone: the same path on raw.githubusercontent.com, repo
+`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
 What we know (12-13 Dec 2026):
 - It passed a picture test: 15 of 15 picture events in a 42 s clip within 0.5-1 s, screen text word for word, one
@@ -75,7 +66,7 @@ What we know (12-13 Dec 2026):
   from a `DataTransfer` of `new File([text], name)` and dispatch `change`; reopen the dialog before each upload).
   Project instructions only save through real typing and the Save button (a JS value change doesn't save).
   Take a fresh screenshot before every click: the layout and coordinates move.
-- Never press play on any media in ay's browser (sound on ay's PC). Never open YouTube or TikTok there.
+- Never press play on any media in ay's browser (sound on ay's PC). YouTube and TikTok stay closed there too unless ay or the project's rules allow it for a study, muted first.
 ## 4. Test that it hears before an ear pass counts (once per project, cheap)
 Send one short audio file whose answer numbers can't give away: "What instrument plays the melody at 0:30? Is the
 voice male or female at 0:45? What word is said at 1:10?" Check against the file (your own transcript and band levels).

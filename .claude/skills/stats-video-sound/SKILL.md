@@ -11,19 +11,10 @@ description: "Music and sound mix for ay's videos: music beds, ducking, drops, c
 
 Paths under psych-video/ and lol-second-goat/ are worked examples from the first two videos; the pack carries them at the same paths (refs delta-03). Copy the method, not the content.
 
-## Live rules (read before anything else in this skill)
-This skill holds the stable steps. Newer rules for it live in the public repo `aysn2306-crypto/valorant-goat`, folder
-`rules/`, on `main` (we merge every change ourselves). At the start of every thread that uses this skill, read `rules/ALL.md`
-and `rules/stats-video-sound.md` and follow them: where they and this file differ, the repo file wins; ay's newest message and
-the project's own RULES.md win over both.
-```bash
-# with the repo clone (usually /home/user/valorant-goat), latest main even if the clone is older:
-git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/stats-video-sound.md
-# no clone in this project:
-curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/stats-video-sound.md
-```
-If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
-the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
+## Live rules
+What is newer than this file is in `rules/stats-video-sound.md` of this repo and wins over it. Read it with the skill, from `main`:
+`git -C <clone> show origin/main:rules/stats-video-sound.md` (no clone: the same path on raw.githubusercontent.com, repo
+`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
 Load first: `ay-video-rules` and the current video's skill. Sound effects: none unless ay asks for one by name (RULES.md
 section 8), and never one picked unheard.
@@ -69,7 +60,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
   options for ay, "we just run a GPT study"; GPT leads all music and sound, Claude builds what GPT specifies and
   measures it). No type beats with voice tags.
 - **Source: ay's Epidemic Sound account, always first (ay 22 Dec: "We have epidemic sound").** The thread downloads the
-  shortlist through ay's signed-in Chrome (`rules/ALL.md`, "Downloads and fetching"). It clears a video only while a plan
+  shortlist through ay's signed-in Chrome (`ay-project-workflow`, section 8). It clears a video only while a plan
   is active at upload and the channel is covered, so check both before posting.
 - **Monetisation (ay 11 Dec): ay wants to monetise soon.** Songs made on Suno's free plan can't be monetised, even after
   upgrading (the psych beds are free-plan Suno). Fallbacks, only when ay asks or Epidemic has nothing that fits:

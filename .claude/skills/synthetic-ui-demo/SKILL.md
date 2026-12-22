@@ -81,10 +81,10 @@ and the default values to show.
 - Write one line per scene, **split at sentences** (one `.txt` per phrase), and generate the audio first
   (`voiceover.py --scene-dir ...`). Three takes and `tools/pick_takes.py` beat a single take plus `--max-wpm`: a
   clone copies its reference clip's pace and flatness, so if the lines come out rushed or monotone fix the clip with
-  `tools/voice_prosody.py expand` rather than stretching the output (see "Clone Prosody" in CLAUDE.md). Read the
+  `tools/voice_prosody.py expand` rather than stretching the output (see `docs/voiceover.md`). Read the
   measured durations, and `tools/captions.py` for word timings.
 - Size each scene to its line plus a beat, and keep a header comment listing each line's start and length. That
-  comment is the source of truth (see "Audio-Anchored Timelines" in CLAUDE.md).
+  comment is the source of truth (see `docs/timing.md`).
 - Everything is a frame constant at the top of the scene file: cursor keyframes, `CLICKS`, camera keyframes,
   UI state switches (`frame >= C.save` shows the dialog). Export the click frames so the parent can place click SFX.
 - **Look the frames up from the narration, don't hand-set them.** `voice()` (`lib/components/cues.ts`; the

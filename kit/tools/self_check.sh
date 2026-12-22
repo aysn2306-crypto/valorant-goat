@@ -15,7 +15,7 @@ echo "1. Live rules (repo rules/ on main)"
 if [ -n "$repo" ] && timeout 10 git -C "$repo" fetch -q origin main 2>/dev/null; then
   git -C "$repo" log -1 --format='   rules version: %h, changed %cd (%s)' --date=format:'%d %b %H:%M' origin/main -- rules/
   echo "   repo clone: $repo"
-  files=$(git -C "$repo" ls-tree --name-only origin/main rules/ | sed 's#rules/##; s/\.md$//' | grep -vx -e ALL -e README | tr '\n' ' ')
+  files=$(git -C "$repo" ls-tree --name-only origin/main rules/ | sed 's#rules/##; s/\.md$//' | grep -vx -e ALL -e README -e history | tr '\n' ' ')
   echo "   per-skill rules files: $files"
 elif curl -fsSL -o /dev/null https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md 2>/dev/null; then
   echo "   repo NOT attached here; rules readable from GitHub (raw). Attach the repo for the full kit."
@@ -28,7 +28,7 @@ if [ -n "$repo" ] && [ "${CLAUDE_PROJECT_DIR:-}" = "$repo" ]; then
   echo "   this session started inside the repo: the hook fires; a LIVE RULES block should be in context."
 else
   echo "   this session did NOT start inside the repo (start folder: ${CLAUDE_PROJECT_DIR:-not set}),"
-  echo "   so the hook does not fire here. The repo CLAUDE.md banner is the route: the thread must read"
+  echo "   so the hook does not fire here. The repo CLAUDE.md start page is the route: the thread must read"
   echo "   rules/ALL.md itself (git -C <clone> show origin/main:rules/ALL.md)."
 fi
 echo

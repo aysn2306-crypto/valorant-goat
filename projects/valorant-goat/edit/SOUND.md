@@ -34,7 +34,7 @@ top video essays) refines the cue sheet at the bottom; until it lands those cues
 | Need | Source | Tool |
 | --- | --- | --- |
 | Specific SFX (whoosh, card slide, impact, riser, shimmer, ticks) | Freesound, CC0 | `tools/audio/sfx_source.py search "short soft whoosh" --max-duration 1` then `get fs:<id> --out-dir video/public/sfx` |
-| Music beds | ay's Epidemic Sound account, always first (ay 22 Dec) | ay's signed-in Chrome, steps in `rules/ALL.md` |
+| Music beds | ay's Epidemic Sound account, always first (ay 22 Dec) | ay's signed-in Chrome, steps in `ay-project-workflow` section 8 |
 | Extra SFX; music only if Epidemic has nothing that fits | Mixkit (free licence) | `tools/audio/mixkit_fetch.py list music cinematic`, then `get <url> --out video/public/music` |
 | Already in the project | Pixabay SFX pack | `video/public/sfx/` (CREDITS.md) |
 

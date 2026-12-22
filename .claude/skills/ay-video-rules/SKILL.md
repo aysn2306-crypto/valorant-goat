@@ -11,22 +11,11 @@ description: "Load with the job's own skill in every Mister Poppins video thread
 
 Paths under psych-video/ and lol-second-goat/ are worked examples from the first two videos (refs delta-03 carries them). Copy the method, not the content.
 
-## Live rules (read before anything else in this skill)
-This skill holds the stable steps. Newer rules for it live in the public repo `aysn2306-crypto/valorant-goat`, folder
-`rules/`, on `main` (we merge every change ourselves). At the start of every thread that uses this skill, read `rules/ALL.md`
-and `rules/ay-video-rules.md` and follow them: where they and this file differ, the repo file wins; ay's newest message and
-the project's own RULES.md win over both.
-```bash
-# with the repo clone (usually /home/user/valorant-goat), latest main even if the clone is older:
-git -C /home/user/valorant-goat fetch -q origin main && git -C /home/user/valorant-goat show origin/main:rules/ALL.md origin/main:rules/ay-video-rules.md
-# no clone in this project:
-curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ALL.md https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/rules/ay-video-rules.md
-```
-If neither works, say so in your first reply and work from this file; never carry on as if you had read them. Name
-the rules files you read in your first reply. New rules go in the repo, not in this file (`rules/README.md` says how).
+## Live rules
+What is newer than this file is in `rules/ay-video-rules.md` of this repo and wins over it. Read it with the skill, from `main`:
+`git -C <clone> show origin/main:rules/ay-video-rules.md` (no clone: the same path on raw.githubusercontent.com, repo
+`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
-ay's newest explicit message wins over anything here. When ay gives a new rule, add it to
-`/mnt/project-files/RULES.md` the same turn and tell the coordinator, so this skill can be updated.
 Facts about one video (title, current draft, cut state) live in that video's own skill.
 File paths below are relative to `/mnt/project-files/` unless they say otherwise.
 
@@ -38,90 +27,39 @@ File paths below are relative to `/mnt/project-files/` unless they say otherwise
 - `<skill>/references/TOOLBOX.md`: the files bundled in this skill, the measuring tools and which skill carries each,
   and where to look things up. Open it before picking a tool or a reference.
 
-## 0. Start of every thread (do all of it before any work)
+## 0. Start of every video thread
+The start page (the repo's `CLAUDE.md`) has the order and the table of which skill each job loads; `rules/ALL.md` has talking to ay,
+questions, honesty, files, the PC and models. Neither is repeated here. On top of them, a video thread:
+1. Loads the current video's own file, `<video>/VIDEO-SKILL.md` in the shared folder (made from
+   `<skill>/references/VIDEO-SKILL-TEMPLATE.md` once its plan is locked).
+2. Reads its row in `KNOW-HOW.md` and opens every file that row names. Skills load with the Skill tool, never from a shared-folder copy.
+3. Opens its first reply with: `Skills loaded: <names> · Files opened: <paths>`, only what was really loaded or opened.
 
-1. Load skills with the Skill tool, by the job:
-   - every thread: `ay-project-workflow` FIRST (ay's rules for every project, HANDOFF.md
-     included), then this skill + the current video's own file (`<video>/VIDEO-SKILL.md` in the shared folder, made
-     from `<skill>/references/VIDEO-SKILL-TEMPLATE.md` once its plan is locked; the old psych video used a saved skill)
-   - script: `goat-script` (run the shared-folder `skills/goat-script/check.py`)
-   - first day of a new project: `video-project-bootstrap`; start of a new video:
-     `new-video-kickoff`
-   - data, models, fact checks for any field: `stats-data-sources`
-   - working with GPT-6.3 Astra (packs, ChatGPT Project, Chrome): `gpt-tandem`
-   - title, description, chapters, thumbnail prompts, comments: `ay-video-packaging`
-   - graph, card or source page: `stats-graph-build` + built-in `dataviz`; a NEW reference: also
-     `video-reference-study`
-   - gameplay clips: `gameplay-clip-editing` (was league-clip-editing)
-   - music, drops, clip audio, loudness: `stats-video-sound`
-   - recording sheet, takes, re-records: `ay-voiceover`
-   - any draft, rebuild or scene fix: `ay-draft-fix-gate`
-   - review: `video-council`
-   - Remotion: the repo's `remotion` / `remotion-official` skills
-   - ay going to sleep or away for hours: `overnight-run`
-   Never read a shared-folder SKILL.md copy instead.
-2. Read `RULES.md` in full, then your row in `KNOW-HOW.md`, and open every file that row names. Where a row names a
-   skill's SKILL.md in the folder, load the account skill with the Skill tool instead.
-3. First reply opens with: `Skills loaded: <names> · Files opened: <paths>`. Name only what you really loaded or opened.
-4. Check project memory before asking ay anything.
-
-## 1. Talking to ay
-
-- Questions, judgement calls and answers reach the **main project chat through the coordinator** the same turn, never only inside a thread.
-- Always answer in words. Never an emoji alone.
-- Honest verdict first on ay's ideas (good / weak / wait, and why). Once ay decides, do it; don't argue it back down.
-- Only real creative choices go to ay, with a recommendation. Never ask "go" on a process step.
-- **"Waiting on you" list:** every open question, card, pop-up, typed OK and keep/cut call is on the main chat's one
-  numbered list, with a thread link, until ay answers (`rules/ALL.md`, "Nothing waiting on ay gets missed"). Give the
-  coordinator your items in that shape, the same turn.
+## 1. Video-only lines on talking to ay
 - When a reference is discussed, show the reference image.
-- Never say done, used or studied unless the file is in `/mnt/project-files` and you opened it. Say where every input came from.
-- Shortcuts: take a clearly better route without asking, but say up front what you did differently from the ask and
-  why. When ay names a method ("watch tutorials", "only edit that part"), do it exactly that way.
-- ay talks by voice: check every name on a real source for the field (Liquipedia, Leaguepedia, vlr.gg; the maker's
-  page for gear) before it reaches a script or the screen.
+- Names: check on the field's own source (Liquipedia, Leaguepedia, vlr.gg; the maker's page for gear).
 
 ## 2. Working rules
-
-- **Model (ay 21 Dec):** Opus 5.6 (`claude-opus-5-6`) for every thread, Blender, hero graphics and scripts included. Never
-  Fable 5.2, never Opus 5.5 (`rules/ALL.md`, Models). Effort: low chores; medium research, clip logging,
-  studies, upload text; high scripts, graphics, edits, renders, audits, model/stat maths and final-draft
-  assembly. No xhigh or max unless ay asks for it in that message (ay 21 Dec).
-- No subagents or deep research without ay's OK (the council skill counts as OK when ay asks for a council).
-- At most 4 working threads. Cap review loops at about 3 rounds. Never go idle: use waits for prep and reference work.
-- **No length target.** Never cut anything to hit a runtime on your own. A length or trim target only counts when ay
-  gives it; trims are proposals, and ay decides every cut.
-- **ay's ideas go into the next build by default (ay 12 Dec).** Log every idea in the video's `AY-IDEAS-AUDIT.md` the
-  moment it's given and build it; if a fact blocks it as said, build the closest true version and say so in one line.
-  Only a real fork is a question. A recommendation to cut is a question; the idea stays in until ay answers.
-- Every note ay gives is logged the same day in that draft's `AY-NOTES-*.md` (and the video's ledger), and every new
-  kind of mistake becomes a line in `quality-bar/QA-GATE.md` (and a check in `qa_gate.py` where a machine can see it).
-- **Fix everything before building.** Research, script, graphs, clips and downloads are done first; then ONE build,
-  one version only, never two variants for ay to compare (unless ay asks).
+- **No length target.** Never cut anything to hit a runtime. A length or trim target counts only when ay gives it; trims are
+  proposals, and ay decides every cut.
+- Log every idea in the video's `AY-IDEAS-AUDIT.md` the moment ay gives it, and build it into the next draft.
+- Log every note the same day in that draft's `AY-NOTES-*.md` and the video's ledger. A new kind of mistake becomes a line in
+  `quality-bar/QA-GATE.md`, and a check in `qa_gate.py` where a machine can see it.
+- Research, script, graphs, clips and downloads are finished first; then ONE build, one version, never two variants to compare
+  unless ay asks. The council skill counts as ay's OK for its reviewers when ay asks for a council.
 
 ## 3. Reading ay's notes
-
 1. Read each note literally. If it can mean two things, keep what ay didn't clearly name and ask.
 2. Confirm WHICH graph or clip by its timestamp in the draft ay watched before changing anything.
-3. **Change only what ay names.** A one-word label fix changes that label, not the graph. A 5 s fix renders those
-   seconds, not 30 s around them. Nothing ay liked gets "improved". Free changes only on drafts ay hasn't watched.
-4. **Regression rule:** a fix ay asked for never comes back. Restore anything that changed without being asked.
+3. **Change only what ay names.** A one-word label fix changes that label, not the graph. A 5 s fix renders those seconds, not
+   30 s around them. Free changes only on drafts ay hasn't watched.
+4. Restore anything that changed without being asked.
 
-## 4. Files and ay's PC
-
-- One home: `/mnt/project-files`. Anything made or downloaded on the PC is copied there (one folder per source) and
-  gets an `INDEX.md` line before any thread relies on it. Never depend on a file only on the PC or only in your container.
-- A full shared folder refuses writes silently: check space first, re-read what you wrote. Archive to ay's PC before
-  deleting anything worth keeping (ay-project-workflow section 7).
-- PC work (YouTube, downloads, local files) runs in the background: never take focus (ay games on it), never
-  `Start-Process`/`start`. Folders: Documents and Videos, approved once on day one (video-project-bootstrap); no other
-  folder request without ay. Downloads: `Videos\ref-downloads\<video>\` (an SSD folder only once ay names it).
-- **Downloads need ay's typed OK in the thread.** Batch every download for a job into ONE ask, listed before the build
-  (line, link, in/out, reason), with the exact words ay types.
+## 4. Files
+- Folders on ay's PC: Documents and Videos, approved once on day one. Downloads: `Videos\ref-downloads\<video>\` (an SSD folder only
+  once ay names it). The one download ask lists each line, link, in/out and reason, before the build.
 - Big files: commit to the PC in ~25 MB `zip -0` parts + JOIN .bat; stage from the PC under 400 MB; verify by decoded
   stream MD5. Third-party footage or frames never go in the public repo.
-- Outside AI watchers (GPT-6.3 Astra): a pointer only, never proof of motion, timings, sound, facts or judgements.
-  Packs and Chrome use as in ay-project-workflow 8b.
 
 ## 5. Script and voice
 

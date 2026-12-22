@@ -71,7 +71,7 @@ No API keys needed. Edit `src/config/sprint-config.ts` to customize content.
 
 ## Optional: Codex Setup
 
-If you use Codex instead of Claude Code, install the toolkit's Codex-compatible wrappers and regenerate `AGENTS.md` from `CLAUDE.md`:
+If you use Codex instead of Claude Code, install the toolkit's Codex-compatible wrappers and regenerate `AGENTS.md` from `docs/toolkit-guide.md`:
 
 ```bash
 uv run scripts/migrate_to_codex.py --force
@@ -89,8 +89,8 @@ Important:
 
 1. The script manages only a generated block inside the repository root `AGENTS.md`.
 2. Manual `AGENTS.md` content outside that block is preserved.
-3. The generated block is derived from `CLAUDE.md`.
-4. Re-run `uv run scripts/migrate_to_codex.py --force` after updating `CLAUDE.md`.
+3. The generated block is derived from `docs/toolkit-guide.md`.
+4. Re-run `uv run scripts/migrate_to_codex.py --force` after updating `docs/toolkit-guide.md`.
 
 To remove the installed toolkit skills later:
 
@@ -108,7 +108,7 @@ If you use Kiro CLI instead of Claude Code, install the toolkit's Kiro-compatibl
 uv run scripts/migrate_to_kiro.py --force
 ```
 
-This installs the toolkit skills and slash-command wrappers into `~/.kiro/skills` and generates `.kiro/steering/video-toolkit.md` from `CLAUDE.md`. `/video`, `/setup`, etc. then work as Kiro slash commands from any directory. See [docs/kiro.md](kiro.md) for details, and re-run with `--force` after `CLAUDE.md` changes. To remove:
+This installs the toolkit skills and slash-command wrappers into `~/.kiro/skills` and generates `.kiro/steering/video-toolkit.md` from `docs/toolkit-guide.md`. `/video`, `/setup`, etc. then work as Kiro slash commands from any directory. See [docs/kiro.md](kiro.md) for details, and re-run with `--force` after `docs/toolkit-guide.md` changes. To remove:
 
 ```bash
 uv run scripts/migrate_to_kiro.py --reset

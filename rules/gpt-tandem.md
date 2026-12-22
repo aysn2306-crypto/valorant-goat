@@ -29,7 +29,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 
 ## Section 3, talking to GPT in ay's Chrome
 - GPT can browse a music library (Epidemic) and read tags, but it can't hear previews there (13-14 Dec). An ear pick
-  needs the songs as files in a pack (section 2); the thread downloads them itself (`rules/ALL.md`, downloads).
+  needs the songs as files in a pack (section 2); the thread downloads them itself (`ay-project-workflow`, section 8).
 
 ## Added 14 Dec
 - (ay 14 Dec) Images and text sources are uploaded by Claude in ay's Chrome (section 2b above); only video and audio
@@ -46,3 +46,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - Send the complete draft with picture and sound and a fixed question list: slow starts, badly timed subtitles, repeated
   points, music against picture. Ask for times. Check every claim on the file before acting on it, since some will be wrong.
   Music alone is not enough to judge music.
+
+## Who hands over the files (ay 21 Dec 18:25)
+- Try to hand GPT and Claude Design the files ourselves from ay's Chrome first. ay drags files in only where that fails. This wins over every
+  older line that starts with ay dragging a pack in.

@@ -248,5 +248,5 @@ final_audio = CompositeAudioClip([music] + vo)
 
 - Runnable example — short ad-style spot: `examples/quick-spot/build.py`
 - Spec-driven charts with author-written overlays: `examples/data-viz-chart/README.md`; `build.py` delegates to `tools/data_video.py`
-- Audio-anchored timelines: `CLAUDE.md → Video Timing → Audio-Anchored Timelines`
+- Audio-anchored timelines: `docs/timing.md`, audio-anchored timelines
 - Related skills: `ltx2`, `ffmpeg`, `remotion`

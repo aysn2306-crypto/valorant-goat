@@ -73,7 +73,7 @@ git commit -m "Sync official Remotion skills ($(git -C /tmp/remotion-skills rev-
 When the automated PR arrives:
 1. Skim the diff for any breaking changes
 2. Grep the diff for `OffthreadVideo` / `@remotion/media` — the toolkit deliberately stays on
-   `<OffthreadVideo>` / `<Audio>` from `remotion` (see CLAUDE.md "Media"); upstream teaches
+   `<OffthreadVideo>` / `<Audio>` from `remotion` (see `docs/toolkit-guide.md`, Remotion Media); upstream teaches
    `@remotion/media`. That is a known, accepted divergence, not a reason to block the sync.
 3. Check if new guidance overlaps with our toolkit skill (unlikely but possible)
 4. Merge if everything looks good

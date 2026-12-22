@@ -32,7 +32,7 @@ showed it), so an agent can choose the others and two videos for one person don'
 
 A kit's `voice` can be a clone: `{"provider": "qwen3", "refAudio": "voice/ref.wav", "refText": "exact transcript",
 "maxWpm": 150, "minTempo": 0.8}`, with the reference inside the kit. A clone copies its reference's pace, so slow
-a presenter-paced recording with `voice_prosody.py expand --tempo 0.8` first (CLAUDE.md, "Clone Prosody").
+a presenter-paced recording with `voice_prosody.py expand --tempo 0.8` first (`docs/voiceover.md`).
 
 The kit's colours (its `brand.json`, else the named brand's) set the accent and the ground of the video:
 headline accent bars, and the local backgrounds that `text` scenes and scenes with no visual get.

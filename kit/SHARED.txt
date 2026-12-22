@@ -2,6 +2,7 @@
 # Only things with nothing private or Roblox-only in them belong here (valorant-goat is public).
 rules/ALL.md
 rules/README.md
+rules/PAST-MISTAKES.md
 rules/ay-project-workflow.md
 rules/gpt-tandem.md
 rules/overnight-run.md
