@@ -113,8 +113,8 @@ with their usernames, never invented ones.
    (`stats-graph-build` step 1). No reference, no graphic.
 4. **Footage list:** each named play or moment with its source and how its second is found
    (`gameplay-clip-editing`); one batched download ask for all of it, with the exact words ay types.
-5. **Music and sound:** music source and licence (monetisation-safe first; GPT picks by ear from files with the
-   method in `stats-video-sound` step 1, ay gets the verdict),
+5. **Music and sound:** music from ay's Epidemic Sound account (plan active, channel covered; GPT picks by ear
+   from files with the method in `stats-video-sound` step 1, ay gets the verdict),
    one song per chapter, no bed under gameplay, whether any sound effect is allowed (none unless ay names it; never
    one picked unheard). `stats-video-sound`.
 6. **Title and thumbnail direction:** 3-5 title drafts and 2-3 thumbnail concepts with real reference thumbnails
