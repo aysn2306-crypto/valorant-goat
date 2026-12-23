@@ -95,6 +95,18 @@ def parse_stats(html):
     return rows
 
 
+def stage_rows(event_id, series_id):
+    """Every row of one stage table. vlr.gg splits long tables into pages (LOCK//IN 2023 has two)."""
+    url, rows = f"https://www.vlr.gg/event/stats/{event_id}/?series_id={series_id}", []
+    page = 1
+    while True:
+        html = _get(url if page == 1 else f"{url}&page={page}")
+        rows += parse_stats(html)
+        if HP(html).css_first('link[rel="next"]') is None:
+            return rows
+        page += 1
+
+
 def main():
     ev_rows, st_rows, stat_rows, sd_rows, m_rows = [], [], [], [], []
     for n, (eid, year, tier) in enumerate(EVENTS, 1):
@@ -105,11 +117,10 @@ def main():
             ev_rows.append({"event_id": eid, "name": info, "year": year, "tier": tier})
             for s in stages:
                 st_rows.append({"event_id": eid, **s})
-                html = _get(f"https://www.vlr.gg/event/stats/{eid}/?series_id={s['stage_id']}")
-                for r in parse_stats(html):
+                for r in stage_rows(eid, s["stage_id"]):
                     stat_rows.append({"event_id": eid, "stage_id": s["stage_id"], "stage": s["stage"], **r})
             if not stages:
-                for r in parse_stats(_get(f"https://www.vlr.gg/event/stats/{eid}/?series_id=all")):
+                for r in stage_rows(eid, "all"):
                     stat_rows.append({"event_id": eid, "stage_id": "all", "stage": "all", **r})
             sd = cached("vlr_standings2", str(eid), lambda: (time.sleep(DELAY), [
                 {"stage": st.stage_name, "place": e.place, "team_id": e.team.id if e.team else "",

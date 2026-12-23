@@ -1,0 +1,40 @@
+# Algorithm v4 (23 Dec 2026). Test version: not approved, not used by the video until ay signs it off.
+# Run: python -m scoring.score_v4 --manual DIR --extra-dir DIR --out DIR
+approved: false
+version: 4
+
+categories:            # sums to 100
+  trophies: 30
+  job: 30              # individual play; for an in-game leader part of it is judged on calling
+  big_games: 16
+  team_impact: 14
+  peak_longevity: 10
+
+trophies:
+  # One title's value = the mix below. Every input is relative to an average Masters (= 1).
+  mix: {difficulty: 0.3333, fans: 0.3333, perceived: 0.3333}
+  perceived_mix: {viewers: 0.5, prize: 0.5}
+  points_per_masters: 60
+  regional_perceived: 0.36  # mean of 0.41 (351k mean peak of the 2026 Stage 1 finals) and 0.31 (250,000 of about 800,000 USD)
+  regional_weight: 0.5     # halves regional titles, to about 0.22 of a Masters; fans say 0.25. 1.0 = full mix
+  first_strike: true       # 2020 regional finals count as regional titles
+  # What a lost final or a semi-final is worth: Riot's own prize split (2nd's prize / 1st's prize, and so on)
+  place_share:
+    champions: {1: 1.0, 2: 0.40, 3: 0.25, 4: 0.13, 5-6: 0.085, 7-8: 0.05, 9-12: 0.03, 13-16: 0.02}   # 2024-2026 pages
+    masters: {1: 1.0, 2: 0.52, 3: 0.33, 4: 0.20, 5-6: 0.13, 7-8: 0.09, 9-12: 0.05, 13-16: 0.03}      # mean of 7 Masters pages
+    regional: {1: 1.0, 2: 0.65, 3: 0.40, 4: 0.25}   # 2025 and 2026 Stage 2 pages
+  recency: {2020: 0.80, 2021: 0.85, 2022: 0.90, 2023: 0.95, 2024: 1.00, 2025: 1.05, 2026: 1.10}
+  min_share_of_maps: 0.5
+  # Every starter gets the whole trophy. Standing out adds to it, nothing takes away from it.
+  share: {base: 1.0, standout_max: 0.25, leader_bonus: 0.125, k_rounds: 300}
+
+job:
+  mix: {rating: 0.40, adr: 0.15, opening: 0.15, clutch: 0.15, team_play: 0.15}
+  leader_calling_share: 0.5
+  k_rounds: 1000
+  calling_k_matches: 40
+
+big_games: {play: 0.5, results: 0.5, k_rounds: 1000, k_series: 20}
+team_impact: {ridge: 12}
+peak_longevity: {best_12_months: 0.5, international_events: 0.5, k_rounds: 400}
+robustness: {runs: 1000, max_weight_change: 0.30}

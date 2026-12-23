@@ -3,7 +3,7 @@
 ay paused this video to make a League one first. Everything below is committed. Nothing is running.
 
 ## State
-- **Data: done.** 106 counted VCT events (2021-2026), 10,348 player-stage stat rows, 4,073 matches, placements/IGL/MVP for a 212-player pool (300+ Champions/Masters rounds).
+- **Data: done.** 106 counted VCT events (2021-2026), 10,429 player-stage stat rows, 4,073 matches, placements/IGL/MVP for a 218-player pool (300+ Champions/Masters rounds).
   - Code: `data/pull_all.py` (event stats/standings/matches), `data/pull_players.py` (placements, Liquipedia roles, MVPs).
   - CSVs: `data/csv/`.
   - Raw cache: `/mnt/project-files/valorant-goat/data/raw` (a rerun is free).
