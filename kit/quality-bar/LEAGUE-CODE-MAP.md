@@ -5,8 +5,9 @@ timing; it comes from the handoff pack's `next-refs-delta-12*` zips). Read its `
 without those files is on repo branch `claude/project-thread-0s8qzs`, folder `projects/lol-second-goat/video/`, for reading
 only: it stops at `Cannot find module './vo-timing.json'`.
 
-The whole cut is `src/draft/Draft.tsx` (component `Draft`): one timeline of every line and what it shows. Copy a component,
-swap its data, keep its motion and look, and still build it next to the reference frame it copies (RECIPE.md step 2).
+The whole cut is `src/draft/Draft.tsx` (component `Draft`): one timeline of every line and what it shows. Take the
+machinery from it (timing, camera, rings, labels), not the scenes: a new video doesn't show League's set pieces, titles or look again
+(RECIPE.md step 0). Each new graph is built next to its own pro reference frame (RECIPE.md step 2).
 
 | File (`src/draft/` unless noted) | Components | What it is in the League video |
 |---|---|---|

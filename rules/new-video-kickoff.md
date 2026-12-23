@@ -10,8 +10,9 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 
 ## Step 6.2, a picture for every line (ay 14 Dec)
 - Every beat sheet row names what is on screen, the reference frame it copies and the clip, photo or page file behind
-  it (`kit/quality-bar/RECIPE.md` step 1). "Text card" is only allowed where ay asked for one. Graphs start from the
-  League and psych components (`LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` in `kit/quality-bar/`) with the data swapped.
+  it (`kit/quality-bar/RECIPE.md` step 1). "Text card" is only allowed where ay asked for one. Graphs start from
+  a pro reference frame. The beat sheet opens with the list of set pieces the channel has already shown, and uses none of them
+  (`kit/quality-bar/RECIPE.md` step 0).
 
 ## Before the plan is locked: see the level, plan the pictures (21 Dec)
 - Open both galleries (`quality-bar/league-build/GALLERY.jpg`, `quality-bar/psych-build/GALLERY.jpg`) and the League floor sheet

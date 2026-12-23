@@ -8,17 +8,26 @@ Written 14 Dec 2026 from the files that made the League video (opened, not remem
 The League video was not good at draft 1. It got there through 26 drafts, and every note ay gave became a rule. This recipe puts
 those rules before draft 1, so a new video starts where League ended, not where it started.
 
-## 0. Start from the builds that run, not from an empty Remotion project
+**League is the quality bar, never the template (ay 23 Dec).** Every video gets its own look, its own graphics and its own lines. Until
+23 Dec this file said to copy League's components and swap the data. Valorant draft 2 did that: ten of its graphics were League's with new
+names, and it still passed every check.
+
+## 0. Take the machinery from the builds that run, never the scenes
 
 - Both past videos' Remotion projects are in the shared folder, ready to run: `quality-bar/league-build/` and
   `quality-bar/psych-build/` (private zips delta-12 and delta-13 of the handoff pack). Open `GALLERY.jpg` in each first: that is
   the level draft 1 has to match. Then follow `RUN.md`: copy the build to the container's disk, `npm ci`, draw a few stills.
-- `LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` say which file draws which graph. Copy the component into the new video's own
-  Remotion project, swap the data and the photos, keep the motion.
+- **Take:** voice cue timing, camera moves, easing, photo rings, label fitting, footage and sound handling, render settings.
+  `LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` say which file holds what.
+- **Never take:** a whole scene, its title, its layout, the order of the chapters or a line of the script. If a viewer of the last video would
+  say "I've seen this one", it is a copy. A graph type can come back (a line chart is a line chart) when it is built from a new pro reference.
+- **List what is used up before the beat sheet.** Open each `GALLERY.jpg` and the past scripts and write down every set piece the channel has
+  shown: quote bubbles, the parts cards, trophy value bars, one trophy split five ways, the trophy cabinet climb, roll the dice, the
+  pyramid, what it takes. None of them goes in the new beat sheet unless ay asks for it or it is a deliberate callback.
 - The code alone is not enough. A bare checkout of the League branch does not compile (its voice timing, faces and logos were
   never public); found 21 Dec by running it. If the builds are missing, get the delta-12 and delta-13 zips from the pack.
-- Keep the look: near-black ground with a soft vignette, condensed bold titles, one accent for the narrated thing, gold only
-  for trophies and #1, round photo rings on data.
+- **Give the video its own look:** ground, type, colours and one signature shot that belongs to this subject, from pro references. Make one
+  10 s sample and show ay before the rest is built. The League look (near-black ground, teal and gold, condensed titles) stays League's.
 - Draw with the reference frame open (step 2), never "in the League style" from memory.
 - Why this comes first: Valorant draft 1 (14 Dec) had the references and the rules but built its graphs from nothing. It came out
   at 2% of frames with footage or photos (League final 12%, psych final 35%) and a median frame use of 0.054 (League 0.116, psych
@@ -47,7 +56,7 @@ almost every graph carries faces. The intro, every section opener and every name
    `video-research/jxmy-graphs/00-ALL-STYLES.jpg`, `graphs-0.5s-jxmy-machineloling/`, `chart-refs-2/`, `machineloling-frames/`.
 2. Open the frame with Read, write one line of what it shows, build with it open.
 3. Save ours | ref with `sbs.py`, register it in `quality-bar/REF-REGISTRY.csv`, open the side-by-side, list the differences.
-4. Vary the shapes. League used: spider diagrams side by side, a tug-of-war split bar (Elo), the trophy cabinet climb with a camera,
+4. Vary the shapes, inside the video and against the last ones. League used, so these are taken: spider diagrams side by side, a tug-of-war split bar (Elo), the trophy cabinet climb with a camera,
    a hemicycle of seats, the Monte Carlo article page, a dice graph with live % bars, a clutch scatter walked bottom, middle, top,
    a medal-colour longevity timeline, a diverging "where the lead comes from" bar, the photo pyramid. Valorant draft 1 was mostly plain
    bars and text cards on a flat ground.
@@ -86,6 +95,8 @@ almost every graph carries faces. The intro, every section opener and every name
 4. Clock proof for every named play (`gameplay-clip-editing`).
 5. The pre-delivery checklist in `ay-video-rules`, written into the draft's report.
 6. Floor check: the draft's sheet next to the channel's last published video; nothing may look worse.
+7. Sameness check: go through the draft and the last two videos side by side. No shared title, set piece, layout or line. `bar_check.py`
+   can't see this: it passed a draft that was a copy.
 
 A draft that fails any of these does not go to ay. Fix and re-run first.
 

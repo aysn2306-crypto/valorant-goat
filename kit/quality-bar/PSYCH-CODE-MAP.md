@@ -1,8 +1,8 @@
 # Psych video: which code draws which graph
 
 The build that runs is `quality-bar/psych-build/` in the project's shared folder (private: photos and logos; it comes from the
-handoff pack's `next-refs-delta-13*` zips). Read its `RUN.md`, open its `GALLERY.jpg`, then copy a component, swap its data and
-keep its motion. Entry `src/indexP9.ts`, registry `src/RootP9.tsx`, shared look in `src/g3/jx.tsx` and `src/g3/lk.tsx`.
+handoff pack's `next-refs-delta-13*` zips). Read its `RUN.md`, open its `GALLERY.jpg`, then take the machinery you
+need (timing, camera, labels), not the scenes (RECIPE.md step 0). Entry `src/indexP9.ts`, registry `src/RootP9.tsx`, shared look in `src/g3/jx.tsx` and `src/g3/lk.tsx`.
 Each component's header comment names the reference frames it copies and its data: open those frames too.
 
 | The line needs | Component (`src/g3/` unless noted) | Composition to look at |

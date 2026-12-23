@@ -7,7 +7,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - When the script is re-versioned and line ids change, map each old id this graphic waits on to its new id first
   (psych 12.12 lost cues on E1, 38r, C2o), and when a line's number changes, the number on screen changes with it.
 
-## Start from a component that already works (21 Dec)
-- Before drawing a new graph, look for its shape in `kit/quality-bar/LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md`, and copy that
-  component from `quality-bar/league-build/` or `quality-bar/psych-build/` in the shared folder (`RUN.md` says how). The reference
-  frame stays open and the side-by-side rule is unchanged. Starting from an empty file is for shapes neither build has.
+## Reuse the machinery, not the graph (21 Dec, changed 23 Dec)
+- Pick the pro reference first. Then take the working parts from `quality-bar/league-build/` or `quality-bar/psych-build/` in the shared folder
+  (`RUN.md` says how; `kit/quality-bar/LEAGUE-CODE-MAP.md` and `PSYCH-CODE-MAP.md` say where): cue timing, camera, photo rings, label fitting.
+- Never rebuild an earlier video's graph with new data under the same title or layout (ay 23 Dec). League is the quality bar, not the template.
