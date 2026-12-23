@@ -7,9 +7,10 @@ ay: "If I start a new project, we have everything here to make the new projects 
 that's not possible." On 14 Dec a first draft in a new project came out as a slideshow of text cards (no footage, no
 player photos, half-empty frames) although every rule and reference had been handed over: nothing made the project
 use them. These are hard blocks in every video project, from draft 1:
-- **Start from the recipe and the League build.** Before any plan or graphic, open `kit/quality-bar/RECIPE.md` (how the
-  League video reached its bar, as steps) and `kit/quality-bar/LEAGUE-CODE-MAP.md` (the League Remotion code on branch
-  `claude/project-thread-0s8qzs`: copy its components and swap the data; never start a graph from an empty project).
+- **Start from the recipe. League is the quality bar, never the template (ay 23 Dec).** Before any plan or graphic, open `kit/quality-bar/RECIPE.md` (how the
+  League video reached its bar, as steps) and `kit/quality-bar/LEAGUE-CODE-MAP.md` (which code
+  does what). Reuse the machinery: cue timing, camera, photo rings, label fitting. Don't reuse a scene, title, layout, look or script line from
+  an earlier video. Each video has its own look and its own signature shot.
 - **Beat sheet with a picture for every line**: what is on screen, the reference frame it copies, the clip or photo
   file. Footage under every named event and every chapter opener; player photos on every graph that names a player.
 - **The draft gate, before ay sees any draft:** `kit/quality-bar/tools/bar_check.py` on the render with zero FAIL and
