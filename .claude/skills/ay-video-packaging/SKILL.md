@@ -24,6 +24,7 @@ Why this exists: the packaging know-how lived in League and psych files (`lol-se
 replaced with ChatGPT images (RULES 21 Nov). Do not run the repo's `/thumbnail` for ay's videos.
 
 ## 1. Learn from the last upload first
+Open `<skill>/references/UPLOAD-REVIEW.md` first: how to read Studio at the same age, and the lessons so far.
 Views, CTR, impressions, where views came from, retention (still watching at 0:30, the low stretch, where the curve
 climbs), and the comments. First read what is saved: `research-13dec/` holds the League GOAT video's comments and
 posting research, 13 Dec (`comments/`, `REPORT.md`, `posting/POST-DRAFTS.md`). The 13 Dec research read YouTube Studio
@@ -83,7 +84,7 @@ ones with usernames; group them into liked, disliked, asked for; never invent on
   pinned comment, tags, music credits matching what is actually in the video, end screen.
 - ay uploads unless ay asks us to; then the repo's `/publish` (`youtube_upload.py` refuses text that fails copy_lint).
 
-## 6. After upload (when ay asks)
-- Stats and comments review at about 48 hours and 7 days (same route as step 1: ay's Studio CSV and yt-dlp comments
-  on the PC, or `youtube-stats` once its token is set up); lessons into the next video's plan.
+## 6. After every upload (without being asked)
+- Compare it with the last video at the same age: about 15 hours, 49 hours and 7 days. Schedule the 49 hour one the moment it goes
+  live. Steps and the lessons so far: `<skill>/references/UPLOAD-REVIEW.md`. Lessons go into the next video's plan.
 - Shorts, Reddit, X and LinkedIn posts are drafted before the upload and ay posts them (ay 13 Dec); the repo's `docs/repurposing.md` covers cut-downs.
