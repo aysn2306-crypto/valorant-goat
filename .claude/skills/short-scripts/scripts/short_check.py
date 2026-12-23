@@ -38,21 +38,21 @@ def check(text: str, wps: float) -> tuple[list[str], list[str], dict[str, float]
     fails: list[str] = []
     looks: list[str] = []
     last = sents[-1]
-    if re.search(r"\bso,? yeah\b", " ".join(sents[-3:]), re.I):
+    if re.search(r"\bso,? yeah\b", " ".join(sents[-3:]), re.IGNORECASE):
         fails.append("ending: 'so yeah' in the last three sentences")
     for pattern, why in ENDING_LOOK:
-        if re.search(pattern, last, re.I):
+        if re.search(pattern, last, re.IGNORECASE):
             looks.append(f"ending: {why}: {last}")
     if counts[-1] <= 5:
         looks.append(f"ending: {counts[-1]} words, check it is a fact and not a clever closer: {last}")
-    if re.search(INTRO_LOOK, " ".join(sents[:2]), re.I):
+    if re.search(INTRO_LOOK, " ".join(sents[:2]), re.IGNORECASE):
         looks.append("intro: talks about the video instead of the subject")
     if counts[0] / wps > 4:
         looks.append(f"intro: first sentence takes {counts[0] / wps:.1f} s: {sents[0]}")
     short = sum(c <= 5 for c in counts) / len(counts)
     if short > 0.15:
         looks.append(f"flow: {short:.0%} of the sentences have 5 words or fewer, so join some")
-    joined = sum(bool(re.match(r"(but|and|so|then|now|you see)\b", s, re.I)) for s in sents[1:])
+    joined = sum(bool(re.match(r"(but|and|so|then|now|you see)\b", s, re.IGNORECASE)) for s in sents[1:])
     if len(sents) > 8 and joined < 2:
         looks.append(f"joins: {joined} sentences start with But, And, So, Then, Now or You see, so it may read as a list")
     for s, c in zip(sents, counts):
@@ -60,7 +60,7 @@ def check(text: str, wps: float) -> tuple[list[str], list[str], dict[str, float]
             looks.append(f"long: {c} words in one sentence: {s}")
         if len(re.findall(NUMBER, s)) > 2:
             looks.append(f"numbers: more than two in one sentence: {s}")
-        if re.search(GAME_RATING, s, re.I):
+        if re.search(GAME_RATING, s, re.IGNORECASE):
             fails.append(f"evidence: a video game rating: {s}")
         if re.search(ONE_GAME, s):
             looks.append(f"evidence: is this one game used as proof? {s}")
