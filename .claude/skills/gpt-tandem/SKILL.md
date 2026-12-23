@@ -40,6 +40,8 @@ What we know (12-13 Dec 2026):
 4. Keep a copy of every source you uploaded in `<video>/gpt-project/` with an INDEX line.
 
 ## 2. Packs for ay to drag in (the file route)
+Pictures and text that stay the same between jobs live in the Project's Sources instead: `rules/gpt-tandem.md`, "A standing set".
+This section is for video, audio and one-off files.
 1. Cut what GPT must watch or hear into short files: 30-60 s clips, under about 50 MB each (expert-video-study's
    `astra_clips.py` cuts spans from a video), or audio excerpts levelled to the same loudness so GPT compares music,
    not level. Name each file by what it is for ("MOCH-6-for-D-build-into-payoff.mp3").

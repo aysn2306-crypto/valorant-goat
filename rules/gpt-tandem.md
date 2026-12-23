@@ -50,3 +50,20 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 ## Who hands over the files (ay 21 Dec 18:25)
 - Try to hand GPT and Claude Design the files ourselves from ay's Chrome first. ay drags files in only where that fails. This wins over every
   older line that starts with ay dragging a pack in.
+
+## A standing set in the ChatGPT Project's Sources (ay 23 Dec: "you don't need to attach any images because they're already going to be in the sources, and you can refer to the sources")
+- This is the first choice for any project that asks GPT more than once, pictures included. It replaces "upload images in the composer"
+  (2b) and the drag-in pack (section 2) for everything that stays the same between jobs. Real references stay a must (2b).
+- Claude builds the set, ay pastes it into Sources once and again when it changes. After that Claude sends ONLY a prompt in a new chat of that
+  Project, naming the source files to open. Tested 23 Dec: 8 of 8 questions about the pictures right, and GPT's image tool got the five
+  named pages as picture references (its own word, and the drawn ball matched ours on a side by side).
+- The set: numbered picture pages with labels on them, one text page with the date in its name, the facts and a file list. Plus holds 25 files a
+  Project, so join pictures into pages. Give ay the folder path in a code block and the count, nothing else to do.
+- A new set gets new names with date and time. Old files come out after ay's yes: on the Sources tab a file's menu has "Select files", tick by
+  name, check the list, "Delete selected". Keep our own copies.
+- First job after a new set is a say-back test: questions whose answers are only in the pictures, "did you see it or read it?", compared with
+  the truth. Wrong answer = no drawing.
+- Picture jobs: say "give those pages to the image tool as image references and tell me if it really got them". Then compare the result with the
+  real thing side by side before ay sees it, and list for ay what GPT saw.
+- Files Claude can't put in Sources itself (23 Dec): Claude in Chrome opens no file:// page and no claude.ai page, and has no upload by file
+  path. Text files go in by DataTransfer (section 3). A click on Send sometimes does nothing: look, then click once more.
