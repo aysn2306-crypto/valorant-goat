@@ -8,19 +8,22 @@ ay-video-rules checklist step 12) and FAILs the things that made a first draft r
   P1 picture share: share of frames filled edge to edge with a picture (footage, photos, a page), vs the floor
   M1 long holds: the longest run with nothing moving (WARN only: a held graph is fine while the voice explains it)
   X1 placeholder text on screen (TODO, TBD, lorem, XX, [DATA) read by OCR
-  X2 text size: OCR line height at 1080p (rule: labels 28 px or more)
+  X2 text size: OCR line height at 1080p (rule: labels 28 px or more). With --timeline and --media-root, words that are
+     already in the footage itself (a game's HUD, a jersey) are left out: each line read on a clip is compared with the
+     same spot of the source file, and only a match is dropped. Our own words over a clip still count.
   N1 the ending: the last 10 s empty or black
 It also writes bar-sheet.jpg: the draft every N seconds on the left, the floor video's frames on the right.
 
 Usage:
   python3 -I bar_check.py draft.mp4 --out /tmp/bar [--floor-frames DIR] [--every 10]
+  python3 -I bar_check.py draft.mp4 --out /tmp/bar --timeline out/timeline.json --media-root public
   python3 -I bar_check.py --frames DIR --fps-step 4 --out /tmp/bar      (frames already pulled, one per 4 s)
 Exit code 1 on any FAIL. Needs ffmpeg, numpy, Pillow; X1/X2 need rapidocr-onnxruntime (skipped with a WARN without).
 
 Floor numbers (League GOAT final, measured 14 Dec 2026 on 253 frames every 4 s, 960x540): median used share 0.116,
 picture share 12%, near-empty 2%, OCR median line height 38 px at 1080p (15% of lines under 28 px).
 """
-import argparse, glob, os, re, subprocess, sys, tempfile
+import argparse, glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -40,6 +43,44 @@ def used_share(path):
     return float((np.abs(g - np.median(g)) > 25).mean()), g
 
 
+class Footage:
+    """Tells a line of text that is part of the source clip from one we drew over it."""
+
+    def __init__(self, timeline, media_root):
+        t = json.load(open(timeline))
+        self.fps, self.root = t.get("fps", 30), media_root
+        self.segs = [s for s in t["segs"] if (s.get("visual") or {}).get("type") == "video"]
+        missing = sorted({s["visual"]["src"] for s in self.segs if not os.path.exists(self.path(s))})
+        if missing:
+            sys.exit("footage not found under --media-root: " + ", ".join(missing[:5]))
+
+    def path(self, seg):
+        return os.path.join(self.root, seg["visual"]["src"])
+
+    def source(self, t, size):
+        """grey source frames around second t of the draft, or [] when no clip is on screen"""
+        seg = next((s for s in self.segs if s["from"] <= t * self.fps < s["from"] + s["dur"]), None)
+        if not seg:
+            return []
+        at = seg["visual"].get("start", 0) + (t - seg["from"] / self.fps) * seg["visual"].get("rate", 1)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, at - 0.2):.3f}", "-i", self.path(seg), "-t", "0.4", "-an", "-vf",
+                              f"fps=15,scale={size[0]}:{size[1]}:force_original_aspect_ratio=increase,crop={size[0]}:{size[1]}",
+                              "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True, check=True).stdout
+        return list(np.frombuffer(raw, np.uint8).reshape(-1, size[1], size[0]))
+
+    @staticmethod
+    def same(frame, sources, box, floor=0.8):
+        """is what sits in the box the same picture in the source? (correlation, so a colour grade doesn't matter)"""
+        xs, ys = [p[0] for p in box], [p[1] for p in box]
+        cut = np.s_[max(0, int(min(ys)) - 1):int(max(ys)) + 2, max(0, int(min(xs)) - 1):int(max(xs)) + 2]
+        a = frame[cut].astype(np.float32); a -= a.mean()
+        for s in sources:
+            b = s[cut].astype(np.float32); b -= b.mean()
+            if (a * b).sum() > floor * np.sqrt((a * a).sum() * (b * b).sum()):
+                return True
+        return False
+
+
 def tc(s):
     return f"{int(s // 60)}:{int(s % 60):02d}"
 
@@ -53,7 +94,12 @@ def main():
     ap.add_argument("--floor-frames", help="folder of the floor video's frames for the side-by-side sheet")
     ap.add_argument("--every", type=int, default=10, help="sheet: one draft frame every N seconds")
     ap.add_argument("--ocr-every", type=int, default=5, help="OCR one frame every N seconds")
+    ap.add_argument("--timeline", help="the draft's timeline.json (the one qa_gate.py reads): leaves footage's own words out of X2")
+    ap.add_argument("--media-root", help="folder the timeline's clip paths start from")
     a = ap.parse_args()
+    if bool(a.timeline) != bool(a.media_root) or (a.timeline and a.frames):
+        ap.error("--timeline and --media-root go together, with a video")
+    footage = Footage(a.timeline, a.media_root) if a.timeline else None
     os.makedirs(a.out, exist_ok=True)
     tmp = tempfile.mkdtemp()
     step = a.fps_step
@@ -128,15 +174,23 @@ def main():
     try:
         from rapidocr_onnxruntime import RapidOCR
         eng = RapidOCR()
-        hs, hits = [], []
+        hs, hits, in_footage, small = [], [], 0, []
         k = max(1, int(round(a.ocr_every / step)))
         for i in range(0, len(fs), k):
             im = Image.open(fs[i]); sc = 1080 / im.height
             res, _ = eng(fs[i])
+            # ffmpeg's fps filter keeps the last frame of each step, so frame i shows second (i + 0.5) * step
+            src = footage.source((i + 0.5) * step - 1 / footage.fps, im.size) if footage and res else []
+            gray = np.asarray(im.convert("L")) if src else None
             for box, txt, conf in (res or []):
                 if float(conf) < 0.6 or len(txt.strip()) < 2:
                     continue
+                if src and footage.same(gray, src, box):
+                    in_footage += 1
+                    continue
                 ys = [p[1] for p in box]; hs.append((max(ys) - min(ys)) * sc)
+                if hs[-1] < 28:
+                    small.append(f"{tc(i * step)} '{txt[:24]}' {hs[-1]:.0f} px")
                 if PLACEHOLDER.search(txt):
                     hits.append(f"'{txt}' at {tc(i * step)}")
         if hits:
@@ -147,7 +201,9 @@ def main():
             h = np.array(hs)
             lvl = "FAIL" if (h < 28).mean() > 0.30 else ("WARN" if (h < 28).mean() > 0.20 else "PASS")
             add(lvl, "X2", f"OCR line height at 1080p: median {np.median(h):.0f} px, {(h < 28).mean():.0%} under 28 px "
-                f"(floor {FLOOR['text_h']} px, 15% under 28)")
+                f"(floor {FLOOR['text_h']} px, 15% under 28)"
+                + (f"; {in_footage} lines left out because they are in the footage itself, {len(hs)} counted" if footage else "")
+                + ("; small: " + ", ".join(small[:12]) if small else ""))
     except ImportError:
         add("WARN", "X1", "OCR not installed (pip install rapidocr-onnxruntime): placeholder and text size not checked")
     # sheet
