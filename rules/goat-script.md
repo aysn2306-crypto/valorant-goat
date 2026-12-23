@@ -24,3 +24,6 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - **A meme keeps the tone fans use it in.** Check when fans say it, not only that it exists.
 - **A summary card states the finding, not its topic.** "Win rate" is a label. "They win more when behind" is a finding
   (invented example). Near the end, each main player gets a short send off.
+
+## The first minute (from the first two uploads, Dec 2026)
+- Before writing an opening, read "Lessons so far" in `.claude/skills/ay-video-packaging/references/UPLOAD-REVIEW.md`: which opening held new viewers and where they left.

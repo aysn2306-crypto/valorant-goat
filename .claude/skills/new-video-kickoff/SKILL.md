@@ -73,6 +73,9 @@ shared HANDOFF.md), `PRIMER.md`, `refs/`. One INDEX.md line per file and per HAN
 message from step 1 is row 1 of `ledger-work/raw-asks.md`, in ay's words.
 
 ## 5. Read the last video's numbers and comments
+Start from `.claude/skills/ay-video-packaging/references/UPLOAD-REVIEW.md` ("Lessons so far"). If the last upload has no same-age review
+yet, do it first. Copy the lessons that apply into the plan, each with what this video does about it.
+
 Views, retention, traffic sources and CTR of the channel's last upload, and its comments (what people liked, what
 they didn't, what they asked for). From a fresh project YouTube is blocked in the cloud and the stats token isn't set
 up, so the routes, in this order:

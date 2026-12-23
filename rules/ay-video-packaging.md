@@ -27,5 +27,9 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   give the folder path to paste and the exact file name, and check the length in Studio once it is up.
 - Read the chapters from the exact file that is uploaded: a late patch moves them.
 
+## Section 6, compare every upload with the last one (ay 22 Dec)
+- Every upload gets the same-age comparison in `.claude/skills/ay-video-packaging/references/UPLOAD-REVIEW.md`, scheduled the moment it goes
+  live. It replaces "when ay asks". Numbers stay in the shared folder; lessons in words go into that file by PR.
+
 ## Section 6, launch day (ay 13 Dec)
 - Draft the Shorts, Reddit, X and LinkedIn posts before the upload and remind ay when the video goes live. ay posts them.
