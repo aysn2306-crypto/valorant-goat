@@ -16,6 +16,7 @@
 - Every new thread on old work reads the previous HANDOFF.md first.
 
 ## Running the main chat
+- A message with several jobs, or a thread that asks to hand one off: split it with `spread-the-work`, without asking ay.
 - Fill every brief with ay's words, the work folder and the skills the job needs. Pass ay's asks on word for word, with ay's message
   attached, never a shorter version. Set the model and the effort when starting the thread.
 - At every wake, and before every post to ay, check the thread list for blocked threads and open their latest messages. A thread stuck
