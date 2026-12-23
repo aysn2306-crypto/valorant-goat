@@ -2,7 +2,7 @@
 
     python -m scoring.score_v4 --manual DIR --extra-dir DIR --out DIR
 
---manual DIR holds igl_history.csv, fan_trophy_votes.csv and event_perceived.csv (each row with its source).
+--manual DIR holds igl_history.csv, igl_by_event.csv, fan_trophy_votes.csv and event_perceived.csv (each row with its source).
 --extra-dir DIR is the folder made by data/pull_extra.py (Esports World Cup, First Strike).
 Settings: config/weights_v4.yaml. The v3 model (scoring/score.py) is untouched and still rebuilds the old result.
 """
@@ -69,8 +69,16 @@ def attach_team_ids(st, placements, matches):
         placements[["event_id", "player_id", "team"]].drop_duplicates(), on=["event_id", "player_id"])
     x["tid"] = [ids.get((e, norm(t))) for e, t in zip(x.event_id, x.team)]
     x = x.dropna(subset=["tid"])
-    exact = x.groupby(["event_id", "team_tag"]).tid.agg(lambda s: s.value_counts().index[0]).to_dict()
     x["year"] = x.event_id.map(st.drop_duplicates("event_id").set_index("event_id").year)
+    # A player page can list both teams of a shared place, so one event alone can tie. Break ties with the whole
+    # season, and give each team to one tag only.
+    n = x.groupby(["event_id", "team_tag", "tid"]).agg(n=("player_id", "nunique"), year=("year", "first")).reset_index()
+    n["season"] = n.groupby(["year", "team_tag", "tid"]).n.transform("sum")
+    exact, taken = {}, set()
+    for r in n.sort_values(["n", "season"], ascending=False, kind="stable").itertuples():
+        if (r.event_id, r.team_tag) not in exact and (r.event_id, r.tid) not in taken:
+            exact[(r.event_id, r.team_tag)] = r.tid
+            taken.add((r.event_id, r.tid))
     same_year = x.groupby(["year", "team_tag"]).tid.agg(lambda s: s.value_counts().index[0]).to_dict()
     ever = x.groupby("team_tag").tid.agg(lambda s: s.value_counts().index[0]).to_dict()
     playing = collections.defaultdict(set)
@@ -81,7 +89,7 @@ def attach_team_ids(st, placements, matches):
         if (e, tag) in exact:
             return exact[(e, tag)]
         guess = same_year.get((y, tag)) or ever.get(tag)
-        return guess if guess in playing[e] else None
+        return guess if guess in playing[e] and (e, guess) not in taken else None
     return [find(e, y, t) for e, y, t in zip(st.event_id, st.year, st.team_tag)]
 
 
@@ -150,14 +158,25 @@ def title_values(events, matches, placements, manual, cfg):
     return v.drop(columns="opponents")
 
 
-def leader_flags(st, manual):
-    """True for each row where the player was his team's in-game leader at that event."""
+def leader_flags(st, manual, matches):
+    """Share of the calling each player did at each event.
+
+    igl_history.csv holds dated spells. igl_by_event.csv names (or leaves blank) the leader of a team at one event
+    and wins over the spells: a blank or disputed row means nobody gets the credit."""
     h = pd.read_csv(manual / "igl_history.csv")
     spans = collections.defaultdict(list)
     for r in h.itertuples():
         spans[(r.player.lower(), r.team_tag)].append((r.from_date, r.to_date, float(r.share)))
-    return [max((s for a, b, s in spans.get((str(p).lower(), t), []) if a <= str(d)[:10] <= b), default=0.0)
-            for p, t, d in zip(st.player, st.team_tag, st.date)]
+    flags = [max((s for a, b, s in spans.get((str(p).lower(), t), []) if a <= str(d)[:10] <= b), default=0.0)
+             for p, t, d in zip(st.player, st.team_tag, st.date)]
+    ids = {}
+    for m in matches.itertuples():
+        ids[(m.event_id, norm(m.t1))], ids[(m.event_id, norm(m.t2))] = m.t1_id, m.t2_id
+    named = {}
+    for r in pd.read_csv(manual / "igl_by_event.csv", dtype={"vlr_player_id": str}).itertuples():
+        named[(r.event_id, ids.get((r.event_id, norm(r.team))))] = r.vlr_player_id if r.sure in ("event", "stint") else None
+    return [float(named[(e, t)] == p) if (e, t) in named else f
+            for e, t, p, f in zip(st.event_id, st.tid, st.player_id, flags)]
 
 
 def season_strength(matches):
@@ -247,7 +266,7 @@ def score(cfg, manual, extra_dir=None):
     matches = run_ratings(load_matches(events, extra_dir))
     st["date"] = st.event_id.map(matches.groupby("event_id").date.min())
     st["tid"] = attach_team_ids(st, placements, matches)
-    st["leader"] = leader_flags(st, manual)
+    st["leader"] = leader_flags(st, manual, matches)
     strength = season_strength(matches)
     impact, n_series = team_impact(st, matches, cfg["team_impact"]["ridge"])
     values = title_values(events, matches, placements, manual, cfg)
@@ -270,6 +289,7 @@ def score(cfg, manual, extra_dir=None):
     major = fp.tier.isin(INTL + ["ewc"])
     kind = np.where(fp.tier == "champions", "champions", np.where(major, "masters", "regional"))
     tables = [t["place_share"][x] for x in kind]
+    fp.loc[kind == "regional", "points"] *= t["regional_weight"]
     # a range such as 5th to 8th earns its worst end
     fp["place_share"] = [by_place(tab, int(h)) for tab, h in zip(tables, fp.hi)]
     fp["share"] = [t["share"]["base"] + t["share"]["standout_max"] if (e, n.lower()) in mvp else float(share.get((e, p), 1.0))

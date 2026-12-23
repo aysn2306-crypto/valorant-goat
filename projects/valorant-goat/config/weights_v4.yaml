@@ -16,6 +16,7 @@ trophies:
   perceived_mix: {viewers: 0.5, prize: 0.5}
   points_per_masters: 60
   regional_perceived: 0.36  # mean of 0.41 (351k mean peak of the 2026 Stage 1 finals) and 0.31 (250,000 of about 800,000 USD)
+  regional_weight: 0.5     # halves regional titles, to about 0.22 of a Masters; fans say 0.25. 1.0 = full mix
   first_strike: true       # 2020 regional finals count as regional titles
   # What a lost final or a semi-final is worth: Riot's own prize split (2nd's prize / 1st's prize, and so on)
   place_share:
