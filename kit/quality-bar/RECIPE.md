@@ -90,6 +90,8 @@ almost every graph carries faces. The intro, every section opener and every name
 1. `python3 -I quality-bar/tools/bar_check.py <render> --out <dir> --floor-frames <league bar frames>`: zero FAIL. It catches what
    made Valorant draft 1 read as a slideshow (near-empty screens, a small block on a big empty ground, no footage or photos,
    placeholders, a blank ending) and writes the draft next to the League final on one sheet. Look at the sheet.
+   If gameplay fails the text size test, add `--timeline <timeline.json> --media-root <public>`: words that sit in the clip's own file
+   (the game's HUD) are left out, our own words over a clip still count, and the report says how many lines it left out.
 2. `quality-bar/tools/qa_gate.py` with the timeline: zero FAIL, a reason beside every WARN (`quality-bar/QA-GATE.md`).
 3. A side-by-side in `REF-REGISTRY.csv` for every graph in the draft.
 4. Clock proof for every named play (`gameplay-clip-editing`).
