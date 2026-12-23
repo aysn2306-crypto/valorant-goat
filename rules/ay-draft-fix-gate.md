@@ -13,6 +13,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - Run `quality-bar/tools/bar_check.py <render> --out <dir> --floor-frames quality-bar/floor` on every draft: zero FAIL
   (near-empty screens over 3 s, half-empty frames, no footage or photos, a blank ending, placeholder words), then open
   `bar-sheet.jpg` and write what differs from the floor. It needs no timeline, so it runs in any project.
+- Then `quality-bar/tools/cheap_look.py <render> --out <dir> --past quality-bar/titles/*.json`, also zero FAIL (ay 23 Dec: Valorant draft 2
+  passed the bar check and still looked "so cheaply made"). Play every LISTEN line, and tick its by-eye list.
 
 ## Section 3, before delivery: machine checks on the render
 - **Shot-match table, a hard gate (ay 14 Dec 22:45, the number one rule).** Write `<draft>/SHOT-MATCH.md` with one row
