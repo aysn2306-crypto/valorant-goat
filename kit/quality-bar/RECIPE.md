@@ -95,8 +95,11 @@ almost every graph carries faces. The intro, every section opener and every name
 4. Clock proof for every named play (`gameplay-clip-editing`).
 5. The pre-delivery checklist in `ay-video-rules`, written into the draft's report.
 6. Floor check: the draft's sheet next to the channel's last published video; nothing may look worse.
-7. Sameness check: go through the draft and the last two videos side by side. No shared title, set piece, layout or line. `bar_check.py`
-   can't see this: it passed a draft that was a copy.
+7. `python3 -I quality-bar/tools/cheap_look.py <render> --out <dir> --past quality-bar/titles/*.json`: zero FAIL. It finds what `bar_check.py`
+   can't: a graphic title an earlier video used, a graphic cut while it is still moving, plus clip cuts to listen to. Then tick the list it
+   prints, by eye. It gives Valorant draft 2 seven FAILs, the League final none, and the clutch video one (it used League's "Clutch or luck" title again).
+8. Sameness check by eye: the draft and the last two videos side by side. No shared set piece, layout or line. The tool only reads titles.
+9. After a video is published: `cheap_look.py <final> --out <dir> --save-titles quality-bar/titles/<video>.json`, and add the file by PR.
 
 A draft that fails any of these does not go to ay. Fix and re-run first.
 
