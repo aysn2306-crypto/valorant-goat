@@ -1,0 +1,42 @@
+[
+ {
+  "query": "write the script for the Wemby defence Short",
+  "should_trigger": true
+ },
+ {
+  "query": "I don't like how this Short ends, fix the last line",
+  "should_trigger": true
+ },
+ {
+  "query": "is this stat line clear enough for the Short",
+  "should_trigger": true
+ },
+ {
+  "query": "check the Curry Short script before ay reads it",
+  "should_trigger": true
+ },
+ {
+  "query": "give me a hook for a 50 second Short",
+  "should_trigger": true
+ },
+ {
+  "query": "write the intro of the 20 minute Valorant video",
+  "should_trigger": false
+ },
+ {
+  "query": "cut the Short's music to the beat",
+  "should_trigger": false
+ },
+ {
+  "query": "write the title and description for the Short",
+  "should_trigger": false
+ },
+ {
+  "query": "record the voiceover for the Short",
+  "should_trigger": false
+ },
+ {
+  "query": "what does his release time compare to",
+  "should_trigger": false
+ }
+]
