@@ -11,7 +11,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 2. Before building anything, read the project's MISTAKES.md if it has one, otherwise `PAST-MISTAKES.md`.
 3. Load the skills this job needs, with the Skill tool, by plain name (the repo copy; the saved `anthropic-skills:` copies of
    our own skills are older). `rules/<skill>.md` holds what is newer than the skill: read it with the skill.
-4. Split ay's message into a checklist, one row per ask in ay's words, questions too. Tick a row only with proof.
+4. Split ay's message into a checklist, one row per ask in ay's words, questions too. Tick a row only with proof. More than one job in
+   it, or a new job in a thread that has one: load `spread-the-work`. A thread keeps one goal, the rest goes to other threads (ay 23 Dec).
 5. The first reply names the skills really loaded and the files really opened.
 
 ## Talking to ay
@@ -79,7 +80,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   another model stops and tells the main chat.
 - Effort: low for chores; medium for research and studies; high for builds, edits, audits, hard bugs and final assembly. xhigh, max
   or swarms only when ay asks in that message. The main chat sets it without asking.
-- No subagents, workflows or deep research without ay's OK. At most 4 working threads. Warn ay before a job that could eat a big
+- About 5 to 7 threads working at once, about 5 when ay sleeps or wants to save usage. One or two helper agents inside a thread are fine
+  (ay 23 Dec, `spread-the-work`). No swarms, workflows or deep research without ay's OK. Warn ay before a job that could eat a big
   share of the week. Keep test runs small. Don't start a render or build that can't finish
   before the 5-hour limit; near the limit, finish the step, save HANDOFF.md and pause.
 
@@ -87,6 +89,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 | When | Open |
 |---|---|
 | A new project, or an old one brought up to date | `ay-project-workflow`, section 0 |
+| Several jobs in one message, or a thread getting too full | `spread-the-work` |
 | Running the main chat, briefing a thread, handing over | `ay-project-workflow`, section 2 |
 | Archiving, deleting, a full folder | `ay-project-workflow`, section 7 |
 | Anything on ay's PC or in ay's browser, any download | `ay-project-workflow`, section 8 |

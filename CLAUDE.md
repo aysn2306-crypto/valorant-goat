@@ -34,6 +34,7 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | GPT, or any picture made by a model | `gpt-tandem` |
 | Remotion code | `remotion`, `remotion-official` |
 | ay away for hours | `overnight-run` |
+| Several jobs in one message, or a thread getting too full | `spread-the-work` |
 | Main chat, handoffs, storage, ay's PC, downloads | `ay-project-workflow` |
 
 ## Never without ay

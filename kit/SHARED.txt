@@ -13,6 +13,7 @@ rules/reference-video-frame-study.md
 .claude/skills/ay-project-workflow
 .claude/skills/gpt-tandem
 .claude/skills/overnight-run
+.claude/skills/spread-the-work
 .claude/skills/expert-video-study
 .claude/skills/video-reference-study
 .claude/skills/ai-3d-video-pipeline
