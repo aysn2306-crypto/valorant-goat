@@ -18,7 +18,8 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Job | Load |
 |---|---|
 | A new video, topic or idea | `new-video-kickoff` |
-| Script, or any line ay will say | `goat-script` |
+| Script of a long video, or any line ay will say | `goat-script` |
+| Script of a Short | `short-scripts` |
 | Data, models, claims, fact checks | `stats-data-sources` |
 | A graph, card or source page | `stats-graph-build`; for a new reference also `video-reference-study` |
 | A motion graphic or documentary shot | `ai-motion-shot-prompts` |

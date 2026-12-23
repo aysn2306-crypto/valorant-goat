@@ -4,7 +4,7 @@
   python3 short_check.py script.txt            # one spoken line per row, nothing else in the file
   python3 short_check.py script.txt --wps 3.3  # the narrator's measured pace, words a second
 
-FAIL is something ay has ruled out or that no 1M+ Short in the study does. LOOK is a line to read again.
+FAIL is something ay has ruled out. LOOK is a line to read again: most 1M+ Shorts in the study don't do it, a few do.
 A clean run does not make a script good: read it aloud too.
 """
 from __future__ import annotations
@@ -15,12 +15,11 @@ import statistics
 import sys
 from pathlib import Path
 
-ENDING_FAIL = [
-    (r"^so,? yeah\b", "a 'so yeah' ending"),
-    (r"\b(subscribe|follow (me|us|for)|let me know|comment below|full (video|episode))\b", "a request or an advert as the last line"),
-    (r"^(so )?(in short|in the end|overall|to sum up|that'?s why .{1,40} is (so )?(good|great|the best))", "a summary as the last line"),
+ENDING_LOOK = [
+    (r"\b(subscribe|follow (me|us|for)|let me know|comment below|full (video|episode))\b", "asks for something instead of ending on the subject"),
+    (r"^(so )?(in short|in the end|overall|to sum up|that'?s why .{1,40} is (so )?(good|great|the best))", "sums the video up"),
 ]
-INTRO_FAIL = r"\b(in this video|today (we|i)|let'?s talk about|welcome (back )?to|have you ever wondered)\b"
+INTRO_LOOK = r"\b(in this video|today (we|i)|let'?s talk about|welcome (back )?to|have you ever wondered)\b"
 GAME_RATING = r"\b2k(\d\d)?\b"
 ONE_GAME = r"\b(against|versus|vs\.?) (the )?[A-Z][a-z]+|\b(last|on) (night|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b"
 NUMBER = r"\d[\d,.'\"]*%?"
@@ -39,20 +38,23 @@ def check(text: str, wps: float) -> tuple[list[str], list[str], dict[str, float]
     fails: list[str] = []
     looks: list[str] = []
     last = sents[-1]
-    for pattern, why in ENDING_FAIL:
+    if re.search(r"\bso,? yeah\b", " ".join(sents[-3:]), re.I):
+        fails.append("ending: 'so yeah' in the last three sentences")
+    for pattern, why in ENDING_LOOK:
         if re.search(pattern, last, re.I):
-            fails.append(f"ending: {why}: {last}")
-    if re.search(r"\bso,? yeah\b", " ".join(sents[-3:-1]), re.I):
-        fails.append("ending: 'so yeah' in the lines before the last one")
+            looks.append(f"ending: {why}: {last}")
     if counts[-1] <= 5:
         looks.append(f"ending: {counts[-1]} words, check it is a fact and not a clever closer: {last}")
-    if re.search(INTRO_FAIL, " ".join(sents[:2]), re.I):
-        fails.append("intro: talks about the video instead of the subject")
+    if re.search(INTRO_LOOK, " ".join(sents[:2]), re.I):
+        looks.append("intro: talks about the video instead of the subject")
     if counts[0] / wps > 4:
         looks.append(f"intro: first sentence takes {counts[0] / wps:.1f} s: {sents[0]}")
     short = sum(c <= 5 for c in counts) / len(counts)
     if short > 0.15:
         looks.append(f"flow: {short:.0%} of the sentences have 5 words or fewer, so join some")
+    joined = sum(bool(re.match(r"(but|and|so|then|now|you see)\b", s, re.I)) for s in sents[1:])
+    if len(sents) > 8 and joined < 2:
+        looks.append(f"joins: {joined} sentences start with But, And, So, Then, Now or You see, so it may read as a list")
     for s, c in zip(sents, counts):
         if c > 30:
             looks.append(f"long: {c} words in one sentence: {s}")
@@ -67,6 +69,7 @@ def check(text: str, wps: float) -> tuple[list[str], list[str], dict[str, float]
         "seconds": sum(counts) / wps,
         "median words a sentence": statistics.median(counts),
         "share of sentences of 5 words or fewer": short,
+        "sentences that open with a join": joined,
         "numbers": len(re.findall(NUMBER, " ".join(sents))),
     }
     return fails, looks, stats
