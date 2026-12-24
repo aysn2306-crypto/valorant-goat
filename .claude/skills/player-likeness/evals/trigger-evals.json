@@ -1,0 +1,42 @@
+[
+ {
+  "query": "Build the 3D model of the next player for the Short, it has to look like him",
+  "should_trigger": true
+ },
+ {
+  "query": "his head looks nothing like him, the nose is too wide and the hairline is wrong",
+  "should_trigger": true
+ },
+ {
+  "query": "the jersey on the model pinches in under the arm, fix it",
+  "should_trigger": true
+ },
+ {
+  "query": "measure this model against his photos, shoulders and face",
+  "should_trigger": true
+ },
+ {
+  "query": "why are his shoulders 54 cm when they should be 49",
+  "should_trigger": true
+ },
+ {
+  "query": "fix the ball going through his hand on the release",
+  "should_trigger": false
+ },
+ {
+  "query": "write the script for the next basketball Short",
+  "should_trigger": false
+ },
+ {
+  "query": "make a thumbnail with his face for the video",
+  "should_trigger": false
+ },
+ {
+  "query": "make a graph of his blocks per game",
+  "should_trigger": false
+ },
+ {
+  "query": "model a cartoon character for the intro",
+  "should_trigger": false
+ }
+]

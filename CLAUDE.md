@@ -23,6 +23,7 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Data, models, claims, fact checks | `stats-data-sources` |
 | A graph, card or source page | `stats-graph-build`; for a new reference also `video-reference-study` |
 | A motion graphic or documentary shot | `ai-motion-shot-prompts` |
+| A real player's 3D model: body, kit, head, face, hair | `player-likeness` |
 | 3D: a shot, a sports move, League 3D | `ai-3d-video-pipeline`, `kit/tools/blender-moves/README.md` |
 | Gameplay clips | `gameplay-clip-editing` |
 | Music, drops, clip sound, loudness | `stats-video-sound` |
