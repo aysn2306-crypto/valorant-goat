@@ -54,3 +54,11 @@ sits back from the chin. Sources: Proko's lessons on shoulder bones, upper back,
 Two flat pieces in front of and behind the body, side faces deleted, their edges kept as sewing threads. Normals outwards on cloth and body, collision
 on the body. Quality 12, sewing on with max force 20, collision quality 5, object and self distance 0.005, no pin group. Too tight: shrinking
 factor below zero (-0.1 hangs, -0.3 is baggy). Then solidify, then subdivision. Start in a T pose or with the arms well out.
+
+## Settings that worked once (Blender 5.2, a very tall thin player; not approved by ay yet)
+- Jersey: flat pattern, half widths read off his photo at straps, chest and hem. Dropped in a standing pose, then carried back to rest. Cloth
+  quality 7, bending stiffness 0.15 (below that the straps collapsed), strap tops pinned, collision distance 0.003, collider thickness 0.004.
+- Shorts: bending stiffness 0.12. Draw the leg edges as smooth curves, because small steps crumple the cloth. Keep the hands out of the collider.
+- Short coily hair: 42,000 small coils, 0.36 mm thick at the root to 0.20 at the tip, dark root and lighter tip. The solid cap ends about 6.5 mm
+  inside the hairline; a cap up to the line leaves a hard edge and hooks at the temples.
+- Teeth: 12 in a row on an arch. Eyes: set the pupils from the photos, not at the middle of the lids (his sat 2.8 mm further out).
