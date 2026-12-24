@@ -15,6 +15,8 @@ Go down the list on the clean model. A row is done with a number or a side by si
 | Head | Too tall once the hair is on | overlay through the photo's camera: skull plus hair ends where his hair ends |
 | Nose | Too wide | `sheet --ruler` and `picks`, never the point finder alone |
 | Mouth | Pink filling, no teeth | zoom on the mouth beside an open-mouth photo |
+| Mouth | Skin left inside the lip opening cuts across the teeth | zoom on the open mouth, front and three-quarter |
+| Eyes | Cross-eyed, because the pupils sit at the middle of the lids | pupil distance over face width, against a photo looking at the camera |
 | Beard | Block moustache, flat painted beard | outline over the front photo, depth on the side view |
 | Skin | Too dark | median over many photos, compared in the final render |
 | Hair | Bald on top or at the back | top, back and both sides |

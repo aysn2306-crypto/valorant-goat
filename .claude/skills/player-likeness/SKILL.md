@@ -77,7 +77,7 @@ Two numbers from two photos are two answers. Pick the photo the model will be sh
 Its own piece. Measure from the photos: height above the hairline, widest point, how far it stands off at the sides and back, where the
 fade starts. Trace the hairline: flat or round, corner or curve at the temples. Take the colour from lit and shaded hair; dark hair
 under arena light is brown, not black. For a fade, cut the scalp out along the traced hairline and paint length and density on it, full on
-top to nothing at the ear. Look from the top and the back before anything else: no bare skull.
+top to nothing at the ear. A solid cap under the strands has to stop short of the hairline. Look from the top and the back before anything else: no bare skull.
 
 ## 6. Kit
 One mesh per piece, built on the final body, each from its own photos. For a basketball jersey:
@@ -114,5 +114,7 @@ that same model and let ay pick. Rerun the sheet on the styled one at video size
 - Proven: the head fit gave the head ay liked, on 35 photos of one player. The packed version was rerun on 46 photos of a second player: about
   1.7 mm off on 5 photos it never saw. The measuring tool found the shirt taper and brow height that ay's eye found, and gives zero
   difference when a photo is measured against itself.
-- From experts, not tested here yet: the flat-cut jersey settings and the painted fade.
+- Worked once, on the clean model of the second player, by our own check and not yet approved by ay: the dropped flat-cut jersey and shorts, the
+  coil hair, the teeth (settings in `references/measuring.md`). Some face rows were still outside the limits on that model.
+- From an expert's video, not tested here: sewing the shirt with the sim's sewing threads, and the painted fade.
 - Untested: the whole order from start to finish on a new player, with ay's yes at the end.
