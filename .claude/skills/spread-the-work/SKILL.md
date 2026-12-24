@@ -58,3 +58,13 @@ with its own job without waiting. It can't start threads itself. Until the main 
 - Every row of ay's message has a place: done, kept, handed to a named thread, or queued. None is only in your head.
 - No file has two owners.
 - This thread's open jobs all fit its title. If not, go back to section 2.
+
+## 7. Fresh threads (ay 23 Dec 2026: yes)
+A long thread re-reads everything in it at each turn, and old choices crowd out new ones. So:
+- **New work goes to a fresh thread** when the old one's job is done, when it has been idle for over an hour, or after its second compaction. The brief
+  is its HANDOFF.md. A note from ay on something the thread just showed stays there, however old it is.
+- **Before a thread is left,** it writes its HANDOFF.md, merges or closes its PRs, and puts what waits on ay in the main chat's list.
+- **The main chat resolves finished threads**, at least once a day: the work is in, no question or approval waits, no open PR, no pack waiting to go in. ay can
+  reopen one with a message. When not sure, it stays open.
+- **The brief names the know-how:** where the repo has a `KNOW-HOW.md`, the row; else the skills and files. The main chat compares the thread's
+  `Files opened:` line with it before it tells ay the work is done.
