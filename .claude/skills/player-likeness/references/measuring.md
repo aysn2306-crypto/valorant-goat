@@ -46,4 +46,11 @@ photo; these are the ones that carry a likeness. We copy him: "ideal" scores don
 
 Anatomy notes for the outline: the collarbone runs from the pit of the neck to the shoulder tip; at eye level it looks almost straight, and
 rises when the arms go up. The trapezius comes from the back of the skull and neck to the outer collarbone and the shoulder blade's ridge. The deltoid
-starts on that same line and ends about halfway down the upper arm. Sources: Proko's shoulder bones and upper back lessons (written notes on proko.com).
+starts on that same line and ends about halfway down the upper arm. The upper traps
+bulge near the shoulder tip only on muscular men; keep that end flat on a thin one. From the side the spine enters behind the jaw, so the neck
+sits back from the chin. Sources: Proko's lessons on shoulder bones, upper back, deltoids and neck.
+
+## Cloth settings to start from (PIXXO 3D's shirt lesson, Blender 4.3, metres)
+Two flat pieces in front of and behind the body, side faces deleted, their edges kept as sewing threads. Normals outwards on cloth and body, collision
+on the body. Quality 12, sewing on with max force 20, collision quality 5, object and self distance 0.005, no pin group. Too tight: shrinking
+factor below zero (-0.1 hangs, -0.3 is baggy). Then solidify, then subdivision. Start in a T pose or with the arms well out.

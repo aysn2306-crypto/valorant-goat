@@ -8,20 +8,24 @@ description: Build a real player (or any real person) as a one-to-one Blender mo
 The order never changes: measure him, build the clean model, prove it next to photos, and only then make it low-poly or pixelated.
 Pixels hide a wrong model from us, not from ay.
 
-DRAFT until ay has approved a model made with it. What is proven and what is not is at the end.
+What is proven and what is not is at the end.
+
+## Live rules
+What is newer than this file is in `rules/player-likeness.md` on `main` and wins over it.
 
 Read `references/faults.md` before building: every fault that has come back at least once, with the check that catches it. The private project
 may hold a longer list in ay's own words (search its INDEX.md for "PLAYER-LOOK-CHECKLIST"); that one wins.
 
 ## Setup
 ```bash
-python3 -m venv /tmp/pl && /tmp/pl/bin/pip install -q mediapipe opencv-python-headless numpy scipy pillow bpy==5.2.6
+python3.13 -m venv /tmp/pl && /tmp/pl/bin/pip install -q mediapipe opencv-python-headless numpy scipy pillow bpy==5.2.6
 apt-get install -y -q libegl1 libgles2          # mediapipe stops without them ("libEGL.so.1")
 mkdir -p /tmp/pl/models; B=https://storage.googleapis.com/mediapipe-models; export LIKENESS_MODELS=/tmp/pl/models
 curl -sfo /tmp/pl/models/face_landmarker.task $B/face_landmarker/face_landmarker/float16/1/face_landmarker.task
 curl -sfo /tmp/pl/models/selfie_multiclass.tflite $B/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite
 ```
 `scripts/likeness.py` measures a photo and a render with the same tool: `face`, `body`, `sheet`, `picks`. `-h` explains each.
+`scripts/headfit/` fits a head to his photos (section 4).
 
 ## 1. Photos first
 - 30 or more sharp stills of his head: front, both three-quarters, both sides, back, a smile that shows teeth, from slightly above and below.
@@ -41,32 +45,47 @@ Two numbers from two photos are two answers. Pick the photo the model will be sh
 1. Start from a full human mesh with a rig (MPFB is free, its output is CC0). Set listed height, then wingspan in a T pose, then joint widths.
 2. Shoulders are four numbers, not one: joint to joint, outside to outside, height below the eyes, and the slope of the line from neck to
    shoulder tip. Skinny is not narrow: a thin man can have wide shoulders. Slim the thickness, keep the bones.
-3. The neck runs into the trapezius, which ends at the shoulder tip (acromion) and the outer collarbone. The deltoid starts there and goes
+3. The top of the shoulder is a flat bony box and the deltoid hangs from it like an upside-down pyramid: straight at the top, thickest
+   just below its middle. A ball there is the usual mistake. The neck runs into the trapezius, which ends at the shoulder tip (acromion) and the outer collarbone. The deltoid starts there and goes
    down to about half of the upper arm. So the outline goes neck, soft slope, flat bony tip, round deltoid. A trap that ends higher than
    the tip reads as a hunch; a tip that sits low reads as round shoulders.
 4. Pose the model like the photo before measuring. Arms that hang wider change every width below the armpit.
 
 ## 4. Head and face
-1. Fit the head by program to all the photos: 478 face points per photo plus the skin outline, one camera per photo, the mesh's own face
-   sliders, then a smooth correction. Keep 5 photos out of the fit and report the error on those. Under 2 mm is good.
+1. Fit the head by program to all the photos. It moves the base mesh's face sliders and then adds a smooth correction, with one camera per
+   photo, on 478 face points plus the skin outline. A few minutes for 50 photos:
+   ```bash
+   H=scripts/headfit; PY=/tmp/pl/bin/python
+   $PY $H/read_photos.py photos/ fit/             # look at fit/faces, then edit fit/photos.json: which face, smiles, beard, bad photos out
+   $PY $H/fit_head.py fit/photos.json fit/seg fit/test refine=3 holdout=5      # 5 photos kept out, to judge the fit
+   $PY $H/fit_head.py fit/photos.json fit/seg fit/him refine=3                 # all photos, the one to use
+   $PY $H/build_head.py fit/test check.blend KEPT_OUT_PHOTO_NAME               # photo, bare head, both overlaid
+   $PY $H/build_head.py fit/him head.blend
+   ```
+   "holdout lm" in the log times 63 is about millimetres. Under 2 mm is good. Then look at the overlays of the kept-out photos.
+   The fit does not see the skull under the hair, and it comes out too tall. Lower the crown so skull plus hair ends where his hair ends.
 2. Never start from another player's finished head and push points by hand. That was tried, and it looked like neither man.
 3. After the fit, measure the nose by hand. The point finder pulls every nose toward an average one: on a model whose nose was a quarter
    too wide it reported no difference.
-4. Paint by hand from the face study: brows, lids, lips, beard edge, skin tone as the median over many photos. Check the tone in the
+4. For any check by eye, change the camera's angle of view to suit that photo and overlay the two. Side by side hides a lens difference.
+5. Paint by hand from the face study: brows, lids, lips, beard edge, skin tone as the median over many photos. Check the tone in the
    final render, not as a colour code.
-5. Mouth: open means upper teeth with dark behind them. Shut means shut lips. Never a pink filling.
-6. A beard or goatee with depth is its own piece.
+6. Mouth: open means upper teeth with dark behind them. Shut means shut lips. Never a pink filling.
+7. A beard or goatee with depth is its own piece.
 
 ## 5. Hair
 Its own piece. Measure from the photos: height above the hairline, widest point, how far it stands off at the sides and back, where the
 fade starts. Trace the hairline: flat or round, corner or curve at the temples. Take the colour from lit and shaded hair; dark hair
-under arena light is brown, not black. Look from the top and the back before anything else: no bare skull.
+under arena light is brown, not black. For a fade, cut the scalp out along the traced hairline and paint length and density on it, full on
+top to nothing at the ear. Look from the top and the back before anything else: no bare skull.
 
 ## 6. Kit
 One mesh per piece, built on the final body, each from its own photos. For a basketball jersey:
 - straps even and as wide as on the photo, lying on the shoulder;
 - the shirt gets wider from the straps to the underarm and does not pinch in below it. Measure its width every 5 cm down to the band;
 - back collar at the base of the neck; trims start and stop where the photo's do, front and back separately;
+- cut it flat, front and back, to the widths measured on the photo, and let a cloth simulation sew and drop it on him. Do not shrink it onto
+  the body: that shows the lats. Settings to start from are in `references/measuring.md`;
 - cloth hangs, it does not puff. Socks are 2 to 4 mm thick;
 - no team words or logos.
 Test it on a moving body. A rest pose hides holes and wrong weights.
@@ -92,6 +111,8 @@ Show the clean model beside the photos, with the table and what still differs. W
 that same model and let ay pick. Rerun the sheet on the styled one at video size.
 
 ## What is proven
-- Proven: the program fit gave the head ay liked, on 35 photos. The measuring tool found the shirt taper and brow height that ay's eye
-  found, and gives zero difference when a photo is measured against itself.
-- Untested: the whole order from start to finish on a new player.
+- Proven: the head fit gave the head ay liked, on 35 photos of one player. The packed version was rerun on 46 photos of a second player: about
+  1.7 mm off on 5 photos it never saw. The measuring tool found the shirt taper and brow height that ay's eye found, and gives zero
+  difference when a photo is measured against itself.
+- From experts, not tested here yet: the flat-cut jersey settings and the painted fade.
+- Untested: the whole order from start to finish on a new player, with ay's yes at the end.

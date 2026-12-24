@@ -12,6 +12,7 @@ Go down the list on the clean model. A row is done with a number or a side by si
 | Body | Reads fat because the shirt puffs | shirt width against shoulder width, front and side |
 | Face | Too narrow, or jaw tapers too fast | `face`: cheekbone, jaw and temple rows |
 | Face | Thirds off, brows too high | `face`: brow and nose base rows |
+| Head | Too tall once the hair is on | overlay through the photo's camera: skull plus hair ends where his hair ends |
 | Nose | Too wide | `sheet --ruler` and `picks`, never the point finder alone |
 | Mouth | Pink filling, no teeth | zoom on the mouth beside an open-mouth photo |
 | Beard | Block moustache, flat painted beard | outline over the front photo, depth on the side view |
