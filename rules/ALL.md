@@ -63,7 +63,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - One home: the project's shared folder. Copy anything from ay's PC there before relying on it, and give each new file an INDEX.md line.
 - A new rule from ay goes in the project's RULES.md the same turn; also here by PR the same day if it holds beyond one project and is
   safe to publish.
-- Write your own HANDOFF.md after each finished round and before a compaction. After two compactions, hand over to a fresh thread.
+- Write your own HANDOFF.md after each finished round and before a compaction. New work goes to a fresh thread once the old one is done,
+  has been idle for over an hour, or has two compactions behind it (`spread-the-work`, section 7).
 - Shared files: re-read just before changing, change only your own lines, re-read about 10 s after writing (a full folder drops
   writes silently). Archive before deleting.
 - Keys, tokens and passwords never go in chat, files, repos or memory. valorant-goat is public: nothing private goes there.
