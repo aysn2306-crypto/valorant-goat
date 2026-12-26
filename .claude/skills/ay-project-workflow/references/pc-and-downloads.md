@@ -31,3 +31,10 @@
 - Background work stays the default. Moving the mouse, typing or opening windows on ay's PC happens only when ay has allowed
   it for that job ("It's only if you get my permission"). Say when it starts and when it is finished. The permission ends with
   the job. When ay says stop, stop everything and say what was left half done.
+
+## Deleting downloads
+- Files Claude downloaded for a job are deleted without asking once they are used and the copies are checked; say so afterwards (ay 26 Dec:
+  "please don't make me okay deletions as well"). Anything else on the PC, such as recordings, projects and games, still needs ay's yes.
+
+## Commands on the PC
+Read `windows-commands.md` before the first command on ay's PC.

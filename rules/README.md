@@ -53,6 +53,15 @@ merged skill reaches the next fresh thread; a running thread reads `git show ori
    FAIL (size under the 20,000-character compaction cut, description says when to use it, bundled files present).
    Images, transcripts and audio go in `/mnt/project-files/skills-private/<name>/`, never in the repo.
 
+## Shared by both repos (ay 26 Dec: "how do I make sure stuff gets added to both when both need it?")
+- `kit/SHARED.txt` lists what valorant-goat and roblox both hold. valorant-goat has the master copy. The roblox repo takes every
+  change by itself, four times a day, with a check first. Nobody copies by hand, and ay does nothing.
+- **Changing a shared thing:** a PR in valorant-goat. Found the improvement while working in roblox? `bash kit/tools/sync_shared.sh to-goat <path>`
+  copies it over (it refuses private text), then the PR in valorant-goat. A roblox PR that changes a shared thing only there stays red.
+- **Something new:** ask "would a thread in the other repo need this?" before the PR is opened. Yes, and nothing private or
+  Roblox-only in it: put it in valorant-goat with a line in `kit/SHARED.txt`. Files it calls go on the list with it.
+- Private or Roblox-only things stay in roblox; video-only things stay in valorant-goat.
+
 ## Writing a recipe (ay 22 Dec: "how is it being contained so it can be replicated and used?")
 A recipe is how we made something good, as steps a fresh thread can follow. The thread that made it writes it, in the same piece of work.
 1. **When:** ay approves a result; a method worked and will be needed again; or ay rejects one, which changes what the recipe says.

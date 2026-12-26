@@ -14,7 +14,7 @@ old ones, so older notes that say "section 7" still land.
 | 0 | A new project, or an old one brought up to date | `references/new-project.md` |
 | 2 | Writing a handoff, a compaction, running the main chat, briefing a thread | `references/handoffs.md` |
 | 7 | Archiving, deleting, a full folder, shared files | `references/files-and-storage.md` |
-| 8 | ay's PC, ay's browser, any download, taking over the screen | `references/pc-and-downloads.md` |
+| 8 | ay's PC, ay's browser, any download, taking over the screen | `references/pc-and-downloads.md`; commands: `references/windows-commands.md` |
 | 8b | Working with GPT | the `gpt-tandem` skill |
 | 9 | ay goes to sleep or away for hours | the `overnight-run` skill; name first any approval a thread will need |
 | 1, 3, 4, 5, 6, 10 | Starting, talking to ay, honesty, building, models, past mistakes | `rules/ALL.md` (6: Models and usage; 10: `rules/PAST-MISTAKES.md`) |

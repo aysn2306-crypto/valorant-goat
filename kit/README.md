@@ -155,6 +155,7 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 |---|---|---|---|
 | `tools/real-page-capture/capture.js` | the real source page as a clean screenshot plus the box of each quoted line | Node, Playwright Chromium | `node capture.js <url> "<quote>" out/` |
 | `tools/footage-eyes/eyes.py`, `setup.sh` | search footage by meaning, read the League HUD, shot lists | `bash setup.sh` (about 5 min, Hugging Face hosts) | `$E search /tmp/eyes-idx "a team lifting a trophy"` |
+| `kit/tools/yt_preview_frames.py` (repo path) | frames of a YouTube video from the cloud, no download and nothing on ay's PC: about one a second at 160x90 on time-labelled sheets, a tiny overview, three HD stills. For finding the moment, not for full-size frames | `pip install yt-dlp pillow` | `python3 kit/tools/yt_preview_frames.py <video id> out/` |
 | `skills/zips-11dec/tools/refsheet.py` | contact sheet of a reference frame folder | pillow | `python3 refsheet.py frames/ sheet.jpg` |
 | `skills/zips-11dec/tools/sbs.py` | ours next to the reference frame, labelled | pillow | `python3 sbs.py ours.mp4 3.2 ref.jpg out.jpg "ours" "ref"` |
 | `skills/vault-refs/tools/ref_triage.py` | numbered review sheets of a frame pool, duplicates dropped | pillow | `python3 ref_triage.py pool/ out/` |
@@ -181,7 +182,5 @@ speech), the Gemini helpers (Gemini is no longer used) and every sample image.
 
 ## Shared with the private Roblox repo
 
-`aysn2306-crypto/roblox` (private) keeps copies of the non-editing skills, rules and tools listed in
-`kit/SHARED.txt`. Improve one in either repo, then `bash kit/tools/sync_shared.sh status` and `to-goat <path>` or
-`to-roblox <path>` (both clones checked out; it refuses private-looking text going into this public repo), and open a
-small PR on the other side.
+`aysn2306-crypto/roblox` (private) holds the same copy of every path in `kit/SHARED.txt`. The master copy is here, and roblox takes
+changes by itself. How to change or add one: `rules/README.md`, "Shared by both repos". The tool: `kit/tools/sync_shared.sh`.
