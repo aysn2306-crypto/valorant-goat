@@ -11,3 +11,11 @@
   studies; drafts, caches and cut footage can go).
 - Never write keys, tokens or passwords in chat, files, repos or memory. ay adds keys in the project's environment
   settings.
+
+## Limits and traps of the shared folder (measured 25 Dec)
+- A project holds 50 GB and 50,000 files. The file count fills up first: keep frames as sheets, or zip loose frames once a check is done.
+- A write into a full folder is refused but looks saved. Read the file again about 10 s after writing.
+- Counting: walk the folders about 10 at once (30 s). One `find` over everything takes minutes.
+- The folder adds a few KB to media files, so size and SHA-256 of a video or picture change. Compare the decoded stream (`ffmpeg -f md5`). Zips stay the same.
+- PC to cloud: up to 400 MB a file, 50 files a call. Cloud to PC: about 25 MB a file. Bigger: `zip -0` parts, never a raw `split` of an mp4.
+- Each project's folder is closed to the others. Files cross through ay's PC or a repo.

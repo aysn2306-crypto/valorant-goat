@@ -58,5 +58,5 @@ transcripts. Run `python3 tools/copy_lint.py` on new text (no dashes, no stock A
 
 Toolkit defaults that don't apply here: the voice is ay's own recording (no AI voiceover), and thumbnails are made outside the toolkit.
 
-`kit/SHARED.txt` lists the paths kept identical with the private roblox repo. After changing one, run
-`bash kit/tools/sync_shared.sh status` and open the same small PR there.
+`kit/SHARED.txt` lists what the private roblox repo also holds. The master copy is here: change it here and roblox takes it by itself.
+Making something a Roblox thread would need too? Add its path to that list in the same PR (`rules/README.md`, "Shared by both repos").

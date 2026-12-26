@@ -8,7 +8,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 
 ## Start of a thread
 1. Read the project's RULES.md, then the HANDOFF.md of this work. Search INDEX.md for your topic instead of reading it through.
-2. Before building anything, read the project's MISTAKES.md if it has one, otherwise `PAST-MISTAKES.md`.
+2. Before building anything, read the project's MISTAKES.md if it has one, otherwise `PAST-MISTAKES.md`; and WINS.md where there is one.
 3. Load the skills this job needs, with the Skill tool, by plain name (the repo copy; the saved `anthropic-skills:` copies of
    our own skills are older). `rules/<skill>.md` holds what is newer than the skill: read it with the skill.
 4. Split ay's message into a checklist, one row per ask in ay's words, questions too. Tick a row only with proof. More than one job in
@@ -58,11 +58,16 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   that piece of work counts as finished (`README.md` here, "Writing a recipe"). A new job of the same kind starts from the recipe, not from memory.
 - Checks run on every output before ay sees it, tests and practice pieces too. Late is better than unchecked. A rule a script can
   test becomes a script. At most about 3 review rounds.
+- **What ay likes and turns down is written down the same turn** (ay 23 Dec): a like in the project's WINS.md or the recipe, a no in
+  MISTAKES.md or RULES.md, with ay's words, the reference behind it and a check for next time.
+- Remove the old output before a check runs and read the result only when the run has ended. An old result was once read as the new one.
 
 ## Files and handoffs
 - One home: the project's shared folder. Copy anything from ay's PC there before relying on it, and give each new file an INDEX.md line.
 - A new rule from ay goes in the project's RULES.md the same turn; also here by PR the same day if it holds beyond one project and is
   safe to publish.
+- Something video and Roblox threads both need goes in `kit/SHARED.txt` of valorant-goat. Change it there; the roblox repo takes it by
+  itself (`README.md` here, "Shared by both repos").
 - Write your own HANDOFF.md after each finished round and before a compaction. New work goes to a fresh thread once the old one is done,
   has been idle for over an hour, or has two compactions behind it (`spread-the-work`, section 7).
 - Shared files: re-read just before changing, change only your own lines, re-read about 10 s after writing (a full folder drops
