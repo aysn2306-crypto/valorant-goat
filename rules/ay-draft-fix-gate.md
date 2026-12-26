@@ -21,8 +21,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   per footage or gameplay segment: time, the words said over it, what its frames show (from the line sheet you opened,
   in your own words), the thing the line names, and a verdict: MATCH, or NO CONTEXT / WRONG PLAY / STARTS LATE. Any row
   that is not MATCH, or a footage segment with no row, blocks the draft like a qa_gate FAIL. Re-check every row when
-  a line is re-voiced or a clip moves. A GPT whole-video pass with picture (`gpt-tandem`) may be added as a second
-  eye; its flags count only after you see them on the frames.
+  a line is re-voiced or a clip moves. GPT also watches the whole draft before ay does (`gpt-tandem`, a fixed step
+  since 26 Dec); its flags count only after you see them on the frames.
 
 ## Late notes on a finished draft (21 Dec, from the last week of the December video)
 - **Patch only the named ranges.** For a few late notes, render just those frames and sound spans and put them into the

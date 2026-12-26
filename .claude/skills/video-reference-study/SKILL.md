@@ -47,10 +47,9 @@ the fallback only when the shared-folder file is missing. The two copies are the
 Our own footage first (if this project has indexed any): `tools/footage-eyes/eyes.py search "<what you need>"` over the indexed library finds kinds of
 scene (trophy lifts, crying players, webcams) without a download. References: INDEX.md: video-research/jxmy-graphs/ (style-sheets first), jxmy-graphics/, jxmy-cards/, chart-refs-2/, graphs-0.5s-jxmy-machineloling/; best earlier builds in graph-stills/, samples-*/, motion-tests/. Pull new footage only if nothing fits.
 
-## 1b. Astra index (optional, for long videos)
-Cut the spans into 30-60 s clips with PROMPT.txt in `Documents\astra-inbox\<job>\` (at most 20 files;
-expert-video-study's `astra_clips.py`). ay drags them into a NEW Astra chat and pastes the prompt (how: `gpt-tandem`). Save the answer as
-`astra/<slug>-raw.md`, marked UNCHECKED; every line used gets a frame, caption or measurement and a USE / reject verdict.
+## 1b. GPT watches the motion (a fixed step since 26 Dec)
+Put the reference spans in the GPT library as a job (`gpt-tandem`, section 2) and ask how it moves: what appears when, easing, holds, sound.
+Claude sends and reads it, not ay. Save the answer beside the ask, marked UNCHECKED; every line used gets a frame, caption or measurement and a USE / reject verdict.
 
 ## 2. Skim without downloading
 `python -I <skill>/scripts/yt_storyboard.py <video_id> <out>/sb.jpg 10 1` (storyboard sprites, no download). If that's too coarse, do a 144p skim (`yt-dlp -f 160`) at 1 frame per 2 s on 10x8 labelled sheets (scan.py), then delete it. Open every sheet and write a spans list: gid,start,end,style,what (start about 1 s early). Key moments only.

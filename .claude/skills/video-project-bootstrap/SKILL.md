@@ -113,8 +113,7 @@ Python package, a path) and run it again; what you can't fix goes in the first r
 - Check the starter files are in the shared folder root: RULES.md, KNOW-HOW.md, INDEX.md, STATE.md, QUESTIONS.md,
   PC-FILES.md, BACKLOG.md, `templates/`, `quality-bar/REF-REGISTRY.csv`, VOICE-GUIDE.md. Add an INDEX.md line for
   every folder the bootstrap made (`handoff/` included).
-- If ay works with GPT on this project, set up its ChatGPT Project from gpt-tandem's
-  `references/GPT-PROJECT-BRIEF-TEMPLATE.md` (`gpt-tandem`).
+- Give the project its folder in the GPT library with a BRIEF.md (`gpt-tandem`, section 1), so GPT can work on it from day one.
 
 ## 6. Smoke test the skills on real files (one each, minutes not hours)
 - `ay-draft-fix-gate`: `python3 /mnt/project-files/skills/refresh-12dec/tools/ledger.py init` on a scratch folder,

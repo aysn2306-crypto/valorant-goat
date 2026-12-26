@@ -20,7 +20,7 @@
   saves to `Downloads`, which is not approved: a background Remote Control session on Documents moves them, as for the
   psych 21-song shortlist). Epidemic: only real coordinate clicks save a file (the track page's download icon, then
   the dialog's Download); a JS `.click()` shows in Epidemic's history but Chrome never saves it; on the first download
-  press "I'll do this later" on the channel prompt. ay only types OKs, drags in a GPT file that will not upload any other way, and makes real
+  press "I'll do this later" on the channel prompt. ay only types OKs and makes real
   creative picks. Before any "for ay" step reaches the main chat, the coordinator checks how the same step was done
   before and sends it back to the thread if Claude did it last time.
 

@@ -182,9 +182,9 @@ the fallback only when the shared-folder file is missing. The two copies are the
 3. `silencedetect` on the render: every silence over 0.5 s is a planned drop, a planned clip gap, or a bug.
 4. Voice over bed: `vo_vs_bed.py <timeline> <music dir> <vo dir>` per line (median 13-21 dB), or ebur128 in 3-4 talking spots.
 5. Scratch voice lines cut from older takes can carry leftover words: silencedetect each line for trailing chunks.
-6. GPT ear pass: our beds and drops next to a top creator's reel on the same topic, packed as in ay-project-workflow
-   8b (`gpt-tandem`); check every GPT claim against the measurements above, and test first that it
-   really hears (see 8b).
+6. GPT ear pass: our beds and drops next to a top creator's reel on the same topic, sent through the
+   GPT library (`gpt-tandem`); check every GPT claim against the measurements above, and that its `Opened:` line says it
+   heard each file.
 7. Write the result in the draft report: drops (time, word, length), handovers fixed, loudness. ay judges by ear;
    say what was measured, never that it "sounds good".
 

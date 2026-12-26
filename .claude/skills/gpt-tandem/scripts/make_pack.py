@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one GPT-6.3 Astra pack for ay to drag into ChatGPT (gpt-tandem skill, 13 Dec 2026).
+"""Build one GPT-6.3 Astra pack for ay to drag into ChatGPT, the last resort (gpt-tandem, section 5).
 
     python3 make_pack.py <out folder> <prompt.txt> <file> [<file> ...] [--max-mb 50]
 

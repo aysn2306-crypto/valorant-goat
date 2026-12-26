@@ -18,17 +18,9 @@ below are all you need):
 It is a pointer and a reader, never the proof: every line you keep is confirmed by our transcript (captions/Whisper)
 or a frame (`frames.py at`) before it goes in a note. Its raw answer is saved as `astra/<job>-raw.md`, marked UNCHECKED.
 
-## The batch-folder method (one manual step for ay per job)
-1. On the PC (Remote Control, background), cut the spans into clips: 30-60 s each, under ~50 MB, into
-   `Documents\astra-inbox\<job>\`, with PROMPT.txt beside them. `scripts/astra_clips.py` does both.
-   This needs the video kept on the PC (fetch.py --video, or --sections for just those spans).
-2. ay opens ChatGPT > Work > GPT-6.3 Astra (Medium or High effort for clips over ~30 s), drags ALL the clips from
-   that folder into one chat, pastes PROMPT.txt, sends, and tells the thread "sent". That is ay's only step: ask for
-   it once per job through the main chat, with the folder path and the thread link.
-3. The thread reads the answer (ay pastes it into the thread, or Claude in Chrome reads ay's ChatGPT tab if this
-   project has it: read only, close any tab it opened) and scores it: each line gets USE (confirmed by transcript line / frame / onset check, with the file and second) or reject.
-4. Delete the clips from astra-inbox after scoring. Plus usage caps for Astra are not known yet: keep clips short and
-   few.
+## How the clips get there (ay does nothing)
+Cut the spans into clips with `scripts/astra_clips.py` (on the PC if the video is there, then copy them to the shared folder), and send them as a job through the GPT library:
+`gpt-tandem`, section 2. Score each line of the answer: USE (confirmed by transcript line, frame or onset check, with the file and second) or reject.
 
-Clip times are clip times: astra_clips.py writes each clip's start in the source into PROMPT.txt and clips.tsv, so
+Clip times are clip times: astra_clips.py writes each clip's start in the source into clips.tsv, so
 add it back before citing a YouTube second.
