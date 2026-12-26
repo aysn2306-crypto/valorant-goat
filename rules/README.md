@@ -56,6 +56,7 @@ merged skill reaches the next fresh thread; a running thread reads `git show ori
 ## Shared by both repos (ay 26 Dec: "how do I make sure stuff gets added to both when both need it?")
 - `kit/SHARED.txt` lists what valorant-goat and roblox both hold. valorant-goat has the master copy. The roblox repo takes every
   change by itself, four times a day, with a check first. Nobody copies by hand, and ay does nothing.
+  Needed sooner: `gh api -X POST repos/aysn2306-crypto/roblox/actions/workflows/shared.yml/dispatches -f ref=main` takes them within a minute.
 - **Changing a shared thing:** a PR in valorant-goat. Found the improvement while working in roblox? `bash kit/tools/sync_shared.sh to-goat <path>`
   copies it over (it refuses private text), then the PR in valorant-goat. A roblox PR that changes a shared thing only there stays red.
 - **Something new:** ask "would a thread in the other repo need this?" before the PR is opened. Yes, and nothing private or
