@@ -1,4 +1,5 @@
 # Paths kept identical in valorant-goat (public) and roblox (private). One per line, relative to each repo root.
+# valorant-goat holds the master copy; roblox takes changes by itself (kit/tools/sync_shared.sh). This list is shared too.
 # Only things with nothing private or Roblox-only in them belong here (valorant-goat is public).
 rules/ALL.md
 rules/README.md
@@ -30,3 +31,13 @@ tools/contact_sheet.py
 tools/transcript.py
 tools/media_ops.py
 tools/win_encoding.py
+rules/player-likeness.md
+.claude/skills/player-likeness
+kit/SHARED.txt
+kit/tools/sync_shared.sh
+kit/tools/yt_preview_frames.py
+lib/blender
+docs/blender.md
+tools/blender_render.py
+tools/mark_sheet.py
+tools/copy_lint.py
