@@ -36,3 +36,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   picks ("don't go and start re-rendering stuff I never asked you to change").
 - After a render, `kit/quality-bar/tools/voice_present.py` proves every voice line plays its own file, and before one
   `src_collisions.py` finds two files Remotion would confuse.
+- **No stray frame at a cut (26 Dec).** `kit/quality-bar/tools/stray_frames.py <render> --timeline <timeline.json> --sheet out.jpg` finds a
+  picture that shows for 1 to 7 frames between two cuts, such as the old graph after a clip. `flash_scan.py` misses those: it only finds a
+  picture that comes back. Look at every FAIL on the sheet. When a clip sits over drawn scenes, run it until the next scene's first
+  frame, never by its own length, and draw each scene's picture from its first frame.
