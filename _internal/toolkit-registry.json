@@ -134,6 +134,12 @@
       "description": "3D scenes, character acting and product shots from a shot spec, as a film, as clips for any build, or as elements of a Remotion video: spec format, the cast schema (build, face, hair, clothes, accessories, seed, a character file per kit), sets (desk_room, desk, lecture_hall, kitchen with a mug carried by its handle, picked up and drunk from, a lid opened by hand and Claude the CRT, studio with phone, card and model props), shot types and camera moves, acting verbs, narration cues, the check/contact-sheet loop, BlenderClip compositing, brief-to-beats shot grammar, Blender Python vs MCP, Blender 5 gotchas",
       "status": "beta",
       "created": "2026-11-11"
+    },
+    "cinematic-film": {
+      "path": ".claude/skills/cinematic-film/",
+      "description": "Make a path traced Blender film that looks like cinema, on any subject, from references and a description: study, rows, look card, style picture, storyboard, rough film, full render, checks. Scripts: scene kit, painted surfaces, black hole, grade, synthesized sound, reference reader, two examples",
+      "status": "beta",
+      "created": "2026-12-27"
     }
   },
   "designSources": {

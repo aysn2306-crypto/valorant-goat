@@ -1,0 +1,11 @@
+[
+  {"query": "I want to make the whole video in Blender, a fake backstory for a League character, it should look really cinematic. I'll give you the references", "should_trigger": true},
+  {"query": "make a trailer shot where a star collapses into a black hole, it has to look like cinema", "should_trigger": true},
+  {"query": "the blender scene you made looks horrific, make it look like the films I sent you", "should_trigger": true},
+  {"query": "a quiet story video with hardly any movement, and nothing may change from frame to frame", "should_trigger": true},
+  {"query": "copy the look of these five films for our cutscene", "should_trigger": true},
+  {"query": "put this app screenshot on a 3D phone that turns", "should_trigger": false},
+  {"query": "build a bar chart of win rates in Remotion", "should_trigger": false},
+  {"query": "cut these gameplay clips to my voiceover", "should_trigger": false},
+  {"query": "which music fits this intro", "should_trigger": false}
+]
