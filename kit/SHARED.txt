@@ -41,3 +41,5 @@ docs/blender.md
 tools/blender_render.py
 tools/mark_sheet.py
 tools/copy_lint.py
+rules/cinematic-film.md
+.claude/skills/cinematic-film
