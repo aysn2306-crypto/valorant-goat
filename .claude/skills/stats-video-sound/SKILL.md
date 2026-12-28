@@ -145,7 +145,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
   commercially, and anything published from it must credit "elevenlabs.io" in the title (elevenlabs.io help: "Can I
   publish the content I generate"). So: no ElevenLabs-made effects or music in ay's videos unless ay moves to a paid
   plan and asks.
-- Only an effect ay asks for by name, taken from myinstants.com (downloaded on the PC inside the one batched ask; the
+- Only an effect ay asks for by name, taken from myinstants.com (downloaded on the PC; the
   cloud gets a 403), copied to the video's sfx folder. The video skill says what's allowed (psych: none except the
   Vine boom on the 369 joke).
 - If ay ever allows more: on picture events only, about 1.5 a minute at most, never on a talking clip, a quote being

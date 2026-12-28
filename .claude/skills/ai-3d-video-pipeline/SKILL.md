@@ -23,8 +23,8 @@ What is newer than this file is in `rules/ai-3d-video-pipeline.md` of this repo 
 1. Shot list first, in text (TEMPLATES.md 1): whole frames, exact total, camera where a crew could stand, what the
    greybox can't show. `node render.mjs spec.json --check`. Change things here first: it's the cheapest place.
 2. Real motion? Frame-study it before keying (video-reference-study): one clean rep, 10-20 fps strips with a time on
-   every tile, a timing table (pickup, feet off, set point, release, landing...). Downloads to ay's PC need ay's typed
-   OK in the thread (one batched ask); clips land in `Documents\claude-downloads\<job>\`, get copied to the shared
+   every tile, a timing table (pickup, feet off, set point, release, landing...). Download what it needs to ay's PC
+   in the background, no OK needed; clips land in `Documents\claude-downloads\<job>\`, get copied to the shared
    folder, and are deleted from the PC after the study.
 3. Greybox: write the spec (mannequin keys from the timing table, ball keys, shots with src windows for slow motion).
    Render in the cloud (`render.mjs`, ~7 s for 9 s at 480p). Never on ay's PC, no C++.

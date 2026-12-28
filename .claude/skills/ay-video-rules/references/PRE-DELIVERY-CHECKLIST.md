@@ -25,7 +25,7 @@ Write the result of each step into the draft's report. A step you couldn't do is
    overlaps, cut-off text, empty circles or crossed text; watch each changed scene once at full speed.
 9. **Script:** goat-script check run; no "AI", "honestly" or reused lines; every claim backed; names checked.
 10. **Voice:** last takes, no repeats, stumbles, half words, abandoned sentences or missing pieces.
-11. **Complete:** no stand-ins, slates or stills where footage was asked; every download was in the one batch, before the build.
+11. **Complete:** no stand-ins, slates or stills where footage was asked; every download was done before the build.
 12. **Council** (`video-council`) when ay asks, and side by side against the channel's last published video (the floor:
     nothing may look worse than it).
 13. **Delivery message:** opens with every ledger row not DONE or SUPERSEDED, in plain words; then what changed, scenes re-rendered + time taken, anything done differently from the ask and

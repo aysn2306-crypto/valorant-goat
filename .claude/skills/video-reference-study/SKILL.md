@@ -39,7 +39,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 ## Hard rules
 - Runs on ay's PC in the background at BelowNormal priority. Never open a browser, window or tab, and never take focus (ay games).
 - Frame study is the backbone. An AI watcher (GPT-6.3 Astra, ay-project-workflow 8b) may index moments and read screen text, never prove motion, easing, timings, sound, facts or judgements. Speech comes from captions or Whisper; ay judges sound by ear.
-- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names and approves it); delete every clip once its frames are saved.
+- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names and approves it); no OK needed, ay's ask for the study or the graphic covers them. Delete every downloaded clip and video from the PC once its frames are saved, without asking; never ay's own files.
 - Never say a reference was used unless its frames are in the shared folder and you opened them. Build with the frame FILES open; notes only point to frames.
 - No self-scores. Measured differences and a side-by-side only.
 
@@ -54,7 +54,7 @@ expert-video-study's `astra_clips.py`). ay drags them into a NEW Astra chat and 
 
 ## 2. Skim without downloading
 `python -I <skill>/scripts/yt_storyboard.py <video_id> <out>/sb.jpg 10 1` (storyboard sprites, no download). If that's too coarse, do a 144p skim (`yt-dlp -f 160`) at 1 frame per 2 s on 10x8 labelled sheets (scan.py), then delete it. Open every sheet and write a spans list: gid,start,end,style,what (start about 1 s early). Key moments only.
-For a whole-video study (structure, pacing, art styles by act), download the whole video once at 720p with captions and page info in the ONE batched download ask, then make a contact sheet every 3 s of the whole video (6x6 tiles, time on every tile; filter in video-research/watch-method-test/sheet-filter-3s.txt) and open every sheet. Measure the cut rate with ffmpeg scene scores (fps=10, threshold 0.15, cuts.py) and compare with our own last video measured the same way.
+For a whole-video study (structure, pacing, art styles by act), download the whole video once at 720p with captions and page info (no OK needed), then make a contact sheet every 3 s of the whole video (6x6 tiles, time on every tile; filter in video-research/watch-method-test/sheet-filter-3s.txt) and open every sheet. Measure the cut rate with ffmpeg scene scores (fps=10, threshold 0.15, cuts.py) and compare with our own last video measured the same way.
 
 ## 3. Download only the spans
 Run `yt-dlp -f "bv*[height<=1080][ext=mp4]" --download-sections "*m:ss-m:ss" --force-keyframes-at-cuts` per span. Then cut.py: frames every 0.25 s (0.5 s for long holds), strip sheets 8x6 with a time on every tile. For pops, impacts and number ticks, use `-fps_mode passthrough`. Run ref_triage.py to drop near-duplicates. Open the strip sheets with Read: a graph's folder starts and ends on non-graph shots, so note in MANIFEST.csv the first and last frame where the graph is on screen and the frame where it is finished. Delete the clip. Add a MANIFEST.csv row per graph.

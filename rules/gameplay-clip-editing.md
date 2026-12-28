@@ -24,6 +24,6 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 ## Section 2, pick the right clip
 - **No gameplay without context (ay 14 Dec 22:45, repeated: "that is the #1 rule").** A gameplay clip goes in only
   under a line that names that exact play, and it shows the play from the moment the line names (the teleport, the
-  flash, the engage), not just its ending. If the footage library lacks the start of the play, ask for the download
-  in the one batched ask; never fill with whatever gameplay is to hand. Every gameplay segment gets a row in the
+  flash, the engage), not just its ending. If the footage library lacks the start of the play, download it;
+  never fill with whatever gameplay is to hand. Every gameplay segment gets a row in the
   shot-match table (`ay-draft-fix-gate.md`, section 3).

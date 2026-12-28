@@ -5,7 +5,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 
 ## Section 1, sources and pulls (21 Dec)
 - **Oracle's Elixir returns 403 from the cloud.** Its yearly match files come through ay's PC in one background
-  download (typed OK first), then a compressed copy goes in the shared folder. gol.gg is unreliable from the cloud: a
+  download, then a compressed copy goes in the shared folder. gol.gg is unreliable from the cloud: a
   spot check, never the main source.
 - **Leaguepedia also holds Riot's match timelines** (gold and XP per minute, map positions, every kill and objective)
   for Worlds from 2014 and MSI from 2015, on its V4 and V5 data pages: wiki API, `prop=revisions`. Expect gaps, and write

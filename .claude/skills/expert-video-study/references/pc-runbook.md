@@ -34,17 +34,12 @@ every project, but each project must have it APPROVED before folder tools or Rem
    or pc-copy) before the first download batch. Hugging Face blocked = stage the PC model copy into the cloud (SKILL.md
    Setup, route 2), never Whisper on the PC.
 
-## ay's OK (needed for every download batch)
-Downloads onto the PC need ay's TYPED OK in the thread each time (a card tap doesn't count). ONE ask per batch,
-through the project's main chat (the coordinator), with the thread link and the exact words. Example:
-
-```
-OK download 6 videos for the objection-handling study
-```
-Say in the ask: how many videos, which creators, audio only or with picture, about how many MB (audio ~0.25 MB a
-minute after fetch.py shrinks it; 720p video ~5-10 MB a minute), that it runs in the background and deletes the
-videos after, and that transcription happens in the cloud, not on the PC. Include `python -m pip install -U
-"yt-dlp[default]"` in the same ask only if yt-dlp is missing or errors. Nothing else gets installed on the PC.
+## No OK needed (ay 28 Dec)
+When ay asks for a study, downloading what it needs is already approved. Never ask for a typed OK: start the batch and say
+in one line what is coming: how many videos, which creators, audio only or with picture, about how many MB (audio ~0.25 MB a
+minute after fetch.py shrinks it; 720p video ~5-10 MB a minute), in the background, videos deleted after. Updating yt-dlp, or
+adding Deno when yt-dlp needs it, is part of the same job. Nothing else gets installed on the PC: ask once for a program or
+model the study doesn't need.
 
 ## Remote Control instructions (paste into start_remote_control, edit the <...>)
 ```
@@ -53,11 +48,11 @@ BelowNormal priority and no console windows. Work only inside the Documents fold
 speech-to-text (no faster-whisper, no whisper): transcription happens in the cloud.
 S=%USERPROFILE%\Documents\expert-video-study\scripts
 O=%USERPROFILE%\Documents\expert-study\<topic-slug>
-1. python -m pip install -U --quiet "yt-dlp[default]"   (only if ay's OK included it, or yt-dlp errors)
+1. python -m pip install -U --quiet "yt-dlp[default]"   (only if yt-dlp is missing or errors)
 2. python "%S%\find_videos.py" --channel @<handle> --limit 30 --match "<regex>" --out "%O%\list-<handle>.tsv"
    (repeat per creator; or --search "<words>"). Print the lists.
    A flat listing is newest first but has no dates; add --full if dates matter.
-3. Keep only the videos ay OK'd: python "%S%\fetch.py" --out "%O%" --ids <id1> <id2> ... [--video]
+3. Keep only the videos picked for the study: python "%S%\fetch.py" --out "%O%" --ids <id1> <id2> ... [--video]
    Audio + page info only (no captions: they 429 and stall the batch). Wait for "DONE" in %O%\fetch.log.
 4. Only with --video: python "%S%\frames.py" sheet "%O%\<folder>\video.mp4" --every 3 --dedupe   (each video).
    KEEP video.mp4 for now: the sheets are too small to read tooltips and tables, so the cloud opens them first and
@@ -79,7 +74,7 @@ HANDOFF.md.
 - YouTube listings and audio: 8-16 s gaps (fetch.py's default) are fine for batches of ~15.
 - yt-dlp errors about "n challenge", "signature", "JavaScript runtime" or missing formats: YouTube now needs yt-dlp's
   JS challenge solver. `python -m pip install -U "yt-dlp[default]"`; if it still fails, it needs Deno
-  (`winget install --silent DenoLand.Deno`), which is a PC install, so it goes in ay's typed OK.
+  (`winget install --silent DenoLand.Deno`), part of the same job: install it silently, no asking.
 - Hugging Face (cloud, Whisper model download, once per container): anonymous downloads are shared by every cloud
   session and can be throttled, and some projects' clouds block it: use the PC model copy (SKILL.md Setup, route 2),
   then `--engine scribe`. Never Whisper on the PC.
@@ -88,4 +83,5 @@ HANDOFF.md.
 
 ## After the study
 Delete every downloaded video from the PC once frames are saved (`video.mp4`, `span_*.mp4`), and the PC copies of the
-audio once the zip is in the cloud. Transcripts, frame sheets and the note live in the project's own folder.
+audio once the zip is in the cloud. No asking; say afterwards that they are gone. Only what we downloaded for the study,
+never ay's own files. Transcripts, frame sheets and the note live in the project's own folder.

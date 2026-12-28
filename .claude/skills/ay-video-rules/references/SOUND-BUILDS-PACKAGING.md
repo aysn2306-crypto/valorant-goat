@@ -17,7 +17,7 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
   (gameplay, interview, documentary, stream; ay 19 Dec, T751): it comes back with ay's voice. No unplanned silences.
 - Low under the voice (voice 13-21 dB over music). Song switches crossfade; no accidental silence or music cut-outs. Drops only on
   payoffs (~1 s). Check no bed runs past the end of its track.
-- Sound effects: only what ay asks for by name, taken from myinstants.com (PC download in the batch), never one picked
+- Sound effects: only what ay asks for by name, taken from myinstants.com (downloaded on the PC), never one picked
   unheard (ay, or a GPT ear pass that passed the gpt-tandem ear test, auditions it first). The video skill says
   whether a video uses any.
 - Clips within -4..+4 LU of ay's voice (casters about +2); 0.2-0.5 s from a clip's last sound to ay's first word.

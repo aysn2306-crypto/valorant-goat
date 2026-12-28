@@ -57,7 +57,7 @@ this thread, and you write one line of what you saw before using it. Files opene
 ## 2. Pick the right clip
 - **The iconic one.** When fans know a famous moment for the thing you're saying, use that one (ay 11 Dec: the
   Faker phone-roll catch, not a random ad, for Faker and Karina). Search the footage library by meaning
-  (`eyes.py search "a player diving to catch a phone"`) before asking for a download.
+  (`eyes.py search "a player diving to catch a phone"`) before downloading anything.
 - **B-roll says the same feeling as the words, literally** (ay 11 Dec, T524): "better at Worlds" = lifting the
   trophy, hugging; "worse at home" = losing, frustrated, a runner-up medal. A neutral shot under an emotional line
   "doesn't fit the script".
@@ -121,7 +121,7 @@ Check on the render: the event frame is 2-3 s after the naming word, and casters
 6. A fix to a watched draft goes in with `swap_scene.sh` + `check_swap.py` (sound byte-identical) and a before/after frame.
 
 ## 7. What goes to ay
-- A clip choice that changes the sound or what ay liked, any cut, any download (one batched ask, typed OK, game clock
-  in/out), and any review idea that breaks a rule here (it goes in the conflicts list, never into the draft).
+- A clip choice that changes the sound or what ay liked, any cut, and any review idea that breaks a rule here
+  (it goes in the conflicts list, never into the draft).
 - Pure rule fixes (wrong in-point, play not on screen, clip runs past its caster beat) are applied as switches and
   shown with proof.

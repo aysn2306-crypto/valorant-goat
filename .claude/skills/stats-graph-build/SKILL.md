@@ -71,7 +71,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 - Never use our own League or psych video as the reference (ay 6 Dec). Only a deliberate on-screen callback may.
 - Before building new, check what exists: `psych-video/graph-lab/README.md` (rebuilds with their refs), the latest
   `ref-sidebyside-*` folders and `quality-bar/REF-REGISTRY.csv`. Reuse the best version ay hasn't rejected.
-- Nothing fits: pull a new reference with `video-reference-study` (one batched download ask on the PC). No reference,
+- Nothing fits: pull a new reference with `video-reference-study` (downloaded on the PC, no OK needed). No reference,
   no graphic.
 - Name the reference (video id, graph id, time) in your notes before writing code.
 

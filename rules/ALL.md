@@ -33,7 +33,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   blocked threads at every wake.
 - Keep working on the recommended option while a question waits; one left unanswered for a round goes in as a switch that is easy
   to undo, and is named. These always wait for ay's own yes: anything that can't be undone, cutting something ay asked for,
-  publishing, deleting, spending money, downloads onto ay's PC.
+  publishing, deleting (studied downloads aside), spending money, a download ay's request doesn't call for.
 - Once ay decides, do it, and don't ask again. If something needs ay's OK, wait for it; if it doesn't, don't ask.
 
 ## Honest work
@@ -77,8 +77,9 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 ## ay's PC
 - ay games on it. Never take focus, open windows or play sound; Blender only headless. Moving the mouse, typing or opening a window
   needs ay's OK for that job, and the OK ends with the job. "Stop" means stop now, then say what is half done.
-- Downloads onto it need ay's typed OK, one batch per job, after checking what is already there. Claude does the fetching and the
-  file moving; ay only types the OK.
+- **What ay asks for includes its downloads** (ay 28 Dec): get what the job needs in the background, after checking what is already
+  there. Never ask for a typed OK. Ask once only for a download ay's request doesn't call for. Claude does the fetching and moving.
+- A video downloaded for a study is deleted from the PC, without asking, once its frames are saved. Never ay's own files.
 - Only free tools and assets unless ay says otherwise. Never use, suggest or mention Gemini.
 
 ## Models and usage

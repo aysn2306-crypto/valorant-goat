@@ -53,7 +53,7 @@ FAIL with the next step. A host answering curl is not proof; this test is. Route
 1. `huggingface`: the model downloads in this container. Done.
 2. Hugging Face blocked or throttled: copy the model ay's PC already has, `Documents\expert-study\whisper-model-small\`
    (config.json, tokenizer.json, vocabulary.txt, model.bin.part00-02, about 484 MB), into the cloud:
-   `device_stage_files` on those 6 files (Documents is approved; no new folder request, no typed OK: nothing is
+   `device_stage_files` on those 6 files (Documents is approved; no new folder request: nothing is
    downloaded onto the PC), wait until all 6 have arrived, then
    `$PY $S/cloud_whisper_check.py --join /mnt/user-data/uploads/Documents/expert-study/whisper-model-small`.
    It joins the parts into `/tmp/whisper-small`, checks the md5 and tests offline; `transcribe.py` then uses
@@ -71,7 +71,7 @@ scripts in `Documents\expert-video-study\scripts\` matching this skill's `script
 |---|---|
 | `references/depth-guide.md` | what counts as expert knowledge vs generic, with ay's gaming-mouse example. READ before step 1 |
 | `references/note-template.md` | the knowledge note format (claims table, statuses) |
-| `references/pc-runbook.md` | the PC part: first run in a new project, ay's typed OK, Remote Control text to paste, the one-zip transfer, rate limits |
+| `references/pc-runbook.md` | the PC part: first run in a new project, what is already approved, Remote Control text to paste, the one-zip transfer, rate limits |
 | `references/cross-check-sources.md` | where to check claims per domain (patch notes, spec pages, stats sites, studies) |
 | `references/astra-optional.md` | GPT-6.3 Astra (ChatGPT Work mode) as a first-pass watcher and screen reader |
 | `scripts/find_videos.py` | PC: a creator's latest or matching videos, or a YouTube search, as a TSV |
@@ -107,14 +107,15 @@ and Linux.
 - Batch: usually 3-8 videos. More is not deeper: one video read closely beats five skimmed.
 
 ## 4. Download on ay's PC (references/pc-runbook.md)
-- ay's TYPED OK per batch, asked ONCE through the main chat with the thread link and the exact words to type. In a
-  new project, the same ask also covers the runbook's script copy. The folder approval is already covered by the
+- No OK needed: when ay asked for the study, its downloads and the runbook's script copy are approved (ay 28 Dec).
+  Start them and say so in one line. The folder approval is already covered by the
   day-one request (Documents and Videos): never fire another one.
 - Default: audio + page info only, no captions (they 429 and stall the batch). Add `--video` where the picture
   carries knowledge (step 6); technique and form videos ALWAYS take `--video`. One light zip at the end.
 - Then stop Remote Control, `device_stage_files` the zip (it lands in `/mnt/user-data/uploads/<folder>/...`), and
   unzip it into `<project files>/knowledge/<topic-slug>/raw/` before using it.
-- Never open YouTube in any browser; never take focus; delete videos after frames are saved.
+- Never open YouTube in any browser; never take focus; delete the videos from the PC once their frames are
+  saved, without asking. Only videos we downloaded for the study, never ay's own files.
 
 ## 5. Transcribe IN THE CLOUD, never on ay's PC (unless ay asks in words)
 ```

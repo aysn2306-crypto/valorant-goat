@@ -30,8 +30,8 @@ climbs), and the comments. First read what is saved: `research-13dec/` holds the
 posting research, 13 Dec (`comments/`, `REPORT.md`, `posting/POST-DRAFTS.md`). The 13 Dec research read YouTube Studio
 as text through the built-in browser on ay's PC (`Claude_Browser`, `get_page_text`; never ay's own Chrome, never a
 video tab), nothing downloaded: that is the second route. YouTube is blocked in the cloud and a fresh project has no
-stats token, so otherwise: comments come from ay's PC (`yt-dlp --write-comments --skip-download -o "%(id)s" <url>` in the background, a line inside the one
-batched download ask that needs ay's typed OK, then staged into the video folder); numbers come from ay's YouTube
+stats token, so otherwise: comments come from ay's PC (`yt-dlp --write-comments --skip-download -o "%(id)s" <url>` in the background, no OK
+needed, then staged into the video folder); numbers come from ay's YouTube
 Studio CSV export (Analytics, Advanced mode, Export) dropped in Documents and staged, or screenshots. The repo's
 `youtube-stats` skill only when its token is set up (`youtube_upload.py --auth` done once with ay). Write 3-5 lessons into `<video>/packaging/LESSONS.md`.
 What the League video taught (Studio, 30 Nov): 91% of views came from the home page, so the thumbnail and title must
