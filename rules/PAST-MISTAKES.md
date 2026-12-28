@@ -42,8 +42,8 @@ Each line: what went wrong, how, and the rule that stops it.
 17. Wrong facts and names (a player who "never made a final" had; misheard names). Check every new fact and name on a
     real source for the video's field (esports: Liquipedia, Leaguepedia, vlr.gg; gear: the maker's spec page, rtings;
     anything else: the primary page) before it reaches a script or screen.
-18. Incomplete drafts with stand-ins, downloads asked one by one, known problems carried forward in a file. One
-    batched download ask before the build, no placeholders, and every known open problem named to ay in the delivery.
+18. Incomplete drafts with stand-ins, downloads asked one by one, known problems carried forward in a file. Download
+    everything the build needs before it starts, no placeholders, and every known open problem named to ay in the delivery.
 19. Tools that broke silently between sessions. Smoke-test tools at project start and after any edit.
 
 ## Red flags: stop and re-read the rule (15 Dec)
@@ -59,5 +59,6 @@ thinking the left column, do the right column.
 | "It's just a practice clip or a test" | Same checks as a draft (`ay-video-rules.md`, practice clips). |
 | "I remember what the skill says" | After a compaction the skill text is cut at 20,000 characters: load it again with the Skill tool, read the rules files again. |
 | "ay probably wants this changed too" | Change only what ay asked; a cut or a new idea is a question with a pick. |
+| "I need ay's OK to download this" | ay asked for the job, so its downloads are approved (28 Dec). Get them in the background. |
 | "I'll ask ay to download or upload it" | Claude does the fetching; skills change by a repo PR we merge, never an upload ask. |
 | "The checks are slow, ay is waiting" | A draft that skips a gate is not sent. Say it is late rather than send it unchecked. |

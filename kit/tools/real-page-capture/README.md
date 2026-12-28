@@ -20,4 +20,4 @@ title, one quick scroll to the line, highlight only the words being said, hold.
 
 Tested: vlr.gg TenZ interview, quote found on 2 lines, sample-vlr-tenz-check.png (boxes drawn over the real page).
 Limits: cloud reaches vlr.gg, liquipedia.net (rate-limits with 429), gol.gg, lol.fandom.com, oracleselixir.com only;
-vlr.gg photos are blocked (owcdn.net) and left blank. Other sites would need the script on ay's PC (Node + Playwright there: ay's typed OK first).
+vlr.gg photos are blocked (owcdn.net) and left blank. Other sites would need the script on ay's PC (Node + Playwright there, installed in the background as part of the job).

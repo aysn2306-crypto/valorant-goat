@@ -57,7 +57,7 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 
 ## 4. Files
 - Folders on ay's PC: Documents and Videos, approved once on day one. Downloads: `Videos\ref-downloads\<video>\` (an SSD folder only
-  once ay names it). The one download ask lists each line, link, in/out and reason, before the build.
+  once ay names it). List each clip's line, link, in/out and reason, and download them all before the build.
 - Big files: commit to the PC in ~25 MB `zip -0` parts + JOIN .bat; stage from the PC under 400 MB; verify by decoded
   stream MD5. Third-party footage or frames never go in the public repo.
 

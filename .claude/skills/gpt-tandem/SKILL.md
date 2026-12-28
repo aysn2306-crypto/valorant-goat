@@ -82,4 +82,4 @@ RULES.md so nobody re-tests.
 - A GPT pick that breaks ay's rules (an effect ay didn't ask for, a song switch inside a chapter) goes to the
   conflicts list, never into a draft.
 - Taste opinions are labelled as GPT's, never as ay's or as a finding. After scoring, put the job's astra-inbox folder
-  on the delete list for ay (ay-project-workflow section 7); nothing on ay's PC is deleted unasked.
+  on the delete list for ay (ay-project-workflow section 7); ay's own files on the PC are never deleted unasked.

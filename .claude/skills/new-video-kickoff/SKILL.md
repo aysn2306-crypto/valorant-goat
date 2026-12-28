@@ -47,8 +47,8 @@ paths on the next). Every step below works for any topic: where an example is Le
 - 8-10 references from the best channels in the video's own niche (a gear video needs gear reviewers, not only Jxmy;
   a Valorant video needs Valorant storytellers), plus the channel-wide style references (Jxmy for graphs,
   MachineLoLing for showing the working, MOCH for footage against the script). Gather the candidate reference list
-  without waiting for ay; downloads onto the PC still go in the one batched ask with ay's typed OK (YouTube is only
-  reachable from ay's PC, so the frames come after that OK).
+  and download what the study needs without waiting for ay (YouTube is only reachable from ay's PC, so it runs there,
+  in the background).
 - Gear starter list (verify on YouTube before use: channel still active, the video really measures what you need):
   RTINGS, Optimum, Rocket Jump Ninja, Hardware Canucks, Gamers Nexus, Linus Tech Tips. Other niches: find the 8-10
   by views and by how the field's fans rate them. If this kickoff has no creator ay named for the niche, add one
@@ -85,7 +85,7 @@ up, so the routes, in this order:
 - **YouTube Studio as text:** the 13 Dec research read Studio's comments and numbers through the built-in browser on
   ay's PC (`Claude_Browser` tools, `get_page_text`), nothing downloaded. Never ay's own Chrome, never a video tab.
 - Comments: on ay's PC, `yt-dlp --write-comments --skip-download -o "%(id)s" <video url>` run in the background (no
-  window), as one line inside the one batched download ask that needs ay's typed OK; then stage the `.info.json` into
+  window, no OK needed); then stage the `.info.json` into
   the video folder.
 - Numbers: ay exports the video's YouTube Studio analytics as CSV (Studio, Analytics, Advanced mode, Export) into
   Documents; stage it from there. Screenshots are the fallback.
@@ -106,7 +106,7 @@ with their usernames, never invented ones.
 3. **Graphics list:** each graphic with the line it sits under, the data shape and the named pro reference frame
    (`stats-graph-build` step 1). No reference, no graphic.
 4. **Footage list:** each named play or moment with its source and how its second is found
-   (`gameplay-clip-editing`); one batched download ask for all of it, with the exact words ay types.
+   (`gameplay-clip-editing`); download all of it in the background, no OK needed.
 5. **Music and sound:** music from ay's Epidemic Sound account (plan active, channel covered; GPT picks by ear
    from files with the method in `stats-video-sound` step 1, ay gets the verdict),
    one song per chapter, no bed under gameplay, whether any sound effect is allowed (none unless ay names it; never

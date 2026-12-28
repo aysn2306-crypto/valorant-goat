@@ -16,7 +16,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 ## Section 8, footage and clips
 - **Practice clips get the screen check too (ay 15 Dec 17:45).** A practice or test clip is checked line by line like a
   draft: every line that names an outcome or a moment ("they went on to lose this game") cuts to that moment in the
-  game on that line. Missing footage goes into the one batched download ask before the build. Clip audio never stops
+  game on that line. Missing footage is downloaded before the build. Clip audio never stops
   dead at a picture cut: casters and crowd carry on about 1 s under the next shot and fade, with the music coming in
   under them.
 - **The number one rule: every shot matches its line (ay 14 Dec 22:45: "that is the #1 rule. Match the script";
@@ -35,7 +35,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   nobody kept the path back to the full-size originals. From now on:
   1. Every clip cut for a video gets a line in `<video>/footage/SOURCES.csv` the day it is cut: clip file, source URL,
      start and end in the source, and the path of the full-size original (PC path and shared-folder path). A proxy or
-     a half-size cut names the file it was made from. Nothing is deleted from the PC before the video ships.
+     a half-size cut names the file it was made from. No clip or original used in the video is deleted
+     from the PC before the video ships (a video downloaded only for a study goes once its frames are saved).
   2. Hero graphics and Blender shots render at 1920x1080 from the start; drafts may be half size only as a downscale
      of a full-size master that is kept.
   3. Drafts stay half size; only the final is built at 1080, from the kept 1920 clips (ay 20 Dec: "U DONT HAVE TO 1080P

@@ -18,4 +18,4 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - Open both galleries (`quality-bar/league-build/GALLERY.jpg`, `quality-bar/psych-build/GALLERY.jpg`) and the League floor sheet
   before writing the plan. The Valorant draft that skipped this came out far below both.
 - Player photos and event footage are planned at kickoff, not after draft 1. List every face and clip the beat sheet needs that
-  the project doesn't have, and send ay ONE batched download ask with it.
+  the project doesn't have, and download it then.

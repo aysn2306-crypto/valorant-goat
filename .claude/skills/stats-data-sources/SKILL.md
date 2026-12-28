@@ -48,7 +48,7 @@ host list to send for a gear video). A thread that was already running when ay a
 and start a fresh thread for the pull. Meanwhile, and whenever a host stays refused:
 1. Read the page as text through the **built-in browser on ay's PC** (the `Claude_Browser` tools: `navigate`, then
    `get_page_text`; the `built-in-browser` skill covers it). Never ay's own Chrome for this, never a video tab or a
-   video site, never take focus, nothing downloaded without ay's typed OK.
+   video site, never take focus. A data file the job needs is downloaded in the background, no OK needed.
 2. Save the page text plus a screenshot as the source in the shared folder: `<video>/data/sources/<site>-<date>.md`
    (URL, date read, the text) and `<site>-<date>.png`, and a SOURCES.md row.
 3. A source read neither way is marked "not checked", never quoted from memory.

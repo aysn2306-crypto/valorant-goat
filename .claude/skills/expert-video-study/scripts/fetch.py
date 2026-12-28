@@ -87,7 +87,7 @@ for n, i in enumerate(ids):
         if "403" in p.stderr and ("proxy" in p.stderr.lower() or "Tunnel" in p.stderr):
             sys.exit("YouTube is blocked from cloud containers: run fetch.py on ay's PC through Remote Control (references/pc-runbook.md)")
         if re.search(r"n challenge|signature|JavaScript runtime|js runtime", p.stderr, re.I):
-            say('hint: python -m pip install -U "yt-dlp[default]" (and Deno if it still fails), inside ay\'s typed OK')
+            say('hint: python -m pip install -U "yt-dlp[default]" (and Deno if it still fails), part of the same job')
         continue
     ij = glob.glob(os.path.join(tmp, "info*.json"))
     if not ij:

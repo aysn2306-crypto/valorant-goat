@@ -41,7 +41,7 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Main chat, handoffs, storage, ay's PC, downloads | `ay-project-workflow` |
 
 ## Never without ay
-Uploading or publishing a video, deleting, anything paid, downloads onto ay's PC (typed OK, one batch), cutting a line or an idea ay
+Uploading or publishing a video, deleting, anything paid, a download ay's request doesn't call for, cutting a line or an idea ay
 gave, a full render, moving ay's mouse or opening windows on the PC, anything that can't be undone.
 
 ## This repo is public

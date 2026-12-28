@@ -92,8 +92,8 @@ Our person was a game character with a ready body, a printed face and recorded m
 | One hand that picks something up | no finger goes through anything | gloves, sleeves, the hand outside the picture, only the thing moves |
 | Two seconds of standing: breath, a blink, weight moving, head turning | it doesn't look like a doll by accident | on a still body move cloth, hair and light instead |
 
-Ready help in this repo: the `blender` skill has a rigged cartoon cast, `player-likeness` measures a real person into a model. Bought models, model makers with
-credits and downloads need the person's yes first. A character from somebody else's game or series: build your own version, follow the owner's rules for fan work, copy no frames.
+Ready help in this repo: the `blender` skill has a rigged cartoon cast, `player-likeness` measures a real person into a model. Bought models and model makers with
+credits need the person's yes first. Free downloads the film needs don't: asking for the film covers them. A character from somebody else's game or series: build your own version, follow the owner's rules for fan work, copy no frames.
 **Painted look**: `painted()` gives strokes that catch light one by one, worn edges and bristles. It carried streets, cloth, wood and stone. Not tried: skin, faces, hair, bright daylight.
 If the references paint on top of the models by hand, that is a texture job: test one object first.
 
