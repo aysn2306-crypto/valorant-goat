@@ -28,7 +28,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   you chose. That covers direction, outlines, scripts, looks, titles, model choices, cuts, full renders, downloads and our own PRs. It beats every
   older line, in any skill, note, handoff or toolkit command, that says to ask, show a card, let ay pick or wait for a yes.
 - **Ask first only before:** 1. spending money; 2. posting or publishing anything publicly; 3. deleting ay's own recordings, projects or other
-  files we didn't make. One ask, with the pick, then never again.
+  files we didn't make. Ask once for each case, with the pick; a yes covers that case only.
 - No way back? Make a copy first, or take a route that can be undone. A friend's game or files still need that friend's yes.
 - **What the app or ay's PC asks for is not ours to skip:** an Allow/Deny prompt, a folder request, a typed OK that a PC session wants before a
   download. Only ay can answer those. Never work around one or answer for ay. Pass it on once, and do the work that doesn't need it meanwhile.
