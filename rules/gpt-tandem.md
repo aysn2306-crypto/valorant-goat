@@ -67,3 +67,9 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   real thing side by side before ay sees it, and list for ay what GPT saw.
 - Files Claude can't put in Sources itself (23 Dec): Claude in Chrome opens no file:// page and no claude.ai page, and has no upload by file
   path. Text files go in by DataTransfer (section 3). A click on Send sometimes does nothing: look, then click once more.
+
+## A YouTube link is not enough (tested again 29 Dec)
+- GPT-6.3 Astra opened a YouTube link in its own browser and stalled at 0:00: no picture, no sound. Same result as 12 Dec. Give it the video as a
+  file; the browser tools can't put a video in, so dragging that file into the chat is the one step ay does. No file: Claude does the breakdown.
+- In every video prompt: "If you can't open or play it, say so in your first line and stop." It did, and made nothing up.
+- Claude writes and saves its own breakdown before reading GPT's, or the two can't be compared.
