@@ -47,7 +47,7 @@ with its own job without waiting. It can't start threads itself. Until the main 
   touch. Open its result yourself before you call it true.
 - **Thread:** ay will want to see it, comment on it or come back to it, or it takes more than one round.
 - **Stopping a job doesn't stop its helpers.** Stop each helper and background command by its own id, then look at the task list again: helpers
-  left behind keep using up the plan (known Claude Code bug, checked 29 Dec 2026).
+  left behind keep using up the plan (open Claude Code bug reports, checked 29 Dec 2026).
 - Never a swarm, and never xhigh or max to go faster, unless ay asks in that message.
 
 ## 5. One owner each
