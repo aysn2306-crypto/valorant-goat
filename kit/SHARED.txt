@@ -9,6 +9,7 @@ rules/gpt-tandem.md
 rules/overnight-run.md
 rules/expert-video-study.md
 rules/video-reference-study.md
+rules/reference-hunt.md
 rules/ai-3d-video-pipeline.md
 rules/reference-video-frame-study.md
 .claude/skills/ay-project-workflow
@@ -17,6 +18,7 @@ rules/reference-video-frame-study.md
 .claude/skills/spread-the-work
 .claude/skills/expert-video-study
 .claude/skills/video-reference-study
+.claude/skills/reference-hunt
 .claude/skills/ai-3d-video-pipeline
 .claude/skills/blender
 .claude/skills/ffmpeg
@@ -36,6 +38,8 @@ rules/player-likeness.md
 kit/SHARED.txt
 kit/tools/sync_shared.sh
 kit/tools/yt_preview_frames.py
+kit/tools/yt_search_sheet.py
+kit/tools/page_video_sheet.js
 lib/blender
 docs/blender.md
 tools/blender_render.py
