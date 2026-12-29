@@ -52,6 +52,8 @@ merged skill reaches the next fresh thread; a running thread reads `git show ori
    `.claude/skills/<name>/` in the same kind of PR. Run `python3 kit/tools/skill_lint.py .claude/skills` first: zero
    FAIL (size under the 20,000-character compaction cut, description says when to use it, bundled files present).
    Images, transcripts and audio go in `/mnt/project-files/skills-private/<name>/`, never in the repo.
+5. Rewriting or trimming a whole skill or rules file: try the old and the new text on two or three past jobs that went wrong, at least one of them
+   not the reason for the rewrite. A new text can fix its own case and break another. A one-line change doesn't need this.
 
 ## Shared by both repos (ay 26 Dec: "how do I make sure stuff gets added to both when both need it?")
 - `kit/SHARED.txt` lists what valorant-goat and roblox both hold. valorant-goat has the master copy. The roblox repo takes every

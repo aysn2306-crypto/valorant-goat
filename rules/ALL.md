@@ -59,7 +59,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - **Good work becomes a recipe** (ay 22 Dec). When ay approves something, or a method turns out to work, write how to make it again before
   that piece of work counts as finished (`README.md` here, "Writing a recipe"). A new job of the same kind starts from the recipe, not from memory.
 - Checks run on every output before ay sees it, tests and practice pieces too. Late is better than unchecked. A rule a script can
-  test becomes a script. At most about 3 review rounds.
+  test becomes a script. A note ay had to give twice gets its check the same turn, or a line that says why no script can see it. At most about 3 review rounds.
 - **What ay likes and turns down is written down the same turn** (ay 23 Dec): a like in the project's WINS.md or the recipe, a no in
   MISTAKES.md or RULES.md, with ay's words, the reference behind it and a check for next time.
 - Remove the old output before a check runs and read the result only when the run has ended. An old result was once read as the new one.
