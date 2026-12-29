@@ -99,7 +99,7 @@ mid-graph (fix it at the final maximum first); the same kind of change always mo
 
 - Numbers come from a named model or data file; write its path in your notes. Exact figures, no "about".
 - Real data shapes only (never an invented example shape). Real axes with ticks.
-- Fan sanity check: would a fan accept each value and each name on screen? If not, stop and ask through the coordinator.
+- Fan sanity check: would a fan accept each value and each name on screen? If not, find out why (missing data, wrong method) before it goes on screen.
 - Every number on screen means something to a viewer ("more than double anyone else"), not raw points.
 
 ## 4. Build in Remotion

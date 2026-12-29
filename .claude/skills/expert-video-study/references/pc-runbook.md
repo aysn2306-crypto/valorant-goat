@@ -21,8 +21,8 @@ every project, but each project must have it APPROVED before folder tools or Rem
 ## First run in a NEW project (do this before the first batch; nothing here needs a project's history)
 1. `list_devices`: is ay's Documents folder approved for this project? It should be: the setup thread's day-one
    request covers Documents and Videos (read and write). Never fire another folder request from this skill. If
-   Documents is not approved, stop and tell the coordinator (main chat, with the thread link): the approval is ay's
-   call, asked once through the coordinator.
+   Documents is not approved, stop and tell the coordinator (main chat, with the thread link): only ay can answer that
+   prompt, once, through the coordinator.
 2. Scripts on the PC: `device_list_dir` on `<Documents>\expert-video-study\scripts` and read its VERSION.txt
    (`device_stage_files`). If missing or older than this skill's `scripts/VERSION.txt`: copy the skill's `scripts/`
    folder into `/mnt/project-files/tools/expert-video-study-scripts/` (device_commit_files only takes files from the
@@ -34,12 +34,11 @@ every project, but each project must have it APPROVED before folder tools or Rem
    or pc-copy) before the first download batch. Hugging Face blocked = stage the PC model copy into the cloud (SKILL.md
    Setup, route 2), never Whisper on the PC.
 
-## No OK needed (ay 28 Dec)
-When ay asks for a study, downloading what it needs is already approved. Never ask for a typed OK: start the batch and say
+## No approval needed (ay 28 and 29 Dec)
+Don't add an ask of our own (if the PC session itself wants a typed OK, only ay can give it: pass it on). Start the batch and say
 in one line what is coming: how many videos, which creators, audio only or with picture, about how many MB (audio ~0.25 MB a
 minute after fetch.py shrinks it; 720p video ~5-10 MB a minute), in the background, videos deleted after. Updating yt-dlp, or
-adding Deno when yt-dlp needs it, is part of the same job. Nothing else gets installed on the PC: ask once for a program or
-model the study doesn't need.
+adding Deno when yt-dlp needs it, is part of the same job. Nothing else gets installed on the PC.
 
 ## Remote Control instructions (paste into start_remote_control, edit the <...>)
 ```

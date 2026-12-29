@@ -18,15 +18,15 @@ Each line: what went wrong, how, and the rule that stops it.
    League", a badge with a white box, a dropped graph). Before any rebuild list every past ask for that scene and
    re-check all of them on the new render; scenes ay didn't flag are locked and frame-diffed.
 6. Full re-renders (2 hours) and joined chunks with drifting sound. Render only changed scenes from a cache, sound in
-   one pass, splice; never a full render without asking.
+   one pass, splice; a full render only when the change really touches every scene.
 7. Asks lost: notes never split into rows, rows written as summaries, DONE ticked from the plan. Split every ay
    message into rows in ay's words the same day; DONE needs a frame or proof from the current output.
 8. Context lost to compaction and rules lost in old briefs. HANDOFF.md every round, at most 2 compactions per job
    (section 2); every new rule into `rules/` (or the project's RULES.md when private) the same turn.
-9. ay's ideas dropped and proposed cuts left cut. Ideas log; ideas built by default; a cut is a question until ay
-   answers.
-10. Decisions mishandled: judgement calls applied without ay, or re-asked after ay had decided. Open calls sit on the
-    "Waiting on you" list until answered; once ay answers, apply it and never ask again.
+9. ay's ideas dropped and proposed cuts left cut. Ideas log; ideas built by default; never drop one silently, keep the
+   version that has it.
+10. Decisions mishandled: judgement calls made without a word about it, or re-asked after ay had decided. Make the call, name it
+    afterwards, keep the old version (`ALL.md`, "Decide, don't ask"); once ay answers, apply it and never ask again.
 11. Labels trusted: a "Faker walkout" clip was another player; named plays not shown when said. Check every clip by
     eye (frame sheet + transcript) and prove each named moment with a measured time.
 12. Sound slips: hard music cuts, silent gaps, beds running past their track. Crossfade, and run the music checks on
@@ -58,7 +58,7 @@ thinking the left column, do the right column.
 | "The plan says it's done" | DONE needs a frame or a measurement from the current render. |
 | "It's just a practice clip or a test" | Same checks as a draft (`ay-video-rules.md`, practice clips). |
 | "I remember what the skill says" | After a compaction the skill text is cut at 20,000 characters: load it again with the Skill tool, read the rules files again. |
-| "ay probably wants this changed too" | Change only what ay asked; a cut or a new idea is a question with a pick. |
-| "I need ay's OK to download this" | ay asked for the job, so its downloads are approved (28 Dec). Get them in the background. |
+| "ay probably wants this changed too" | Change only what ay asked. A new idea of ours is named as a suggestion, never slipped in. |
+| "I need ay's OK to download this" | Get it in the background and say so. Only a prompt from the PC session itself goes to ay. |
 | "I'll ask ay to download or upload it" | Claude does the fetching; skills change by a repo PR we merge, never an upload ask. |
 | "The checks are slow, ay is waiting" | A draft that skips a gate is not sent. Say it is late rather than send it unchecked. |

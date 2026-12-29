@@ -200,7 +200,7 @@ def check_diff(segs, prev, allowed, rep, prev_lines=None):
         return
     for lid, old in a.items():
         if lid not in b:
-            rep.add("WARN", "T6", f"Line {lid} was in the last draft and is gone. Only ay cuts: was this ay's call? If not, put it back or ask ay.")
+            rep.add("WARN", "T6", f"Line {lid} was in the last draft and is gone. A line never goes silently: put it back, or keep the version that has it and name the cut in the delivery.")
         elif set(old) != set(b[lid]) and lid not in allowed:
             rep.add("WARN", "T5", f"Line {lid}: visuals changed ({', '.join(old)} -> {', '.join(b[lid])}) and ay didn't name this line. Restore unless ay asked (R1/R2).")
 

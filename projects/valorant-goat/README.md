@@ -3,7 +3,7 @@
 Data, scoring, graphics and rough-cut editing for the YouTube video
 **"Using AI to Find the Greatest Valorant Player of All Time"**.
 
-Ranking method: see the ranking plan doc (weights draft in `config/weights.yaml`, **not approved yet**).
+Ranking method: see the ranking plan doc (weights in `config/weights.yaml`).
 
 ## Folders
 
@@ -12,7 +12,7 @@ Ranking method: see the ranking plan doc (weights draft in `config/weights.yaml`
 | `data/sources/` | `vlr.py` (vlr.gg via vlrdevapi + local vlrggapi), `liquipedia.py` (polite Liquipedia API client), `cache.py` (every page fetched once, saved in `data/raw/`) |
 | `data/csv/` | Clean CSVs the scoring reads. Right now: a Champions 2022 sample from the smoke test |
 | `config/` | `weights.yaml`: every weight and twist switch in one place |
-| `scoring/` | Empty until the weights are approved |
+| `scoring/` | The scoring code |
 | `graphics/` | `style.py` (channel palette and fonts), `cards.py` (chapter cards, player stat cards), `charts.py` (leaderboard bars), `fonts/` (Anton, Bebas Neue, Inter; SIL OFL) |
 | `graphics/panels.py` | Beat-by-beat panels (P02, P06, P07, P12, P13, P14 so far): one PNG per beat plus a reveal video. `python -m graphics.panels` |
 | `research/` | `log.csv`, the research log |

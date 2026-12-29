@@ -23,7 +23,8 @@
   on a prompt can't report it. After starting work that may raise a prompt, schedule a check a few minutes later.
 - The "Waiting on you" list lives in project memory: numbered, one line and one link each, oldest first, at the end of every post
   while anything is open. An item leaves only when ay answers it or it is no longer needed (say which). Listing an open ask again is
-  not asking twice; asking again after ay answered is. A pick applied meanwhile is marked "went with X, easy to undo".
+  not asking twice; asking again after ay answered is. Only what really needs ay goes on it (`rules/ALL.md`, "Decide, don't ask"); a call we made
+  goes in the post as "went with X, easy to undo", not on the list.
 - An Allow/Deny prompt can only be pressed inside its thread: give the link and say what the prompt allows and why.
 - Before any "for ay" step goes out, check how the same step was done last time. If Claude did it then, send it back to the thread.
 

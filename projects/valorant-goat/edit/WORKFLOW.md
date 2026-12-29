@@ -30,7 +30,7 @@ Parakeet (Peverelli's choice) is more accurate on English but needs NVIDIA NeMo;
 ## Render rules
 
 - Drafts at half size: `npm run draft -- <Composition> out/<name>_draft.mp4` (960x540, CRF 28, 4 threads).
-- Full quality only after ay approves the cut: `npm run final -- <Composition> out/<name>.mp4` (1080p, CRF 18).
+- Full quality only once ay's notes on the cut are in: `npm run final -- <Composition> out/<name>.mp4` (1080p, CRF 18).
 - At most 4 renders at once (Rogoff crashed his PC at 9). Long renders overnight.
 - One composition per section; join finished sections with ffmpeg concat `-c copy`, add the final mix with `-c:v copy`.
 - Before any full render, render 4 to 6 stills at the busiest moments and look at them.

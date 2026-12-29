@@ -19,13 +19,13 @@ The main chat does this once; a thread that finds a gap fixes it or reports it.
    each tool once and log what fails;
    never assume a tool from an old project works.
 4. Shared folder: it is the one home. Check free space and file count (writes are refused silently when full).
-5. ay's PC: a new project needs its own folder approval. Day one, the setup thread (video-project-bootstrap, or the
+5. ay's PC: a new project needs its own folder permission, a prompt only ay can answer. Day one, the setup thread (video-project-bootstrap, or the
    project-upgrade-pack runbook) calls
    connect_device if it has no remote-devices tools, then, if list_devices shows `%USERPROFILE%\Documents` and
    `%USERPROFILE%\Videos` are not both approved for the project, makes ONE device_request_folder_access (read and
    write) for the ones missing, reason "the handoff pack, voice takes, GPT packs and the archive" (Videos covers
-   `Videos\voiceover-takes` and `Videos\claude-archive`). After that Documents and Videos are approved, and no thread
-   makes another folder request without ay.
+   `Videos\voiceover-takes` and `Videos\claude-archive`). After that Documents and Videos are open to the project, and no thread
+   makes another folder request.
 6. Keys: check the needed key NAMES exist in the cloud environment (never print values). Network: test each host the
    work needs (stats sites, model downloads) and tell ay which to allow.
 7. Old briefs and handoffs: read them line by line and move every rule into this skill or the project's rules file

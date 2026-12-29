@@ -1,6 +1,6 @@
 # The full render, and what broke in ours
 
-Only after the person's yes to board and rough film. On somebody's PC: only when they are not using it for something heavy, and no program they didn't ask for gets installed there without their yes (files the film needs are fine).
+Only after board and rough film passed our own checks; no yes needed. On somebody's PC: only when they are not using it for something heavy, and install no program there (files the film needs are fine).
 
 1. **Full size stills first**, one per shot, in the cloud: `python3 scene.py -- t=... w=1920 s=48 n=1400 out=DIR`. Open each one whole, not as a sheet.
    Look for: blurred main thing in a close-up, specks in dark areas, dotted thin lines, square ends, things cut off by a card, a shadow or line across the face, soft enlarged pictures.

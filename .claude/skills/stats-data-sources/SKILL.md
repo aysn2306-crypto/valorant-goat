@@ -1,6 +1,6 @@
 ---
 name: stats-data-sources
-description: "Where the numbers in ay's videos come from and how they are made credible, for any field (League, Valorant, CS, gaming gear, anything): source table with cloud reachability, the named methods we have validated with the check each needs, fact and name checks, fan sanity check, and which model choices go to ay first. Use for any data pull, model, stat, claim or fact check in a video."
+description: "Where the numbers in ay's videos come from and how they are made credible, for any field (League, Valorant, CS, gaming gear, anything): source table with cloud reachability, the named methods we have validated with the check each needs, fact and name checks, fan sanity check, and how model choices are made and written down. Use for any data pull, model, stat, claim or fact check in a video."
 ---
 
 > Lives in the repo at `.claude/skills/stats-data-sources/`: load it as `stats-data-sources` (the saved `anthropic-skills:stats-data-sources` is older).
@@ -69,7 +69,7 @@ with a worked example (MachineLoLing style: show the working, sample and source 
 | Plus-minus / RAPM-style impact | a player's effect with teammates held equal | stable across splits; shrink small samples |
 | Shrinkage toward the average | stops a 5-game player topping a list | say the cut-off and why (low samples swing) |
 | Monte Carlo | how likely a run or bracket was | run count and the input chances written down |
-| Title credit and difficulty | how much a title says about a player | every weight is ay's call (below) |
+| Title credit and difficulty | how much a title says about a player | every weight has a written reason (below) |
 | Confidence ranges (95%) | how sure a gap is | a gap inside the range is said as "too close to call", never "no difference" |
 | Spec against performance (gear) | does a spec change a measured result | measured numbers only (rtings, lab tests), never the maker's marketing claim as the result |
 
@@ -85,10 +85,10 @@ Before any result goes in a script, list the 3-5 things fans of this niche "know
 A number that looks wrong to a viewer is either cut or explained on screen. The League GOAT model once ranked a
 player fans laughed at; the fix was an audit against what fans know, not a new weight.
 
-## 5. What goes to ay first
-Every judgement call inside a model (caps, weights, cut-offs, which events count, player or product pools) goes to ay
-as a question with a pick BEFORE it is applied, through the coordinator, on the one approvals list. Unanswered after
-one round, the pick is applied as a switch and named (ay-project-workflow section 4). Once ay answers, never re-ask.
+## 5. Judgement calls
+Every judgement call inside a model (caps, weights, cut-offs, which events count, player or product pools) is ours to make
+(`rules/ALL.md`, "Decide, don't ask"). Build it as a switch, write the reason and what the other setting gives, and name the ones that change the result when the
+draft goes to ay. Never pick a setting because it makes a wanted name win. Once ay decides one, it stays.
 
 ## 6. Files for each video
 - `<video>/data/` raw pulls with a SOURCES.md (URL, date, filter, row count).

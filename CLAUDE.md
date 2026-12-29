@@ -40,9 +40,9 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Several jobs in one message, or a thread getting too full | `spread-the-work` |
 | Main chat, handoffs, storage, ay's PC, downloads | `ay-project-workflow` |
 
-## Never without ay
-Uploading or publishing a video, deleting, anything paid, a download ay's request doesn't call for, cutting a line or an idea ay
-gave, a full render, moving ay's mouse or opening windows on the PC, anything that can't be undone.
+## Decide, don't ask
+ay doesn't approve things: make the call, keep the old version, say what you chose. Ask first only before spending money, publishing anything, or
+deleting ay's own recordings, projects or files. Permission prompts still go to ay. In full: `rules/ALL.md`, "Decide, don't ask".
 
 ## This repo is public
 No keys, no PC paths with a user name, no private life, no unreleased script lines, no third-party footage, frames, audio or
@@ -57,7 +57,8 @@ transcripts. Run `python3 tools/copy_lint.py` on new text (no dashes, no stock A
 | `_internal/toolkit-registry.json` | every toolkit skill, command, tool and template, with its options |
 | `projects/` | video code in git; big files live in the shared folder |
 
-Toolkit defaults that don't apply here: the voice is ay's own recording (no AI voiceover), and thumbnails are made outside the toolkit.
+Toolkit defaults that don't apply here: the voice is ay's own recording (no AI voiceover), thumbnails are made outside the toolkit, and
+a command that stops for the user's approval (`/scene-review`, `/design`, `/video`) doesn't stop here: decide and go on, money and publishing aside.
 
 `kit/SHARED.txt` lists what the private roblox repo also holds. The master copy is here: change it here and roblox takes it by itself.
 Making something a Roblox thread would need too? Add its path to that list in the same PR (`rules/README.md`, "Shared by both repos").

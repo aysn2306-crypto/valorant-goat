@@ -38,12 +38,12 @@ no sound effect unless ay asks for one by name and never one picked unheard, pro
    frames in `video-research/zane-hoyer/frames/` count as one source for documentary and tracked-graphic looks.
 2. Folder the agent reads: `style-refs/`, `assets/` (real photos, real source pages), `brand-kit/`, and a
    `MOTION-STYLE.md` that Claude writes once "for its future self" from the refs.
-3. Ask for the asset list first, then hand over real files (real photos, real pages, the map image) so nothing is drawn
+3. Write the asset list first, then gather real files (real photos, real pages, the map image) so nothing is drawn
    from memory.
 4. Beat table before building: time, narration words, the ONE hero on screen, any on-screen text, the word each
-   moment lands on. Ask ay only real creative questions.
+   moment lands on. Creative choices are ours (`rules/ALL.md`, "Decide, don't ask").
 5. Look gate: render a still of every beat (Remotion renderStill, or quarter-size Blender test stills) and compare it
-   with the reference frames before animating. For Blender: checkpoints with test stills, never a full render unasked.
+   with the reference frames before animating. For Blender: checkpoints with test stills, never a full render before those pass.
 6. Build in code, a pure function of the frame. Motion numbers from his prompt: heavy objects spring 0.9-1.2 Hz damping
    0.55-0.8; UI pops 2.0-2.6 Hz damping 0.38-0.5; text rises 0.4-0.6 em and un-blurs 8-22 px over ~0.9 s ease-out-expo,
    stagger 30-90 ms; the camera never stops dead, it drifts on in the direction it will go; transitions are designed
@@ -67,8 +67,8 @@ caption; a tag or ring tracked onto the player being named; Blender data shots f
 with one gold bar, "1 in 10" crowd, timeline rail, versus split, map route trace).
 
 ## Character art (e.g. the Shaco dialogue video)
-1. Lock one approved base portrait per character; every other image is an edit of it, with the base description pasted
+1. Lock one base portrait per character (our pick, beside its reference); every other image is an edit of it, with the base description pasted
    word for word and only the face/pose line changed.
-2. Approve an emotion sheet (about 8 expressions) per character before the video, saved as files.
+2. Make and check an emotion sheet (about 8 expressions) per character before the video, saved as files.
 3. A beat row per dialogue line (speaker, emotion, what the face and hands do, why) is the image request; specific
    beats, never "happy".

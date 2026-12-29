@@ -32,8 +32,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   A full range (`yuvj420p`) overlay washes out blacks, so convert it first. Patching again and again at high quality grows the
   file, so encode a separate watch copy. Prove each join with frames from both sides of it.
 - **Show "now, then new" for a taste choice (ay 20 Dec).** One short clip: the current version, then the proposed one, same
-  moment and same sound, numbered. ay can answer several with a list of numbers, and the master stays as it is until ay
-  picks ("don't go and start re-rendering stuff I never asked you to change").
+  moment and same sound, numbered. Only for something ay's notes touch ("don't go and start re-rendering stuff I never
+  asked you to change"): put our pick in the new draft, keep the old master, and ay can call one back by number.
 - After a render, `kit/quality-bar/tools/voice_present.py` proves every voice line plays its own file, and before one
   `src_collisions.py` finds two files Remotion would confuse.
 - **No stray frame at a cut (26 Dec).** `kit/quality-bar/tools/stray_frames.py <render> --timeline <timeline.json> --sheet out.jpg` finds a

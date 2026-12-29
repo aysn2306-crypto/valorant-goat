@@ -58,10 +58,11 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 ## 1b. ay's ideas are applied by default (ay 12 Dec 16:58)
 - An idea from ay goes into the next build. If a fact makes it impossible as said, build the closest true version and
-  tell ay in one line (psych 8:58: the final was 2-1, so the odds move at "two games to one"). Only a real fork
-  becomes a question.
-- No question lives only in a report file. Every AWAITING AY row goes to the coordinator the same round as a numbered
-  item with a pick and the thread link. Unanswered after one round: apply the pick as a switch and name it.
+  tell ay in one line (psych 8:58: the final was 2-1, so the odds move at "two games to one"). A real fork is our call,
+  named in the delivery with the old version kept (`rules/ALL.md`, "Decide, don't ask").
+- Nothing ay needs to know lives only in a report file. A row we decide ourselves is built with our pick as a switch and named in the
+  delivery. AWAITING AY is only for what we can't do without ay (a recording, a fact, money, publishing): it goes to the coordinator the
+  same round with the thread link.
 - A long ay message is a checklist: tell ay how many items it was split into; the delivery ticks every one with draft
   time and frame. Before the round, list every open row for the scenes touched and do them in the same build ("only
   what ay named" protects liked scenes, it never skips ay's own earlier asks).
@@ -73,7 +74,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 - List those rows in your plan, and after the build check every one of them again on the new render, not only the new
   note. This is how "points", "pro League" and the Deft TP came back.
 - A suggestion from a council, a study or another thread that breaks a standing rule (zoom on gameplay, a number on a
-  joke, a still where footage was asked) never goes in: it goes to ay as a question (12.4 pushed in on gameplay from a
+  joke, a still where footage was asked) never goes in: name it as a suggestion at most (12.4 pushed in on gameplay from a
   council pick; ay: "why did you do that weird zoom in?").
 ## 3. Before delivery: machine checks on the render
 Run all of these and attach the output. Each flag gets a verdict after you look at its frames. Where a command below
@@ -120,15 +121,15 @@ one only when that file is missing; they are the same file.
 - **DONE** needs the draft time and a frame grab from the CURRENT render, and you opened that frame with Read and it
   shows the fix. "Done in the notes file" or "in the build plan" counts as UNVERIFIED.
 - **SUPERSEDED** needs a later quote from ay.
-- **AWAITING AY** means something was cut or left unplaced without ay's words.
+- **AWAITING AY** means it can't be finished without something only ay has. An ask of ay's that was cut or left unplaced is NOT DONE:
+  put it back or build the closest true version. Never file our own open choices here: decide them.
 - NOT DONE, PARTLY, AWAITING AY and UNVERIFIED all block the gate (`ledger.py gate <video>` exits 1).
 
 ## 5. Delivery message
 - Open the message with every ledger row that is not DONE or SUPERSEDED, in plain words, with its time, what is on
   screen now and the fix. A draft can't go out with a silent AWAITING row. Never leave it only in a file.
-- Send every AWAITING AY item to the coordinator for ay's numbered approvals list (thread link on every item).
-- Cuts stay AWAITING AY until ay answers. Never treat silence as approval of a cut; other open picks follow 1b (applied
-  as a switch after one round, and named).
+- Send every AWAITING AY item to the coordinator for the "Waiting on you" list (thread link on every item).
+- Every call we made is in the message: what we chose, why, and how to go back. A line or idea of ay's never disappears without being named.
 - Send the script and the reference used for each new graphic with every draft.
 
 ## Files (psych video, as the worked example)

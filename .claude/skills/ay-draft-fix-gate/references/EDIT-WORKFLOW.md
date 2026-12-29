@@ -16,7 +16,7 @@ re-renders, and joined chunks with sound inside them drifted 0.17 s by the end.
 |---|---|---|
 | A picture fix in one scene (new clip, new in-point, graphic swapped, tag text) | that one scene | about 20 s |
 | A re-recorded line that is longer or shorter | that line's scene(s) plus the soundtrack | about 5 min |
-| Shared drawing code changed (the main composition, overlays, theme) | every scene (a new look) | full fill: ask ay first |
+| Shared drawing code changed (the main composition, overlays, theme) | every scene (a new look) | full fill: only when the look itself has to change |
 | First build of a brand-new cut | every scene once | about 40 min for 26 min of video, resumable |
 | **Any change to a draft ay has already seen** | `swap_scene.sh`: only that scene, on the delivered file | 5 to 25 s, everything else byte-identical |
 
@@ -72,12 +72,12 @@ byte as ay saw them.
   `locked_diff.py --allowed <fix ids>` on the result. Attach the proof image to the delivery.
 
 ## Rules for threads
-- Never run `npx remotion render` on the whole composition for a draft. A full 1080p final only when ay asks, and even
+- Never run `npx remotion render` on the whole composition for a draft. A full 1080p final only when ay's notes on the draft are all in, and even
   then into `render-cache/full` with `--max-minutes` so it resumes.
 - The dry run comes first; the delivery message says how many scenes were re-rendered and how long it took.
 - Story lock before polish: a section's graphics are polished only after its script and voice are agreed.
 - Tune a graphic through its own data, never through shared drawing code (that redraws every scene and counts as a
-  full render: ask ay).
+  full render).
 - Every graphic is a pure function of the frame: no CSS animation or transition, seeded random only.
 - Freeze stills made by a planner (the last frame of a graphic that runs out) are not refreshed on their own: delete
   the old still when its graphic is re-rendered.

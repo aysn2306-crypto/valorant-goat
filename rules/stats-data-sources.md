@@ -64,6 +64,6 @@ Each of these gave a confident false result once. Run the ones that fit before a
 - **Audit the whole script claim by claim before ay records:** Strong, OK, Weak or Fails, with the sample size, plus a pass for
   two lines that contradict each other.
 - **A published ranking is frozen.** Later fixes are switches that are off by default, in their own output files, and
-  switches off must give the published result to the decimal. ay decides if and when the live list moves.
+  switches off must give the published result to the decimal. The live list only moves when ay says so: it is already public.
 - **When a model changes, list every voiced line and graphic it breaks** and hand that over with the change.
 - **After upload, sort the comments:** valid, partly valid, opinion, already handled. Test the valid ones as switches.

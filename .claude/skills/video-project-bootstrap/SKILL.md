@@ -43,7 +43,7 @@ Where things come from:
    git fetch origin claude/project-thread-gqvkh2 && git checkout FETCH_HEAD -- kit && git reset -q -- kit
    ```
    and tell ay the PR to merge: https://github.com/aysn2306-crypto/valorant-goat/pull/2 (START-HERE.md step 0).
-3. ay's PC, day one (the only folder request this project ever makes without ay asking):
+3. ay's PC, day one (the only folder request this project ever makes):
    1. No remote-devices tools in this thread (no `list_devices`, `device_stage_files`)? Call `connect_device` with
       purpose `write` once, end the turn, and post in the main chat (through the coordinator): "Please press Connect
       on the card in the setup thread, so it can copy the pack from your PC."
@@ -53,8 +53,8 @@ Where things come from:
       are not approved yet (normally both: `%USERPROFILE%\Documents` and `%USERPROFILE%\Videos`), reason:
       "the handoff pack, voice takes, GPT packs and the archive". Videos covers `Videos\voiceover-takes` and
       `Videos\claude-archive`. START-HERE.md tells ay to expect this one card and allow it.
-   4. After that, Documents and Videos are approved for the whole project, and no thread makes another folder request
-      without ay asking (OneDrive, Downloads or anything else: QUESTIONS.md first). Declined or no answer: carry on
+   4. After that, Documents and Videos are open to the whole project, and no thread makes another folder request
+      (not for OneDrive, Downloads or anything else). Declined or no answer: carry on
       with the repo-only steps (see "When it goes wrong") and name it in the first reply.
 4. Shared folder: `df -h /mnt/project-files`, file count, and a write test (write a file, wait about 10 s, re-read it).
 
@@ -135,7 +135,7 @@ Python package, a path) and run it again; what you can't fix goes in the first r
 Open with what FAILED, in plain words, each with what ay can do about it (a link or the exact words to paste). Then
 one short block: skills loaded (names), tools copied (count), reference files unpacked (count, MB), free space,
 memory written (or handed to the coordinator), GPT project ready or not, data sites blocked (QUESTIONS.md Q6). Attach
-SETUP-CHECK.md. Nothing else until ay has seen it; then `new-video-kickoff` starts the first video.
+SETUP-CHECK.md. Then `new-video-kickoff` starts the first video, without waiting for a yes.
 
 ## When it goes wrong
 - `kit/` missing: step 1.2's fallback command, then name the PR link to ay.
