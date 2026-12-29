@@ -1,0 +1,8 @@
+[
+ {"query": "scroll reels on my account and find something cool for the ranking part", "should_trigger": true},
+ {"query": "find references for the weak scenes in the script", "should_trigger": true},
+ {"query": "this hero graphic has no reference, go look for one", "should_trigger": true},
+ {"query": "rebuild this Jxmy chart in our style", "should_trigger": false},
+ {"query": "download the clip of the final", "should_trigger": false},
+ {"query": "learn jump shot form from coaches on YouTube", "should_trigger": false}
+]
