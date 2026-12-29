@@ -11,7 +11,7 @@ render from scratch is never needed again for a draft; the 1080p final is the on
 | A picture fix in one scene (new clip, new in-point, graphic swapped, tag text) | that one scene | **20 seconds** |
 | A re-recorded line that is longer or shorter | that line's scene(s) + the soundtrack | **about 5 minutes** (the soundtrack is most of it) |
 | A new graphic version (clip re-rendered in clips92 etc.) | only the scenes that use that clip | about 20 s per scene |
-| Drawing code changed (PsychDraft.tsx, Overlays.tsx, theme.ts) | every scene (it is a new look) | full fill, ~40 min: counts as a full render, ask ay first |
+| Drawing code changed (PsychDraft.tsx, Overlays.tsx, theme.ts) | every scene (it is a new look) | full fill, ~40 min: counts as a full render, only when the look itself has to change |
 | First build of a brand-new cut | every scene once | ~40 min, resumable |
 | **Any change to a draft ay has already seen** | `swap_scene.sh`: only that scene, on the delivered file | **5 to 25 s**, everything else byte-identical (see "Changing a delivered draft") |
 
@@ -139,12 +139,12 @@ From the tutorial study (`EDITING-LESSONS.md`, 4 Dec):
 - **Remotion makes scene files; the cut list + ffmpeg is the timeline.** Tune a graphic through its own data, never
   through shared drawing code (that redraws every scene).
 - **Every graphic is a pure function of the frame:** no CSS animation or transition, seeded random only.
-- **Review like a viewer:** the joined draft at 1.5x from contact sheets, list the boring spots for ay; never cut on
-  our own (ay decides every cut).
+- **Review like a viewer:** the joined draft at 1.5x from contact sheets, fix the boring spots; a cut is our call, named, with the
+  longer version kept (`rules/ALL.md`, "Decide, don't ask").
 
 
 - Never run `npx remotion render` on the whole psych composition for a draft. Use `scene_render.mjs`. A full
-  1080p final only when ay asks for it, and even then into `render-cache/full` with `--max-minutes`, so it resumes.
+  1080p final only when ay's notes on the draft are all in, and even then into `render-cache/full` with `--max-minutes`, so it resumes.
 - The dry run comes first, and the delivery message says how many scenes were re-rendered and how long it took.
 - Keep scenes one-shot-per-segment as the planner makes them; the tool refuses a timeline with gaps or overlaps.
 - Don't change `PsychDraft.tsx`, `Overlays.tsx` or `theme.ts` for a one-scene fix: any edit there invalidates every
@@ -179,5 +179,5 @@ and clip sound in Remotion, per chapter.
 
 ## 9.9 (6 Dec): sound fades and switchable variants
 - Music beds can carry `fadeIn`/`fadeOut` (frames). plan_psych9.py gives every bed that starts right after a clip `fadeIn = SOUND_FI` (default 45 = 1.5 s), so music comes back under the voice slowly (ay 16:17).
-- That change touched PsychDraft.tsx (audio only). The picture code is frozen in `src/psych/PsychDraft.picture-v99.tsx`; build with `--code "src/psych/PsychDraft.picture-v99.tsx,src/draft/Overlays.tsx,src/theme.ts"` so the picture cache stays valid. If the picture code ever changes, change it in both files (that is a full render: ask ay).
+- That change touched PsychDraft.tsx (audio only). The picture code is frozen in `src/psych/PsychDraft.picture-v99.tsx`; build with `--code "src/psych/PsychDraft.picture-v99.tsx,src/draft/Overlays.tsx,src/theme.ts"` so the picture cache stays valid. If the picture code ever changes, change it in both files (that is a full render).
 - seq_draft99.py switches: `PSYCH_VAR=all` (or black,reason,facts,cs,unit,l40) builds the recommended answers to ay's open calls. 9.9 = none, 9.9R = all. Script: scratchpad build99.sh pattern (plan, scene render, copy).

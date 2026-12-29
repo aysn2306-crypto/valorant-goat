@@ -39,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/aysn2306-crypto/valorant-goat/main/
 
 ## Adding or changing a rule
 Skills and rules change by a small PR that we merge ourselves, never an upload, and ay hears of it only in an "update". If the session's
-permission check refuses the merge, don't look for a way round it: give the PR link in the main chat and ask ay for "merge it". A
+permission check refuses the merge, don't look for a way round it: give the PR link in the main chat and say what blocked it. A
 merged skill reaches the next fresh thread; a running thread reads `git show origin/main:.claude/skills/<name>/SKILL.md`.
 
 1. Put ay's rule in the project's RULES.md the same turn (ay's words, date and time).
@@ -65,16 +65,16 @@ merged skill reaches the next fresh thread; a running thread reads `git show ori
 
 ## Writing a recipe (ay 22 Dec: "how is it being contained so it can be replicated and used?")
 A recipe is how we made something good, as steps a fresh thread can follow. The thread that made it writes it, in the same piece of work.
-1. **When:** ay approves a result; a method worked and will be needed again; or ay rejects one, which changes what the recipe says.
+1. **When:** ay likes a result; a method worked and will be needed again; or ay rejects one, which changes what the recipe says.
 2. **Where:** first look for a recipe or skill that covers this kind of work and improve it. Only a new kind of work gets a new skill,
    `.claude/skills/<kind>-recipe/SKILL.md`, with a row in the start page's table. A one-off gets a few lines in its HANDOFF.md, no skill.
 3. **From what:** the real files (brief, code, film, handoff), opened again. Measure the good result. Don't write it from memory.
 4. **What is in it:** the approved example and where it is; what stays the same and what changes next time; the steps in order; the numbers;
    what ay rejected and why (point to MISTAKES.md); the checks; an empty card to plan the next one.
 5. **How sure:** mark each part as proven (ay said yes), suggested or untested. A method nobody has finished yet says DRAFT at the top.
-6. **Try it:** plan a new case from the recipe alone and fix what is unclear. A fresh thread does it best, when ay allows one.
-7. **Keep it alive:** the thread that owns the work changes it with every new approval or rejection. HANDOFF.md has a line `Recipe: <path>`,
-   or `Recipe: nothing new`. When the main chat passes on ay's yes, it asks for that line.
+6. **Try it:** plan a new case from the recipe alone and fix what is unclear. A fresh thread does it best.
+7. **Keep it alive:** the thread that owns the work changes it with everything ay likes or turns down. HANDOFF.md has a line `Recipe: <path>`,
+   or `Recipe: nothing new`. When the main chat passes on that ay likes something, it asks for that line.
 8. Pictures, footage, other people's characters and anything private stay in the shared folder. The recipe only points to them.
 
 ## The public check (this repo is public)
@@ -87,5 +87,5 @@ git diff origin/main | grep -E '^\+' | grep -vE 'private_hits|STOP: private' | g
 ```
 
 ## Files
-- `ALL.md`: every project, every thread (talking to ay, asking, honesty, building, files, ay's PC, models).
+- `ALL.md`: every project, every thread (talking to ay, deciding without asking, honesty, building, files, ay's PC, models).
 - `<skill>.md`: one per skill (the skills are in `.claude/skills/`), named exactly like the skill. A skill with nothing new says so.

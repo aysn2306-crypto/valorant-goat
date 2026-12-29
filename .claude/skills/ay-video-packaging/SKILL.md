@@ -1,6 +1,6 @@
 ---
 name: ay-video-packaging
-description: "Everything after the final render of a Mister Poppins video on any topic: title options from research (ay picks), description with sources, music credits and the publisher's fan-content line, chapters measured from the real render, pinned comment, tags, ChatGPT thumbnail prompts with 3+ real reference thumbnails, copy lint on all text, and the comments and stats review of the last upload. Use for any title, thumbnail, description, chapters, upload text or comments work."
+description: "Everything after the final render of a Mister Poppins video on any topic: title options from research (we pick, ay can change it), description with sources, music credits and the publisher's fan-content line, chapters measured from the real render, pinned comment, tags, ChatGPT thumbnail prompts with 3+ real reference thumbnails, copy lint on all text, and the comments and stats review of the last upload. Use for any title, thumbnail, description, chapters, upload text or comments work."
 ---
 
 > Lives in the repo at `.claude/skills/ay-video-packaging/`: load it as `ay-video-packaging` (the saved `anthropic-skills:ay-video-packaging` is older).
@@ -17,7 +17,7 @@ What is newer than this file is in `rules/ay-video-packaging.md` of this repo an
 `aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
 Load with `ay-video-rules` (its section 12, in `references/SOUND-BUILDS-PACKAGING.md`, holds the rules; this skill is the how). Opus 5.6, medium
-effort for research and upload text. Everything is a draft until ay picks: never lock a title or a thumbnail for ay.
+effort for research and upload text. Pick the best title and thumbnail pair yourself and go on; ay sees them before anything is published, and ay's own choice always wins.
 
 Why this exists: the packaging know-how lived in League and psych files (`lol-second-goat/upload/`,
 `psych-video/packaging/`), and the repo's `/publish` and `/thumbnail` commands assume Ideogram thumbnails, which ay
@@ -39,7 +39,7 @@ make a stranger curious; 5.4% CTR with a mystery thumbnail (real photos, a quest
 30 s lost 43% of viewers; the method stretch was the low point; the curve climbed into the reveal. Comments: quote real
 ones with usernames; group them into liked, disliked, asked for; never invent one.
 
-## 2. Titles (ay picks; once ay locks one, never propose others)
+## 2. Titles (we pick the best; once ay chose one, never propose others)
 - Research the niche: 10-20 titles of the top videos on this topic and of the channels we copy, with views. Note the
   shapes that work (a short claim, a question, "I did the work": "I Ranked 527 League Pros To Find The Second Greatest
   Player Of All Time").
@@ -82,7 +82,7 @@ ones with usernames; group them into liked, disliked, asked for; never invent on
 - The upload file is the final 1080p render (not a half-size draft), loudness -14 LUFS (`qc.py --render`).
 - One `UPLOAD-CHECKLIST.md` for ay: title (locked), thumbnail file, description, chapters checked against the final,
   pinned comment, tags, music credits matching what is actually in the video, end screen.
-- ay uploads unless ay asks us to; then the repo's `/publish` (`youtube_upload.py` refuses text that fails copy_lint).
+- Publishing is always ay's: ay uploads unless ay asks us to; then the repo's `/publish` (`youtube_upload.py` refuses text that fails copy_lint).
 
 ## 6. After every upload (without being asked)
 - Compare it with the last video at the same age: about 15 hours, 49 hours and 7 days. Schedule the 49 hour one the moment it goes

@@ -100,7 +100,7 @@ What is in a scene's cache key: what it shows (visual, tag, subtitles, fades, le
 settings and the picture code (`src/Picture.tsx`, `src/theme.ts`, `src/types.ts`, `src/graphics/`, `src/Edit.tsx`).
 Not its start frame, so when a line gets longer every later scene is reused. The soundtrack has its own key (every
 sound placement and `src/Sound.tsx`), so a mix change never re-renders pictures. Editing the picture code re-renders
-every scene: on a long video that is a full render, so ask ay first, and put one scene's look in its own data instead.
+every scene: on a long video that is a full render, so put one scene's look in its own data instead.
 
 Graphics are a pure function of the frame (no CSS animation, no `Math.random`, seeded noise only). Drawn scenes
 render at concurrency 1, because Chromium can paint a tiled "mosaic" frame at 2 or more; every new scene is scanned

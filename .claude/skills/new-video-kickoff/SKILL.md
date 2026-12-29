@@ -11,7 +11,7 @@ description: "Start a new Mister Poppins video on any topic (League, Valorant, a
 
 Load first: `ay-project-workflow`, then `ay-video-rules`. The project must be set up
 (`/mnt/project-files/SETUP-CHECK.md` exists; if not, run `video-project-bootstrap` first).
-Nothing here builds a graphic or renders anything: the output is a plan ay locks. Opus 5.6, high effort.
+Nothing here builds a graphic or renders anything: the output is a plan the build starts from. Opus 5.6, high effort.
 Router row: `kickoff` in KNOW-HOW.md (must open STATE.md, QUESTIONS.md, BACKLOG.md, `templates/`, the last video's
 comments file; the coordinator runs `check_router.py --row kickoff` on the final proof line).
 
@@ -29,8 +29,8 @@ paths on the next). Every step below works for any topic: where an example is Le
    is IN by default (ay-video-rules section 2).
 2. Write the **one question** the whole video answers, in fan words, and ay's angle (ay 11 Dec: without it "they could
    just click off whenever they want"). Examples: "Who is the greatest Valorant player, decorated or dominant?";
-   "Is a lighter mouse really better for aim, or is it marketing?". If ay's idea allows two questions, that is a real
-   fork: one decision card with a pick.
+   "Is a lighter mouse really better for aim, or is it marketing?". If ay's idea allows two questions, pick
+   the stronger one, say which and why, and keep the other in the ideas log.
 3. Name the audience: fans of the game, players of it, or buyers of the gear. It decides the references and the data.
 
 ## 2. Domain primer and data (one short file)
@@ -38,8 +38,8 @@ paths on the next). Every step below works for any topic: where an example is Le
   makers and specs), each checked on a real source for the field, with the date. This file also goes into the GPT
   Project brief (`gpt-tandem`).
 - Data plan with `stats-data-sources`: where each number comes from, which sites the cloud can
-  reach, which named method proves each claim, and every judgement call in the model listed as a question for ay
-  BEFORE it is applied. A refused host (gear: rtings, techpowerup, eloshapes, pcpartpicker) goes to ay as QUESTIONS.md
+  reach, which named method proves each claim, and every judgement call in the model written down with our
+  pick, the reason and what the other option gives. A refused host (gear: rtings, techpowerup, eloshapes, pcpartpicker) goes to ay as QUESTIONS.md
   Q6 with the exact host list in this same round; the pull itself runs in a NEW thread after ay allows them, and the
   built-in browser on ay's PC reads pages as text meanwhile.
 
@@ -51,8 +51,8 @@ paths on the next). Every step below works for any topic: where an example is Le
   in the background).
 - Gear starter list (verify on YouTube before use: channel still active, the video really measures what you need):
   RTINGS, Optimum, Rocket Jump Ninja, Hardware Canucks, Gamers Nexus, Linus Tech Tips. Other niches: find the 8-10
-  by views and by how the field's fans rate them. If this kickoff has no creator ay named for the niche, add one
-  QUESTIONS.md item: "Which creators do you like in this niche?" (with your list as the recommended pick).
+  by views and by how the field's fans rate them. If ay named no creator for the niche, go with your list and show it
+  with the plan.
 - Study each with `video-reference-study` (graphs, panels, transitions) or
   `expert-video-study` (what experts in the field know). They travel as IMAGES: frames and contact
   sheets saved under `<video>/refs/<topic>/frames/` (a channel-wide study: `video-research/<topic>/`) with a REF-CARD.md (channel, upload date, time, what it shows). Open every
@@ -100,25 +100,26 @@ with their usernames, never invented ones.
    sources. ay voice-notes each part in their own words and saves them to
    `%USERPROFILE%\Videos\voiceover-takes\voice-notes\<video>\`; we stage and transcribe them (ElevenLabs Scribe,
    whisper if credits are out: ay-voiceover step 0), keep ay's words, tighten and add stats with
-   `goat-script`, then ay reads it aloud. Never a finished script written for ay first. The first
+   `goat-script`, then ay reads it aloud when recording. No voice notes yet: write the beats from our research and go on. The first
    draft's picture runs on those voice notes, or on the Piper scratch voice (`tools/scratch-vo/`) until they exist;
    scratch audio is never published.
 3. **Graphics list:** each graphic with the line it sits under, the data shape and the named pro reference frame
    (`stats-graph-build` step 1). No reference, no graphic.
 4. **Footage list:** each named play or moment with its source and how its second is found
-   (`gameplay-clip-editing`); download all of it in the background, no OK needed.
+   (`gameplay-clip-editing`); download all of it in the background.
 5. **Music and sound:** music from ay's Epidemic Sound account (plan active, channel covered; GPT picks by ear
    from files with the method in `stats-video-sound` step 1, ay gets the verdict),
    one song per chapter, no bed under gameplay, whether any sound effect is allowed (none unless ay names it; never
    one picked unheard). `stats-video-sound`.
 6. **Title and thumbnail direction:** 3-5 title drafts and 2-3 thumbnail concepts with real reference thumbnails
-   (`ay-video-packaging`); ay picks, nothing is locked by us.
-7. **Open questions:** only real forks, each with a pick, sent to the coordinator the same round (QUESTIONS.md).
+   (`ay-video-packaging`); we pick, ay can change it.
+7. **Calls we made:** each real fork with our pick, the reason and how to change it (`rules/ALL.md`, "Decide, don't ask").
 
-Send the plan to ay through the coordinator with the reference frame sheets attached. ay's answers go into the ledger.
+Send the plan to ay through the coordinator with the reference frame sheets attached and start building: nobody waits for a yes. ay's notes go
+into the ledger and win over the plan.
 
-## 7. Once ay locks the plan: the per-video skill
-Copy `ay-video-rules/references/VIDEO-SKILL-TEMPLATE.md`, fill it for this video (title if locked, the one question,
+## 7. Once the plan is written: the per-video skill
+Copy `ay-video-rules/references/VIDEO-SKILL-TEMPLATE.md`, fill it for this video (title, the one question,
 sound rules, where everything lives, keep/cut switches, gates) and save it as `<video>/VIDEO-SKILL.md` in the shared
 folder (private: it holds the unreleased script and plan, so never in the public repo, and never a skill card for ay).
 From then on every thread of this video loads ay-project-workflow and ay-video-rules and reads that file first. Update
@@ -127,5 +128,5 @@ it in place after each draft.
 ## Done when
 `<video>/` has the ledger, ideas log, LOCKED-VISUALS, PRIMER, PLAN and refs with an INDEX line each; PLAN.md lists
 what is locked and what is open; references are saved as IMAGES (frames + REF-CARD.md), not notes; the per-video skill
-card is drafted (step 7, sent once ay locks); the plan went to ay with frame sheets; the first reply named the skills
+file is written (step 7); the plan went to ay with frame sheets; the first reply named the skills
 loaded and the frames opened.

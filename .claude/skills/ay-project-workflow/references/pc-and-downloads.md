@@ -1,26 +1,25 @@
 # Section 8: ay's PC, browsers and downloads
 
 - ay games on the PC: never take focus, no windows, no Start-Process/start, no focus-stealing screenshots. Work runs
-  in the background. Use only Documents and Videos (approved once on day one, section 0.5); no other folder request
-  without ay.
-- Downloads: when ay asks for something, downloading what it needs is already approved (ay 28 Dec). Do it in the background right
-  away and say so in one line. Never ask for a typed OK. Details below.
+  in the background. Use only Documents and Videos (allowed once on day one, section 0.5); make no other folder request.
+- Downloads: get what the job needs in the background right away and say so in one line. Don't add an ask of our own. Details below.
 - YouTube, TikTok and other video tabs stay closed in ay's browsers (one played sound at ay) unless ay allowed them in that
   project; then mute the tab before it plays. Otherwise download in the background with yt-dlp + ffmpeg and
   delete reference videos once their frames are saved. Claude in Chrome: one reused tab per thread, close
   every tab you opened.
 - Blender only headless (`blender.exe -b -P script.py`), never ay's open Blender.
 - Remotion Studio never opens a browser on ay's PC (`--no-open`, or render stills). Never upgrade Remotion or run
-  `npx skills add` without ay's OK.
+  `npx skills add` there.
 
 ## Downloads and fetching
-- **ay's request is the approval (ay 28 Dec).** It covers the reference videos, clips, songs, data files and free helper tools the job
-  needs (such as a yt-dlp update). Ask once, with a pick, only for a download the request doesn't call for, such as another program or a big AI model
-  nobody mentioned. Still never without ay: anything paid, a new folder request, taking focus.
+- **No approval needed for a free download the job needs (ay 28 and 29 Dec):** reference videos, clips, songs, data files, helper tools (such as a
+  yt-dlp update). Prefer what needs no new program on ay's PC. Paid things are asked first (`rules/ALL.md`, "Decide, don't ask").
+- **A PC session may itself want a typed OK from ay before it downloads.** That is its own safety check: only ay's typing counts, a relayed yes doesn't.
+  Don't go round it. Put the whole batch in one list with sizes, send ay the link and the exact words, and do the rest of the work meanwhile.
 - **Claude does the fetching, never ay (ay 14 Dec 01:42-01:43: "Why am I downloading songs? ... I was never part of
   the workflow").** Songs, references and library files are downloaded by the thread itself through ay's signed-in
   Chrome in the background (never taking focus) and copied into the shared folder (Chrome
-  saves to `Downloads`, which is not approved: a background Remote Control session on Documents moves them, as for the
+  saves to `Downloads`, which is not shared with us: a background Remote Control session on Documents moves them, as for the
   psych 21-song shortlist). Epidemic: only real coordinate clicks save a file (the track page's download icon, then
   the dialog's Download); a JS `.click()` shows in Epidemic's history but Chrome never saves it; on the first download
   press "I'll do this later" on the channel prompt. ay only drags in a GPT file that will not upload any other way and makes real
@@ -31,9 +30,9 @@
   already have some of the stuff ur downloading").
 
 ## Taking over ay's screen (ay 21 Dec)
-- Background work stays the default. Moving the mouse, typing or opening windows on ay's PC happens only when ay has allowed
-  it for that job ("It's only if you get my permission"). Say when it starts and when it is finished. The permission ends with
-  the job. When ay says stop, stop everything and say what was left half done.
+- Background work stays the default. Moving the mouse, typing or opening windows on ay's PC happens only in a job where ay
+  said to use the screen ("It's only if you get my permission"). Otherwise don't ask for it: find the background way. Say when it starts and when it is
+  finished; it ends with the job. When ay says stop, stop everything and say what was left half done.
 
 ## Deleting downloads
 - **A video downloaded for a study is deleted from the PC as soon as the study is done and its frames are saved and opened in the shared

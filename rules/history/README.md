@@ -12,3 +12,5 @@ commit `ce410fe`, word for word:
 | "Live rules" block in the other skills | `git show ce410fe:.claude/skills/<name>/SKILL.md` | five lines with the same command |
 
 If the clone doesn't have the commit: `git fetch origin main --unshallow`, or read it on GitHub under that commit.
+
+29 Dec 2026: the approval rules (`2026-12-29/ALL-questions-and-approvals.md`), replaced by "Decide, don't ask" in `ALL.md`.

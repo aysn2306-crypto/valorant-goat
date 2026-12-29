@@ -4,7 +4,7 @@ Read at the start of any thread that loads `ay-video-packaging`, after `ALL.md`.
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
 ## Section 3, thumbnails
-- Ask for ay's own idea first: the League video's best thumbnail was ay's detective-board idea (ay 14 Dec).
+- An idea of ay's own comes first (look in the ideas log, don't ask): the League video's best thumbnail was ay's detective-board idea (ay 14 Dec).
   Read the click rate from Studio, note the date beside it, and record each upload's thumbnail and click rate in the packaging notes so the next one starts from what worked.
 - Title and thumbnail are decided together at the end, as pairs (ay 14 Dec 02:05 on the psych video); a thumbnail may
   point at one chapter (Jxmy does) as long as the video delivers it and the title's question is asked in the first

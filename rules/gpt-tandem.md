@@ -59,7 +59,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   named pages as picture references (its own word, and the drawn ball matched ours on a side by side).
 - The set: numbered picture pages with labels on them, one text page with the date in its name, the facts and a file list. Plus holds 25 files a
   Project, so join pictures into pages. Give ay the folder path in a code block and the count, nothing else to do.
-- A new set gets new names with date and time. Old files come out after ay's yes: on the Sources tab a file's menu has "Select files", tick by
+- A new set gets new names with date and time. Old files of ours come out without asking, once our own copies are checked: on the Sources tab a file's menu has "Select files", tick by
   name, check the list, "Delete selected". Keep our own copies.
 - First job after a new set is a say-back test: questions whose answers are only in the pictures, "did you see it or read it?", compared with
   the truth. Wrong answer = no drawing.

@@ -28,7 +28,7 @@ Before the first line of scene code, all of these are in the project's folder an
 - **One still per kind of shot** you will make: wide place, close object, person from behind, face, the big moment.
 - **What it should be about, in their own words**, and what they don't want.
 
-Anything missing: ask for it once, in one message, with a list of what is still needed and for which part. Offer to look for candidates and let them pick.
+Anything missing: ask for it once, in one message, with a list of what is still needed and for which part. If they gave none, or don't want to be asked, find candidates yourself, pick the best and say which.
 Meanwhile do what needs no look: rows, sound list, script timing. Never fill the gap from memory, and never say a reference was used that you didn't open.
 
 ## 2. Study the references until you can say how each picture is made
@@ -53,7 +53,7 @@ the height in ours), how high the camera stands, how long shots last, what is sh
 4. **One strong reference per row**, and for anything big a REAL one: photos, physics pictures, a real street at night. They beat other people's effects.
 5. **Look card**, ten lines, kept beside the code: palette with shares, where light comes from, how dark, lens and camera height, how surfaces look, what moves, NEVER list.
 6. **The style picture.** Build ONE shot, the one that carries the film, until it holds up beside its reference at full size. This is the gate: if
-   that picture isn't stunning, no film will save it. For a new look (painted, comic, toy) the person sees it beside the reference before the rest is built.
+   that picture isn't stunning, no film will save it. For a new look (painted, comic, toy) send it to the person beside the reference and carry on.
 7. **A still for every row**, then `scripts/board.py rows.json BOARD.jpg`: their words, the reference, our picture, side by side.
 
 ## 4. What makes it look like cinema, in order of what it gave us
@@ -75,7 +75,7 @@ adult's eye height looking slightly down; everything sharp; everything moving at
 ## 5. A film with little movement, where nothing changes between frames
 This is what Blender does better than any video model: the same lamp is the same lamp in frame 1 and frame 9,000. Keep it that way:
 - **Everything sits on the objects.** Brush strokes, dirt and grain of a surface are in the material (`painted()`), never a paint filter over finished frames: that flickers.
-  No picture model makes frames. It may help with a look before building, if the person allows it.
+  No picture model makes frames. It may help with a look before building.
 - **Every shot is a living painting**: a camera that creeps, and three to five small things that never stop: flame, haze, dust in light, cloth, water, a shadow, one swinging object.
   Pick from the references which ones. Then one event per shot, on the word that names it.
 - **Sets, not shots.** A long video is 6 to 10 places seen from many sides, in other light and weather. Build a place well once.
@@ -93,7 +93,7 @@ Our person was a game character with a ready body, a printed face and recorded m
 | Two seconds of standing: breath, a blink, weight moving, head turning | it doesn't look like a doll by accident | on a still body move cloth, hair and light instead |
 
 Ready help in this repo: the `blender` skill has a rigged cartoon cast, `player-likeness` measures a real person into a model. Bought models and model makers with
-credits need the person's yes first. Free downloads the film needs don't: asking for the film covers them. A character from somebody else's game or series: build your own version, follow the owner's rules for fan work, copy no frames.
+credits need the person's yes first. Free downloads the film needs don't. A character from somebody else's game or series: build your own version, follow the owner's rules for fan work, copy no frames.
 **Painted look**: `painted()` gives strokes that catch light one by one, worn edges and bristles. It carried streets, cloth, wood and stone. Not tried: skin, faces, hair, bright daylight.
 If the references paint on top of the models by hand, that is a texture job: test one object first.
 
@@ -129,7 +129,7 @@ is made, with numbers and traps: `references/effects.md`. The full render and wh
 | Stills for every row, board | 1 hour | every row has a picture that shows its words |
 | **Rough film**: whole length, small (640 to 960 wide, 10 to 16 samples), with sound | 15 to 40 min of rendering | watched twice; "the five things that look worst" fixed; twice over |
 | `check_film.py`, and `study_refs.py` on our film beside the numbers of theirs | 2 min | no FAIL; not brighter, busier or faster than theirs without a reason |
-| **The person sees board and rough film together** | | their yes. Each note becomes a row, in their words |
+| **Board and rough film go to the person together** | | no waiting for a yes: our own checks above decide, the rough film is kept. Each note becomes a row, in their words |
 | One full size still per shot, looked at in full | 20 min | ours found three faults here that no small film had shown |
 | Full render, finish, checks again | about 40 min for 700 frames | |
 

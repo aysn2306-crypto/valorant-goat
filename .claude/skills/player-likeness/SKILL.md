@@ -107,8 +107,8 @@ $P picks --file picks.json          # nose, teeth, hairline corners: read off th
 - Go through `references/faults.md` row by row on the new model, also the rows that passed last time.
 
 ## 8. Show it, then style it
-Show the clean model beside the photos, with the table and what still differs. When the likeness is approved, make about three styles on
-that same model and let ay pick. Rerun the sheet on the styled one at video size.
+Show the clean model beside the photos, with the table and what still differs. Once it passes the checks above, make about three styles on
+that same model, pick the best yourself and show all three. Rerun the sheet on the styled one at video size.
 
 ## What is proven
 - Proven: the head fit gave the head ay liked, on 35 photos of one player. The packed version was rerun on 46 photos of a second player: about
@@ -117,4 +117,4 @@ that same model and let ay pick. Rerun the sheet on the styled one at video size
 - Worked once, on the clean model of the second player, by our own check and not yet approved by ay: the dropped flat-cut jersey and shorts, the
   coil hair, the teeth (settings in `references/measuring.md`). Some face rows were still outside the limits on that model.
 - From an expert's video, not tested here: sewing the shirt with the sim's sewing threads, and the painted fade.
-- Untested: the whole order from start to finish on a new player, with ay's yes at the end.
+- Untested: the whole order from start to finish on a new player, up to ay liking the result.

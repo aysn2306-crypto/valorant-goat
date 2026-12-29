@@ -10,7 +10,7 @@ Write the result of each step into the draft's report. A step you couldn't do is
 
 1. **Re-read** every `AY-NOTES-*.md` for this video, `RULES.md`, the video's `LOCKED-VISUALS.md` and the video
    skill. Write a past-notes audit: each note DONE (with a frame or line as proof) or SUPERSEDED (quote ay's later message).
-2. **Ideas:** every IN idea in `AY-IDEAS-AUDIT.md` is in this copy; every open one is a question to ay.
+2. **Ideas:** every IN idea in `AY-IDEAS-AUDIT.md` is in this copy; one that couldn't be built is named with the reason.
 3. **Only what ay named changed:** `locked_diff.py` (and `check_swap.py` proof for every swap) shows no change outside the fix list.
 4. **Automatic gate:** `quality-bar/tools/qa_gate.py` zero FAIL and a written reason beside every WARN; repo
    `uv run tools/qc.py --render <file>` (its 4 s still WARN on a held graph is fine while the voice explains it).
@@ -29,4 +29,4 @@ Write the result of each step into the draft's report. A step you couldn't do is
 12. **Council** (`video-council`) when ay asks, and side by side against the channel's last published video (the floor:
     nothing may look worse than it).
 13. **Delivery message:** opens with every ledger row not DONE or SUPERSEDED, in plain words; then what changed, scenes re-rendered + time taken, anything done differently from the ask and
-    why, open calls as items for the coordinator's approvals list. End with the `Files opened:` proof line from `KNOW-HOW.md`.
+    why, the calls we made and how to undo each. End with the `Files opened:` proof line from `KNOW-HOW.md`.

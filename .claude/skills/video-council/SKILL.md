@@ -18,7 +18,7 @@ What is newer than this file is in `rules/video-council.md` of this repo and win
 
 Adapted from ay's Roblox `council-method`. One Claude reviewing its own work anchors on its own choices and grades itself kindly, so five fresh reviewers with different viewer personas look at the real draft blind.
 
-**Cost:** 5 subagents reading ~25 images each. Needs ay's OK for subagents (ay's standing rule). Run it once per major draft, not per fix. Cap at ~3 rounds per video.
+**Cost:** 5 subagents reading ~25 images each. It runs when ay asks for one (usage), then without further asking. Run it once per major draft, not per fix. Cap at ~3 rounds per video.
 
 ## 1. Build the pack (no conclusions in it)
 Folder: `/mnt/project-files/<video>/council-<draft>/pack/`
@@ -43,7 +43,7 @@ Folder: `/mnt/project-files/<video>/council-<draft>/pack/`
   `music_map.py` output (song per part, gaps, cuts),
   `sound_check.py` / `vo_vs_bed.py` levels, and `caster_words.py` transcripts of every caster or interview clip.
   (12.3's sound picks came from the measured map and ay kept most of them; the 12.5 note on the DRX song's mood shows
-  what a map can't tell: list "mood vs the script" as a question for ay's ears.)
+  what a map can't tell: mark "mood vs the script" as not heard by us.)
 - `README.md` (what each file is, title, channel stage, ay's style goal) and `REVIEWER-BRIEF.md` (copy `<skill>/references/REVIEWER-BRIEF.md` and fill its `<...>` parts; newest real one:
   `psych-video/council-12.9-vs-moch/REVIEWER-BRIEF.md`). `<skill>` is this skill's folder (the "Base directory" shown
   when it loads).

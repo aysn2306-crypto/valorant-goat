@@ -39,7 +39,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 ## Hard rules
 - Runs on ay's PC in the background at BelowNormal priority. Never open a browser, window or tab, and never take focus (ay games).
 - Frame study is the backbone. An AI watcher (GPT-6.3 Astra, ay-project-workflow 8b) may index moments and read screen text, never prove motion, easing, timings, sound, facts or judgements. Speech comes from captions or Whisper; ay judges sound by ear.
-- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names and approves it); no OK needed, ay's ask for the study or the graphic covers them. Delete every downloaded clip and video from the PC once its frames are saved, without asking; never ay's own files.
+- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names it); no approval needed. Delete every downloaded clip and video from the PC once its frames are saved, without asking; never ay's own files.
 - Never say a reference was used unless its frames are in the shared folder and you opened them. Build with the frame FILES open; notes only point to frames.
 - No self-scores. Measured differences and a side-by-side only.
 

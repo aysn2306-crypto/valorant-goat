@@ -27,7 +27,7 @@ names, and it still passed every check.
 - The code alone is not enough. A bare checkout of the League branch does not compile (its voice timing, faces and logos were
   never public); found 21 Dec by running it. If the builds are missing, get the delta-12 and delta-13 zips from the pack.
 - **Give the video its own look:** ground, type, colours and one signature shot that belongs to this subject, from pro references. Make one
-  10 s sample and show ay before the rest is built. The League look (near-black ground, teal and gold, condensed titles) stays League's.
+  10 s sample, hold it beside the references, send it to ay and carry on with the rest. The League look (near-black ground, teal and gold, condensed titles) stays League's.
 - Draw with the reference frame open (step 2), never "in the League style" from memory.
 - Why this comes first: Valorant draft 1 (14 Dec) had the references and the rules but built its graphs from nothing. It came out
   at 2% of frames with footage or photos (League final 12%, psych final 35%) and a median frame use of 0.054 (League 0.116, psych

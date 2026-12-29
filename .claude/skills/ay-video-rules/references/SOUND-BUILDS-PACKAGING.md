@@ -31,7 +31,7 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
 
 ## 11. Builds and renders
 
-- Drafts are half size; 1080p only when ay asks for the final.
+- Drafts are half size; the 1080p final is built once ay has watched the draft and every note is in.
 - A new video builds its drafts with `edit-engine/` (from kit; read its README.md and TESTED.md): copy it to a work
   folder, `npm install`, `python3 plan.py cut.json`, `node tools/scene_render.mjs --dry-run`, then the half-size
   build. The psych `scene_render.mjs` (`psych-video/tools/`; ay-draft-fix-gate, `EDIT-WORKFLOW.md`) is only the old
@@ -40,13 +40,13 @@ work, any graph timing, any build or render, and any title, thumbnail or upload 
 - **Once ay has watched a draft it is the master and every unflagged scene is LOCKED.** Change it only with
   `swap_scene.sh` on the delivered file + `check_swap.py` proof, and `quality-bar/tools/locked_diff.py --allowed <fix
   ids>`. Any frame outside the fix list that moved fails the draft.
-- Never a full render (or a change to shared drawing code) without asking ay.
+- A full render (or a change to shared drawing code) only when the change really touches every scene; say how long it took.
 - The delivery message says how many scenes were re-rendered and how long it took.
 - Before the delivery message: open `<skill>/references/PRE-DELIVERY-CHECKLIST.md` from disk and tick every line.
 
 ## 12. Packaging
 
-- Titles: once ay locks one, never propose others. Upload text goes through `uv run tools/copy_lint.py`; the
+- Titles: we pick; once ay chose one, never propose others. Upload text goes through `uv run tools/copy_lint.py`; the
   description (not the end card, ay 15 Dec) carries the publisher's fan-content line where the game has one (Riot: "not endorsed by
   Riot"); chapters measured from the real render. Full steps: `ay-video-packaging`.
 - Thumbnails: ay makes the images in ChatGPT; Claude finds references and writes the prompts. Never AI-made faces of

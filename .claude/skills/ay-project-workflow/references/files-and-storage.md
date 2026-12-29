@@ -7,8 +7,8 @@
 - Storage: check free space before big writes. Before deleting anything worth keeping, archive it to ay's PC
   `%USERPROFILE%\Videos\claude-archive\<video>\` (uncompressed zip in 24 MB parts + manifest), verify size and MD5
   (decoded stream MD5 for mp4), log it in the project's `ARCHIVE-MANIFEST.md`, then delete. The PC archive stays under
-  50 GB. When a video ships, offer ay ONE delete list (keep the final, scripts, notes, ledger, lessons and reference
-  studies; drafts, caches and cut footage can go).
+  50 GB. When a video ships, archive and then clear our own drafts, caches and cut footage without asking, and say what went and
+  how to get it back (keep the final, scripts, notes, ledger, lessons and reference studies). ay's own recordings and projects are never part of it.
 - Never write keys, tokens or passwords in chat, files, repos or memory. ay adds keys in the project's environment
   settings.
 

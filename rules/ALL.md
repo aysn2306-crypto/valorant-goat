@@ -19,22 +19,23 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - Answer or decision first. Short, plain English, full sentences, no jargon. Words, never only an emoji. Honest verdict before
   agreement; own ideas are welcome, marked as suggestions.
 - ay reads the main chat, not report files. Everything ay must know or answer is in the message itself, with only the files ay
-  has to open attached, and the link given. Text to paste goes in a code block. A visual pick comes with something to look at.
+  has to open attached, and the link given. Text to paste goes in a code block. A visual pick we made comes with something to look at.
 - ay dictates: names come out wrong. Check every name against a real source before it reaches a script, a screen or a build.
-- "update" means one post on every open thread: what is done, what needs ay with links, open picks with a recommendation.
+- "update" means one post on every open thread: what is done, what needs ay with links, the picks we made, so ay can change one.
 
-## Questions and approvals (ay 22 Dec: "I never want to miss them")
-- Ask only real creative or direction choices, once, with 2 to 4 options and one recommended. Never ask for a "go" on a process
-  step, or anything ay already said or research can answer. Check memory first.
-- Every question, card, pop-up and approval reaches the main chat the same turn: what it is, what it is for, the pick, the exact
-  words to type, the thread link. A question left only in a thread or a file has not been asked. Warn the main chat before a
-  step that will raise an Allow/Deny prompt, because only the thread can show the button.
-- The main chat keeps one numbered "Waiting on you" list, oldest first, at the end of every post until ay answers. It looks for
-  blocked threads at every wake.
-- Keep working on the recommended option while a question waits; one left unanswered for a round goes in as a switch that is easy
-  to undo, and is named. These always wait for ay's own yes: anything that can't be undone, cutting something ay asked for,
-  publishing, deleting (studied downloads aside), spending money, a download ay's request doesn't call for.
-- Once ay decides, do it, and don't ask again. If something needs ay's OK, wait for it; if it doesn't, don't ask.
+## Decide, don't ask (ay 29 Dec: "I don't need to approve everything you do, whatever it is [...] as little moderation as possible from me")
+- **Don't ask ay to approve things.** Make the call with your best pick, keep the old version so it can be undone, and say afterwards what
+  you chose. That covers direction, outlines, scripts, looks, titles, model choices, cuts, full renders, downloads and our own PRs. It beats every
+  older line, in any skill, note, handoff or toolkit command, that says to ask, show a card, let ay pick or wait for a yes.
+- **Ask first only before:** 1. spending money; 2. posting or publishing anything publicly; 3. deleting ay's own recordings, projects or other
+  files we didn't make. Ask once for each case, with the pick; a yes covers that case only.
+- No way back? Make a copy first, or take a route that can be undone. A friend's game or files still need that friend's yes.
+- **What the app or ay's PC asks for is not ours to skip:** an Allow/Deny prompt, a folder request, a typed OK that a PC session wants before a
+  download. Only ay can answer those. Never work around one or answer for ay. Pass it on once, and do the work that doesn't need it meanwhile.
+- What does need ay (the three above, such a prompt, a recording, a fact only ay knows) reaches the main chat the same turn: what it is, the
+  pick, the exact words to type, the thread link. The main chat keeps one numbered "Waiting on you" list, oldest first, at the end of every
+  post until ay answers, and looks for blocked threads at every wake.
+- Checks that don't involve ay stay as strict as ever: gates, tests, side by sides. ay's notes come after ay watched it, and they win.
 
 ## Honest work
 - Never say done, used or studied unless the file is in the shared folder and you opened it. "Done" needs a frame, a measurement
@@ -52,7 +53,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - Lock the plan, make one sample, then the rest. Fix everything known before a build, then build once.
 - Change only what ay asked. What ay liked or didn't mention stays as it is. Before a rebuild, list every past ask for that part
   and check all of them again on the new output: a fixed thing never comes back broken.
-- ay's idea goes into the next build. If a fact blocks it, build the closest true version and say so. Cutting it is a question.
+- ay's idea goes into the next build. If a fact blocks it, build the closest true version and say so. Never drop it
+  silently: if it has to go, keep the version that has it and name it.
 - When ay names a method, use that method. Otherwise take the clearly better route and say up front what you did differently.
 - **Good work becomes a recipe** (ay 22 Dec). When ay approves something, or a method turns out to work, write how to make it again before
   that piece of work counts as finished (`README.md` here, "Writing a recipe"). A new job of the same kind starts from the recipe, not from memory.
@@ -76,9 +78,9 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 
 ## ay's PC
 - ay games on it. Never take focus, open windows or play sound; Blender only headless. Moving the mouse, typing or opening a window
-  needs ay's OK for that job, and the OK ends with the job. "Stop" means stop now, then say what is half done.
+  happens only in a job where ay said to use the screen; otherwise do it in the background. "Stop" means stop now, then say what is half done.
 - **What ay asks for includes its downloads** (ay 28 Dec): get what the job needs in the background, after checking what is already
-  there. Never ask for a typed OK. Ask once only for a download ay's request doesn't call for. Claude does the fetching and moving.
+  there. No asking of our own; a typed OK that the PC session itself wants is passed on to ay. Claude does the fetching and moving.
 - A video downloaded for a study is deleted from the PC, without asking, once its frames are saved. Never ay's own files.
 - Only free tools and assets unless ay says otherwise. Never use, suggest or mention Gemini.
 
@@ -88,8 +90,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - Effort: low for chores; medium for research and studies; high for builds, edits, audits, hard bugs and final assembly. xhigh, max
   or swarms only when ay asks in that message. The main chat sets it without asking.
 - About 5 to 7 threads working at once, about 5 when ay sleeps or wants to save usage. One or two helper agents inside a thread are fine
-  (ay 23 Dec, `spread-the-work`). No swarms, workflows or deep research without ay's OK. Warn ay before a job that could eat a big
-  share of the week. Keep test runs small. Don't start a render or build that can't finish
+  (ay 23 Dec, `spread-the-work`). No swarms, workflows or deep research unless ay asks for one. Pick the cheaper way when a job
+  could eat a big share of the week, and say so. Keep test runs small. Don't start a render or build that can't finish
   before the 5-hour limit; near the limit, finish the step, save HANDOFF.md and pause.
 
 ## Open these when the job gets there
@@ -102,7 +104,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 | Anything on ay's PC or in ay's browser, any download | `ay-project-workflow`, section 8 |
 | GPT, or any picture made by a model | `gpt-tandem` and `gpt-tandem.md` |
 | Learning from YouTube in any field | `expert-video-study` |
-| ay goes to sleep or away for hours | `overnight-run`; first name every approval a thread will need |
+| ay goes to sleep or away for hours | `overnight-run`; first name every permission prompt a thread will need |
 | A video | `VIDEO.md` in valorant-goat, then `ay-video-rules` |
 | Roblox | `ROBLOX.md` in the roblox repo |
 | A real player's move in Blender | `kit/tools/blender-moves/README.md`; look at both arms from every side, not only the camera's |

@@ -1,5 +1,4 @@
 # Scoring
 
-Empty on purpose. The scoring code is written only after ay signs off on the
-weights in `config/weights.yaml` (`approved: true`) and the open questions in
-the ranking plan. No ranking has been computed.
+The weights are in `config/weights.yaml`. They are our call, with the reason written beside each
+(`rules/ALL.md`, "Decide, don't ask"); `approved:` there only records whether ay has commented on them. Nothing waits for it.

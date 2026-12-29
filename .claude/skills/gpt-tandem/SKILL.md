@@ -52,7 +52,7 @@ This section is for video, audio and one-off files.
    It numbers the files, writes PROMPT.txt, refuses more than 20 files, warns on large ones and writes a manifest beside
    the pack.
 4. Copy the pack to ay's PC with `device_commit_files` into `%USERPROFILE%\Documents\astra-inbox\<job>\` (an
-   Documents is approved once on day one with Videos; no other folder request without ay; never Remote Control for this).
+   Documents is allowed once on day one with Videos; no other folder request; never Remote Control for this).
 5. ONE ask in the main chat through the coordinator: the folder path, the file count, which chat (a NEW chat, or the
    named chat for a follow-up), "paste the PROMPT.txt text, then say sent", and the thread link. During ay's night,
    packs wait for the one morning post.
@@ -81,5 +81,5 @@ RULES.md so nobody re-tests.
   a real source for the field.
 - A GPT pick that breaks ay's rules (an effect ay didn't ask for, a song switch inside a chapter) goes to the
   conflicts list, never into a draft.
-- Taste opinions are labelled as GPT's, never as ay's or as a finding. After scoring, put the job's astra-inbox folder
-  on the delete list for ay (ay-project-workflow section 7); ay's own files on the PC are never deleted unasked.
+- Taste opinions are labelled as GPT's, never as ay's or as a finding. After scoring, clear the job's
+  astra-inbox folder (our copies only, ay-project-workflow section 7); ay's own files on the PC are never deleted unasked.

@@ -1,6 +1,6 @@
 ---
 name: "ay-project-workflow"
-description: "Load first whenever a thread, main chat or project starts (video, Roblox, any other) and for any question on how work with ay runs: talking to ay, questions and approvals, honesty, handoffs and compactions, files, PC safety. The rules themselves are in rules/ALL.md; this skill holds setup, handoffs, storage and PC steps."
+description: "Load first whenever a thread, main chat or project starts (video, Roblox, any other) and for any question on how work with ay runs: talking to ay, deciding without asking, honesty, handoffs and compactions, files, PC safety. The rules themselves are in rules/ALL.md; this skill holds setup, handoffs, storage and PC steps."
 ---
 
 # ay-project-workflow: the jobs around the work
@@ -16,7 +16,7 @@ old ones, so older notes that say "section 7" still land.
 | 7 | Archiving, deleting, a full folder, shared files | `references/files-and-storage.md` |
 | 8 | ay's PC, ay's browser, any download, taking over the screen | `references/pc-and-downloads.md`; commands: `references/windows-commands.md` |
 | 8b | Working with GPT | the `gpt-tandem` skill |
-| 9 | ay goes to sleep or away for hours | the `overnight-run` skill; name first any approval a thread will need |
+| 9 | ay goes to sleep or away for hours | the `overnight-run` skill; name first any permission prompt a thread will need |
 | 1, 3, 4, 5, 6, 10 | Starting, talking to ay, honesty, building, models, past mistakes | `rules/ALL.md` (6: Models and usage; 10: `rules/PAST-MISTAKES.md`) |
 
 Then the project's own skills: `ay-video-rules` for a video, the task table in the roblox repo's `CLAUDE.md` for Roblox.

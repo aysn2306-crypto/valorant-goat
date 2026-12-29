@@ -40,23 +40,23 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 - Names: check on the field's own source (Liquipedia, Leaguepedia, vlr.gg; the maker's page for gear).
 
 ## 2. Working rules
-- **No length target.** Never cut anything to hit a runtime. A length or trim target counts only when ay gives it; trims are
-  proposals, and ay decides every cut.
+- **No length target.** Never cut anything to hit a runtime. A length or trim target counts only when ay gives it; a line that
+  drags is our call (`rules/ALL.md`, "Decide, don't ask"): keep the longer version and name the cut. ay's own lines and ideas stay in.
 - Log every idea in the video's `AY-IDEAS-AUDIT.md` the moment ay gives it, and build it into the next draft.
 - Log every note the same day in that draft's `AY-NOTES-*.md` and the video's ledger. A new kind of mistake becomes a line in
   `quality-bar/QA-GATE.md`, and a check in `qa_gate.py` where a machine can see it.
 - Research, script, graphs, clips and downloads are finished first; then ONE build, one version, never two variants to compare
-  unless ay asks. The council skill counts as ay's OK for its reviewers when ay asks for a council.
+  unless ay asks. A council runs when ay asks for one.
 
 ## 3. Reading ay's notes
-1. Read each note literally. If it can mean two things, keep what ay didn't clearly name and ask.
+1. Read each note literally. If it can mean two things, keep what ay didn't clearly name, take the most likely meaning and say which.
 2. Confirm WHICH graph or clip by its timestamp in the draft ay watched before changing anything.
 3. **Change only what ay names.** A one-word label fix changes that label, not the graph. A 5 s fix renders those seconds, not
    30 s around them. Free changes only on drafts ay hasn't watched.
 4. Restore anything that changed without being asked.
 
 ## 4. Files
-- Folders on ay's PC: Documents and Videos, approved once on day one. Downloads: `Videos\ref-downloads\<video>\` (an SSD folder only
+- Folders on ay's PC: Documents and Videos, allowed once on day one. Downloads: `Videos\ref-downloads\<video>\` (an SSD folder only
   once ay names it). List each clip's line, link, in/out and reason, and download them all before the build.
 - Big files: commit to the PC in ~25 MB `zip -0` parts + JOIN .bat; stage from the PC under 400 MB; verify by decoded
   stream MD5. Third-party footage or frames never go in the public repo.
@@ -82,7 +82,8 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 - Named, validated methods (win probability added, plus-minus, Elo with opponent strength, skill ratings), never plain
   KDA or gold difference as proof. Explain each model once with a worked example, MachineLoLing-style.
 - Fan sanity check every result against what fans know; a number that looks wrong to a viewer is cut or explained.
-- Every judgement call inside a model (caps, weights, cut-offs, pools) goes to ay as a question BEFORE it's applied.
+- Every judgement call inside a model (caps, weights, cut-offs, pools) is ours to make: test it, write it down with the reason and
+  the other option's result, and name it to ay with the draft.
 - Never call a real effect "negligible" or "no difference"; a % gap is never "points"; exact figures, no "about".
 - A number said in the voice is on screen when it's said.
 
@@ -141,5 +142,5 @@ Open `<skill>/references/SOUND-BUILDS-PACKAGING.md` before any music or sound wo
 render, and any title, thumbnail or upload text. Key ones: music picked by GPT's ears, never
 by-ear options for ay; no SFX unless ay names one; songs change only at chapter boundaries, no music under
 any clip; never cut a graph before it finishes; drafts half size, 1080p only for the final; only changed
-scenes render and every unflagged scene of a watched draft is LOCKED; never a full render without asking ay. A
-locked title is never re-offered.
+scenes render and every unflagged scene of a watched draft is LOCKED; a full render only when the change touches every scene. A
+title ay chose is never re-offered.

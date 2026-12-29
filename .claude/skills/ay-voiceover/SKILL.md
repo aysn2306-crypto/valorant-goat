@@ -33,7 +33,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 ## When ay records
 
-- Order (ay 20 Nov): visuals first on a scratch voice (step 0), the script fitted to the approved video, then ay records ONCE in
+- Order (ay 20 Nov): visuals first on a scratch voice (step 0), the script fitted to the finished video, then ay records ONCE in
   one OBS take. The voice goes to ay AUDIO-ONLY first, ay flags timestamps, then the video is cut to it.
 - ay records after liking the video; never ask for a recording on a script ay hasn't read. ay 11 Dec: "once I think
   it's very close, then I'll do my script... I only need to record once we have the full thing exactly what we want."
@@ -73,8 +73,8 @@ Send ay these settings only if something changed; don't repeat them every time.
   mid-take.
 - OBS: 320 kb/s audio, 48 kHz, a -1 dB limiter only. No compressor, gate or EQ (they can't be undone). Noise
   suppression off unless the measured room floor is above about -60 dB (then RNNoise).
-- Takes are saved to `Videos\voiceover-takes` on ay's PC (inside Videos, approved once on day one with Documents; no
-  other folder request without ay); copy them into the shared folder before use.
+- Takes are saved to `Videos\voiceover-takes` on ay's PC (inside Videos, allowed once on day one with Documents; no
+  other folder request); copy them into the shared folder before use.
 - Still open (VOICE-PLAN): the PD300X test take (test script + 10 s of silence) to retune the chain for this mic.
 
 ## 3. Post chain

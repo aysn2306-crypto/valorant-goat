@@ -18,10 +18,10 @@ Load with `ay-video-rules`. State as of <date>, draft <n>. Check the newest `WHA
 trusting a line here.
 
 ## Locked decisions (never reopen)
-- Title (if locked, with ay's words and date). The one question the video answers.
+- Title (our pick, or ay's with words and date). The one question the video answers.
 - What ay said they LIKED, with times: keep exactly.
 - Sound for this video: which music (and its licence: monetisable or not), whether ANY sound effect is allowed.
-- Model decisions ay made (weights, caps, pools), each with ay's words.
+- Model decisions (weights, caps, pools): ay's with ay's words, ours with the reason and the other option.
 
 ## Where the video lives
 | What | Where |

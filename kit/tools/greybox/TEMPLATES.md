@@ -94,4 +94,4 @@ frame for frame (janky blocking comes back as janky motion). One camera move per
    good frames; generate a pickup from those two stills in the model's first/last frame mode.
 3. Splice it in without touching the rest: `python3 vidfix.py splice take.mp4 pickup.mp4 6.0 fixed.mp4` (the frame
    count is checked against the base).
-4. Upscale to 1080p only once the whole cut is approved.
+4. Upscale to 1080p only once the whole cut passed its checks.

@@ -95,7 +95,7 @@ and Linux.
   ay already knows the field (ay knows mice well), ay's take is the strongest lead: log it as CHECK claims, then test it.
 
 ## 2. Pick 2-3 experts
-- Ask ay who they trust first (ay named xPetu for League builds). Then add 1-2 more so claims can be cross-checked (PC:
+- Start from anyone ay has named (xPetu for League builds), otherwise pick them yourself. Then add 1-2 more so claims can be cross-checked (PC:
   `find_videos.py --search "<topic> <current year>" --limit 25`).
 - Check why each one counts (results, rank or pro history, measuring tools, disclosure of sponsors, whether they sell a
   course) and write it in the note's Sources table. Check every name ay says by voice against a real page.
@@ -107,8 +107,8 @@ and Linux.
 - Batch: usually 3-8 videos. More is not deeper: one video read closely beats five skimmed.
 
 ## 4. Download on ay's PC (references/pc-runbook.md)
-- No OK needed: when ay asked for the study, its downloads and the runbook's script copy are approved (ay 28 Dec).
-  Start them and say so in one line. The folder approval is already covered by the
+- No approval needed for the study's downloads and the runbook's script copy (ay 28 and 29 Dec).
+  Start them and say so in one line. If the PC session itself wants a typed OK, pass that on to ay. The folder permission is already covered by the
   day-one request (Documents and Videos): never fire another one.
 - Default: audio + page info only, no captions (they 429 and stall the batch). Add `--video` where the picture
   carries knowledge (step 6); technique and form videos ALWAYS take `--video`. One light zip at the end.

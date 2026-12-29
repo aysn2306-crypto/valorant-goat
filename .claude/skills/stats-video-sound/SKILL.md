@@ -34,7 +34,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 | `<skill>/references/images/jxmy-climb-cut-explained.jpg` | how Jxmy's beat climbs and cuts on the outlier (levels against the words) | placing a drop (step 3) |
 | `<skill>/references/images/jxmy-clip-handover-levels.jpg` | voice, music and clip levels around Jxmy's clip handovers | step 4 |
 | `<skill>/scripts/music_map.py, handovers.py, hold_music_level.py` | draft checkers (live: `psych-video/overnight-9dec/tools/`) | step 7 |
-| `<skill>/scripts/sound_check.py` | voice vs bed vs clip levels after ducking (live: `tools/script-screen-check/`); needs earshot from GitHub, ask before installing | step 7, instead of handovers.py RMS once music is ducked |
+| `<skill>/scripts/sound_check.py` | voice vs bed vs clip levels after ducking (live: `tools/script-screen-check/`); needs earshot from GitHub, installed in the cloud only | step 7, instead of handovers.py RMS once music is ducked |
 | `<skill>/references/images/music-map-12-5.jpg` | psych 12.5's music: one Suno song per story part, chorus and cuts on story beats, and where ay said the mood was wrong | step 1b |
 | `<skill>/scripts/vo_vs_bed.py` | voice over music per line, rebuilt from the timeline (live: `psych-video/draft12/code/d125/`) | step 7 |
 | `<skill>/scripts/prof2.py` | loudness + bass profile of a song every N s, to map its intro/build/drop/chorus (live: `psych-video/draft12/code/d125/`) | step 1b |
