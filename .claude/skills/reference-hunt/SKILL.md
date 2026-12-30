@@ -24,7 +24,7 @@ Newer rules, if any: `rules/reference-hunt.md` on `main`. They win over this pag
 ## 2. Where to look (measured 29 Dec)
 | Place | Good for | How |
 |---|---|---|
-| YouTube, by maker | Data stories, rankings, "the greatest" questions. The best finds came from here | Search a maker who is known to be good plus the question. `python3 kit/tools/yt_search_sheet.py "<words>" <out>` gives a sheet of covers from the cloud |
+| YouTube, by maker | Data stories, rankings, "the greatest" questions. The best finds came from here | Pick a maker from the list in `rules/reference-hunt.md`, plus the question. `python3 kit/tools/yt_search_sheet.py "<words>" <out>` gives a sheet of covers from the cloud |
 | YouTube, same question in another field | A picture idea for a whole section, even from a tiny channel | Same tool. Judge the idea, not the views or the finish |
 | Instagram | Craft: 3D light, cards, titles, camera moves, often with the grey model or a caption saying how it was made | `instagram.com/explore/search/keyword/?q=...` in ay's Chrome: 24 covers in one screenshot |
 | TikTok | Unique fan edits | Worked on 27 Dec. On 29 Dec it showed a puzzle after two searches: then it is over for that day |
