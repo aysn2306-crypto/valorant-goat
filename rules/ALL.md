@@ -77,10 +77,9 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - Keys, tokens and passwords never go in chat, files, repos or memory. valorant-goat is public: nothing private goes there.
 
 ## ay's PC
-- **Heavy work is made in the cloud** (ay 30 Dec: "there's no point using my PC most of the time if cloud PCs are free"): Blender, renders and 3D, in
-  every project, without asking. ay's PC only when ay wants it quickly, is waiting to see it or says so, or when the job can only run
-  there (Roblox Studio, ay's own files or accounts). Never state a speed we haven't measured: time the same frame on both and write it down
-  (`cinematic-film`, `references/full-render.md`).
+- **Heavy 3D and Blender renders run on ay's PC** (ay 30 Dec, after hearing how long the cloud takes: "Should just go back to my PC"), in every
+  project, without asking which one. The cloud does the light work: scripts, stills, checks. It renders only when the PC is off or ay
+  says so. Never state a speed we haven't measured: time a frame first and write it down (`cinematic-film`, `references/full-render.md`).
 - ay games on it. Never take focus, open windows or play sound; Blender only headless. Moving the mouse, typing or opening a window
   happens only in a job where ay said to use the screen; otherwise do it in the background. "Stop" means stop now, then say what is half done.
 - **What ay asks for includes its downloads** (ay 28 Dec): get what the job needs in the background, after checking what is already
