@@ -1,21 +1,22 @@
 # The full render, and what broke in ours
 
-Only after board and rough film passed our own checks; no yes needed. It runs in the cloud; ay's PC only in the cases `rules/ALL.md` names ("ay's PC"), and then
-only when nothing heavy is running on it. Install no program there (files the film needs are fine).
+Only after board and rough film passed our own checks; no yes needed. It runs on ay's PC (`rules/ALL.md`, "ay's PC"),
+when nothing heavy is running there. Install no program on it (files the film needs are fine).
 
 1. **Full size stills first**, one per shot, in the cloud: `python3 scene.py -- t=... w=1920 s=48 n=1400 out=DIR`. Open each one whole, not as a sheet.
    Look for: blurred main thing in a close-up, specks in dark areas, dotted thin lines, square ends, things cut off by a card, a shadow or line across the face, soft enlarged pictures.
 2. **Black hole pictures** are made where numba is: `python3 scene.py -- only=cards n=1400 cdir=cards`, in several processes with `part=0,4` and so on (28 minutes for 994 frames on 4 cores), then copied into `cards` beside the scene.
    The scene itself needs only numpy, which Blender brings along.
-3. **In the cloud:** `python3 scene.py -- list=0-701 w=1920 s=128 cards=0 skip=1`. It can stop and go on: finished frames are skipped, so copy them to the shared folder as you go.
-   **On a Windows PC, when it has to be quick, hidden:** put the scene, `film.py`, `blackhole.py`, pictures and `run_hidden.ps1` in one folder. Try three frames from different shots first, look at them, then start it twice:
+3. **On the Windows PC, hidden:** put the scene, `film.py`, `blackhole.py`, pictures and `run_hidden.ps1` in one folder. Try three frames from different shots first, look at them, then start it twice:
    ```powershell
    powershell -File run_hidden.ps1 -Scene scene.py -List 0,120,240 -Out test
    powershell -File run_hidden.ps1 -Scene scene.py -List 0-701 -Part 0,2
    powershell -File run_hidden.ps1 -Scene scene.py -List 0-701 -Part 1,2
    ```
-   Ours: Radeon RX 9070, 1920x816, 128 samples, 6 to 12 s a frame in each of the two: 700 frames in about 40 minutes. The script was cleaned up on 27 Dec and has not run on a PC in this form: hence the three frames.
-   On Mac or Linux the same line without the script: `blender -b -noaudio --factory-startup -P scene.py -- list=0-701 w=1920 s=128 gpu=1 cards=0 skip=1`.
+   Ours, on ay's PC: 1920x816, 128 samples, 6 to 12 s a frame in each of the two: 700 frames in about 40 minutes. The script was cleaned up on 27 Dec and has not run on a PC in this form: hence the three frames.
+   **In the cloud, only when the PC is off or ay says so:** `python3 scene.py -- list=0-701 w=1920 s=128 cards=0 skip=1`. Measured 30 Dec on 4 cores, no graphics card:
+   190 s for one frame of `example_blackhole.py` (t=2) at the same size and samples, so 700 frames would take about a day and a half. One frame only, others can differ.
+   On Mac or Linux with a graphics card the same line without the script: `blender -b -noaudio --factory-startup -P scene.py -- list=0-701 w=1920 s=128 gpu=1 cards=0 skip=1`.
 4. **Impact plate**, if there is one: `python3 scene.py -- t=5.5 solo=plate w=1920 blur=0 out=frames`.
 5. **Finish:** `python3 finish.py frames FILM.mp4 sound.wav hits=3.3:.8,5.5:1`. It stops when frames are missing. The look (glow, contrast, tint) can be changed here without rendering again: `look.glow=1.2`.
 6. **Redo a shot:** render only its frames into a second folder and copy them over the first.
