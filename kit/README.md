@@ -59,6 +59,15 @@ Keys are read from environment variables (names like `ELEVENLABS_API_KEY`), neve
 Setup: "none" means the Python standard library; the pip names are the ones to install when a module is missing.
 Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped.
 
+### League knowledge and the Rift map
+
+| Path | What it does | Setup | Example |
+|---|---|---|---|
+| `league/README.md` | start here: how vision works by year, what wins games, what the data lacks | none | read it |
+| `league/vision/ward_sight.py` | what a ward, champion or turret sees from a spot, on the game's own map file (2014 and 2015 maps) | numpy, pillow; `setup` once | `python3 ward_sight.py sees 2014 6110,4480 7450,3850` |
+| `league/vision/frame_spot.py` | where on the map a gameplay frame, or a pixel in it, is | numpy, pillow, scipy | `python3 frame_spot.py fit 2014 frame.png --near 6600,3800` |
+| `league/vision/rift3d.py` | the same map in 3D, lit only where the wards see | bpy, numpy, scipy, pillow | `python3 rift3d.py example-2014-final.json out.png` |
+
 ### Edit engine (start every new video's edit here)
 
 | Path | What it does | Setup | Example |

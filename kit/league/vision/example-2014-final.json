@@ -1,0 +1,4 @@
+{"year": "2014", "view": {"centre": [7650, 3720], "pitch": 60, "dist": 112},
+ "sources": [{"kind": "pink", "at": [8180, 4480]}, {"kind": "ward", "at": [6110, 4480]}, {"kind": "ward", "at": [6350, 2900]},
+             {"kind": "ward", "at": [8870, 2230]}, {"kind": "pink", "at": [8900, 1950]}],
+ "points": {"golems": [7950, 2450]}}
