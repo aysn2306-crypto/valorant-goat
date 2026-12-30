@@ -85,3 +85,7 @@ The skill, section 5, says when. This is how it went in about 25 minutes, for a 
 5. The states last, as edits of the finished picture, and ask for everything unchanged to match pixel for pixel. Check that with a difference of the files: small changes stay.
 6. Check objects against their photos side by side, the order and count, invented writing, and the picture at 400 pixels wide.
 7. One numbered sheet with our pick. The one ay likes is the reference for the build: same camera, light and layout, our own models.
+Learned the same day, when ay turned the first four down as lifeless and one as making no sense:
+- **Say the picture in one sentence first, with the reason each thing is there.** "Why is that holding it up?" must have an answer before anything is drawn.
+- **A big moment is a place:** ground, weather, a light source, people, and something to reach. Objects in an empty dark sky look dead, however well they're drawn.
+- Give the rule before the broken state ("a trophy you didn't win is a stretch of road that isn't there"), then the edit. Both broken states came out right on the first try.
