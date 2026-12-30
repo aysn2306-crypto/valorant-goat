@@ -111,7 +111,8 @@ Python package, a path) and run it again; what you can't fix goes in the first r
   please write the memory seed from /mnt/project-files/handoff/memory/"); the coordinator then writes MEMORY.md and
   every note from that folder. Until then the copies in `handoff/memory/` are the seed.
 - Check the starter files are in the shared folder root: RULES.md, KNOW-HOW.md, INDEX.md, STATE.md, QUESTIONS.md,
-  PC-FILES.md, BACKLOG.md, `templates/`, `quality-bar/REF-REGISTRY.csv`, VOICE-GUIDE.md. Add an INDEX.md line for
+  PC-FILES.md, BACKLOG.md, `templates/`, `quality-bar/REF-REGISTRY.csv`, VOICE-GUIDE.md, `voice-skill/AY-FREESTYLE.md`
+  (ay's own words, private: without it no script passes; the clutch project has it). Add an INDEX.md line for
   every folder the bootstrap made (`handoff/` included).
 - If the project will use GPT, give it a ChatGPT Project filled the way `gpt-tandem` section 2 says, once there are first frames and references to put in.
 
@@ -120,13 +121,13 @@ Python package, a path) and run it again; what you can't fix goes in the first r
   add one row `T1 | <time> | <msg> | main chat | "test ask" | G1`, then `ledger.py gate` exits 1 with that row
   listed; delete the scratch folder.
 - `goat-script`: `python3 /mnt/project-files/skills/goat-script/check.py <any short .txt>` (the shared-folder copy);
-  the output has numbers in the Jxmy, MachineLoLing and "ay said" columns and no WARNING or INCOMPLETE line. If it
+  the output has numbers in the Jxmy, MachineLoLing and "ay" columns and no WARNING or INCOMPLETE line. If it
   has one, the refs step failed: rerun step 3 and read its refs lines.
 - `stats-graph-build`: `refsheet.py` on one reference frame folder from the unpacked refs (pass `1` as every_n);
   open the sheet with Read.
 - Edit engine (optional, about 2 minutes): copy `edit-engine/` to a work folder, `npm ci`, `bash demo/make_media.sh`,
   `python3 plan.py demo/cut.json`, `node tools/scene_render.mjs --dry-run`. A full test adds the render and
-  `qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4` (it must list the demo's 2 drawn
+  `qa_gate.py --timeline src/timeline.json --media-root public --render out/draft.mp4 --no-voice "demo"` (it must list the demo's 2 drawn
   graphics; G1 FAILs until REF-REGISTRY.csv has their rows, as it should).
 - Any tool that needs a download or a key that isn't set: name it, don't install paid anything.
 

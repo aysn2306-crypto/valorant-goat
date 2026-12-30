@@ -63,8 +63,8 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 
 ## 5. Script and voice
 
-- Load `goat-script` and run it in full (side by side with Jxmy transcripts + ay's recorded speech,
-  `check.py`, cold line-by-line read) before any script reaches ay. Keep chapter headings in every copy.
+- Load `goat-script` and run it in full (`references/AY-VOICE.md`, `voice_check.py` at zero FAIL against what ay made up,
+  `check.py`, cold line-by-line read) before any script reaches ay, for every version. Keep chapter headings in every copy.
 - Never "AI" in the voice (say "model"). No "honestly", no filler like "some of it surprised me", no lines reused from
   earlier videos. Keep ay's softeners ("I'd just like to say", "feel free to", "you guys").
 - Quote ay from the RECORDED transcript, never from a script.
@@ -75,7 +75,7 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 - Lead into a clip like MOCH: stop before the action and ask the question the clip answers.
 - Voice edits: ay's LAST take of every line; no repeats, stumbles, doubled syllables or half words at cuts; never keep
   a sentence ay abandoned; never drop a piece of a sentence. Give ay the full line text for any re-record. After each
-  recording, add what ay changed to `video-research/VOICE-GUIDE.md` ("How ay talks").
+  recording, add every line ay changed or made up to `voice-skill/AY-FREESTYLE.md`.
 
 ## 6. Data and claims
 

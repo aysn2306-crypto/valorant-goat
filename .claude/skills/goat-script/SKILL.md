@@ -26,33 +26,20 @@ a measured verdict.**
 Open `<skill>/references/FILES-AND-SOURCES.md` before step 1: it lists every file bundled in this skill (transcripts,
 humanizer, check script) and the sources each step points to. Read the ones a step names; never work from memory.
 
-## 1. Voice (VOICE-GUIDE)
-- Long, joined sentences by default (Jxmy and MachineLoLing median 16 to 17 words); the short one is the punchline,
-  once or twice a section. Never two bare fragments in a row, never a list read out as labels.
-- Caps (12 Dec): under 30 words and at most two stats in one sentence. Too long is as robotic as too short: the League
-  script failed on fragments (median 7 words), the psych 12.7 script on 30 to 40 word sentences holding four or five
-  numbers (median 20.5). ay as recorded says 8 words a sentence and splits long lines while reading. Split where the
-  numbers are, one number pair per sentence.
-- Keep the subject and the little words ("just", "basically", "kind of"), and ay's softeners and jokes word for word.
-  Never "honestly" (ay 3 Dec). "Actually" at most about twice per 1,000 words (12.7 had 5.8; it's also a stock AI word).
-- "I" for ay's choices and opinions, "the model" for results, never "AI".
+## 1. Voice: read `<skill>/references/AY-VOICE.md` in full first (30 Dec)
+It says how ay really talks, how to write a line ay hasn't said, and how to run the voice check. It is built on
+`/mnt/project-files/voice-skill/AY-FREESTYLE.md` (what ay made up, word for word, private): open that too, every time, and the ledger.
+**No script is finished without `voice_check.py` at zero FAIL** (step 6.2). The draft gate blocks one that skipped it.
+- **ay's own words first.** ay said it in a message or a take they made up: that is the line. Never compare us with the recorded takes: there ay
+  reads our script. The old caps built on them (30 words, "actually" twice per 1,000) are gone since 30 Dec.
+- Long, joined sentences next to very short ones. Never a run of even ones, never two bare fragments in a row, never a list read
+  out as labels. One number pair a sentence, the rest on screen.
+- "I" for ay's choices and opinions, "the model" for results, never "AI". Never "honestly" (ay 3 Dec).
 - Bring the viewer along: "let's", "we can see", "you guys", one real question every minute or two.
 - One plain limit where it matters, then a confident sentence. Don't hedge every number.
 - No AI shapes: "same X, same Y", "it isn't X, it's Y" as a habit, two-beat epigrams, pivots that announce
-  ("here's the thing", "which raises a question"), clipped recaps.
-- Vary the openers: no three lines in a row starting the same way, no two parts opening with the same words. At most
-  about 1 sentence in 8 opens with "So" (ay's own rate; 12.7 had 1 in 5.5).
-
-## 1b. Sound like ay, line by line (12 Dec)
-Measure against ay's own speech, never against a plan or an earlier script:
-- ay as heard: `<skill>/references/transcripts/ay/vo-1121c-transcript.txt` (League take; check.py's "ay said" column),
-  the published League final `<skill>/references/transcripts/ay/league-final-transcript.txt`, ay's unscripted 1 Dec
-  paragraph in VOICE-GUIDE, and ay's voice messages, quoted verbatim in the video's ledger
-  (`<video>/ledger-work/raw-asks.md`). After each new recording, add its transcript beside them.
-- For every line ask: would ay say this to a friend, in one breath? Tag each line in the check file: ay's own words
-  (untouched), rewritten, or new. ay's own lines stay word for word, at ay's length.
-- Put ay's phrases back where they fit, one or two per part, never every line: "The problem I ran into", "Funny
-  enough", "So yeah", "you guys", "this guy", "kind of", "literally", "insane", "lowkey cinema", "glazing", "Unc".
+  ("here's the thing", "which raises a question"), clipped recaps, endings that sum up.
+- Vary the openers: no three lines in a row starting the same way, no two parts opening with the same words.
 - Recurring callbacks to ay's earlier video work better than new jokes ("the Elo system from my last video, the one
   chess uses"; "the model gave DRX a one in five hundred chance").
 
@@ -164,15 +151,16 @@ What makes MachineLoLing sound expert is not long words, it's showing the workin
 
 ## 6. The check (run it before calling anything final)
 1. Read the studies in the table above that apply (graph lines: GRAPH-NARRATION; openers: SECTION-OPENERS).
-2. Measure: `python3 /mnt/project-files/skills/goat-script/check.py <sheet.md or .txt> --lines` (the shared-folder copy
-   from kit; `<skill>/scripts/check.py` only when that file is missing: they are the same file). If the
-   output says WARNING, INCOMPLETE or "n/a" in the Jxmy, MachineLoLing or "ay as recorded" column, the reference
+2. **Voice, line by line:** `python3 <skill>/scripts/voice_check.py <script.md> --start --ledger <video>/ledger-work/raw-asks.md`, fill
+   every row of `<script>.voice.md` as AY-VOICE.md says, run it again without `--start`: zero FAIL. Every version, also after one changed line.
+   Then measure: `python3 <skill>/scripts/check.py <sheet.md or .txt> --lines`. If the
+   output says WARNING, INCOMPLETE or "n/a" in the Jxmy, MachineLoLing or "ay" columns, the reference
    transcripts aren't there: run the bootstrap's refs step (delta-03 carries them at the shared-folder paths) or set
    `GOAT_REFS=<skill>/references/transcripts`, before trusting the verdict. It prints the script
-   next to Jxmy, MachineLoLing and ay as recorded: sentence length, 30+ word sentences, sentences with 3+ numbers,
+   next to Jxmy, MachineLoLing, ay unscripted ("ay free") and ay reading our lines ("ay reads", never a target): sentence length and spread, sentences with 3+ numbers,
    "actually", "So" openers, fragments, joins, questions, we/let's, "I", named methods, sample sizes (spelled-out
    numbers count since 12 Dec), worked examples, why-it-matters, limits, baselines and the AI tells. `--lines` lists
-   every sentence over a cap: fix each one or say why it stays.
+   every sentence of 45+ words or 3+ numbers: fix each one or say why it stays.
 2b. AI-tell read: go through `<skill>/references/humanizer.md` (blader/humanizer, MIT, built on Wikipedia's
    "Signs of AI writing"), strongest first: not X but Y, one-line closers that explain what the viewer just saw,
    sayings that sound deep, staged run-ups ("Honestly?", "here's the thing"), arguing with no one, forced triads,
@@ -190,14 +178,13 @@ What makes MachineLoLing sound expert is not long words, it's showing the workin
    (Liquipedia/Leaguepedia, vlr.gg, the maker's page for gear), since ay talks by voice.
 5. Check every cue word the graphics wait for still exists in the edited line (grep `W("<id>"`, `WA("<id>"` in
    video/src) or change the cue.
-6. Verdict for ay: a short table of numbers (script vs Jxmy vs MachineLoLing vs ay as recorded), where it matches,
+6. Verdict for ay: a short table of numbers (script vs Jxmy vs MachineLoLing vs ay unscripted), where it matches,
    where it falls short, and every changed line in full.
 7. ay reads it aloud before the script is locked (12 Dec): one read-aloud sheet, every line numbered in reading order,
-   changed lines marked old -> new with one line of why, new lines marked, ay's own lines tagged, the open picks folded
+   changed lines marked old -> new with one line of why, new lines marked, ay's own lines tagged (from the voice table), the open picks folded
    in where they land (example: `psych-video/draft-v9/vfinal/SCRIPT-VOICE-PASS.md`). Nothing is final, recorded or
-   built until ay has read it out loud and said which numbers to change. ay's changes go into VOICE-GUIDE the same day.
+   built until ay has read it out loud and said which numbers to change. ay's changes go into AY-FREESTYLE.md the same day.
 
-Targets (from the transcripts and ay's take): median sentence 14 to 18 for new lines; no sentence of 30+ words or
-3+ stats without a reason; fragments under 1 in 8; we/let's at least 4 per 1,000; "actually" about 2 per 1,000; a
-named method, a sample size, one limit and one worked example in every method part; a baseline for every claim a graph
-proves; zero "honestly", "AI", dashes, "same X, same Y"; at most one of each other AI shape.
+Targets: sentence spread 8 or more and 12% or more of sentences at 25+ words (voice_check.py fails less); no 3+ stats in a sentence without a
+reason; numbers under 35 per 1,000 words; fragments under 1 in 8; we/let's at least 4 per 1,000; a named method, a sample size, one limit and one worked example in
+every method part; a baseline for every claim a graph proves; zero "honestly", "AI", dashes, "same X, same Y"; at most one of each other AI shape.
