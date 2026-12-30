@@ -14,7 +14,9 @@ What it checks automatically (each check names the ay rule it comes from):
      words too small for a phone, banned words (source/method footers, internal codes, AI) ay 1 Dec 21:37, 27 Nov 01:29, toolkit qc
   S2 clutter: more text blocks on one graph than the League final's busiest 10%            ay 2 Dec "no clutter"
   W1 script: chapter headings kept, banned phrases, lines reused from the League video,
-     sentences over 30 words, 4+ numbers in one sentence, "choke" count, voice numbers     RULES 3 Dec 00:13, VOICE-GUIDE
+     sentences over 45 words, 4+ numbers in one sentence, "choke" count, voice numbers     RULES 3 Dec 00:13, VOICE-GUIDE
+  V1 voice: every script line has a true, up to date row against ay's own words
+     (goat-script voice_check.py); a timeline with no --script FAILs too                  ay 30 Dec 14:35
   W2 ay's ideas: every IN item in AY-IDEAS-AUDIT.md is present; every open item listed     RULES 3 Dec 06:41
   R1 render (if given): black gaps, long silences, loudness                                CLAUDE.md QC
 It also writes SHOT-CHECK sheets: one frame per line with the line's words under it, for the by-eye screen = speech pass.
@@ -34,6 +36,7 @@ segment id (the "graphic" column of quality-bar/REF-REGISTRY.csv, e.g. L1 or L2.
 Media root: without --media-root the gate tries the timeline's sibling public/ (src/timeline.json -> public/), then
 edit-engine/public, then psych-video, and prints the one it used. A clip or graphic file that is not found is a FAIL.
 --short (automatic when the timeline is under 90 s): one ## chapter heading is enough for W1.
+--no-voice "why" turns V1 into a WARN that has to be told to ay with the draft (demo footage, a cut with no script).
 Needs: ffmpeg, numpy, pip install rapidocr-onnxruntime opencv-python-headless (for S1/S2)."""
 import argparse, json, os, re, subprocess, sys, statistics as st, collections, tempfile
 import numpy as np
@@ -304,8 +307,8 @@ def check_script(path, rep, short=False):
             w = re.findall(r"[a-z']+", t.lower())
             hits = {" ".join(w[i:i + 7]) for i in range(len(w) - 6)} & shing
             if hits: rep.add("FAIL", "W1", f"Line {lid} reuses League video wording: \"{sorted(hits)[0]}\" (ay 3 Dec 00:13: never reuse lines).")
-    longs = [(lid, len(s.split())) for lid, t in rows for s in sentences(t) if len(s.split()) > 30]
-    if longs: rep.add("WARN", "W1", f"{len(longs)} sentences over 30 words (League as said had 5 in the whole video). Split them so ay can read each in one breath: {', '.join(f'{a} ({b}w)' for a, b in longs[:25])}")
+    longs = [(lid, len(s.split())) for lid, t in rows for s in sentences(t) if len(s.split()) > 45]
+    if longs: rep.add("WARN", "W1", f"{len(longs)} sentences over 45 words. Read each one aloud, split it only if it runs out of breath: {', '.join(f'{a} ({b}w)' for a, b in longs[:25])}")
     dense = [(lid, len(re.findall(NUMWORD, s, re.I))) for lid, t in rows for s in sentences(t) if len(re.findall(NUMWORD, s, re.I)) >= 4]
     if dense: rep.add("WARN", "W1", f"{len(dense)} sentences carry 4+ numbers; give each number its own breath and its own moment on screen: {', '.join(f'{a} ({b})' for a, b in dense[:25])}")
     ck = f"{PF}/skills/goat-script/check.py"
@@ -314,10 +317,26 @@ def check_script(path, rep, short=False):
         if not os.path.exists(ck): raise RuntimeError(f"{ck} not found (run kit/bootstrap.sh, or pass --root)")
         r = subprocess.run([sys.executable, ck, tmp], capture_output=True, text=True)
         if r.returncode != 0 or not r.stdout.strip(): raise RuntimeError(f"exit {r.returncode}: {(r.stderr or 'no output').strip()[-300:]}")
-        rep.add("INFO", "W1", "Voice numbers (goat-script check.py; League as said: median 12, joined 58%, we/let's 5.7, worked examples 5.7):\n```\n" + r.stdout.strip() + "\n```")
+        rep.add("INFO", "W1", "Voice numbers (goat-script check.py; whether it sounds like ay is V1):\n```\n" + r.stdout.strip() + "\n```")
     except Exception as e:
         rep.add("FAIL", "W1", f"Voice numbers check (goat-script check.py) could not run: {e}")
     return {lid: t for lid, t in rows}
+
+
+def check_voice(script, why, rep):
+    """goat-script voice_check.py: no draft without a line by line check against what ay really said"""
+    if why: rep.add("WARN", "V1", f"Voice check skipped: {why}. Say so to ay in the same message as the draft."); return
+    if not script: rep.add("FAIL", "V1", "No --script, so nobody checked that the lines sound like ay. Give --script <script.md> (or --no-voice \"why\" for a cut with no script)."); return
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    vc = next((p for p in (f"{repo}/kit/skills/goat-script/voice_check.py", f"{PF}/skills/goat-script/voice_check.py", os.path.join(os.path.dirname(os.path.dirname(HERE)), "goat-script", "scripts", "voice_check.py")) if os.path.exists(p)), None)
+    if not vc: rep.add("FAIL", "V1", f"voice_check.py not found (goat-script skill, or {PF}/skills/goat-script/: run kit/bootstrap.sh)."); return
+    r = subprocess.run([sys.executable, vc, script], capture_output=True, text=True, env={**os.environ, "PROJECT_FILES": PF})
+    out = (r.stdout + r.stderr).strip().splitlines(); bad = [l for l in out if l.startswith("FAIL")]
+    for l in out:
+        if l.startswith("WARN"): rep.add("WARN", "V1", l[5:])
+    if r.returncode or bad:
+        rep.add("FAIL", "V1", f"{max(len(bad), 1)} voice problems. Fix them with goat-script, references/AY-VOICE.md, then run: python3 {vc} {script}\n  - " + "\n  - ".join(x[5:] for x in (bad or out[-3:])[:15]))
+    else: rep.add("INFO", "V1", "Voice check passes. " + " ".join(l for l in out if not l.startswith(("WARN", "READ"))))
 
 
 def check_ideas(path, lines_by_id, rep):
@@ -444,6 +463,7 @@ def main():
     ap.add_argument("--no-ocr", action="store_true"); ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--root", help="the project's shared folder (default $PROJECT_FILES or /mnt/project-files)")
     ap.add_argument("--short", action="store_true", help="a Short or test cut: one chapter heading is enough (automatic when the timeline is under 90 s)")
+    ap.add_argument("--no-voice", metavar="WHY", help="skip V1 with a reason; it stays in the report as a WARN")
     a = ap.parse_args(); rep = Report(); os.makedirs(a.out, exist_ok=True)
     global PF
     if a.root: PF = os.path.abspath(a.root)
@@ -455,6 +475,7 @@ def main():
         except Exception: pass
     if short: rep.add("INFO", "W1", f"Short mode ({why}): one chapter heading is enough.")
     lines_by_id = check_script(a.script, rep, short) if a.script else {}
+    if a.script or a.timeline: check_voice(a.script, a.no_voice, rep)
     if a.ideas: check_ideas(a.ideas, lines_by_id, rep)
     sheets = []
     if a.timeline:

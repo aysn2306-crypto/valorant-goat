@@ -90,7 +90,8 @@ one only when that file is missing; they are the same file.
   glitches and G1 (a `quality-bar/REF-REGISTRY.csv` row keyed on the segment id, side-by-side file and frames_opened
   filled). script-screen-check and hold_check count the same set. Without `--render` it FAILs (G0); a missing clip is
   a FAIL; script lines must read `**L1.** text` or W1 FAILs. A Short or test cut (`--short`, automatic under 90 s)
-  needs one `## ` heading, not two. A draft on the scratch voice (`tools/scratch-vo`) gets a V0 WARN: never publish it.
+  needs one `## ` heading, not two. V1 FAILs a script with no voice table or an old one
+  (goat-script, AY-VOICE.md). A draft on the scratch voice (`tools/scratch-vo`) gets a V0 WARN: never publish it.
 - **Graph holds:** `python3 quality-bar/tools/hold_check.py <timeline.json> <public dir> --render <render>`. It
   measures file graphics and, on the render, graphics drawn in Remotion (edit-engine `graphic` and `card` segments).
   Exit 1 = some graphics were not measured (an empty table on a timeline with graphics is a failure, not a pass).

@@ -61,7 +61,7 @@ records the real voice once the cut is settled (below).
 - One plain number per line, in reading order, no internal ids (ids live in a line map for the edit). Chapter headings kept.
 - Mark one hero word per sentence (the number, the name, the twist) for ay to lift.
 - Mark planned pauses (e.g. a pause after "domestically." in the psych R6b line).
-- Every line is ay's words: check against `video-research/VOICE-GUIDE.md`; never "AI", always "model".
+- No sheet without a passing voice table (goat-script `voice_check.py`); never "AI", always "model".
 - Numbers written the way they're said, and the same as the graphic ("one point eight" if the graph shows -1.8).
 
 ## 2. Mic and OBS (PD300X on the BA37, since 4 Dec; VOICE-PLAN section 6)
@@ -112,8 +112,8 @@ Rules the assembly must meet (each one came from an ay note):
 ## 5. After every recording
 
 - Save the transcript of what ay actually said next to the take (`*-transcript.txt`) and add an `INDEX.md` line.
-- Compare the transcript with the script and add every change ay made (words added, softeners, jokes, reorders) to
-  `video-research/VOICE-GUIDE.md` under "How ay talks".
+- Compare the transcript with the script and add every line ay changed or made up, word for word, to `voice-skill/AY-FREESTYLE.md`
+  (next F number). Lines ay read as written stay out: they are our words.
 - Any line that now contradicts a graphic (a number, a name, an order) is listed for ay before the draft.
 - Deliver the voice audio-only first, with the line list and timestamps, so ay can flag lines by time.
 

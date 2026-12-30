@@ -57,7 +57,7 @@ DATA_HOSTS = {"rtings.com": "/", "www.techpowerup.com": "/", "eloshapes.com": "/
               "pricespy.co.uk": "/", "uk.pcpartpicker.com": "/"}  # UK prices: both refused 13 Dec (stats-data-sources)
 DATA_FIX = "ask ay to allow it (Project settings > Environment, QUESTIONS.md Q6), then start a NEW session; meanwhile read the page as text through the built-in browser on ay's PC"
 STARTER = ["RULES.md", "KNOW-HOW.md", "INDEX.md", "STATE.md", "QUESTIONS.md", "PC-FILES.md", "BACKLOG.md",
-           "quality-bar/REF-REGISTRY.csv", "quality-bar/QA-GATE.md", "video-research/VOICE-GUIDE.md",
+           "quality-bar/REF-REGISTRY.csv", "quality-bar/QA-GATE.md", "video-research/VOICE-GUIDE.md", "voice-skill/AY-FREESTYLE.md",
            "templates/HANDOFF.md", "templates/BRIEF-TEMPLATE.md", "templates/AY-IDEAS-AUDIT.md", "templates/LOCKED-VISUALS.md",
            "handoff/START-HERE.md", "handoff/PROJECT-INSTRUCTIONS.txt", "handoff/memory/MEMORY.md", "handoff/refs/REFS-MANIFEST.md"]
 REPO_PATHS = ("tools/copy_lint", "tools/qc", "tools/youtube", "tools/voiceover")  # repo paths (uv run from the repo root)

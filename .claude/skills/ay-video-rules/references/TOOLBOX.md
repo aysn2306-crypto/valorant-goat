@@ -48,6 +48,6 @@ be used commercially, and published output must credit it in the title.
 | Every QA check and where it came from | `quality-bar/QA-GATE.md` |
 | The video's locked graphic decisions | `<video>/LOCKED-VISUALS.md` (made at kickoff; League example `lol-second-goat/LOCKED-VISUALS.md`) |
 | Build, swap and proof tools | `edit-engine/README.md`, `TESTED.md` (new videos); ay-draft-fix-gate's `references/EDIT-WORKFLOW.md` (psych worked example) |
-| ay's voice and phrases to avoid | `video-research/VOICE-GUIDE.md` |
+| ay's voice | goat-script `references/AY-VOICE.md`, `voice-skill/AY-FREESTYLE.md`; check: `voice_check.py` |
 | Background on how ay works | `briefs/ay-handoff-brief.md` |
 | File map (grep it) | `INDEX.md` |
