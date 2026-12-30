@@ -183,7 +183,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 4. Voice over bed: `vo_vs_bed.py <timeline> <music dir> <vo dir>` per line (median 13-21 dB), or ebur128 in 3-4 talking spots.
 5. Scratch voice lines cut from older takes can carry leftover words: silencedetect each line for trailing chunks.
 6. GPT ear pass: our beds and drops next to a top creator's reel on the same topic, as files
-   (`gpt-tandem`, section 1: one drag for ay); check every GPT claim against the measurements above, and that its `Opened:` line says it
+   (`gpt-tandem`, section 2b: uploaded from the PC, no drag); check every GPT claim against the measurements above, and that its `Opened:` line says it
    heard each file.
 7. Write the result in the draft report: drops (time, word, length), handovers fixed, loudness. ay judges by ear;
    say what was measured, never that it "sounds good".
