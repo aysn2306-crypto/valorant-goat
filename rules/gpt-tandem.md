@@ -9,14 +9,14 @@ puts the files in, sends, reads and checks (the skill, sections 1 to 4). A step 
 
 | When | GPT's job | What it gets |
 |---|---|---|
-| A new reference is picked (graph, edit, 3D shot, game animation) | Watch it and write how it moves: what appears when, easing, holds, sound | the clip, not only stills |
+| A new reference is picked (graph, edit, 3D shot, game animation) | Watch it and write how it moves: what appears when, easing, holds | a frame sheet with the time on every frame |
 | Songs are being chosen | Listen to every candidate under the narration and rank them | candidates as files, a reference bed, ay's words on songs that failed |
 | A mix is ready | Listen to all of it: drops, level against the voice, clip endings, dead air | the whole draft in parts, the sound numbers |
-| A graphic or animation is built | Compare ours with its reference in motion and list the differences | both clips |
-| A draft is ready, BEFORE ay sees it | Watch the whole thing cold and list what a viewer would notice, against ay's taste page | the draft in parts, the script, ay's last notes |
+| A graphic or animation is built | Compare ours with its reference in motion and list the differences | both as frame sheets, same moments |
+| A draft is ready, BEFORE ay sees it | Watch the whole thing cold and list what a viewer would notice, against ay's taste page | the whole draft as frame sheets with times, the script, ay's last notes |
 | A script is ready | Read it as a fan: where it drags, what a fan would laugh at, what is unclear | script, primer, ay's words |
 | Icons, backgrounds, effects, thumbnails, picture pages | Make them from real references | the reference pictures |
-| Blender or Roblox motion | Watch the test render or recording beside the real move | both, several angles |
+| Blender or Roblox motion | Watch the test render or recording beside the real move | both as frame sheets, several angles |
 
 - GPT doesn't decide the ranking, the facts, the title or anything ay has locked. Data graphs stay in our own code: its pictures can't be animated or re-timed.
 - Two or three questions that matter beat twenty. One job per chat.
