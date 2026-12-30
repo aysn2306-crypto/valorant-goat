@@ -1,12 +1,14 @@
 # The full render, and what broke in ours
 
-Only after board and rough film passed our own checks; no yes needed. On somebody's PC: only when they are not using it for something heavy, and install no program there (files the film needs are fine).
+Only after board and rough film passed our own checks; no yes needed. It runs in the cloud; ay's PC only in the cases `rules/ALL.md` names ("ay's PC"), and then
+only when nothing heavy is running on it. Install no program there (files the film needs are fine).
 
 1. **Full size stills first**, one per shot, in the cloud: `python3 scene.py -- t=... w=1920 s=48 n=1400 out=DIR`. Open each one whole, not as a sheet.
    Look for: blurred main thing in a close-up, specks in dark areas, dotted thin lines, square ends, things cut off by a card, a shadow or line across the face, soft enlarged pictures.
 2. **Black hole pictures** are made where numba is: `python3 scene.py -- only=cards n=1400 cdir=cards`, in several processes with `part=0,4` and so on (28 minutes for 994 frames on 4 cores), then copied into `cards` beside the scene.
    The scene itself needs only numpy, which Blender brings along.
-3. **On a Windows PC, hidden:** put the scene, `film.py`, `blackhole.py`, pictures and `run_hidden.ps1` in one folder. Try three frames from different shots first, look at them, then start it twice:
+3. **In the cloud:** `python3 scene.py -- list=0-701 w=1920 s=128 cards=0 skip=1`. It can stop and go on: finished frames are skipped, so copy them to the shared folder as you go.
+   **On a Windows PC, when it has to be quick, hidden:** put the scene, `film.py`, `blackhole.py`, pictures and `run_hidden.ps1` in one folder. Try three frames from different shots first, look at them, then start it twice:
    ```powershell
    powershell -File run_hidden.ps1 -Scene scene.py -List 0,120,240 -Out test
    powershell -File run_hidden.ps1 -Scene scene.py -List 0-701 -Part 0,2
