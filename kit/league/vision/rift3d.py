@@ -8,7 +8,8 @@ spec.json: {"year": "2014", "view": {"centre": [7650, 3720], "pitch": 60, "dist"
             "points": {"camp": [7950, 2450]}}
 Walls, brush, river and ground height come from the game's own map file (ward_sight.py setup), so the shape is the map's. Trees and
 rocks are only dressing on the walls. out.json holds the picture position of every source and point, for titles and labels on top.
-Lit = inside the sight radius with no wall or brush in the way, the same rule as ward_sight.py, on a 10 unit grid with walls rounded.
+Lit = inside the sight radius with no wall or brush in the way, the same rule as ward_sight.py, on a 10 unit grid with walls rounded, then
+blurred by 60 units, because the game's own edge is soft too (VISION.md, "How exact is it").
 Text goes on afterwards, in the video's own fonts. Needs: pip install bpy numpy scipy pillow (bpy 5.3.1 with Python 3.13 worked).
 """
 
@@ -22,7 +23,7 @@ import numpy as np
 from bpy_extras.object_utils import world_to_camera_view as wc
 from mathutils import Vector
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter, map_coordinates
-from ward_sight import DATA, MAPS, RADIUS, Rift
+from ward_sight import DATA, MAPS, RADIUS, SOFT, Rift
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -112,8 +113,14 @@ def img(name, a):
 
 lit = use.any(0)
 d_lit = edt(~lit) * S
-vis = np.where(wall, np.clip(1 - (d_lit - 25) / 75, 0, 1), lit)
-vis = gaussian_filter(vis.astype(float), 1.6)
+# the game's edge is soft: half bright at the radius, dark about 100 units further ("edge": 0 in the spec gives the sharp one)
+EDGE = SPEC.get("edge", SOFT) / S
+if EDGE:
+    ground = gaussian_filter((lit & ~wall).astype(float), EDGE) / np.maximum(gaussian_filter((~wall).astype(float), EDGE), 0.01)
+else:
+    ground = lit.astype(float)
+vis = np.where(wall, np.clip(1 - (d_lit - 25) / 75, 0, 1), ground)
+vis = gaussian_filter(vis, 1.6)
 river = gaussian_filter((H < -20).astype(float), 3)
 col = np.zeros(wall.shape + (3,))
 grass = np.array([0.085, 0.15, 0.04])
@@ -333,7 +340,7 @@ spread(Gr, pick((brush > 0) & ~wall, 21), 1.12)
 wood = bpy.data.materials.new("wood")
 wood.use_nodes = True
 wood.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.10, 0.055, 0.03, 1)
-GC = {"ward": (0.16, 1.0, 0.30), "pink": (1.0, 0.10, 0.42)}
+GC = {"ward": (0.16, 1.0, 0.30), "trinket": (0.16, 1.0, 0.30), "pink": (1.0, 0.10, 0.42)}
 marks = []
 for n, (kind, x, z, _) in enumerate(SRC):
     if kind not in GC:

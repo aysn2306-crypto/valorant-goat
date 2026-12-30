@@ -4,6 +4,7 @@ Walls and brush come from the game's own navigation grid (50 unit cells), so the
   python ward_sight.py setup                         get the two map files (needs git), once
   python ward_sight.py show 2014 9900,4790 --out a.png          one 2014 stealth ward
   python ward_sight.py show 2014 9900,4790 6400,1141:champion   several sources, x,y or x,y:kind or x,y:radius
+  python ward_sight.py show 2014 9900,4790:trinket              the free yellow ward saw less far
   python ward_sight.py sees 2014 9900,4790 8300,2600            can the first spot see the second? prints why not
 Coordinates are Riot's own: (0,0) is the blue corner, the red corner is near (14000,14000). They are the numbers in Riot's
 match timelines, so a position from a timeline can be typed in as it is.
@@ -18,17 +19,19 @@ import struct
 import subprocess
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HOME = pathlib.Path(__file__).resolve().parent
 DATA = HOME / "data"
 REPO = "https://github.com/LeagueSandbox/LeagueSandbox-Default"
 MAPS = {"2014": "Map1", "2015": "Map11"}
 # today's numbers are in VISION.md. Both maps here are too old for today
+# "ward" = bought in the shop or from a Sightstone, "trinket" = the free yellow one. In a Riot timeline they are SIGHT_WARD and YELLOW_TRINKET
 RADIUS = {
-    "2014": {"ward": 1100, "pink": 1100, "champion": 1200, "minion": 1100, "turret": 1095},
-    "2015": {"ward": 1100, "pink": 1100, "champion": 1200, "minion": 1100, "turret": 1095},
+    "2014": {"ward": 1100, "trinket": 900, "pink": 1100, "champion": 1200, "minion": 1200, "turret": 1095},
+    "2015": {"ward": 1100, "trinket": 900, "pink": 1100, "champion": 1200, "minion": 1200, "turret": 1095},
 }
+SOFT = 60  # units: the blur that turns our sharp edge into the game's (half bright at the radius, dark about 100 units further)
 BRUSH, WALL, SEE_THROUGH = 1, 2, 0x40
 
 
@@ -111,22 +114,36 @@ class Rift:
         return seen
 
 
-def picture(m, sources, box=None, zoom=None):
-    """top view: lit = seen by at least one source, dim = not seen, dark = wall, green = brush"""
+def soften(seen, ground, blur):
+    """0 to 1: the lit area with the game's soft edge. blur in cells; walls take no part, so ground along a wall stays bright"""
+
+    def g(a):
+        return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur)), float)
+
+    return np.where(ground, g(seen & ground) / np.maximum(g(ground), 1), 0).clip(0, 1)
+
+
+def picture(m, sources, box=None, zoom=None, soft=SOFT):
+    """top view: lit = seen by at least one source, dim = not seen, dark = wall, green = brush. soft=0 draws the sharp edge"""
     seen = np.zeros(m.flags.shape, bool)
     for x, z, radius, _ in sources:
         seen |= m.sight(x, z, radius)
-    im = np.zeros(m.flags.shape + (3,), np.uint8)
-    im[m.walk] = (74, 80, 86)
-    im[(m.brush > 0)] = (38, 84, 50)
-    im[seen] = (222, 206, 160)
-    im[seen & (m.brush > 0)] = (96, 200, 90)
-    im[m.wall] = (24, 27, 30)
+    dark, lit = np.zeros(m.flags.shape + (3,)), np.zeros(m.flags.shape + (3,))
+    dark[m.walk], lit[:] = (74, 80, 86), (222, 206, 160)
+    dark[m.brush > 0], lit[m.brush > 0] = (38, 84, 50), (96, 200, 90)
     x0, z0, x1, z1 = box or (m.x0, m.z0, m.x0 + m.nx * m.cell, m.z0 + m.nz * m.cell)
     (r0, c0), (r1, c1) = m.to_cell(x0, z0), m.to_cell(x1 - 1, z1 - 1)
     r0, c0, r1, c1 = max(r0, 0), max(c0, 0), min(r1, m.nz - 1), min(c1, m.nx - 1)
     k = zoom or max(3, round(1100 / (c1 - c0 + 1)))
-    pic = Image.fromarray(im[r0 : r1 + 1, c0 : c1 + 1][::-1]).resize(((c1 - c0 + 1) * k, (r1 - r0 + 1) * k), 0)
+
+    def big(a):
+        return a[r0 : r1 + 1, c0 : c1 + 1][::-1].repeat(k, 0).repeat(k, 1)
+
+    wall = big(m.wall)
+    light = soften(big(seen), ~wall, soft / m.cell * k) if soft else big(seen)
+    im = big(dark) + (big(lit) - big(dark)) * light[..., None]
+    im[wall] = (24, 27, 30)
+    pic = Image.fromarray(im.astype(np.uint8))
     d = ImageDraw.Draw(pic)
     for x, z, radius, kind in sources:
         px = ((x - m.x0) / m.cell - c0) * k
@@ -170,6 +187,7 @@ def main():
     a.add_argument("year", choices=list(MAPS))
     a.add_argument("sources", nargs="+")
     a.add_argument("--out", default="sight.png")
+    a.add_argument("--sharp", action="store_true", help="the sharp edge we calculate, not the soft one the game draws")
     a.add_argument("--box", help="x0,z0,x1,z1: only this part of the map")
     b = s.add_parser("sees")
     b.add_argument("year", choices=list(MAPS))
@@ -187,7 +205,7 @@ def main():
             c = m.to_cell(x, z)
             where = "INSIDE A WALL, move it" if m.wall[c] else "in brush" if m.brush[c] else "open ground"
             print(f"{kind} at {x:.0f},{z:.0f}: {where}, sight {radius:.0f}")
-        pic, seen = picture(m, src, tuple(map(float, o.box.split(","))) if o.box else None)
+        pic, seen = picture(m, src, tuple(map(float, o.box.split(","))) if o.box else None, soft=0 if o.sharp else SOFT)
         pic.save(o.out)
         print(f"lights {(seen & m.walk).sum() / m.walk.sum():.1%} of the walkable map, picture: {o.out}")
     else:
