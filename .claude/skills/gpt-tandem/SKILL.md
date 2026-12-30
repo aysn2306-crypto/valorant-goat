@@ -20,7 +20,7 @@ Which jobs go to GPT every time is the table in `rules/gpt-tandem.md`. Read that
 | Pictures and text we use again and again | the Sources of a ChatGPT Project, put there by Claude (section 2) | none |
 | Pictures and text for one job | the same way, into the composer of the new chat | none |
 | Motion | a frame sheet with the time on every frame, as a picture | none |
-| Sound, or video where the sound matters | no script route yet. ay drags the file in: last resort, one batch, `scripts/make_pack.py` | one drag |
+| Sound, or video where the sound matters | a Remote Control session on ay's PC uploads the files into a new chat (section 2b), proven with sound 30 Dec | none |
 
 GPT's own GitHub connection can't see our private repos, and we don't ask ay to change that (30 Dec). `aysn2306-crypto/gpt-library` (private) is where the originals of
 every page and text live and where the browser loads them from. Attach it with `add_repo` (push), then clone. `python3 kit/tools/gpt_library.py` keeps it tidy: `note` describes
@@ -51,6 +51,16 @@ Compare a SHA-256 of the text with the file first: a retyped line that lost a wo
 
 **Keep it true.** ay likes or turns down a picture: it goes on its page and in taste the same day. New date in `NOW` with every job. Old files of ours come out by name once
 our copies are checked (a file's menu, "Select files", "Delete selected").
+
+## 2b. Sound files, with nothing for ay to do (30 Dec: six mp3s, first try)
+A cloud thread's browser tools can only upload screenshots. A session running on ay's PC also has `file_upload`, which takes a file path there.
+1. Make mp3s (192 kbps, tags stripped) and `PROMPT.txt` in the shared folder. Copy them to `Documents\astra-inbox\<job>` with `device_commit_files` BEFORE
+   the next step: folder tools are off while a session runs on the PC. Put a second round's files in the same copy if you can.
+2. `start_remote_control` on Documents. Tell it: load Claude in Chrome with `file_upload`, new tab, the Project's page, all files into the composer's file input,
+   check every chip, the full prompt, send, then give the answer back word for word and close its own tab. No other route if `file_upload` is missing.
+3. Hearing check inside the same prompt, answers known only to us: name an instrument, the last words of a clip, and **a fault we planted in our own mix**
+   (music 14 dB up for four seconds). GPT got all three, seconds included.
+4. Add two short reference pieces and ask "HEARD or MEASURED" for each point. Then check each point on the stems before fixing it.
 
 ## 3. One job, start to finish
 1. Pick the exact moment (the script line) and the codes that fit it. No fitting reference: hunt for one first (`reference-hunt`); none exists: ask GPT for ideas (section 5).

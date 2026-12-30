@@ -5,7 +5,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 
 ## GPT has fixed jobs (ay 26 Dec: "GPT gets a bit more involved everywhere", "I just have its usage sitting there and wasted")
 These steps are part of the work, not an extra. A thread that skips one says so in its report, with the reason. ay is not the messenger: Claude
-puts the files in, sends, reads and checks (the skill, sections 1 to 4). A step that needs GPT's ears waits until there is a file worth ay's one drag; pictures never wait.
+puts the files in, sends, reads and checks (the skill, sections 1 to 4). Sound goes in without ay too since 30 Dec (the skill, section 2b), so no mix reaches ay unheard.
 
 | When | GPT's job | What it gets |
 |---|---|---|
@@ -71,7 +71,7 @@ puts the files in, sends, reads and checks (the skill, sections 1 to 4). A step 
 
 ## A YouTube link is not enough (tested again 29 Dec)
 - GPT-6.3 Astra opened a YouTube link in its own browser and stalled at 0:00: no picture, no sound. Same result as 12 Dec. Give it a frame sheet with times, or
-  the file itself where sound matters; the browser tools can't put a video in, so that drag is the one step ay does. No file: Claude does the breakdown.
+  the file itself where sound matters, uploaded from ay's PC (the skill, section 2b; tried with mp3s, not yet with a video). No file: Claude does the breakdown.
 - In every video prompt: "If you can't open or play it, say so in your first line and stop." It did, and made nothing up.
 - Claude writes and saves its own breakdown before reading GPT's, or the two can't be compared.
 
