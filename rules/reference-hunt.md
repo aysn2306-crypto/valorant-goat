@@ -23,3 +23,7 @@ ay finds high budget documentary channels the best thing to learn from. Each one
   Michael MacKelvie. Mostly gameplay: Ahoy, Summoning Salt. Mostly stock or film clips: Wendover, MagnatesMedia, PolyMatter. Wrong look: Tifo,
   Kurzgesagt, Blackfiles.
 - **A new maker** gets in after frames of at least two videos were opened. One good video can come from a channel that is half interviews.
+
+## Nothing found (30 Dec 2026)
+A hero moment with no specific reference after a real hunt goes to GPT for drawn ideas: `rules/gpt-tandem.md`, "GPT draws an idea". Bring the
+two or three nearest finds along as "take only this" frames. Other people's AI pictures stay out, as before.
