@@ -21,6 +21,7 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Script of a long video, or any line ay will say | `goat-script` |
 | Script of a Short | `short-scripts` |
 | Data, models, claims, fact checks | `stats-data-sources` |
+| Anything about League itself: wards, vision, the map, what wins games | read `kit/league/README.md` first |
 | A graph, card or source page | `stats-graph-build`; for a new reference also `video-reference-study` |
 | A motion graphic or documentary shot | `ai-motion-shot-prompts` |
 | A film or scene in Blender that has to look like cinema, any subject | `cinematic-film`: it needs references first |
