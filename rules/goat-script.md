@@ -33,4 +33,4 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   Scripts 16 and 17 of the League teams video skipped the voice guide and nobody noticed; now the draft gate stops that (V1).
 - ay's recorded takes are not a model of ay's voice, because ay is mostly reading our lines there.
 - A part that matters and that ay hasn't talked about: ask ay to talk about it for a minute, in the hand-over, with the topic named. In blind tests ay's
-  lines scored 9 out of 10 and ours 5 at best.
+  lines scored about 9 out of 10 and ours between 3.6 and 5.6.

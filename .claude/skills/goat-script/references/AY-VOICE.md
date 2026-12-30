@@ -22,7 +22,7 @@ robotic sound**, even when each line is fine alone. The sample is small and some
 
 ## Two things to know first
 **1. The best line is one ay said.** Four blind tests on 30 Dec (16 passages, two judges each): the judges picked the real ay 32 times out of 32 and gave ay's lines about
-9 out of 10. Our lines got 4 to 5, with the old guide and with this one. Version 4 was the first to beat the old guide, 5.0 to 4.25, a small win. This is version 4 with its two
+9 out of 10. Our lines averaged 3.6 to 5.6 a round, with the old guide and the new one. Version 4 was the first to beat the old guide, 5.0 to 4.25, a small win. This is version 4 with its two
 worst habits taken out (made-up colour, poster endings), not tested again. So look for ay's own words before writing anything. When a part that matters (the intro, a verdict, the ending) has none, say so in the hand-over
 and ask ay to talk about it for a minute. That beats any amount of polishing.
 
