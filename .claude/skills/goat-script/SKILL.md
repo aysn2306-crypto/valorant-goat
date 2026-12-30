@@ -97,8 +97,11 @@ would want it."
   that make him the GOAT? Not yet..."), answer it last. A sections format is fine only if each section feeds it.
 - **Stakes before a comeback.** Say what was on the line in fan terms before the turn (what the player had never won
   before makes the comeback more dramatic).
-- **ay's line, ay's length.** When ay gives a line, use ay's words, not a shorter version (ay: "You don't
-  have to make it too short. What I said sounds better").
+- **ay's line, ay's words, ay's rhythm** (30 Dec: a tightened version "just sounds too AI, bro. Like, you do this a lot").
+  When ay has said a line, in a message or a recording, that is the line: keep the vivid words, the "right?", the "and yeah",
+  the order the thoughts came in. Only cut what is said twice and fix what is wrong, and say which fact changed. Don't
+  shorten it into a neat summary. In the check file, put ay's original beside every line that comes from ay and read the
+  two aloud one after the other: if a word a friend would remember is gone, put it back.
 - **Bridge every switch of subject** ("Now on to [player], the leader of our list, and his big play"), never a cold jump.
 - **Never cover a topic twice** (BLG being tested at 3:00 and again at 4:20). Grep the script for each team and claim.
 - **A source must back the exact claim.** A training-volume study doesn't prove "training was looser and more fun".
