@@ -27,7 +27,7 @@ What is newer than this file is in `rules/ai-3d-video-pipeline.md` of this repo 
    in the background, no OK needed; clips land in `Documents\claude-downloads\<job>\`, get copied to the shared
    folder, and are deleted from the PC after the study.
 3. Greybox: write the spec (mannequin keys from the timing table, ball keys, shots with src windows for slow motion).
-   Render in the cloud (`render.mjs`, ~7 s for 9 s at 480p). Never on ay's PC, no C++.
+   Render in the cloud (`render.mjs`, ~7 s for 9 s at 480p, so ay's PC is never needed for it), no C++.
 4. Proof before anything else: `sbs_rep.py` real rep | greybox at matched action times, open it, list the measured
    differences honestly (lean, contest, hidden ball, flight worked out from heights). Show ay the sheet + MP4.
 5. Finish (the greybox and `--look toon` are guides only, never shown as the finished look: ay 14 Dec called the toon
