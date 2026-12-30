@@ -74,3 +74,14 @@ puts the files in, sends, reads and checks (the skill, sections 1 to 4). A step 
   the file itself where sound matters; the browser tools can't put a video in, so that drag is the one step ay does. No file: Claude does the breakdown.
 - In every video prompt: "If you can't open or play it, say so in your first line and stop." It did, and made nothing up.
 - Claude writes and saves its own breakdown before reading GPT's, or the two can't be compared.
+
+## GPT draws an idea for a moment with no reference: the steps (first used 30 Dec, golden road)
+The skill, section 5, says when. This is how it went in about 25 minutes, for a hero picture only; a graph never starts this way.
+1. Write what the picture must say in one line, and **every state it must show** (all there, last piece gone, middle piece gone). An idea that breaks in one state is out.
+2. Four pages: our look with the moment's line, the real objects in sharp photos with a code each, what ay turned down in ay's words, three to six frames for the feeling with "take only this".
+3. Say-back first: one detail per object that the label doesn't give. Then GPT's own six ideas, one line each, and its weakest.
+4. One sample, then three more ideas. A second round for the best two only, with the faults listed per picture. Wording that worked: "a clean machined slab, not rock painted gold",
+   "take the cliffs out", "camera low at the big end, looking back". Left alone, GPT drifts to a fantasy poster, a flat side view and glow.
+5. The states last, as edits of the finished picture, and ask for everything unchanged to match pixel for pixel. Check that with a difference of the files: small changes stay.
+6. Check objects against their photos side by side, the order and count, invented writing, and the picture at 400 pixels wide.
+7. One numbered sheet with our pick. The one ay likes is the reference for the build: same camera, light and layout, our own models.
