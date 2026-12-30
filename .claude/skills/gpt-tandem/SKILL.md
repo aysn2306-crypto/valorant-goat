@@ -1,85 +1,79 @@
 ---
 name: gpt-tandem
-description: "How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos and other projects (sales, health, any study): set up the ChatGPT Project brief, build packs of at most 20 files with PROMPT.txt for ay to drag in, talk to GPT in ay's Chrome in a new chat, read and score its answers, and test whether it really hears audio. Use whenever a job needs GPT to watch or listen (sound, reference shot logs, draft checks) or ay mentions GPT, ChatGPT or Astra."
+description: "How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos, games and other projects, with ay never in the middle: fill a ChatGPT Project with our best frames, references, taste and the current video, open a new chat in it from ay's Chrome, read and check the answer. Use at every fixed GPT step in the workflow (sound, draft checks, references, motion, pictures), whenever a job needs something watched or listened to, or when ay mentions GPT, ChatGPT or Astra."
 ---
 
 > Lives in the repo at `.claude/skills/gpt-tandem/`: load it as `gpt-tandem` (the saved `anthropic-skills:gpt-tandem` is older).
-> Changes are PRs we merge ourselves, never uploads. Images, transcripts and audio it names: `/mnt/project-files/
-> skills-private/gpt-tandem/`, same paths. `%USERPROFILE%` = ay's Windows home (`~` in the device tools).
+> Changes are PRs we merge ourselves, never uploads.
 
-# gpt-tandem: GPT-6.3 Astra as a second pair of eyes and ears
+# gpt-tandem: GPT as our eyes, ears and second opinion
 
-The rule is in `ay-project-workflow` section 8b; this skill is the how. Claude can't hear and only
-sees the frames it opens, so GPT watches and listens to files and points; Claude checks every point on a frame, a
-transcript or a measurement before it counts. GPT is never proof.
+Claude can't hear and sees only the frames it opens. GPT-6.3 Astra watches video, listens to sound and makes pictures. ay pays for it and
+wants it used far more, and does not want to be the messenger (26 Dec: "can you not make me be the middleman? Just do it yourself").
+So Claude does every step: files, prompt, sending, reading. GPT is never proof: each point it makes is checked before it counts.
 
-## Live rules
-What is newer than this file is in `rules/gpt-tandem.md` of this repo and wins over it. Read it with the skill, from `main`:
-`git -C <clone> show origin/main:rules/gpt-tandem.md` (no clone: the same path on raw.githubusercontent.com, repo
-`aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
+Which jobs go to GPT every time is the table in `rules/gpt-tandem.md`. Read that file with this one; where they differ, it wins.
 
-What we know (12-13 Dec 2026):
-- It passed a picture test: 15 of 15 picture events in a 42 s clip within 0.5-1 s, screen text word for word, one
-  small invention (`video-research/zane-hoyer/ASTRA-VERDICT.md`, if this project has it).
-- It needs FILES. A YouTube link doesn't work (it said it couldn't play it). Images (and text sources) CAN be uploaded
-  from Claude's side in ay's Chrome (`rules/gpt-tandem.md`, pictures); video and audio packs are what ay drags in, batched, once per job.
-- Whether it hears audio is UNPROVEN: on 12 Dec it said "I listened to all eight pairs" in one chat and that it could
-  not hear any of 21 files in another. Test it before any ear pass counts (section 4).
+## 1. How GPT gets our files
+| What | Way in | ay's part |
+|---|---|---|
+| Pictures and text we use again and again | the Sources of a ChatGPT Project, put there by Claude (section 2) | none |
+| Pictures and text for one job | the same way, into the composer of the new chat | none |
+| Motion | a frame sheet with the time on every frame, as a picture | none |
+| Sound, or video where the sound matters | no script route yet. ay drags the file in: last resort, one batch, `scripts/make_pack.py` | one drag |
 
-## 1. Set up the ChatGPT Project (once per video, before the first pack)
-1. ay keeps one ChatGPT Project per video (psych used "Clutch video"), and one per Claude project for non-video work
-   (for example "Safe Style sales" or "Health"); `<video>` below then means that project's work folder. Use Work mode, GPT-6.3 Astra; Medium or High
-   effort for clips over about 30 s.
-2. Write the brief from `<skill>/references/GPT-PROJECT-BRIEF-TEMPLATE.md` (`<skill>` is this skill's folder, the
-   "Base directory" shown when it loads): the one question, tone, chapters with times, ay's current rules for this
-   video, the domain primer, and the current files. Instructions text from
-   `<skill>/references/PROJECT-INSTRUCTIONS-TEMPLATE.txt`.
-3. Sources: the brief, the timed script, the music map, the mix plan, top-creator reference numbers, GPT's own earlier
-   answer. Text sources can be added from ay's Chrome (section 3). Keep them current: when a draft changes the music
-   or the script, replace the old source and say so in the brief.
-4. Keep a copy of every source you uploaded in `<video>/gpt-project/` with an INDEX line.
+GPT's own GitHub connection can't see our private repos, and we don't ask ay to change that (30 Dec). `aysn2306-crypto/gpt-library` (private) is where the originals of
+every page and text live and where the browser loads them from. Attach it with `add_repo` (push), then clone. `python3 kit/tools/gpt_library.py` keeps it tidy: `note` describes
+a file, `index` rewrites `FILES.md`, `job` makes an ask, `check` must say ok before a push. No keys, no private life, nothing ay hasn't agreed to share.
 
-## 2. Packs for ay to drag in (the file route)
-Pictures and text that stay the same between jobs live in the Project's Sources instead: `rules/gpt-tandem.md`, "A standing set".
-This section is for video, audio and one-off files.
-1. Cut what GPT must watch or hear into short files: 30-60 s clips, under about 50 MB each (expert-video-study's
-   `astra_clips.py` cuts spans from a video), or audio excerpts levelled to the same loudness so GPT compares music,
-   not level. Name each file by what it is for ("MOCH-6-for-D-build-into-payoff.mp3").
-2. Write the prompt: what to compare, against which rule or reference, the exact output shape, and "only judge audio
-   you actually heard; if a file did not play, say which".
-3. Build the pack in the shared folder:
-   `python3 <skill>/scripts/make_pack.py /mnt/project-files/<video>/gpt-packs/<job> prompt.txt <files...>`
-   It numbers the files, writes PROMPT.txt, refuses more than 20 files, warns on large ones and writes a manifest beside
-   the pack.
-4. Copy the pack to ay's PC with `device_commit_files` into `%USERPROFILE%\Documents\astra-inbox\<job>\` (an
-   Documents is allowed once on day one with Videos; no other folder request; never Remote Control for this).
-5. ONE ask in the main chat through the coordinator: the folder path, the file count, which chat (a NEW chat, or the
-   named chat for a follow-up), "paste the PROMPT.txt text, then say sent", and the thread link. During ay's night,
-   packs wait for the one morning post.
-6. Threads can't poll ChatGPT: after ay says "sent", schedule a check (send_later) instead of waiting in a loop.
+## 2. The folder: one ChatGPT Project per kind of video
+Proven 30 Dec with the Project "League videos" (folder `league/` in the library). A Project holds 25 files on Plus, so pictures are joined into pages.
 
-## 3. Talking to GPT in ay's Chrome (ay 12 Dec 22:35: "comm with gpt whenever in browser i dont mind")
-- Load the Claude in Chrome tools first (`anthropic-skills:chrome-browser`). Always open a NEW chat in its own tab,
-  inside the video's ChatGPT Project. Never touch ay's other chats, ay's unsent drafts or any account setting. Close
-  every tab you opened.
-- Read answers with `document.querySelector('main').innerText` in slices of about 1,950 characters. Save the raw answer
-  as `<video>/gpt/<job>-raw.md`, marked UNCHECKED.
-- Text sources can be added in the Project's Sources tab (psych method: open Add sources, set the file input's files
-  from a `DataTransfer` of `new File([text], name)` and dispatch `change`; reopen the dialog before each upload).
-  Project instructions only save through real typing and the Save button (a JS value change doesn't save).
-  Take a fresh screenshot before every click: the layout and coordinates move.
-- Never press play on any media in ay's browser (sound on ay's PC). YouTube and TikTok stay closed there too unless ay allowed them in that project; then mute the tab before it plays.
-## 4. Test that it hears before an ear pass counts (once per project, cheap)
-Send one short audio file whose answer numbers can't give away: "What instrument plays the melody at 0:30? Is the
-voice male or female at 0:45? What word is said at 1:10?" Check against the file (your own transcript and band levels).
-Only if it gets them right do its sound judgements become leads worth measuring. Write the result in the project's
-RULES.md so nobody re-tests.
+**What is in it, best things first**
+1. `00_READ-FIRST`: how to work, the look in short, the hard no's, the file list. `NOW`: today's truth in ten lines, it beats every other file.
+2. Our own best frames, a few big ones on each page. They teach the style better than words or someone else's work.
+3. The world's real parts: colours, fonts, trophies, badges, icons, team photos. What isn't there is left empty, never invented.
+4. Pairs: the professional's frame on top, ours under it. Then a page of references for big moments.
+5. One page of turned down work with ay's words under each picture, kept apart so it is never copied.
+6. Taste (liked and turned down, ay's words), facts a fan knows, and the only numbers GPT may use.
+7. `20_THIS-VIDEO` and `21_THIS-VIDEO-SCRIPT`: the only files swapped for the next video.
 
-## 5. Score every answer before it is used
-- Each GPT line gets USE (confirmed by a frame, transcript line or measurement, with the file and second) or REJECT
-  (with why). Picture claims: frame strip at the time. Sound claims: onset or level check within 0.5 s. Fact claims:
-  a real source for the field.
-- A GPT pick that breaks ay's rules (an effect ay didn't ask for, a song switch inside a chapter) goes to the
-  conflicts list, never into a draft.
-- Taste opinions are labelled as GPT's, never as ay's or as a finding. After scoring, clear the job's
-  astra-inbox folder (our copies only, ay-project-workflow section 7); ay's own files on the PC are never deleted unasked.
+Every picture has a code (A1, REF4, X8), printed big. Asks, answers and corrections use the code. Codes that look like numbers get misread (P1o became P10).
+
+**Putting a picture page in (no file path, no server, no focus taken)**
+1. Make the page 2240 x 1064, so it fits the tab whole. `league/build.py` in the library makes ours. Push it.
+2. In a tab of your own: `https://github.com/aysn2306-crypto/gpt-library/raw/<branch>/<path>.jpg?v=N`. The jump to raw.githubusercontent.com is normal: read the tab list, then act.
+3. `computer` screenshot at full scale. In the Project's Sources tab: `find` "project-source-files file input", then `upload_image` with the screenshot id, the ref and the file name.
+   Ids die after a few minutes. Four tabs, four pages at a time works. ChatGPT blocks its page from loading GitHub or a local server, so don't try `fetch`.
+
+**Putting text in:** `javascript_tool` on the Sources tab: a `DataTransfer` of `new File([text], name)` set on the `project-source-files` input, then a `change` event; several files at once is fine.
+Compare a SHA-256 of the text with the file first: a retyped line that lost a word looks right.
+
+**Keep it true.** ay likes or turns down a picture: it goes on its page and in taste the same day. New date in `NOW` with every job. Old files of ours come out by name once
+our copies are checked (a file's menu, "Select files", "Delete selected").
+
+## 3. One job, start to finish
+1. Pick the exact moment (the script line) and the codes that fit it. No fitting reference: hunt for one first (`reference-hunt`); none exists: ask GPT for ideas (section 5).
+2. A NEW chat in the Project (`anthropic-skills:chrome-browser`), 6.3 Astra, effort High. Write: the line, the real numbers, what a viewer must get in one second, "work the way
+   00_READ-FIRST says", and two questions whose answers are only in the pictures.
+3. GPT says back which files it opened and which codes it follows. Wrong or missing: stop there, nothing it draws counts.
+4. ONE sample first. Hold it beside the codes yourself, list what differs by code, one round of fixes. Still wrong: another idea, don't polish.
+5. Look again after a few minutes instead of waiting in a loop. Read the answer with `get_page_text` (JavaScript results stop at 1,000 characters).
+6. Save the picture, the ask, the answer and your check in the library's `jobs/<date>-<name>/`, and the picture in the shared folder. Close every tab you opened.
+
+In ay's Chrome: never touch ay's other chats, unsent drafts or settings, never play media. Take a fresh screenshot before a click, the layout moves.
+
+## 4. Check every answer before it is used
+- A file GPT didn't open was not looked at, so nothing said about it counts.
+- Each point gets USE (seen on the frame, in the transcript, or measured, with file and second) or REJECT (why). Picture: frame strip at that time.
+  Sound: onset or level within 0.5 s. Fact: a real source.
+- A point that breaks one of ay's rules goes on the conflicts list, never into a draft. Taste is labelled as GPT's.
+- What we know: its times are reliable; its general taste is ordinary and about half its level advice failed our own measurements (12 Dec). Ask it what happens and
+  where it differs from the reference, more than what it would like.
+
+## 5. Pictures from GPT
+- Never a words-only ask. The pages are in Sources: tell it to hand them to its image tool as references, and to say if the tool really got them.
+- **No reference to be found (ay 30 Dec: "we might have to just make GPT cook something up"):** GPT draws a few ideas from the folder, we keep the one that fits, and Claude
+  rebuilds it in our own code or Blender in higher quality. GPT's picture is a design. Numbers, faces, logos and trophies come from our real files at the rebuild.
+- Real people come only from sharp real photos, and the result is compared with the photo before ay sees it.
+- Getting the picture back: open it large in ay's Chrome, zoom screenshot with `save_to_disk`, copy the saved file. Ask for a flat background if it must be cut out.
