@@ -50,4 +50,5 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 
 ## Section 5, sound effects (ay 31 Dec 2026)
 - ay heard the first test, "clean as hell", and wants the same system in every project. This replaces "no sound effect unless ay asks for one by
-  name": an effect may sit on something that moves in the picture, made with the `sound-effects` skill and its rules. Memes stay ay's pick.
+  name": an effect may sit on something that moves in the picture, made with the `sound-effects` skill and its rules. Memes stay ay's pick;
+  how to time and level one ay named is in that skill's `references/memes.md`.

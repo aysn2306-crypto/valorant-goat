@@ -146,7 +146,7 @@ What makes MachineLoLing sound expert is not long words, it's showing the workin
   for teams knocked out, xdd (the laughing rat of Caedrel's chat, fits Los Ratones), DoA's "Faker! What was that?!"
   (2013 Zed outplay). Check any new one first.
 - Spoken asides cost nothing ("Classic.", "Faker, what was that?"). On-screen chat must be real messages from that
-  moment and copies a pro reference frame. No sound effects with them.
+  moment and copies a pro reference frame. A meme's sound only when ay names it.
 - About one joke a minute at most, on a real moment, never instead of the point; a joke gets no statistic.
 
 ## 6. The check (run it before calling anything final)

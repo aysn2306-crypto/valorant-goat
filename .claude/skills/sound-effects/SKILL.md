@@ -20,7 +20,7 @@ What is newer than this file: `rules/sound-effects.md`, if it exists.
 4. **A big transition is rare.** A page turn is "a one-time transition that you might do once in a while, or just once a video, depending on the
    situation that calls for it". Never two in a row. It goes where the story jumps to another place or time. The other cuts stay plain, or get
    another kind of transition with its own reason. The same goes for every loud accent.
-5. Memes and their sounds are ay's own pick. This skill never suggests one.
+5. Memes and their sounds are ay's own pick. This skill never suggests one. ay named one: build it with `references/memes.md`.
 6. In a video: no effect over a talking clip, a quote being read, or a sad moment, and never one that covers a word.
 
 ## The steps
