@@ -47,10 +47,10 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - No self-scores. Put it next to the reference and list the differences. Judge it as the end user sees it: phone size, real speed.
 
 ## Building
-- References first: 8 or more real ones for the exact thing, gathered by us, saved as images, open while building. **Know why a picture is there before you
-  copy it** (ay 31 Dec): what is said or happening at that moment, what the picture does for it, and whether ours needs the same. A shared look or word is no match,
-  and "nothing yet" beats a forced one (`video-reference-study`, section 1). One that fits is copied whole first, then our style. When ay names one, study it and show
-  what you found before building, on a labelled sheet (source, upload date, timestamp).
+- References first: 8 or more real ones for the exact thing, gathered by us, saved as images, open while building. **Know why it works before you copy it**
+  (ay 31 Dec), be it a video, game screen, move, effect or page. Write beside each: what it is, what it's there to do, why it works, what ours needs. Half a
+  match is a no; "nothing yet" beats a forced one (`video-reference-study`, section 1). One that fits is copied whole first, then our style. One ay names is
+  studied and shown before building, on a labelled sheet (source, upload date, timestamp).
 - Lock the plan, make one sample, then the rest. Fix everything known before a build, then build once.
 - Change only what ay asked. What ay liked or didn't mention stays as it is. Before a rebuild, list every past ask for that part
   and check all of them again on the new output: a fixed thing never comes back broken.
@@ -85,7 +85,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   happens only in a job where ay said to use the screen; otherwise do it in the background. "Stop" means stop now, then say what is half done.
 - **What ay asks for includes its downloads** (ay 28 Dec): get what the job needs in the background, after checking what is already
   there. No asking of our own; a typed OK that the PC session itself wants is passed on to ay. Claude does the fetching and moving.
-- A video downloaded for a study is deleted from the PC, without asking, once its frames are saved. Never ay's own files.
+- **Download only the part we need; delete it the same day** (ay 31 Dec) once our frames, notes and clips are saved and checked, without asking, and say how
+  much space came back. Only what Claude downloaded, never ay's recordings, projects, finished videos or games.
 - Only free tools and assets unless ay says otherwise. Never use, suggest or mention Gemini.
 
 ## Models and usage
