@@ -66,6 +66,9 @@ puts the files in, sends, reads and checks (the skill, sections 1 to 4). Sound g
 - League videos: Project "League videos", originals in the private library's `league/`. Next League video: swap files 20 and 21, update `NOW`, add what ay said.
 - First job after a big change is a say-back: questions whose answers are only in the pictures. A wrong answer means nothing it draws counts yet.
 - "Something specific will always beat just references here and there" (ay 30 Dec): name the exact moment and the picture codes that fit it.
+- **Never a loose chat (ay 31 Dec: "are you just starting new work chats that have no information?").** Every job, above all art and UI, starts in the ChatGPT Project that holds
+  the files for that kind of work. No project for it yet: make one and fill it first. Art and motion each get their own project, because 25 files is the limit of one.
+- GPT's first answer names the files it opened, says one thing it sees in each that no text says, and repeats the rules in its own words. Only then does it draw.
 - One sample first, compared by code, before a set of anything. List for ay what GPT saw.
 - A click on Send sometimes does nothing: look, then click once more.
 
