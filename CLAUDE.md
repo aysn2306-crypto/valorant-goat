@@ -29,6 +29,7 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | 3D: a shot, a sports move, League 3D | `ai-3d-video-pipeline`, `kit/tools/blender-moves/README.md` |
 | Gameplay clips | `gameplay-clip-editing` |
 | Music, drops, clip sound, loudness | `stats-video-sound` |
+| A sound effect on something that moves, a page turn | `sound-effects` |
 | ay's recording, takes, re-records | `ay-voiceover` |
 | Any draft, rebuild or scene fix, before ay sees it | `ay-draft-fix-gate`, the checklist in `ay-video-rules` |
 | A review of a whole draft | `video-council` |

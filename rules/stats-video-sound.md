@@ -47,3 +47,7 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - Judge a song against the picture it plays under, not alone. Compare the bed's level with our last published video as well
   as with the references: ay notices a louder bed.
 - GPT's listening study makes the pick (ay 13 Dec: no by-ear options for ay). ay can veto it in the draft.
+
+## Section 5, sound effects (ay 31 Dec 2026)
+- ay heard the first test, "clean as hell", and wants the same system in every project. This replaces "no sound effect unless ay asks for one by
+  name": an effect may sit on something that moves in the picture, made with the `sound-effects` skill and its rules. Memes stay ay's pick.
