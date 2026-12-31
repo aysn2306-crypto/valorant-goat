@@ -50,7 +50,7 @@ Then on real files (31 Dec: 90 s of a published video, 62 s of ay's raw take, th
 | `--expect`, 45 effects GPT heard in the loud pieces | 4 found. At 38 other moments: no false yes. Five of the missed ones are proven real (one recording, five times) |
 
 So: **times, levels, cuts and most words are facts. A sound's name is a hint**: check it against the picture at that second, and write "sounds like".
-A sound it doesn't list can still be there. Never use it to look for repeats or stumbles in a take (`ay-voiceover` has the checks for that), or to count someone's sound effects: that is GPT, when the effects are the point (`gpt-tandem`, 2c).
+A sound it doesn't list can still be there. Never use it to look for repeats or stumbles in a take (`ay-voiceover` has the checks for that), or to count someone's sound effects: that is GPT.
 Before you call a word near a pause late, look at `sheet.png`.
 It can't say if something is good, funny or fits the mood. That is ay's ear; GPT is the second listener (`gpt-tandem`), and its answers get checked against these times.
 A cut here is a big picture change: a flash counts, a slow fade doesn't. Whether the same kind of graphic keeps coming back is for eyes: look at the frames.

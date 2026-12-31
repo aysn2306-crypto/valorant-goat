@@ -3,21 +3,28 @@
 Read at the start of any thread that loads `gpt-tandem`, after `ALL.md`. Where this file and the skill
 differ, this file wins. Add a new rule as a dated bullet at the end (`README.md` says how).
 
-## GPT has two jobs (ay 31 Dec, replaces the eight fixed steps of 26 Dec)
-ay's ChatGPT plan is small, all projects share it, and it ran out on 31 Dec: "overusing GPT when I use it for multiple projects might not be the best play". Claude is
-"my main AI that creates everything". So GPT gets only what Claude can't do, in this order:
-1. **A 2D picture we have no real reference for.** The hunt for a real one comes first, always: "it's actually something real ... there's proof that it would actually work".
-   Nothing fits: GPT draws the idea or the art, Claude builds and moves it (ay on the chains: "pretty good"). Steps: the last section here, and the skill, section 5.
-2. **A listen, when the effects, music or mood are the point:** ay asks about the sound, songs are being chosen (a shortlist, not a library), or a draft is nearly final.
+## Use GPT wherever it makes the result better (ay 31 Dec 16:19: "don't get too stingy on GPT", "I just want the best thing possible")
+Usage is no reason to hold back (this replaces a "spend little" rule that stood for a few minutes the same day). The steps below are part of the work. A thread that skips one
+says so in its report, with the reason. ay is not the messenger: Claude puts the files in, sends, reads and checks (the skill, sections 1 to 4), sound too (section 2b).
 
-**Not for GPT:** data graphs, finding or studying references, watching how something moves, checking a build or an early draft, reading a script, facts, rankings, titles. Claude does
-those from frames, words and measurements. ay asks for GPT by name: that goes.
+- **A real reference comes before a GPT drawing** (ay 31 Dec: "it's actually something real ... there's proof that it would actually work"). Look for one first; nothing fits: GPT draws it,
+  Claude builds and moves it, like the chains. **Data graphs stay with Claude,** and so does finding references.
+- **At its limit** (the model menu says until when): do other work, say what GPT hasn't done yet, and go back when it resets (`send_later`). Never press Upgrade or Add credits: buying is ay's to say.
+- Stuck, or a call that matters a lot? Ask GPT for a second opinion, after writing down your own.
 
-**Spend little**
-- Look first if ChatGPT is at its limit (the model menu says until when). If so, go on without it and say what is missing. Never suggest a bigger plan or credits; ay knows it exists.
-- Collect the questions for one kind of work and send them in one chat: two or three that matter. One sample, one round of fixes.
-- Short pieces: 15 to 60 seconds round the moment, mp3, not the whole file. The near-final draft is the one long listen, once a video.
-- Say in the reply who heard it. "GPT hasn't heard this" is a normal line, not a fault.
+| When | GPT's job | What it gets |
+|---|---|---|
+| A new reference is picked (edit, 3D shot, game animation) | Watch it and write how it moves: what appears when, easing, holds | a frame sheet with the time on every frame |
+| Songs are being chosen | Listen to every candidate under the narration and rank them | candidates as files, a reference bed, ay's words on songs that failed |
+| A mix is ready | Listen to all of it: drops, level against the voice, clip endings, dead air | the whole draft in parts, the sound numbers |
+| An animation or scene is built (not a data graph) | Compare ours with its reference in motion and list the differences | both as frame sheets, same moments |
+| A draft is ready, BEFORE ay sees it | Watch the whole thing cold and list what a viewer would notice, against ay's taste page | the whole draft as frame sheets with times, the script, ay's last notes |
+| A script is ready | Read it as a fan: where it drags, what a fan would laugh at, what is unclear | script, primer, ay's words |
+| An important 2D picture, icon, background or effect with no real one to use | Draw it from real reference pictures | the reference pictures |
+| Blender or Roblox motion | Watch the test render or recording beside the real move | both as frame sheets, several angles |
+
+- GPT doesn't decide the ranking, the facts, the title or anything ay has locked. A data graph as a picture can't be animated or re-timed.
+- Two or three questions that matter beat twenty. One job per chat.
 
 ## The prompt
 - Audio: tell GPT to decode every audio file to a WAV FILE on its side first and to open with a line saying which
@@ -54,8 +61,8 @@ those from frames, words and measurements. ay asks for GPT by name: that goes.
   study, download it again before building the pack.
 
 ## One whole-file pass before the last recording session (21 Dec)
-- This is the near-final listen, once a video. Send the complete sound with a frame sheet and a short question list: music against picture, level against the
-  voice, clip endings, dead air. Ask for times. Check every claim on the file before acting on it, since some will be wrong.
+- Send the complete draft with picture and sound and a fixed question list: slow starts, badly timed subtitles, repeated
+  points, music against picture. Ask for times. Check every claim on the file before acting on it, since some will be wrong.
   Music alone is not enough to judge music.
 
 ## The folder GPT works from (ay 30 Dec: "you can't really work with GPT unless it has enough to work with")
