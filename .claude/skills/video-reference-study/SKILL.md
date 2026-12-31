@@ -17,8 +17,8 @@ scenario itself and applying it to our situation." Take the picture's job first,
 
 1. **Our line first.** Write what it means in one plain sentence, before opening any reference.
 2. **Open the finished picture** full size, not the first frame or one still moving. Name every part that makes it work.
-3. **Read what is being said there,** from the sentence before to the sentence after: `<skill>/scripts/ref_card.py words <captions> <start> <end>`. No captions: the
-   page's transcript panel. The words turn verdicts round: a glowing line leaving the rest behind was the pace of the best scoring games ever, not one team ahead of the others;
+3. **Read what is being said there,** from the sentence before to the sentence after: `<skill>/scripts/ref_card.py words <captions> <start> <end>`. No captions: add
+   them to the next download. The words turn verdicts round: a glowing line leaving the rest behind was the pace of the best scoring games ever, not one team ahead of the others;
    a ranking that looked right for three separate years was one race, week by week: out. None saved: say "words not read", don't guess, and build nothing on it until they are.
 4. **Write the job:** what is set against what, and what the viewer thinks when it's done. No names, sport or colours, but not so loose that it fits any line. Then the same for our line.
 5. **Four checks. One no and it's out, even if ay sent it:**
