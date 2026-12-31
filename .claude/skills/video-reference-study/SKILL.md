@@ -50,9 +50,8 @@ It goes wrong both ways: a shared word, subject or colour is not a match, and an
 - Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names it). Deleted the same day, once what we need is saved and checked (`rules/ALL.md`, "ay's PC").
 - Never say a reference was used unless its frames are in the shared folder and you opened them with Read in this thread. Build with the frame FILES open; notes only point to them.
 
-## 1b. GPT watches the motion (a fixed step since 26 Dec)
-Give GPT a frame sheet of the span with the time on every frame (`gpt-tandem`, section 1) and ask how it moves: what appears when, easing, holds.
-Claude sends and reads it, not ay. Save the answer marked UNCHECKED; every line used gets a frame, caption or measurement.
+## 1b. How it moves
+Read the motion from the frames yourself: what appears when, easing, holds, on a sheet with the time on every frame. GPT isn't used for references (ay 31 Dec, `gpt-tandem`).
 
 ## 2. Skim without downloading
 `python -I <skill>/scripts/yt_storyboard.py <video_id> <out>/sb.jpg 10 1` (no download). Too coarse? A 144p skim (`yt-dlp -f 160`) at 1 frame per 2 s on 10x8 labelled sheets (scan.py), then delete it. Open every sheet and write a spans list: gid,start,end,style,what (start about 1 s early). Key moments only.

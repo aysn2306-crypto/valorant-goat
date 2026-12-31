@@ -108,7 +108,7 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 | Archiving, deleting, a full folder | `ay-project-workflow`, section 7 |
 | Anything on ay's PC or in ay's browser, any download | `ay-project-workflow`, section 8 |
 | GPT, or any picture made by a model | `gpt-tandem` and `gpt-tandem.md` |
-| ay sends a video link or file | `kit/tools/watch-video/README.md`; GPT listens every time, without ay asking: `gpt-tandem`, 2c |
+| ay sends a video link or file | `kit/tools/watch-video/README.md`; GPT listens only when the sound is the point: `gpt-tandem`, 2c |
 | Learning from YouTube in any field | `expert-video-study` |
 | ay goes to sleep or away for hours | `overnight-run`; first name every permission prompt a thread will need |
 | A video | `VIDEO.md` in valorant-goat, then `ay-video-rules` |

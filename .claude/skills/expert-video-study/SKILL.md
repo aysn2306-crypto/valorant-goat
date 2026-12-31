@@ -177,7 +177,7 @@ timestamps. Say which claims rest on one creator and what goes stale. Attach the
 - `scripts/optional/footage-eyes/` (cloud, ~5 min setup, needs the Hugging Face hosts): search a long video's frames
   by meaning to find the tier list or spec table without reading every sheet.
 - GPT-6.3 Astra (references/astra-optional.md; passed a 12 Dec test: 15 of 15 picture events, screen text word for
-  word, one small invention): for long videos or many tooltip/table screens. `astra_clips.py` cuts the
+  word, one small invention): only when ay asks for GPT, its usage is small (31 Dec). Small text: full-size stills first. `astra_clips.py` cuts the
   clips; frame sheets of them go to GPT from Claude's side, the clips only when the sound matters (`gpt-tandem`, section 1); you score
   every line against the transcript and frames before it counts. Never send a YouTube link (it can't play it).
 

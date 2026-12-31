@@ -26,7 +26,7 @@ no sound effect unless ay asks for one by name and never one picked unheard, pro
 ## Who does what (Zane's split, his words)
 - Claude: everything that is BUILT: motion graphics in code (Remotion for us), Blender scenes, tracking, storyboards,
   beat tables, and writing reusable prompts. Graphics, hero 3D and tracking all on Opus 5.6 high, never Fable (ay 21 Dec).
-- GPT Astra: jobs that need WATCHING and LISTENING to footage (finding cuts, placing effects from a library). ay has
+- GPT Astra: a 2D picture with no real reference, and a listen when the sound is the point; little else, its usage is small (31 Dec). ay has
   GPT-6.3 Astra on Plus (Work mode). It passed our 12 Dec test (`video-research/zane-hoyer/ASTRA-VERDICT.md`) as a pointer, never as proof; packs and Chrome use as in ay-project-workflow 8b and `gpt-tandem`.
 
 ## Steps for a new shot or style

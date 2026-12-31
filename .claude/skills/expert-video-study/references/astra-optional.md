@@ -1,4 +1,6 @@
-# Optional: GPT-6.3 Astra as a first-pass watcher (verdict 12 Dec 2026: PASSED, use as below)
+# Optional: GPT-6.3 Astra as a first-pass watcher (verdict 12 Dec 2026: PASSED)
+
+**Since 31 Dec only when ay asks for it:** GPT's usage is small and kept for listening and new 2D pictures (`rules/gpt-tandem.md`).
 
 ay has ChatGPT Plus; GPT-6.3 Astra is in ChatGPT's **Work** mode and watches video with sound. Tested 12 Dec in ay's
 clutch project on a 42 s clip with a measured answer key (that verdict file stays in that project; the numbers
