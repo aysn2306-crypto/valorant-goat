@@ -43,8 +43,7 @@ What is newer than this file: `rules/sound-effects.md`, if it exists.
    near: up to the level of the voice. The strongest sound goes to the most important moment. Heavy things get a second, lower layer; the last of a row
    is lower and louder.
 6. **Check.** `hear.py mix_with.wav --expect expect.json` (`hear-video`): every hit within 0.05 s of its picture. Look at the frames at each cue time.
-   GPT listens once, to a near-final draft and not to every test (its usage is small and shared), and never to the raw library files. The approved
-   standard was made without it. Say plainly in the reply who has heard the mix.
+   GPT listens to the finished mix (`gpt-tandem`), never to the raw library files. Say plainly in the reply who has heard it.
 7. **Write down** each sound, maker, pack and where it plays, beside the video or in the game's sound list.
 
 ## Page turn (`<skill>/scripts/page_turn.py in.mp4 out.mp4 --cuts 6.1`)
