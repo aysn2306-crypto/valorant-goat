@@ -30,12 +30,10 @@ no sound effect unless ay asks for one by name and never one picked unheard, pro
   GPT-6.3 Astra on Plus (Work mode). It passed our 12 Dec test (`video-research/zane-hoyer/ASTRA-VERDICT.md`) as a pointer, never as proof; packs and Chrome use as in ay-project-workflow 8b and `gpt-tandem`.
 
 ## Steps for a new shot or style
-1. References: first search `video-research/` and INDEX.md for a reference we already saved that shows what ay
-   describes and copy it as a whole (ay 12 Dec 18:52, "I'm actually proud of you for that one": the T584 Rift still
-   reused the kounterlol0 TikTok map study `video-research/tiktok-map-anim/`; recipe
-   `psych-video/draft-v9/vfinal/round-129/rift-still/RECIPE.md`). Then 3 searches per style, 20-60 minutes, saved into
-   one named folder; open every frame with Read before using it. Pro references stay required; Zane's
-   frames in `video-research/zane-hoyer/frames/` count as one source for documentary and tracked-graphic looks.
+1. References: what does the line mean, and what picture acts it out? Only then search, `video-research/` and INDEX.md first. A reference goes in when it does
+   that job where it was used, by the words said over it (`video-reference-study`, section 1: the card and the four checks), not because it looks good or is lying there.
+   One that passes is copied as a whole (the Rift still, "I'm actually proud of you for that one": recipe `psych-video/draft-v9/vfinal/round-129/rift-still/RECIPE.md`).
+   Nothing passes: 3 searches, 20-60 minutes, then "nothing yet". Zane's frames in `video-research/zane-hoyer/frames/` are one source.
 2. Folder the agent reads: `style-refs/`, `assets/` (real photos, real source pages), `brand-kit/`, and a
    `MOTION-STYLE.md` that Claude writes once "for its future self" from the refs.
 3. Write the asset list first, then gather real files (real photos, real pages, the map image) so nothing is drawn

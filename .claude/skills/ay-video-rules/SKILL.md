@@ -91,10 +91,10 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 
 - **Reference first:** every graph, card, transition and source display copies a named reference IMAGE from a
   professional creator (Jxmy, MachineLoLing, Vox...; frames in `video-research/`), never our own earlier video.
-  Pick it by what the line must show and the shape of the data, saved at full quality. Build with the frames open, then save a side-by-side (ours | ref) and register it in
+  Pick it by its job: what is said over it, why the picture is there, and whether our line needs the same (`video-reference-study`, section 1). Nothing fits: say so. Build with the frames open, save a side-by-side (ours | ref) and register it in
   `quality-bar/REF-REGISTRY.csv`. No self-scores: list differences.
 - **Open the reference image, every time.** Pick the frame from a contact sheet
-  (`<skill>/scripts/refsheet.py`), write one line of what it shows, and make the side-by-side from that frame file with
+  (`<skill>/scripts/refsheet.py`), the finished one, and make the side-by-side from that frame file with
   `<skill>/scripts/sbs.py`, never from an older side-by-side. Then open the side-by-side and check the ref half.
 - Real axes. Vary chart shapes. Short titles, no explanation text under them, +N arrows instead of text labels.
 - Few words; labels 28 px+ at 1080p, inside the chart, never overlapping, cut off, crossed by a line, or covered by a

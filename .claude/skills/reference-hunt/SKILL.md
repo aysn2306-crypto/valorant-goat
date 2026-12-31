@@ -40,7 +40,7 @@ Newer rules, if any: `rules/reference-hunt.md` on `main`. They win over this pag
 
 ## 4. The test
 A find must pass all five. One "no" and it is dropped, however pretty.
-1. **It answers our line.** Say the line out loud and look at the frame. Same question, same shape: ten teams on four measures needs ten rows, not a cool globe.
+1. **It does the same job.** Read what is said over it, write why the picture is there, then read our line (`video-reference-study`, section 1). A shared word or look isn't enough.
 2. **One thing is understood in a second,** on a phone, sound off.
 3. **The movement means something.** The climb is long because the gap is big. The empty place is empty because nobody won it. If the
    camera could be cut and nothing is lost, it is decoration.
@@ -63,8 +63,8 @@ Drop at sight: AI pictures (gates of gold, glowing roads to heaven), templates f
 
 ## 5. Write it down, send it early
 One row per find in `refs-library/<hunt>/FINDS.md`, with the sheet in `sheets/`:
-`id | link and seconds | script lines | what the viewer gets | copy this | leave out`
-- "What the viewer gets" is plain words for someone who hasn't seen it. "Copy this" names the idea, layout, light or camera in our terms.
+`id | link and seconds of the FINISHED picture | what is said there | why it's there | script lines and what they mean | copy this | leave out`
+- "Why it's there" is one plain sentence with no names in it. "Copy this" names the idea, layout, light or camera in our terms.
 - Six to ten finds for a video is a good night. Each names its line. A find with no line goes under "no line yet", three at most.
 - List what you turned down and why in one line, so nobody searches it again.
 - Send the first few to the building thread after an hour, not at the end. Ask what it still needs.

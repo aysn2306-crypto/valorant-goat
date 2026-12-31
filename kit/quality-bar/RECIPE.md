@@ -52,9 +52,9 @@ almost every graph carries faces. The intro, every section opener and every name
 
 ## 2. References first: no reference image, no build
 
-1. For each graph row, pick the reference by what the LINE must show and the shape of the data (`stats-graph-build`):
+1. For each graph row, pick the reference by its job: it makes the same kind of point where it was used as our line does here (`video-reference-study`, section 1):
    `video-research/jxmy-graphs/00-ALL-STYLES.jpg`, `graphs-0.5s-jxmy-machineloling/`, `chart-refs-2/`, `machineloling-frames/`.
-2. Open the frame with Read, write one line of what it shows, build with it open.
+2. Open the finished frame with Read, make its card, build with it open. No reference passes: the row says "nothing yet", never the nearest look-alike.
 3. Save ours | ref with `sbs.py`, register it in `quality-bar/REF-REGISTRY.csv`, open the side-by-side, list the differences.
 4. Vary the shapes, inside the video and against the last ones. League used, so these are taken: spider diagrams side by side, a tug-of-war split bar (Elo), the trophy cabinet climb with a camera,
    a hemicycle of seats, the Monte Carlo article page, a dice graph with live % bars, a clutch scatter walked bottom, middle, top,

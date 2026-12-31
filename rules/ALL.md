@@ -47,9 +47,10 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 - No self-scores. Put it next to the reference and list the differences. Judge it as the end user sees it: phone size, real speed.
 
 ## Building
-- References first: 8 or more real ones for the exact thing, gathered by us, saved as images, open while building. Copy the
-  reference as a whole first, then add our style. When ay names one, study it and show what you found
-  before building, on a labelled sheet (source, upload date, timestamp).
+- References first: 8 or more real ones for the exact thing, gathered by us, saved as images, open while building. **Know why a picture is there before you
+  copy it** (ay 31 Dec): what is said or happening at that moment, what the picture does for it, and whether ours needs the same. A shared look or word is no match,
+  and "nothing yet" beats a forced one (`video-reference-study`, section 1). One that fits is copied whole first, then our style. When ay names one, study it and show
+  what you found before building, on a labelled sheet (source, upload date, timestamp).
 - Lock the plan, make one sample, then the rest. Fix everything known before a build, then build once.
 - Change only what ay asked. What ay liked or didn't mention stays as it is. Before a rebuild, list every past ask for that part
   and check all of them again on the new output: a fixed thing never comes back broken.

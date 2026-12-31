@@ -3,7 +3,7 @@ name: "stats-graph-build"
 description: "Use whenever one of ay's videos needs a data graph, chart, stat card, ranking, table or source page (any topic): build it in Remotion from a pro reference picked by the shape of the data, time it from the reference's frames, clock it to the voice, and prove it side by side."
 ---
 
-> Lives in the repo at `.claude/skills/stats-graph-build/`: load it as `stats-graph-build` (the saved `anthropic-skills:stats-graph-build` is older).
+> Load it as `stats-graph-build` (the saved `anthropic-skills:` copy is older).
 > Changes are PRs we merge ourselves, never uploads. Images, transcripts and audio it names: `/mnt/project-files/
 > skills-private/stats-graph-build/`, same paths. `%USERPROFILE%` = ay's Windows home (`~` in the device tools).
 
@@ -30,7 +30,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 | File | What it is | Open it when |
 |---|---|---|
-| `<skill>/references/images/styles/<style>.jpg` | first sheet of each of the 33 Jxmy chart styles in the table in step 1 (same names) | choosing a style: open the 2-3 candidates before picking |
+| `<skill>/references/images/styles/<style>.jpg` | first sheet of each of the 33 Jxmy chart styles in step 1 | finding candidates to put through the four checks |
 | `<skill>/references/images/good-sbs-8c0k.jpg` | a side-by-side ay liked (BLG vs KOI Elo bars next to Jxmy's wins bars) | before making yours: this is the bar |
 | `<skill>/references/images/wrong-vs-right-ref-P1n.jpg` | draft 12's P1n "reference" was basketball gameplay (the folder's last frame, after the graph ended), and the right frame from the same folder | before picking any reference frame |
 | `<skill>/references/images/graph-notes-12-5.jpg` | nine graphs ay flagged on psych 12.5 (11 Dec), each frame with ay's words: the rules in step 4b | before building any graph, and in step 7 |
@@ -38,13 +38,14 @@ the fallback only when the shared-folder file is missing. The two copies are the
 | `<skill>/scripts/sbs.py` | ours \| ref side-by-side from the pro's own frame file, with what the ref shows printed on it; refuses old side-by-sides and our own renders | step 7 |
 | `<skill>/scripts/flash_scan.py, hold_check.py` | draft checkers (live: `psych-video/overnight-9dec/tools/`, `quality-bar/tools/`) | step 7 |
 
-**Look at the pictures, not the notes.** The Read tool shows you an image. A text note about a reference is not the reference: every frame you choose, build from or compare against is opened with Read in this thread, and you write one line of what you saw (chart type, axes, what's lit up) before using it. Files opened go in the first reply.
+**Look at the pictures, not the notes.** Every frame you choose, build from or compare against is opened with Read in this thread. A text note about a reference is not the reference. Files opened go in the first reply.
 
 ## 1. Write down what the line must show (before looking at any reference)
 
 - The exact script line(s) the graphic sits under, and the words that must trigger each change.
-- The ONE point the viewer should get with the sound off.
-- The data's shape. Pick one:
+- The ONE point the viewer should get with the sound off. This picks the reference: it has to make the same kind of point (`video-reference-study`, section 1: read
+  what is said over it, write its job, four checks, make the card). Same colours, sport or chart type is not enough.
+- The data's shape, only to know where to look first:
 
 | Data shape | Reference style to open first (`video-research/jxmy-graphs/style-sheets/<style>_p1.jpg`) |
 |---|---|
@@ -62,18 +63,16 @@ the fallback only when the shared-folder file is missing. The two copies are the
 | A web page as proof (vlr.gg, Liquipedia) | `tools/real-page-capture/` (works on vlr.gg from the cloud; Liquipedia blocks it, capture on ay's PC) |
 | A study, article or quote | `video-research/sources-quotes/STUDY.md` (section 5 below) |
 
-- Every graph is in `video-research/jxmy-graphs/MANIFEST.csv` (style, video, time, frame folder). Open the frame strip
-  of the row you pick, not just the style sheet.
+- Every graph is in `video-research/jxmy-graphs/MANIFEST.csv` (style, video, time, frame folder), the words in `transcripts/` beside it. Open the strip of the row you pick.
 - Run `python3 /mnt/project-files/skills/zips-11dec/tools/refsheet.py <that row's frames folder> /tmp/refsheet.jpg 1`
   (every frame: the shared copies keep one frame per 2 s; use 4 only on a full 0.5 s set), open the sheet, and pick the
-  frame where the graph is FINISHED (frame folders start and end on gameplay or crowd shots). Write its file name and
-  one line of what it shows. Never take the first or last file of a folder without looking.
+  frame where the graph is FINISHED (folders start and end on gameplay or crowd shots). Write its file name and the parts that
+  make its point: a with and without graph needs its second star, or nobody knows if the gap is big.
 - Never use our own League or psych video as the reference (ay 6 Dec). Only a deliberate on-screen callback may.
 - Before building new, check what exists: `psych-video/graph-lab/README.md` (rebuilds with their refs), the latest
   `ref-sidebyside-*` folders and `quality-bar/REF-REGISTRY.csv`. Reuse the best version ay hasn't rejected.
-- Nothing fits: pull a new reference with `video-reference-study` (downloaded on the PC, no OK needed). No reference,
-  no graphic.
-- Name the reference (video id, graph id, time) in your notes before writing code.
+- Nothing makes the same point: pull a new one with `video-reference-study`, or say "nothing yet" and what kind of clip would help. Never the nearest look-alike.
+- The card (reference, its words, its job, our line) goes to ay before code is written; nobody waits.
 
 ## 2. Time it from the frames
 
@@ -172,7 +171,7 @@ Each line below is a graph ay flagged. Check every new graph against all of them
    The ref is always the pro's own frame file, never the right half of an older side-by-side (draft 12 did that and a
    gameplay frame went through as the P1n reference). Open the output with Read and check both halves match the label.
    Save under the draft's `ref-sidebyside-*` folder and add a row to `quality-bar/REF-REGISTRY.csv`.
-2. List the concrete differences (layout, colour, type size, timing). No scores.
+2. First: does ours do the job on the card for our line? Then the concrete differences (parts missing, timing, type size). No scores.
 3. Make a 0.5 s strip of our clip; check every tile for overlaps, cut-off text and empty states.
 4. Run `python3 /mnt/project-files/psych-video/overnight-9dec/tools/flash_scan.py` (bundled `<skill>/scripts/` copy only if missing) on the clip and on the cuts either side of it, and watch it once at full speed.
 5. Sound-off test: does the still at the end say the point without the voice? Then run the step 4b list on it.
