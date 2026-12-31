@@ -23,6 +23,7 @@ os.environ.setdefault("TQDM_DISABLE", "1")
 ALIGNER = os.path.join(os.environ["EARSHOT_HOME"], "word-times")
 WHISPER = os.path.join(os.environ["EARSHOT_HOME"], "whisper-small")
 BED_GAP = 13      # voice should sit at least this far over what plays under it (stats-video-sound: 13 to 21 dB)
+UNSURE = 0.35  # a line with a word below this gets a (?)
 CUE_LIMIT = 0.25  # seconds a movement may miss its word by
 
 
@@ -41,6 +42,8 @@ def hear_words(path, start, end, vocab):
     sound = audio.load(path, sr=16000, mono=True, start=start, end=end, cache=False)
     segments, _ = model.transcribe(sound, word_timestamps=True, vad_filter=True, initial_prompt=vocab or None)
     shift = start or 0
+    # over music without a voice Whisper invents a line ("Thanks for watching!"): it then says itself that this is no speech and that it is unsure
+    segments = [s for s in segments if not (s.no_speech_prob > 0.5 and s.avg_logprob < -0.8)]
     return [{"line": i, "word": w.word.strip(), "t0": round(shift + float(w.start), 2), "t1": round(shift + float(w.end), 2), "p": round(float(w.probability), 2)}
             for i, s in enumerate(segments) for w in s.words]
 
@@ -84,7 +87,9 @@ def exact_times(path, words, start, end):
         for f in range(n - 1, -1, -1):
             if k % 2:
                 w = tokens[k // 2][1]
-                seen[w] = (f, seen.get(w, (f, f))[1])
+                # a first letter "found" more than a second before the rest of its word was noise
+                if w not in seen or seen[w][0] - f <= 50:
+                    seen[w] = (f, seen.get(w, (f, f))[1])
             k -= int(back[f, k])
         for i, (a, b) in seen.items():
             line[i]["t0"], line[i]["t1"] = round(shift + first + a * 0.02, 2), round(shift + first + (b + 1) * 0.02, 2)
@@ -181,8 +186,8 @@ def main():
             md.append(f"| {c['name']} | {clock(c['at'])} | {c['word']} | {clock(t)} | {'MISS' if abs(off) > CUE_LIMIT else 'ok'} {off:+.2f} s |")
         md.append("")
     if words:
-        md += ["## Words (Whisper: names come out wrong; times are found in the sound itself, good to about 0.05 s)"]
-        md += [f"- {clock(ln[0]['t0'])} {' '.join(w['word'] for w in ln)}" for ln in lines_of(words)]
+        md += ["## Words (Whisper: names come out wrong; times are found in the sound itself, good to about 0.05 s; '(?)' = that word is a guess)"]
+        md += [f"- {clock(ln[0]['t0'])} {' '.join(w['word'] + ' (?)' * (w['p'] < UNSURE) for w in ln)}" for ln in lines_of(words)]
         low = [x for x in voice_over_bed(a.file, words) if x[1] < BED_GAP]
         md += ["", f"## Lines where something plays close to the voice (under {BED_GAP} dB apart, rough: read from the pauses, listen there)"]
         md += [f"- {clock(t)} {gap:.0f} dB: {text[:70]}" for t, gap, text in low] or ["- none"]
