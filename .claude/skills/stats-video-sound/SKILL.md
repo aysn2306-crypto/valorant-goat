@@ -16,8 +16,8 @@ What is newer than this file is in `rules/stats-video-sound.md` of this repo and
 `git -C <clone> show origin/main:rules/stats-video-sound.md` (no clone: the same path on raw.githubusercontent.com, repo
 `aysn2306-crypto/valorant-goat`). If it can't be read, say so in the first reply. New rules go there, not here.
 
-Load first: `ay-video-rules` and the current video's skill. Sound effects: none unless ay asks for one by name (RULES.md
-section 8), and never one picked unheard.
+Load first: `ay-video-rules` and the current video's skill. Sound effects have their own skill, `sound-effects`
+(ay 31 Dec 2026); this one is music and levels.
 Paths are relative to `/mnt/project-files/`. Claude can't listen: everything here is measured, and ay's ears decide.
 Sound is one pass over the timeline (no picture re-render), so a sound fix never touches locked picture.
 All paths that start `psych-video/` are the psych video's build; another video keeps the same tools under its own folder.
@@ -145,13 +145,8 @@ the fallback only when the shared-folder file is missing. The two copies are the
   commercially, and anything published from it must credit "elevenlabs.io" in the title (elevenlabs.io help: "Can I
   publish the content I generate"). So: no ElevenLabs-made effects or music in ay's videos unless ay moves to a paid
   plan and asks.
-- Only an effect ay asks for by name, taken from myinstants.com (downloaded on the PC; the
-  cloud gets a 403), copied to the video's sfx folder. The video skill says what's allowed (psych: none except the
-  Vine boom on the 369 joke).
-- If ay ever allows more: on picture events only, about 1.5 a minute at most, never on a talking clip, a quote being
-  read or an emotional moment, levels in `SOUND-GUIDE.md` section 2.
-- Never pick an effect unheard: Claude can't hear, so ay, or a GPT ear pass that passed the gpt-tandem ear test (memory sound-and-music), auditions every candidate (12.8's Sonniss
-  effects were picked by filename and rejected, 12 Dec).
+- Finding, choosing, timing and levelling an effect: the `sound-effects` skill. Effects sit on movements in the picture; a meme's sound (from
+  myinstants.com) only when ay names it. Never an effect picked by its file name.
 - Placing allowed effects (Zane Hoyer's sound prompt, `video-research/zane-hoyer/STUDY.md` section 6): listen to every
   effect before choosing, never pick by filename; trim each file's leading silence so the hit lands on the frame; a
   click on the press frame, a whoosh swelling through the fastest part of a move, an impact where motion stops; when

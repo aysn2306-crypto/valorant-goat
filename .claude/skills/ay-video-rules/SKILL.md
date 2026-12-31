@@ -140,7 +140,7 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 
 Open `<skill>/references/SOUND-BUILDS-PACKAGING.md` before any music or sound work, graph timing, build or
 render, and any title, thumbnail or upload text. Key ones: music picked by GPT's ears, never
-by-ear options for ay; no SFX unless ay names one; songs change only at chapter boundaries, no music under
+by-ear options for ay; effects only on movements (`sound-effects`); songs change only at chapter boundaries, no music under
 any clip; never cut a graph before it finishes; drafts half size, 1080p only for the final; only changed
 scenes render and every unflagged scene of a watched draft is LOCKED; a full render only when the change touches every scene. A
 title ay chose is never re-offered.
