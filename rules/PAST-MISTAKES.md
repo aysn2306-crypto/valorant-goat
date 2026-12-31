@@ -46,6 +46,15 @@ Each line: what went wrong, how, and the rule that stops it.
     everything the build needs before it starts, no placeholders, and every known open problem named to ay in the delivery.
 19. Tools that broke silently between sessions. Smoke-test tools at project start and after any edit.
 
+Added 31 Dec, from the game project (22 to 30 Dec):
+20. Built from an old pack: sizes in it had changed since. Refresh what the maker works from, then have it say back the sizes and rules. Wrong answer, no start.
+21. Said a tool can't do something without looking it up. Open its official docs before saying no or handing ay the step.
+22. Sent a link that still played the old version. Open the link and look at the frames right before sending it.
+23. A PR text said "tests pass" while one failed: test, push and merge were one command. Read the result first, write the text from it.
+24. Work nobody asked for: five sounds remade on a loose reading of ay's words, with only GPT's marks and our own measuring as proof. ay scrapped all five. Before a
+    job of our own, name ay's words that ask for this very thing. None: suggest it, don't build it.
+25. A famous name, the wrong clip: a reference that shows something else than what is being built fails every time. The film has to show that very thing.
+
 ## Red flags: stop and re-read the rule (15 Dec)
 Top skill repos (obra/superpowers) list the excuses an agent uses to skip a rule, because a rule that is broken under
 time pressure needs its excuses named. These are ours, each one a mistake ay has caught. If you catch yourself

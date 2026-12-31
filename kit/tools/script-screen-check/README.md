@@ -73,8 +73,7 @@ commit 7a7f7c5, code read before use: it only calls ffmpeg/ffprobe and downloads
 
 It complements, not replaces, `psych-video/overnight-9dec/tools/music_map.py` (reads the music plan, so it names the
 song and the jump) and `handovers.py` (RMS levels). Earshot's listening part (tags such as "crowd", "whoosh",
-sections, "does this sound fit") needs two models (~1.1 GB) from Hugging Face, which the cloud can't download; it
-can run on ay's PC.
+sections, "does this sound fit") runs in the cloud since 31 Dec: the skill `hear-video`, tested on known sounds.
 
 ## Files
 - `run.sh` one command for both checks · `ssc.py` matcher and report · `words.py` word timings · `screen_scan.py` OCR
