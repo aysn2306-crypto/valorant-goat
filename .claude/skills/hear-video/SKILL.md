@@ -39,7 +39,10 @@ Then on real files (31 Dec: 90 s of a published video, 62 s of ay's raw take, th
 | Words in the finished video, ay's voice over music | 205 of 211 within 0.06 s of ElevenLabs, half within 0.014 s |
 | Words in the raw take | half within 0.02 s. On numbers it was right and ElevenLabs 0.2 s late (seen on the spectrogram) |
 | **Restarts in a take** | **hidden.** ay started one sentence five times and another twice: it wrote each down once, with no warning |
-| A word next to a pause | can sit on the wrong side of it: two were 1.0 and 1.4 s off |
+| A word next to a pause | can sit on the wrong side of it: two were 1.0 and 1.4 s off. One cause is fixed since (a first letter found far too early); look anyway |
+| A film with acting, music and noise (Tears of Steel, 260 s, against its official subtitles) | calm talk: 84 of 94 words right. Shouting over loud action: 53 of 85, whole lines missing |
+| Music with no voice at all | it used to write "Thanks for watching!" on two of four films. Fixed: such lines are dropped, and a word it is unsure of gets a (?) |
+| A finished effects film of ours, against its own sound list | all 14 main sounds found, 13 within 0.05 s. `--expect` on six of them: 1 strong, 1 plausible, 1 weak, 3 "no match" |
 | Speech under a song or a crowd | mostly left out |
 | Cuts | all 10 in the edit found, plus 4 jumps inside the clips themselves |
 | Near silence | 0.4 s between two songs, and a 17 s mute, found to the tenth. Music that stops while the voice goes on is NOT listed |
