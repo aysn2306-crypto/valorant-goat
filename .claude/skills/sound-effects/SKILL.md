@@ -5,7 +5,8 @@ description: "Find, choose, time and level a sound effect that belongs to a move
 
 # sound-effects: the right sound, on its movement
 
-Proven 31 Dec 2026 on a short test (ay heard version 1; version 2, with the notes fixed, is not judged yet). ay: "the sound effects and the animation is clean as hell", "the timings for the chains were actually spot on",
+Proven 31 Dec 2026. **The standard is version 2 of the test, `sound-test-v2.mp4`** (shared folder, `video-research/moch-23h0pZjZxRg/sound-test/`), and
+`references/example-cues.json` is its cue file. ay on it: "if you keep that level of sound design for anything we do, we're set". Compare new work with it. ay: "the sound effects and the animation is clean as hell", "the timings for the chains were actually spot on",
 "just use the same systems for my other projects". The four notes that came with it are rules 1 to 4.
 What is newer than this file: `rules/sound-effects.md`, if it exists.
 
