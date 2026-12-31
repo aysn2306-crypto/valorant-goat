@@ -49,3 +49,6 @@ tools/copy_lint.py
 rules/cinematic-film.md
 .claude/skills/cinematic-film
 kit/tools/reel_caption_sheet.js
+.claude/skills/hear-video
+kit/tools/watch-video
+kit/tools/unused_studies.py

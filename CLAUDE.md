@@ -35,6 +35,8 @@ Skills load by plain name from `.claude/skills/`. The saved `anthropic-skills:` 
 | Title, thumbnail, description, chapters, comments | `ay-video-packaging` |
 | How a published video is doing | `youtube-stats` |
 | Finding fresh references: scrolling Reels, YouTube, TikTok | `reference-hunt` |
+| Hearing a finished video, draft or clip: what plays when, word times, music against the voice, cuts a minute | `hear-video` |
+| A video link ay sends | `kit/tools/watch-video/README.md` |
 | Learning a subject from YouTube | `expert-video-study` |
 | GPT, or any picture made by a model | `gpt-tandem` |
 | Remotion code | `remotion`, `remotion-official` |

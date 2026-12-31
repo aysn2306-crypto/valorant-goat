@@ -1,0 +1,17 @@
+You are breaking down one video for one person and their project. Work from the video itself, picture and sound. Don't use other people's summaries of it. If you can't open or play it, say so in your first line and stop: no breakdown from the title, the description or your memory.
+
+Video: {VIDEO}
+What we want from it: {QUESTION}
+
+First line: how you got it (played with sound / transcript only / pictures only / not at all), how many minutes you covered, and if sound: decode it to a WAV file on your side first, then say whether you really heard it.
+
+PART 1, WHAT THE VIDEO SAYS. In order, one row per point: time (m:ss), the claim in your own words, the exact number if there is one, and how you know it: SAID, ON SCREEN or HEARD.
+PART 2, ONLY ON SCREEN. What the picture shows that the words don't say: numbers, dashboards, pages, ads, game clips, edits, text. Time for each. Read small text exactly or write "can't read".
+PART 3, ONLY IN THE SOUND. Music, sound effects, tone. Time for each. Nothing here if you didn't hear it.
+PART 4, PROOF. Which claims the video backs with something shown, which are only the maker's word, and what is sold or promoted.
+PART 5, FOR OUR PROJECT. Do, don't, and in what order, each tied to a time above. Facts about our project are below; anything else you assume, call a guess.
+PART 6, NOT SURE. Everything you are unsure of, with its time.
+
+No padding, no praise, no invented numbers. Short quotes only.
+
+OUR PROJECT: {PROJECT}
