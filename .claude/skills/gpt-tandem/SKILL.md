@@ -62,6 +62,19 @@ A cloud thread's browser tools can only upload screenshots. A session running on
    (music 14 dB up for four seconds). GPT got all three, seconds included.
 4. Add two short reference pieces and ask "HEARD or MEASURED" for each point. Then check each point on the stems before fixing it.
 
+## 2c. ay sends a video link or file: GPT is the ears (ay 31 Dec), in every project
+ay sends the link and gets ONE answer. No ask to go to GPT, nothing to carry over. Only a link pasted as a source for a fact needs no listening.
+1. Get the file and the frames: `kit/tools/watch-video/README.md`. The same Remote Control session on ay's PC does the download and step 3.
+2. Claude, in the cloud: frames, words, cuts and times (`hear-video`). Write this down before reading GPT.
+3. GPT, a new chat (section 2b): the sound as mp3 with a quiet beep planted at a second only we know, plus one frame a second. Ask for the effects, the music, the mood and
+   how the voice sounds, HEARD or GUESS for each. It needs no story about our project: it reports, Claude decides what it means for us. Longer than 5 minutes: only the parts that matter.
+4. It names the beep and the last words right, or its answer doesn't count. Check its times on the sound, then write one answer: what is said, what is heard, what we do with it.
+
+**When a part is missing, say so in the first line and send what there is:** "Words and timing are from the sound itself. GPT hasn't listened yet, so I can't say what the effects are."
+- ChatGPT at its limit (the model menu shows until when): Claude's part goes to ay now, GPT's part follows after that time without ay asking (`send_later`). Never use a smaller model instead, never press Upgrade or Add credits.
+- PC off or Chrome not reachable: words and pictures from what the cloud or the page gives, and the file is fetched when the PC is back.
+- Never guess at a sound, and never fill the gap from the caption or the pictures.
+
 ## 3. One job, start to finish
 1. Pick the exact moment (the script line) and the codes that fit it. No fitting reference: hunt for one first (`reference-hunt`); none exists: ask GPT for ideas (section 5).
 2. A NEW chat in the Project (`anthropic-skills:chrome-browser`), 6.3 Astra, effort High. Write: the line, the real numbers, what a viewer must get in one second, "work the way
