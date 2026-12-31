@@ -50,7 +50,7 @@ the fallback only when the shared-folder file is missing. The two copies are the
 |---|---|
 | How Jxmy drops and brings back music (7 videos, 38 drops) | `video-research/jxmy-sound/JXMY-SOUND-STUDY.md` |
 | Clip-to-voice handovers (penguin, Moch, Thatch, Jxmy, 25 handovers) | `psych-video/sound/transitions/SOUND-TRANSITIONS.md` |
-| Effects, punch drops, breaths (5 refs) | `psych-video/SOUND-GUIDE.md` (effects part only applies if ay allows effects) |
+| Effects, punch drops, breaths (5 refs) | `psych-video/SOUND-GUIDE.md` (for effects the `sound-effects` skill wins) |
 | Suno prompts by mood, 9 tracks | `psych-video/sound/SUNO-PROMPTS-8DEC.md` |
 | Measuring tools (Demucs split, loudness, drops) | `psych-video/sound/TOOLS.md`, `video-research/jxmy-sound/tools/` |
 

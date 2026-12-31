@@ -109,7 +109,7 @@ with their usernames, never invented ones.
    (`gameplay-clip-editing`); download all of it in the background.
 5. **Music and sound:** music from ay's Epidemic Sound account (plan active, channel covered; GPT picks by ear
    from files with the method in `stats-video-sound` step 1, ay gets the verdict),
-   one song per chapter, no bed under gameplay, whether any sound effect is allowed (none unless ay names it; never
+   one song per chapter, no bed under gameplay, sound effects on movements only (`sound-effects`; a meme's sound when ay names it; never
    one picked unheard). `stats-video-sound`.
 6. **Title and thumbnail direction:** 3-5 title drafts and 2-3 thumbnail concepts with real reference thumbnails
    (`ay-video-packaging`); we pick, ay can change it.

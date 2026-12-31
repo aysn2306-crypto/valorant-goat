@@ -17,7 +17,7 @@ from.
 Copy the video's live rules in plain words, numbered, e.g.:
 1. One song per chapter; songs change only at chapter turns.
 2. No music bed under any clip (gameplay, interview, stream, POV): the clip's own sound carries it.
-3. No sound effects unless ay named one; never suggest whooshes, risers, impacts or meme sounds.
+3. Sound effects only on something that moves in the picture. ay picks the memes: never suggest one, or its sound.
 4. No unplanned silence; planned drops are short (about 1 s; up to 4-6 s for the one biggest reveal).
 5. The mood follows the script: no hype while the subject is losing; payoffs get their moment.
 6. Voice 13-21 dB over the music; talking clips level with the narration, casters about +2 LU.

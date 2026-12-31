@@ -21,7 +21,7 @@ Built 12 Dec 2026 from a study of Zane Hoyer's 8 newest videos (frames, transcri
 `<skill>/references/images/ZANE-REFERENCE-BOARD.jpg`; open it with Read), prompts in `prompt-docs/`. `<skill>` is this
 skill's folder (the "Base directory" shown when it loads). The study folder travels in the project's reference pack.
 Load with `ay-video-rules` and the video's own skill. ay's rules win where they differ (no strike-through text,
-no sound effect unless ay asks for one by name and never one picked unheard, pro reference frames for every graphic, locked scenes, Opus 5.6 only).
+sound effects only on movements, with the `sound-effects` skill, and never one picked unheard, pro reference frames for every graphic, locked scenes, Opus 5.6 only).
 
 ## Who does what (Zane's split, his words)
 - Claude: everything that is BUILT: motion graphics in code (Remotion for us), Blender scenes, tracking, storyboards,
