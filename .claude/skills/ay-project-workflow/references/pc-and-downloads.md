@@ -41,6 +41,8 @@ ay, 31 Dec, on 21 GB of old study videos: "That should always be a rule in my pr
 3. **Save, then check:** the frames, notes and clips we need are in the shared folder and open there. Being copied is not enough.
 4. **Delete our download the same day,** without asking (ay 26 Dec: "please don't make me okay deletions as well"), half-finished parts and proxies too.
    A job that isn't done that day says in its HANDOFF.md what is still on the PC and when it goes.
+   A PC session may want ay's own typed yes for a permanent delete, and a passed-on quote doesn't count (31 Dec). Don't go round it: it puts the files in one `_to-delete_<date>`
+   folder, and ay gets one ask, with the size and the exact word to type. The best moment is the message ay types there for the download: one yes for both.
 5. **Say how much space came back,** measured before and after, in one line.
 
 Clips and originals used in one of ay's videos stay until that video ships. ay's own files (recordings, projects, finished videos, games, anything
