@@ -1,18 +1,17 @@
 ---
 name: gpt-tandem
-description: "How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos, games and other projects, with ay never in the middle: fill a ChatGPT Project with our best frames, references, taste and the current video, open a new chat in it from ay's Chrome, read and check the answer. Use at every fixed GPT step in the workflow (sound, draft checks, references, motion, pictures), whenever a job needs something watched or listened to, or when ay mentions GPT, ChatGPT or Astra."
+description: "How to work with GPT-6.3 Astra (ChatGPT) next to Claude on ay's videos, games and other projects, with ay never in the middle: fill a ChatGPT Project with our best frames, references, taste and the current video, open a new chat in it from ay's Chrome, read and check the answer. GPT's usage is small, so only for a 2D picture with no real reference, a listen when effects or music are the point, or when ay mentions GPT, ChatGPT or Astra."
 ---
 
 > Lives in the repo at `.claude/skills/gpt-tandem/`: load it as `gpt-tandem` (the saved `anthropic-skills:gpt-tandem` is older).
 > Changes are PRs we merge ourselves, never uploads.
 
-# gpt-tandem: GPT as our eyes, ears and second opinion
+# gpt-tandem: GPT for ears and for pictures that don't exist yet
 
-Claude can't hear and sees only the frames it opens. GPT-6.3 Astra watches video, listens to sound and makes pictures. ay pays for it and
-wants it used far more, and does not want to be the messenger (26 Dec: "can you not make me be the middleman? Just do it yourself").
-So Claude does every step: files, prompt, sending, reading. GPT is never proof: each point it makes is checked before it counts.
+GPT-6.3 Astra listens to sound and draws 2D pictures, which Claude can't. Its usage is small and shared by all ay's projects (31 Dec), so it gets those two jobs and little else.
+ay is never the messenger (26 Dec: "can you not make me be the middleman? Just do it yourself"): Claude does every step, files, prompt, sending, reading. GPT is never proof: each point it makes is checked before it counts.
 
-Which jobs go to GPT every time is the table in `rules/gpt-tandem.md`. Read that file with this one; where they differ, it wins.
+Which jobs go to GPT, and how to spend little, is the first part of `rules/gpt-tandem.md`. Read that file with this one; where they differ, it wins.
 
 ## 1. How GPT gets our files
 | What | Way in | ay's part |
@@ -62,18 +61,18 @@ A cloud thread's browser tools can only upload screenshots. A session running on
    (music 14 dB up for four seconds). GPT got all three, seconds included.
 4. Add two short reference pieces and ask "HEARD or MEASURED" for each point. Then check each point on the stems before fixing it.
 
-## 2c. ay sends a video link or file: GPT is the ears (ay 31 Dec), in every project
-ay sends the link and gets ONE answer. No ask to go to GPT, nothing to carry over. Only a link pasted as a source for a fact needs no listening.
-1. Get the file and the frames: `kit/tools/watch-video/README.md`. The same Remote Control session on ay's PC does the download and step 3.
-2. Claude, in the cloud: frames, words, cuts and times (`hear-video`). Write this down before reading GPT.
-3. GPT, a new chat (section 2b): the sound as mp3 with a quiet beep planted at a second only we know, plus one frame a second. Ask for the effects, the music, the mood and
-   how the voice sounds, HEARD or GUESS for each. It needs no story about our project: it reports, Claude decides what it means for us. Longer than 5 minutes: only the parts that matter.
-4. It names the beep and the last words right, or its answer doesn't count. Check its times on the sound, then write one answer: what is said, what is heard, what we do with it.
+## 2c. ay sends a video link or file: Claude does it alone (ay 31 Dec), in every project
+ay sends the link and gets ONE answer. Claude gives what is said, what is shown, the cuts and the times (`kit/tools/watch-video/README.md`, `hear-video`), and says in one line:
+"GPT hasn't heard this, so I can't say what the effects are." Never guess at a sound, or fill the gap from the caption or the pictures.
 
-**When a part is missing, say so in the first line and send what there is:** "Words and timing are from the sound itself. GPT hasn't listened yet, so I can't say what the effects are."
-- ChatGPT at its limit (the model menu shows until when): Claude's part goes to ay now, GPT's part follows after that time without ay asking (`send_later`). Never use a smaller model instead, never press Upgrade or Add credits.
-- PC off or Chrome not reachable: words and pictures from what the cloud or the page gives, and the file is fetched when the PC is back.
-- Never guess at a sound, and never fill the gap from the caption or the pictures.
+**GPT listens too only when the sound is the point:** ay asks about it, or we want to copy its effects or music. Then:
+1. Write Claude's own part down first. Pick the 15 to 60 seconds that matter; a reel under a minute goes whole. Other sound questions waiting go into the same chat.
+2. A new chat (section 2b): the mp3 with a quiet beep planted at a second only we know, plus one frame a second. Ask for effects, music, mood and how the voice sounds, HEARD or GUESS
+   for each. It reports; Claude decides what it means for us.
+3. It names the beep and the last words right, or its answer doesn't count. Check its times on the sound, then write one answer.
+
+ChatGPT at its limit, or the PC off: Claude's part goes to ay now. GPT's part follows after the reset without ay asking (`send_later`), only if the sound was the point. Never a smaller
+model instead, never press Upgrade or Add credits.
 
 ## 3. One job, start to finish
 1. Pick the exact moment (the script line) and the codes that fit it. No fitting reference: hunt for one first (`reference-hunt`); none exists: ask GPT for ideas (section 5).
