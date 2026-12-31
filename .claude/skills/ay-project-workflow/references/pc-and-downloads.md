@@ -4,8 +4,7 @@
   in the background. Use only Documents and Videos (allowed once on day one, section 0.5); make no other folder request.
 - Downloads: get what the job needs in the background right away and say so in one line. Don't add an ask of our own. Details below.
 - YouTube, TikTok and other video tabs stay closed in ay's browsers (one played sound at ay) unless ay allowed them in that
-  project; then mute the tab before it plays. Otherwise download in the background with yt-dlp + ffmpeg and
-  delete reference videos once their frames are saved. Claude in Chrome: one reused tab per thread, close
+  project; then mute the tab before it plays. Otherwise download in the background with yt-dlp + ffmpeg ("Deleting downloads" below). Claude in Chrome: one reused tab per thread, close
   every tab you opened.
 - Blender only headless (`blender.exe -b -P script.py`), never ay's open Blender.
 - Remotion Studio never opens a browser on ay's PC (`--no-open`, or render stills). Never upgrade Remotion or run
@@ -35,11 +34,17 @@
   finished; it ends with the job. When ay says stop, stop everything and say what was left half done.
 
 ## Deleting downloads
-- **A video downloaded for a study is deleted from the PC as soon as the study is done and its frames are saved and opened in the shared
-  folder.** No asking; one line afterwards says it is gone. Clips and originals used in one of ay's videos stay until that video ships.
-- Files Claude downloaded for a job are deleted without asking once they are used and the copies are checked; say so afterwards (ay 26 Dec:
-  "please don't make me okay deletions as well"). ay's own files (recordings, projects, games, anything Claude
-  didn't download) are never part of this: they still need ay's yes.
+ay, 31 Dec, on 21 GB of old study videos: "That should always be a rule in my projects, that we delete stuff after we've gathered the reference frames". Every project.
+1. **Fetch only what we need.** Look first without a download (`kit/tools/yt_preview_frames.py`), then take the seconds, not the video:
+   `yt-dlp --download-sections "*m:ss-m:ss" --force-keyframes-at-cuts`. The whole file only when the job needs all of it, and say why.
+2. **Keep a list while downloading:** each file, its size and the job. Only files on such a list, or in a folder only our downloads go to, count as ours.
+3. **Save, then check:** the frames, notes and clips we need are in the shared folder and open there. Being copied is not enough.
+4. **Delete our download the same day,** without asking (ay 26 Dec: "please don't make me okay deletions as well"), half-finished parts and proxies too.
+   A job that isn't done that day says in its HANDOFF.md what is still on the PC and when it goes.
+5. **Say how much space came back,** measured before and after, in one line.
+
+Clips and originals used in one of ay's videos stay until that video ships. ay's own files (recordings, projects, finished videos, games, anything
+Claude didn't download) are never part of this: they need ay's yes. Not sure whose it is: leave it and name it.
 
 ## Commands on the PC
 Read `windows-commands.md` before the first command on ay's PC.

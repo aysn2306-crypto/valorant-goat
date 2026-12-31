@@ -47,7 +47,7 @@ It goes wrong both ways: a shared word, subject or colour is not a match, and an
 ## Hard rules
 - Runs on ay's PC in the background at BelowNormal priority. Never open a browser, window or tab, and never take focus (ay games).
 - An AI watcher (GPT-6.3 Astra) may index moments and read screen text, never prove motion, easing, timings, sound, facts or judgements. Speech comes from captions or Whisper.
-- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names it). Delete each once its frames are saved; never ay's own files.
+- Downloads go in `%USERPROFILE%\Videos\ref-downloads\<video>\` (an SSD folder only once ay names it). Deleted the same day, once what we need is saved and checked (`rules/ALL.md`, "ay's PC").
 - Never say a reference was used unless its frames are in the shared folder and you opened them with Read in this thread. Build with the frame FILES open; notes only point to them.
 
 ## 1b. GPT watches the motion (a fixed step since 26 Dec)
