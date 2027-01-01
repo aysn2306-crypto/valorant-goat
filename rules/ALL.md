@@ -67,8 +67,10 @@ text. Never average two rules: take the one that wins, and fix the losing line.
 
 ## Files and handoffs
 - One home: the project's shared folder. Copy anything from ay's PC there before relying on it, and give each new file an INDEX.md line.
-- A new rule from ay goes in the project's RULES.md the same turn; also here by PR the same day if it holds beyond one project and is
-  safe to publish.
+- **Keep the notes true, so nobody builds something old** (ay 1 Jan, every project). When ay decides something, or a newer version replaces an
+  old one, change project memory, RULES.md and the work's HANDOFF.md the same turn: replace the old line, don't add a second. Before building,
+  check you have the newest version; where two notes disagree, fix the one that lost. The main chat keeps its project's instructions and memory true.
+- A rule that holds beyond one project and is safe to publish also goes here, by PR the same day.
 - Something video and Roblox threads both need goes in `kit/SHARED.txt` of valorant-goat. Change it there; the roblox repo takes it by
   itself (`README.md` here, "Shared by both repos").
 - Write your own HANDOFF.md after each finished round and before a compaction. New work goes to a fresh thread once the old one is done,
