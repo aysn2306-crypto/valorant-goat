@@ -31,6 +31,9 @@ a file, `index` rewrites `FILES.md`, `job` makes an ask, `check` must say ok bef
 Its GitHub connection reads `valorant-goat`, `gpt-library` and `roblox`. Test: seven of seven answers right, the private repo only through the connection (its browser and code get a 404).
 A 20 s test video came over whole: GPT found a square we had planted in the picture and a beep in the sound, both to the tenth of a second. Nothing for ay to click.
 - **Sound or video for GPT:** push it to `gpt-library`, `jobs/<date>-<name>/`, give branch and path, ask for "the real file, all of its bytes" and its size in the answer. Over 5 MB is not tried yet: half size first.
+- **A whole long draft by ear (36 minutes, 1 Jan):** cut it in pieces of about 3 minutes under 5 MB (640 wide, sound at 96 kbps), six pieces a chat, two chats, 16 to 20 minutes each. Ask for a list with the second in the piece.
+  Plant one quiet beep in each half: both were found, the best to 0.01 s. Then measure every point on the sound. Of its last 17, 13 were used, 2 broke a rule of ay's and 2 were wrong.
+- **About five heavy jobs in a day used up its limit** (1 Jan, back after some hours). Hearing and judging first, extra rounds last.
 - **The folder stays true by itself:** `NOW` in the Project sends GPT to `league/` on main first. So the newest text has to be MERGED, not only pushed.
 - **Blind tests:** GPT can read our notes too. Never write a planted fault, an expected answer or our own verdict in that repo before GPT has answered, `FILES.md` and `notes.json` included.
 - Say "don't open our repos" when GPT should come up with its own idea.

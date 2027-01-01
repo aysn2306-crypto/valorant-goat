@@ -77,6 +77,9 @@ says so in its report, with the reason. ay is not the messenger: Claude puts the
 - **The cold watch comes before the draft is sent, never after.** On 1 Jan it ended minutes after ay had watched the same draft, and it held seven of ay's complaints. It doesn't replace one question
   of our own: would a stranger understand every word and axis on screen? GPT missed exactly that.
 - **A data graph passed to GPT comes back correct, not better (tested 1 Jan, one scene).** Code, counts and timing were right the first time, the idea was no stronger than ours. Give it a clear idea, not a weak one to save.
+- **Texts that change live only in the library** (1 Jan). The Project's Sources hold pictures, `00_READ-FIRST` and a pointer; GPT reads `league/` on main itself, so one merged PR updates everything.
+- **GPT builds and runs Blender by itself (tested 1 Jan).** It installed `bpy`, wrote the scene, rendered it and sent code that ran here first time, 6 and a half minutes. The idea beat ours, the look was cheap.
+  So: GPT for the idea and a first scene, Claude for cloth, light, people, letters and the final render. Hand it our models and photos in the job's `parts/`. How it went: the library's `jobs/2027-01-01-line-79-three-goes/OUR-CHECK.md`.
 - First job after a big change is a say-back: questions whose answers are only in the pictures. A wrong answer means nothing it draws counts yet.
 - "Something specific will always beat just references here and there" (ay 30 Dec): name the exact moment and the picture codes that fit it.
 - **Never a loose chat (ay 31 Dec: "are you just starting new work chats that have no information?").** Every job, above all art and UI, starts in the ChatGPT Project that holds
