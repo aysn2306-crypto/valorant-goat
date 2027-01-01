@@ -36,7 +36,8 @@
 ## Deleting downloads
 ay, 31 Dec, on 21 GB of old study videos: "That should always be a rule in my projects, that we delete stuff after we've gathered the reference frames". Every project.
 1. **Fetch only what we need.** Look first without a download (`kit/tools/yt_preview_frames.py`), then take the seconds, not the video:
-   `yt-dlp --download-sections "*m:ss-m:ss" --force-keyframes-at-cuts`. The whole file only when the job needs all of it, and say why.
+   `yt-dlp --download-sections "*m:ss-m:ss" --force-keyframes-at-cuts`. The whole file only when the job needs all of it or the site won't give
+   a part, and say why; then cut out the parts we use and keep only those. One batch a job, one download at a time; transcripts, frame reading and encoding run in the cloud (ay 1 Jan: go easy on the PC).
 2. **Keep a list while downloading:** each file, its size and the job. Only files on such a list, or in a folder only our downloads go to, count as ours.
 3. **Save, then check:** the frames, notes and clips we need are in the shared folder and open there. Being copied is not enough.
 4. **Delete our download the same day,** without asking (ay 26 Dec: "please don't make me okay deletions as well"), half-finished parts and proxies too.
