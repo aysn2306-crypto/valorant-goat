@@ -46,11 +46,15 @@ Every picture has a code (A1, REF4, X8), printed big. Asks, answers and correcti
 3. `computer` screenshot at full scale. In the Project's Sources tab: `find` "project-source-files file input", then `upload_image` with the screenshot id, the ref and the file name.
    Ids die after a few minutes. Four tabs, four pages at a time works. ChatGPT blocks its page from loading GitHub or a local server, so don't try `fetch`.
 
-**Putting text in:** `javascript_tool` on the Sources tab: a `DataTransfer` of `new File([text], name)` set on the `project-source-files` input, then a `change` event; several files at once is fine.
+**Putting text in:** `javascript_tool` on the Sources tab: a `DataTransfer` of `new File([text], name)` set on `input[name="project-source-files"]`, then a `change` event; several files at once is fine.
 Compare a SHA-256 of the text with the file first: a retyped line that lost a word looks right.
 
-**Keep it true.** ay likes or turns down a picture: it goes on its page and in taste the same day. New date in `NOW` with every job. Old files of ours come out by name once
-our copies are checked (a file's menu, "Select files", "Delete selected").
+**Keep it true** (ay 1 Jan: GPT "needs as much of an understanding there as we do here"). What must go in and when: `rules/gpt-tandem.md`, "The folder GPT works from". How:
+1. Read the real list first: the Project's Sources tab, file names and how many of the 25 are used. The library alone doesn't show what is in there.
+2. Change the originals in the library, push. `NOW` gets today's date, the script version, what is built, what GPT is asked for now. Two files with one name confuse GPT, so a page is replaced, never added beside itself.
+3. Old ones out: a file's menu, "Select files", tick by name, look at the ticks, "Delete selected". Only ours, and only once git has the old text. Then the new ones in.
+4. Reload the tab and compare the names with the list in `00_READ-FIRST`. Then tell the threads that build the video which codes are new.
+The whole round took 15 minutes for 7 texts and 4 picture pages (1 Jan).
 
 ## 2b. Sound files, with nothing for ay to do (30 Dec: six mp3s, first try)
 A cloud thread's browser tools can only upload screenshots. A session running on ay's PC also has `file_upload`, which takes a file path there.
