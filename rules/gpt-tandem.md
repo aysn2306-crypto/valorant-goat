@@ -68,7 +68,11 @@ says so in its report, with the reason. ay is not the messenger: Claude puts the
 ## The folder GPT works from (ay 30 Dec: "you can't really work with GPT unless it has enough to work with")
 - Before GPT makes anything for a video, its ChatGPT Project holds the references, our style and the current video. How to build and fill it: the skill, section 2.
   Claude puts every picture and text in. ay pastes nothing and drags nothing for those.
-- League videos: Project "League videos", originals in the private library's `league/`. Next League video: swap files 20 and 21, update `NOW`, add what ay said.
+- League videos: Project "League videos", originals in the private library's `league/`.
+- **The folder knows what we know, every day (ay 1 Jan: "you're constantly updating that with the video path and new script and everything", "It needs as much of an understanding there as we do here").**
+  The first step of every GPT job, before the chat is opened: read `NOW` in the library and compare its date, script version and scene list with the video's newest `HANDOFF.md`. Behind: bring it up to date first.
+  Whoever makes one of these puts it in the same day: a new script (file 21, whole, and the numbers in 20), a draft or a finished scene (our best frames), a reference that passed, a picture ay liked or turned down with ay's words.
+  Old pages come out when new ones go in. Steps and the check at the end: the skill, section 2, "Keep it true".
 - First job after a big change is a say-back: questions whose answers are only in the pictures. A wrong answer means nothing it draws counts yet.
 - "Something specific will always beat just references here and there" (ay 30 Dec): name the exact moment and the picture codes that fit it.
 - **Never a loose chat (ay 31 Dec: "are you just starting new work chats that have no information?").** Every job, above all art and UI, starts in the ChatGPT Project that holds
