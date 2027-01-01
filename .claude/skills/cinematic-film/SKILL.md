@@ -114,6 +114,7 @@ python3 finish.py /tmp/film/rough /tmp/film/quiet.mp4 /tmp/film/q.wav step=3 && 
 | `example_quiet.py` | the last lamp in an old street goes out: painted, dark, hardly any movement. **Copy this one for a story** |
 | `example_blackhole.py`, `blackhole.py` | star, dark, black hole, stones fall in, white light, evening again. Bent light, traced for the exact camera of each frame |
 | `grade.py`, `finish.py` | glow, roll-off, corners, grain; frames and sound to a film, colour fringe on hits, drawn impact pictures |
+| `soft_back.py` | the background out of focus after the render, when people or models at the back look like toys |
 | `sound.py`, `example_sound.py` | every sound made from nothing, a tiny silence before hits, loudness set |
 | `study_refs.py`, `board.py`, `check_film.py` | reading references, the storyboard, the checks |
 | `run_hidden.ps1` | full render on a Windows PC: no window, no sound, low priority, goes on after a stop |

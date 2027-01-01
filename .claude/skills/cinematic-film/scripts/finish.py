@@ -48,9 +48,9 @@ def impact(folder, kind, shape):
     return cv2.merge([cv2.resize(z, (w, h), interpolation=cv2.INTER_AREA)] * 3)
 
 
-def one(file, folder, step, hits, drawn, change):
+def one(file, folder, step, hits, drawn, change, first=0):
     n = number(file)
-    o = "%s/%05d.jpg" % (folder + "/jpg", n // step)
+    o = "%s/%05d.jpg" % (folder + "/jpg", (n - first) // step)
     x, t = read(file), n / FPS
     if n in drawn:
         return cv2.imwrite(o, impact(folder, drawn[n], x.shape[:2]), [1, 96])
@@ -65,14 +65,15 @@ if __name__ == "__main__":
     files = [f for f in sorted(glob.glob(folder + "/f*.exr")) if number(f) % step == 0]
     if not files:
         sys.exit("no frames in " + folder)
-    want = range(0, number(files[-1]) + 1, step)
+    first = number(files[0])  # a film may start later than frame 0
+    want = range(first, number(files[-1]) + 1, step)
     gone = sorted(set(want) - {number(f) for f in files})
     if gone:
         sys.exit("frames missing: %s" % gone[:30])
     os.makedirs(folder + "/jpg", exist_ok=True)
     cv2.setNumThreads(1)
     with ProcessPoolExecutor(min(8, os.cpu_count() or 2)) as ex:
-        list(ex.map(partial(one, folder=folder, step=step, hits=hits, drawn=drawn, change=change), files, chunksize=8))
+        list(ex.map(partial(one, folder=folder, step=step, hits=hits, drawn=drawn, change=change, first=first), files, chunksize=8))
     w = cv2.imread(folder + "/jpg/00000.jpg").shape[1]
     h = round(w * 9 / 16 / 2) * 2
     a = ["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS / step), "-i", folder + "/jpg/%05d.jpg"]

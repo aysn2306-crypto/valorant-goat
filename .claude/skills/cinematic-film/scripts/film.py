@@ -86,6 +86,90 @@ def wobble(t, seed=0):
 
 
 # ---------------------------------------------------------------- the film: command line, shots, render loop
+def _game():
+    """the name of a game being played on this PC, or None. Asks Windows directly: no subprocess, no window"""
+    if sys.platform != "win32":
+        return None
+    import ctypes as C
+    import re
+    from ctypes import wintypes as T
+    u, k = C.WinDLL("user32", use_last_error=True), C.WinDLL("kernel32", use_last_error=True)
+
+    class Entry(C.Structure):
+        _fields_ = [("size", T.DWORD), ("usage", T.DWORD), ("pid", T.DWORD), ("heap", C.c_size_t), ("module", T.DWORD), ("threads", T.DWORD),
+                    ("parent", T.DWORD), ("prio", T.LONG), ("flags", T.DWORD), ("exe", T.WCHAR * 260)]
+
+    Each = C.WINFUNCTYPE(T.BOOL, T.HWND, T.LPARAM)
+    for f, res, args in (
+            (k.CreateToolhelp32Snapshot, T.HANDLE, (T.DWORD, T.DWORD)), (k.Process32FirstW, T.BOOL, (T.HANDLE, C.POINTER(Entry))),
+            (k.Process32NextW, T.BOOL, (T.HANDLE, C.POINTER(Entry))), (k.OpenProcess, T.HANDLE, (T.DWORD, T.BOOL, T.DWORD)),
+            (k.QueryFullProcessImageNameW, T.BOOL, (T.HANDLE, T.DWORD, T.LPWSTR, C.POINTER(T.DWORD))), (k.CloseHandle, T.BOOL, (T.HANDLE,)),
+            (u.EnumWindows, T.BOOL, (Each, T.LPARAM)), (u.GetWindow, T.HWND, (T.HWND, T.UINT)), (u.IsWindowVisible, T.BOOL, (T.HWND,)),
+            (u.GetWindowThreadProcessId, T.DWORD, (T.HWND, C.POINTER(T.DWORD))), (u.GetForegroundWindow, T.HWND, ()),
+            (u.GetWindowRect, T.BOOL, (T.HWND, C.POINTER(T.RECT))), (u.GetSystemMetrics, C.c_int, (C.c_int,))):
+        f.restype, f.argtypes = res, args
+
+    names, e = {}, Entry()
+    e.size = C.sizeof(Entry)
+    snap = k.CreateToolhelp32Snapshot(2, 0)
+    if snap == C.c_void_p(-1).value:
+        raise C.WinError(C.get_last_error())
+    more = k.Process32FirstW(snap, C.byref(e))
+    while more:
+        names[e.pid] = re.sub(r"\.exe$", "", e.exe, flags=re.I)
+        more = k.Process32NextW(snap, C.byref(e))
+    k.CloseHandle(snap)
+
+    def owner(h):
+        p = T.DWORD()
+        u.GetWindowThreadProcessId(h, C.byref(p))
+        return p.value
+
+    shown = set()  # programs with a main window: visible and owned by no other window. A game in the tray has none
+
+    def each(h, _):
+        if u.IsWindowVisible(h) and not u.GetWindow(h, 4):
+            shown.add(owner(h))
+        return True
+
+    u.EnumWindows(Each(each), 0)
+
+    def path(pid):
+        h = k.OpenProcess(0x1000, False, pid)
+        if not h:
+            return ""
+        b, n = C.create_unicode_buffer(1024), T.DWORD(1024)
+        ok = k.QueryFullProcessImageNameW(h, 0, b, C.byref(n))
+        k.CloseHandle(h)
+        return b.value if ok else ""
+
+    for pid, name in names.items():
+        if re.match(r"(League of Legends|VALORANT-Win64-Shipping|Brawlhalla.*|cs2|csgo)$", name, re.I):
+            return name
+        if pid in shown:
+            if name.lower() == "robloxplayerbeta":
+                return name
+            if re.search(r"\\steamapps\\common\\", path(pid), re.I) and not re.search("wallpaper", name, re.I):
+                return name
+    h = u.GetForegroundWindow()
+    if h:
+        name, r = names.get(owner(h)), T.RECT()
+        u.GetWindowRect(h, C.byref(r))
+        if name and (r.left, r.top, r.right, r.bottom) == (0, 0, u.GetSystemMetrics(0), u.GetSystemMetrics(1)) and not re.match(
+                r"(explorer|chrome|msedge|firefox|claude|Discord|LockApp|SearchHost|ShellExperienceHost|StartMenuExperienceHost|RobloxStudioBeta|vlc|Obsidian)$", name, re.I):
+            return name + " (full screen)"
+    return None
+
+
+def _wait_no_game():
+    g = _game()
+    if g:
+        print("PAUSED", time.strftime("%H:%M:%S"), "game:", g, flush=True)
+        while _game():
+            time.sleep(30)
+        print("RESUMED", time.strftime("%H:%M:%S"), "game gone", flush=True)
+
+
 class Film:
     def __init__(self, length, cuts, fps=30, ratio=816 / 1920, view="Standard"):
         """cuts = {shot name: second it starts}, in order"""
@@ -179,6 +263,7 @@ class Film:
             fn = os.path.join(self.out, f"{plate or 'f'}{f:04d}.exr")
             if o.get("skip") == "1" and os.path.exists(fn):
                 continue
+            _wait_no_game()
             t0, t = time.time(), f / self.fps
             for b in self.before_frame:
                 b(f)
