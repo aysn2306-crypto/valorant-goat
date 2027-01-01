@@ -87,8 +87,8 @@ text. Never average two rules: take the one that wins, and fix the losing line.
   happens only in a job where ay said to use the screen; otherwise do it in the background. "Stop" means stop now, then say what is half done.
 - **What ay asks for includes its downloads** (ay 28 Dec): get what the job needs in the background, after checking what is already
   there. No asking of our own; a typed OK that the PC session itself wants is passed on to ay. Claude does the fetching and moving.
-- **Download only the part we need; delete it the same day** (ay 31 Dec) once our frames, notes and clips are saved and checked, without asking, and say how
-  much space came back. Only what Claude downloaded, never ay's recordings, projects, finished videos or games.
+- **Pull out the parts we use, save them to the shared folder, delete the rest the same day** (ay 31 Dec, 1 Jan): fetch only the seconds we need where that
+  works, check the saved parts open, then delete without asking and say how much space came back. Go easy on the PC: one batch, heavy work in the cloud. Only what Claude downloaded, never ay's recordings, projects, finished videos or games.
 - Only free tools and assets unless ay says otherwise. Never use, suggest or mention Gemini.
 
 ## Models and usage
