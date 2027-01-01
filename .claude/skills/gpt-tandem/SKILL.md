@@ -19,12 +19,21 @@ Which jobs go to GPT every time is the table in `rules/gpt-tandem.md`. Read that
 |---|---|---|
 | Pictures and text we use again and again | the Sources of a ChatGPT Project, put there by Claude (section 2) | none |
 | Pictures and text for one job | the same way, into the composer of the new chat | none |
+| Any file, video with its sound included | pushed to `gpt-library`, the ask names branch and path, GPT opens it through its GitHub connection (section 1b), proven 1 Jan with 5 MB | none |
 | Motion | a frame sheet with the time on every frame, as a picture | none |
-| Sound, or video where the sound matters | a Remote Control session on ay's PC uploads the files into a new chat (section 2b), proven with sound 30 Dec | none |
+| Sound or video over about 5 MB, or when section 1b fails | a Remote Control session on ay's PC uploads the files into a new chat (section 2b), proven with sound 30 Dec | none |
 
-GPT's own GitHub connection can't see our private repos, and we don't ask ay to change that (30 Dec). `aysn2306-crypto/gpt-library` (private) is where the originals of
+`aysn2306-crypto/gpt-library` (private) is where the originals of
 every page and text live and where the browser loads them from. Attach it with `add_repo` (push), then clone. `python3 kit/tools/gpt_library.py` keeps it tidy: `note` describes
 a file, `index` rewrites `FILES.md`, `job` makes an ask, `check` must say ok before a push. No keys, no private life, nothing ay hasn't agreed to share.
+
+## 1b. GPT opens our repos itself (tested 1 Jan)
+Its GitHub connection reads `valorant-goat`, `gpt-library` and `roblox`. Test: seven of seven answers right, the private repo only through the connection (its browser and code get a 404).
+A 20 s test video came over whole: GPT found a square we had planted in the picture and a beep in the sound, both to the tenth of a second. Nothing for ay to click.
+- **Sound or video for GPT:** push it to `gpt-library`, `jobs/<date>-<name>/`, give branch and path, ask for "the real file, all of its bytes" and its size in the answer. Over 5 MB is not tried yet: half size first.
+- **The folder stays true by itself:** `NOW` in the Project sends GPT to `league/` on main first. So the newest text has to be MERGED, not only pushed.
+- **Blind tests:** GPT can read our notes too. Never write a planted fault, an expected answer or our own verdict in that repo before GPT has answered, `FILES.md` and `notes.json` included.
+- Say "don't open our repos" when GPT should come up with its own idea.
 
 ## 2. The folder: one ChatGPT Project per kind of video
 Proven 30 Dec with the Project "League videos" (folder `league/` in the library). A Project holds 25 files on Plus, so pictures are joined into pages.
@@ -63,7 +72,7 @@ A cloud thread's browser tools can only upload screenshots. A session running on
 2. `start_remote_control` on Documents. Tell it: load Claude in Chrome with `file_upload`, new tab, the Project's page, all files into the composer's file input,
    check every chip, the full prompt, send, then give the answer back word for word and close its own tab. No other route if `file_upload` is missing.
 3. Hearing check inside the same prompt, answers known only to us: name an instrument, the last words of a clip, and **a fault we planted in our own mix**
-   (music 14 dB up for four seconds). GPT got all three, seconds included.
+   (music 14 dB up for four seconds). GPT got all three, seconds included. A beep goes in a gap between words, no more than 12 dB under the voice: one at 27 dB under it was missed (1 Jan), which told us nothing.
 4. Add two short reference pieces and ask "HEARD or MEASURED" for each point. Then check each point on the stems before fixing it.
 
 ## 2c. ay sends a video link or file: GPT is the ears (ay 31 Dec), in every project
