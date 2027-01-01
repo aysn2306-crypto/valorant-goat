@@ -13,6 +13,10 @@
   coordinator handoff note in project memory (state, every open ask in ay's words,
   the "Waiting on you" list, live threads and their HANDOFF.md, NEXT), updated after every round, and keep the memory index
   small, so a fresh or compacted main chat loses nothing.
+- Main chat, same turn as the change (ay 1 Jan, `rules/ALL.md`, "Keep the notes true"): a new script, draft, decision or thread goes in the
+  index's "Now" part at the top and takes the old line out; what still matters of the old one moves to its topic note. When the project
+  instructions no longer match the project, change them too. Tell running threads whose work the change touches. Threads fix the notes of their
+  own work and tell the main chat about any other stale line they meet.
 - Every new thread on old work reads the previous HANDOFF.md first.
 
 ## Running the main chat

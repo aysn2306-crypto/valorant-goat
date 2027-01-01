@@ -10,7 +10,8 @@ The main chat does this once; a thread that finds a gap fixes it or reports it.
    rules and memory, plus the video kit and references from the next-video pack, ending in `PROJECT-CHECK.md` and
    `SETUP-CHECK.md`. Video skills load when a job makes a video.
 1. Project instructions carry the line "Every thread and the main chat load ay-project-workflow
-   first". Project memory has a coordinator checklist that is pasted into every thread's instructions.
+   first", and a short "Keep the project's notes current" paragraph (`rules/ALL.md`, "Keep the notes true"); an old project brought up to date
+   gets it too, and its instructions and memory are read through once for lines that are no longer true. Project memory has a coordinator checklist that is pasted into every thread's instructions.
 2. Skills: load each one the project needs with the Skill tool by its plain name (the repo copy in `.claude/skills/`).
    Not listed means the repo isn't attached or the skill was merged after this session started: read
    `git show origin/main:.claude/skills/<name>/SKILL.md` and say so. Never ask ay to upload a skill.
