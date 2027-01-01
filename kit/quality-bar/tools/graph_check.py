@@ -28,9 +28,11 @@ What it can't see is on the sheets it writes (ours beside the reference, two a p
 Needs ffmpeg, numpy, opencv-python-headless, rapidocr-onnxruntime. About a second a frame on one core, four at a time."""
 import argparse, csv, difflib, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from multiprocessing import Pool
+from multiprocessing import get_context
 import numpy as np
 
+# spawn, not fork: qa_gate.py has the text reader loaded already, and forked helpers inherit its locks and hang
+Pool = get_context("spawn").Pool
 PF = os.environ.get("PROJECT_FILES", "/mnt/project-files")
 PLOT, OTHER = {"line", "bars", "scatter", "dots", "arrows"}, {"pie", "unit", "spider"}
 NOT, NEVER = {"list", "table", "map", "photo", "card", "title", "film", "art"}, {"dial", "podium", "blocks"}
