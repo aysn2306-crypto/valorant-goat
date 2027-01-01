@@ -73,6 +73,10 @@ says so in its report, with the reason. ay is not the messenger: Claude puts the
   The first step of every GPT job, before the chat is opened: read `NOW` in the library and compare its date, script version and scene list with the video's newest `HANDOFF.md`. Behind: bring it up to date first.
   Whoever makes one of these puts it in the same day: a new script (file 21, whole, and the numbers in 20), a draft or a finished scene (our best frames), a reference that passed, a picture ay liked or turned down with ay's words.
   Old pages come out when new ones go in. Steps and the check at the end: the skill, section 2, "Keep it true".
+- **GPT opens our repos itself, private ones too (tested 1 Jan).** Files for it, video with sound included, go to `gpt-library` and the ask names the path (the skill, section 1b). ay drags and clicks nothing.
+- **The cold watch comes before the draft is sent, never after.** On 1 Jan it ended minutes after ay had watched the same draft, and it held seven of ay's complaints. It doesn't replace one question
+  of our own: would a stranger understand every word and axis on screen? GPT missed exactly that.
+- **A data graph passed to GPT comes back correct, not better (tested 1 Jan, one scene).** Code, counts and timing were right the first time, the idea was no stronger than ours. Give it a clear idea, not a weak one to save.
 - First job after a big change is a say-back: questions whose answers are only in the pictures. A wrong answer means nothing it draws counts yet.
 - "Something specific will always beat just references here and there" (ay 30 Dec): name the exact moment and the picture codes that fit it.
 - **Never a loose chat (ay 31 Dec: "are you just starting new work chats that have no information?").** Every job, above all art and UI, starts in the ChatGPT Project that holds
