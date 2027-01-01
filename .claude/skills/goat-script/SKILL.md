@@ -102,8 +102,11 @@ would want it."
 1. One sentence that says what the graph is.
 2. One line on what the measure means, in fan words. ay also wants the axes said when they aren't obvious
    ("going right means..., going up means..."), and the graph must move on those words (arrow along the axis).
-3. Walk it bottom → middle → top, 2 or 3 names per region, numbers only for the 1 to 3 players the point is about.
-4. Set a benchmark, then the outlier ("plus 12 is already elite... and then there's Faker at 21").
+3. Walk it bottom → middle → top, 2 or 3 names per region, numbers only for the 1 to 3 players the point is about. ay's own wording for this
+   (1 Jan 2027, names taken out): "Some teams don't win very many fights. Some teams are around the middle, like X and Y, which were world
+   winners, but still only just won above 50% of their fights. Then we get into some of the best we've ever seen, like Z. But then there's
+   [the team], who were a statistical anomaly." The picture follows: only the group being said is lit, and a name appears when it is said.
+4. Set a benchmark, then the outlier ("plus 12 is already elite... and then there's Faker at 21"). The outlier opens on "But then there's".
 5. End on a one-line verdict, then cut. Faker is not on every graph; vary the side examples.
 
 ## 4. Section openers (SECTION-OPENERS)
