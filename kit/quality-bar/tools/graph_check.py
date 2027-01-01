@@ -235,7 +235,7 @@ def check(render, rows, script="", out=".", listed=True):
                     elif not any(len([1 for _, q in f[side] if lo - (hi - lo) * 0.1 <= q <= hi + (hi - lo) * 0.1]) > 2 for f in F): add(f"R4 {c} axis: no values {where} between {lo:g} and {hi:g}. Three or more, or a number on every bar.")
             if words == 2: add("R4 both sides are names: nothing is measured.")
         elif kind in ("pie", "unit") and not nums: add("R4 no number on it.")
-        if kind == "bars":
+        if kind == "bars" and (r.get("y") or "").strip().lower() != "names":      # bars lying down stand on the side, this test looks along the bottom
             for f in F[len(F) // 2:]:                                # earlier they are still growing
                 b = f["bars"]; wd = np.array([q[1] for q in b]) if b else np.zeros(1); md = np.median(wd); odd = [q for q in b if q[1] > md * 1.6 + 2]
                 even = len(b) > 4 and np.percentile(wd, 80) <= md * 1.4 + 1 and np.percentile(wd, 20) >= md * 0.6 - 1      # else it wasn't bars that were found

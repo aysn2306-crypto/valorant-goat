@@ -54,6 +54,10 @@ class GraphCheck(unittest.TestCase):
         f = frame(UP, ["GAMES WON"], [(160, 30), *[(200 + 12 * i, 6) for i in range(20)]], axes=((0.05, 0.9, 0.2), (0.05, 0.9, 0.9)))
         self.assertEqual(run(f), ["R6", "R6"])
 
+    def test_bars_lying_down_are_not_measured_along_the_bottom(self):
+        f = frame(UP, ["GAMES WON"], [(160, 30), *[(200 + 12 * i, 6) for i in range(20)]], axes=((0.05, 0.9, 0.2), (0.05, 0.9, 0.9)))
+        self.assertNotIn("R6", run(f, y="names"))
+
     def test_thrown_out_kinds_and_missing_reference(self):
         self.assertEqual(run(frame(), kind="dial"), ["R2"])
         self.assertIn("R7", run(frame(UP, ["GAMES WON"], EVEN), ref="none, searched"))
