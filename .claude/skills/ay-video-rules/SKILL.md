@@ -63,8 +63,8 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 
 ## 5. Script and voice
 
-- Load `goat-script` and run it in full (`references/AY-VOICE.md`, `voice_check.py` at zero FAIL against what ay made up,
-  `check.py`, cold line-by-line read) before any script reaches ay, for every version. Keep chapter headings in every copy.
+- Load `goat-script` and run it in full (`references/WRITE-A-PART.md` before every part, its reads, `voice_check.py` at zero FAIL,
+  cold line-by-line read) before any script is voiced, for every version. Keep chapter headings in every copy.
 - Never "AI" in the voice (say "model"). No "honestly", no filler like "some of it surprised me", no lines reused from
   earlier videos. Keep ay's softeners ("I'd just like to say", "feel free to", "you guys").
 - Quote ay from the RECORDED transcript, never from a script.

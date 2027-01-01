@@ -2,7 +2,7 @@
 Usage: python3 check.py SCRIPT [--refs]   SCRIPT = a .md script or recording sheet (lines like **O1.** `0:00.0` text, **12.** text or **[16a]** ... · text) or plain .txt
 Prints voice numbers, AI-tell shapes and credibility counts per 1,000 words, next to Jxmy, MachineLoLing, ay unscripted
 ("ay free": AY-FREESTYLE.md, what ay made up) and ay reading our lines ("ay reads": League take, 21 Nov; never a target).
-Whether each line sounds like ay is voice_check.py's job, not this one's. 12 Dec: spelled-out numbers count as numbers ("a hundred and ten games"), plus number
+Nothing it prints is a target (1 Jan 2027: dull scripts passed every number). Facts and ay's own lines: voice_check.py. 12 Dec: spelled-out numbers count as numbers ("a hundred and ten games"), plus number
 density per sentence, long sentences, "actually", "So" openers and the humanizer tells (blader/humanizer, MIT, based on
 Wikipedia's "Signs of AI writing"). --lines prints every sentence that breaks a cap, so you can fix it.
 13 Dec: reference transcripts are bundled in the skill (references/transcripts/) and read from there first, then from

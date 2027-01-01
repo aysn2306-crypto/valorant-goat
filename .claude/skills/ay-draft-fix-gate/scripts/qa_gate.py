@@ -17,7 +17,7 @@ What it checks automatically (each check names the ay rule it comes from):
   S2 clutter: more text blocks on one graph than the League final's busiest 10%            ay 2 Dec "no clutter"
   W1 script: chapter headings kept, banned phrases, lines reused from the League video,
      sentences over 45 words, 4+ numbers in one sentence, "choke" count, voice numbers     RULES 3 Dec 00:13, VOICE-GUIDE
-  V1 voice: every script line has a true, up to date row against ay's own words
+  V1 script: facts have a source, ay's lines are ay's, no fillers, every part says why
      (goat-script voice_check.py); a timeline with no --script FAILs too                  ay 30 Dec 14:35
   W2 ay's ideas: every IN item in AY-IDEAS-AUDIT.md is present; every open item listed     RULES 3 Dec 06:41
   R1 render (if given): black gaps, long silences, loudness                                CLAUDE.md QC
@@ -320,16 +320,16 @@ def check_script(path, rep, short=False):
         if not os.path.exists(ck): raise RuntimeError(f"{ck} not found (run kit/bootstrap.sh, or pass --root)")
         r = subprocess.run([sys.executable, ck, tmp], capture_output=True, text=True)
         if r.returncode != 0 or not r.stdout.strip(): raise RuntimeError(f"exit {r.returncode}: {(r.stderr or 'no output').strip()[-300:]}")
-        rep.add("INFO", "W1", "Voice numbers (goat-script check.py; whether it sounds like ay is V1):\n```\n" + r.stdout.strip() + "\n```")
+        rep.add("INFO", "W1", "Script numbers (goat-script check.py; none of them is a target):\n```\n" + r.stdout.strip() + "\n```")
     except Exception as e:
         rep.add("FAIL", "W1", f"Voice numbers check (goat-script check.py) could not run: {e}")
     return {lid: t for lid, t in rows}
 
 
 def check_voice(script, why, rep):
-    """goat-script voice_check.py: no draft without a line by line check against what ay really said"""
+    """goat-script voice_check.py: no draft without sourced facts, ay's own lines intact, and a reason for every part"""
     if why: rep.add("WARN", "V1", f"Voice check skipped: {why}. Say so to ay in the same message as the draft."); return
-    if not script: rep.add("FAIL", "V1", "No --script, so nobody checked that the lines sound like ay. Give --script <script.md> (or --no-voice \"why\" for a cut with no script)."); return
+    if not script: rep.add("FAIL", "V1", "No --script, so nobody checked the facts and ay's own lines. Give --script <script.md> (or --no-voice \"why\" for a cut with no script)."); return
     repo = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
     vc = next((p for p in (f"{repo}/kit/skills/goat-script/voice_check.py", f"{PF}/skills/goat-script/voice_check.py", os.path.join(os.path.dirname(os.path.dirname(HERE)), "goat-script", "scripts", "voice_check.py")) if os.path.exists(p)), None)
     if not vc: rep.add("FAIL", "V1", f"voice_check.py not found (goat-script skill, or {PF}/skills/goat-script/: run kit/bootstrap.sh)."); return
@@ -338,7 +338,7 @@ def check_voice(script, why, rep):
     for l in out:
         if l.startswith("WARN"): rep.add("WARN", "V1", l[5:])
     if r.returncode or bad:
-        rep.add("FAIL", "V1", f"{max(len(bad), 1)} voice problems. Fix them with goat-script, references/AY-VOICE.md, then run: python3 {vc} {script}\n  - " + "\n  - ".join(x[5:] for x in (bad or out[-3:])[:15]))
+        rep.add("FAIL", "V1", f"{max(len(bad), 1)} voice problems. Fix them with goat-script, references/WRITE-A-PART.md, then run: python3 {vc} {script}\n  - " + "\n  - ".join(x[5:] for x in (bad or out[-3:])[:15]))
     else: rep.add("INFO", "V1", "Voice check passes. " + " ".join(l for l in out if not l.startswith(("WARN", "READ"))))
 
 

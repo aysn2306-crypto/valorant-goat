@@ -10,17 +10,17 @@ the fallback only when the shared-folder file is missing. The two copies are the
 
 | File | What it is | Open it when |
 |---|---|---|
-| `<skill>/references/AY-VOICE.md` | how ay really talks, how to write a line ay hasn't said, the blind test results | before any line, every version |
-| `<skill>/scripts/voice_check.py` | the line by line voice check; needs `voice-skill/AY-FREESTYLE.md` (private) in the shared folder; `qa_gate.py` runs it as V1 | step 6.2 |
-| `<skill>/scripts/check.py` | the script measure (live: `skills/goat-script/check.py`); reads `**ID.** text` prose .md (fixed 11 Dec), `12. text` sheets and .txt transcripts; finds the transcripts bundled here, at `GOAT_REFS`, or at the shared-folder paths (refs delta-03), and prints a WARNING and "n/a" for any it can't find | step 6.2 |
+| `<skill>/references/WRITE-A-PART.md` | the one page: what a part is for, the beats, what to cut, the reads | before every part |
+| `<skill>/scripts/voice_check.py` | checks facts have a source, no fillers, and ay's lines are still ay's; needs `voice-skill/AY-FREESTYLE.md` (private) in the shared folder; `qa_gate.py` runs it as V1 | step 6.2 |
+| `<skill>/scripts/check.py` | numbers beside other creators, never a target (live: `skills/goat-script/check.py`); reads `**ID.** text` prose .md (fixed 11 Dec), `12. text` sheets and .txt transcripts; finds the transcripts bundled here, at `GOAT_REFS`, or at the shared-folder paths (refs delta-03), and prints a WARNING and "n/a" for any it can't find | step 6.2 |
 | `<skill>/references/transcripts/` | the comparison transcripts check.py uses: `jxmy/` (8), `machineloling/` (2), `ay/vo-1121c-transcript.txt` (ay reading our script, League take) and `ay/league-final-transcript.txt` (the published League final) | step 1b, step 6 |
 | `<skill>/references/humanizer.md` | the AI-tell list (blader/humanizer v4.0.0, MIT; licence in `humanizer-LICENSE.txt`) | step 6.2b |
 
 ## The sources (read the ones a step points to; don't work from memory)
 | Study | File (under /mnt/project-files/) | What it gives |
 |---|---|---|
-| ay's own words | voice-skill/AY-FREESTYLE.md | the passages ay made up, F01 on; every script line is checked against it |
-| Older voice study | video-research/VOICE-GUIDE.md | how Jxmy and others talk to viewers, AI tells. For ay's voice AY-VOICE.md wins |
+| ay's own words | voice-skill/AY-FREESTYLE.md | the passages ay made up, F01 on; lines marked AY are checked against it |
+| Older voice study | video-research/VOICE-GUIDE.md | how Jxmy and others talk to viewers, AI tells. For how to write a part WRITE-A-PART.md wins |
 | Graphs | video-research/jxmy-graphs/GRAPH-NARRATION.md | how a graph is talked through, beat by beat |
 | Section openers | video-research/goat-section-study/SECTION-OPENERS.md | how each part starts (B-roll, card, graph) |
 | Speech | lol-second-goat/refs/SPEECH-STUDY.md | pace, method explainers, reacting to a number |

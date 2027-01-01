@@ -130,8 +130,8 @@ Paths are relative to the shared folder (`/mnt/project-files`) once bootstrapped
 
 | Path | What it does | Setup | Example |
 |---|---|---|---|
-| `skills/goat-script/check.py` | measures a script against the reference voices: numbers per sentence, AI tells, credibility (same file as the goat-script skill's) | none; transcripts from the private pack (refs delta-03, shared-folder paths) or `GOAT_REFS` | `python3 check.py SCRIPT.md --lines` |
-| `skills/goat-script/voice_check.py` | checks every script line against what ay really said; `qa_gate.py` runs it (V1) | `voice-skill/AY-FREESTYLE.md` (private) in the shared folder or `AY_FREESTYLE` | `python3 voice_check.py SCRIPT.md --start` |
+| `skills/goat-script/check.py` | prints a script's numbers beside other creators: numbers per sentence, AI tells (none is a target; same file as the goat-script skill's) | none; transcripts from the private pack (refs delta-03, shared-folder paths) or `GOAT_REFS` | `python3 check.py SCRIPT.md --lines` |
+| `skills/goat-script/voice_check.py` | checks that facts have a source, that ay's lines are still ay's, that there are no fillers, and that each part says what it is for; `qa_gate.py` runs it (V1) | `voice-skill/AY-FREESTYLE.md` (private) in the shared folder or `AY_FREESTYLE` | `python3 voice_check.py SCRIPT.md --start` |
 | `voice-setup/tools/measure.py` | loudness, noise floor, plosives, sibilance, pacing of a recording | numpy | `python3 measure.py take.wav` |
 | `voice-setup/tools/chain.sh` | the voice post chain (EQ, de-esser, compressor, limiter) | ffmpeg | `bash chain.sh in.wav out.wav` |
 | `voice-setup/tools/pitch.py`, `spec.py` | pitch range and spectrum of takes | numpy | `python3 pitch.py a.wav b.wav` |
