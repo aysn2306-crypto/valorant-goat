@@ -67,6 +67,10 @@ class GraphCheck(unittest.TestCase):
         self.assertEqual([x[0] for x in gc.text_rules(frame(text=["T1 2022/23/24"]))], ["YEAR"])
         self.assertEqual(list(gc.text_rules(frame(text=["T1 2022-24"]))), [])
 
+    def test_helpers_are_spawned(self):
+        """Forked helpers hang inside qa_gate.py, which has the text reader loaded already"""
+        self.assertEqual(gc.Pool.__self__.get_start_method(), "spawn")
+
 
 if __name__ == "__main__":
     unittest.main()
