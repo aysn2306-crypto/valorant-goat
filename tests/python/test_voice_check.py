@@ -69,7 +69,7 @@ class VoiceCheck(unittest.TestCase):
         def out_for(text): (self.p / "s.md").write_text(SCRIPT + f"**3.** {text}\n"); self.fill({**GOOD, "3": ("NEW", "-", "", "")}); return self.run_it()
         for bad in ("It was, like, really cold in the shed.", "The shed is cold, you know.", "This ranking was made by a model, so it's not perfect."):
             self.assertEqual(out_for(bad)[0], 1, bad)
-        for ok in ("Plants like basil need the warm side.", "Do you know how a greenhouse works?"):
+        for ok in ("Plants like basil need the warm side.", "Do you know how a greenhouse works?", "When a pot goes out, you know which plant it is for."):
             code, out = out_for(ok); self.assertEqual(code, 0, out)
 
     def test_same_words_in_three_lines_warn(self):

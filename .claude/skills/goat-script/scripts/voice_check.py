@@ -30,7 +30,7 @@ kind also then than when what who which where why how all any some one two more 
 say said make made know think way thing things lot even only still year years team teams game games win won world worlds best greatest player players roster""".split())
 
 
-FILLER = {r"(?<!do )(?<!did )(?<!if )\byou know\b(?! (?:what|who|how|why|where|when|that|it|about)\b)": "ay 1 Jan 2027: no fillers",
+FILLER = {r"(?<!do )(?<!did )(?<!if )\byou know\b(?! (?:what|which|who|how|why|where|when|that|it|about)\b)": "ay 1 Jan 2027: no fillers",
           r"\blike,|(?:^|[.?!] )like (?=i |we |it |they )": "a loose 'like', ay 1 Jan 2027: no fillers",
           r"\bhonestly\b": "ay 3 Dec", r"\b(?:not|isn't|ain't) (?:a )?perfect\b[^.]{0,20}\b(?:model|ranking)|\b(?:model|ranking)\b[^.]{0,60}\b(?:not|isn't) perfect": "ay 1 Jan 2027: sounds unprofessional"}
 
