@@ -91,7 +91,8 @@ almost every graph carries faces. The intro, every section opener and every name
    made Valorant draft 1 read as a slideshow (near-empty screens, a small block on a big empty ground, no footage or photos,
    placeholders, a blank ending) and writes the draft next to the League final on one sheet. Look at the sheet.
 2. `quality-bar/tools/qa_gate.py` with the timeline: zero FAIL, a reason beside every WARN (`quality-bar/QA-GATE.md`).
-3. A side-by-side in `REF-REGISTRY.csv` for every graph in the draft.
+3. `python3 -I quality-bar/tools/graph_check.py <render> --graphs <video>/GRAPHS.csv --script <script.md> --out <dir>`: zero FAIL, every page opened. Plus a
+   side-by-side in `REF-REGISTRY.csv` for every graph in the draft.
 4. Clock proof for every named play (`gameplay-clip-editing`).
 5. The pre-delivery checklist in `ay-video-rules`, written into the draft's report.
 6. Floor check: the draft's sheet next to the channel's last published video; nothing may look worse.

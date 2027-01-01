@@ -66,13 +66,15 @@ the fallback only when the shared-folder file is missing. The two copies are the
 - Every graph is in `video-research/jxmy-graphs/MANIFEST.csv` (style, video, time, frame folder), the words in `transcripts/` beside it. Open the strip of the row you pick.
 - Run `python3 /mnt/project-files/skills/zips-11dec/tools/refsheet.py <that row's frames folder> /tmp/refsheet.jpg 1`
   (every frame: the shared copies keep one frame per 2 s; use 4 only on a full 0.5 s set), open the sheet, and pick the
-  frame where the graph is FINISHED (folders start and end on gameplay or crowd shots). Write its file name and the parts that
-  make its point: a with and without graph needs its second star, or nobody knows if the gap is big.
+  frame where the graph is FINISHED (folders start and end on gameplay or crowd shots). Open that frame on its own, full size
+  (on a contact sheet its numbers can't be read), and write its file name, what is written on each axis and beside each dot or bar,
+  and the parts that make its point: a with and without graph needs its second star, or nobody knows if the gap is big.
 - Never use our own League or psych video as the reference (ay 6 Dec). Only a deliberate on-screen callback may.
 - Before building new, check what exists: `psych-video/graph-lab/README.md` (rebuilds with their refs), the latest
   `ref-sidebyside-*` folders and `quality-bar/REF-REGISTRY.csv`. Reuse the best version ay hasn't rejected.
-- Nothing makes the same point: pull a new one with `video-reference-study`, or say "nothing yet" and what kind of clip would help. Never the nearest look-alike.
-- The card (reference, its words, its job, our line) goes to ay before code is written; nobody waits.
+- Nothing makes the same point: pull a new one with `video-reference-study`, or say "nothing yet" and what kind of clip would help. Never the nearest look-alike. A graph with axes is never built on "nothing yet".
+- **Before any code, the graph's row in the video's `GRAPHS.csv`** (columns: top of `quality-bar/tools/graph_check.py`): the name and the first
+  and last value of each axis, the one point, whose face or logo, the reference frame. Can't fill it in? Then it isn't a graph yet.
 
 ## 2. Time it from the frames
 
@@ -97,7 +99,10 @@ mid-graph (fix it at the final maximum first); the same kind of change always mo
 ## 3. The data
 
 - Numbers come from a named model or data file; write its path in your notes. Exact figures, no "about".
-- Real data shapes only (never an invented example shape). Real axes with ticks.
+- Real data shapes only (never an invented example shape).
+- **Both axes say what they measure and carry three or more values** (wins, games, places, %), or every bar and dot carries its own number.
+  "Better year" with an arrow is not an axis (ay 1 Jan 2027: "It doesn't have any stats of how much worse the team got"). "Never leak" and "few words" are about the
+  order before a reveal and about sentences; they never take the numbers off a graph.
 - Fan sanity check: would a fan accept each value and each name on screen? If not, find out why (missing data, wrong method) before it goes on screen.
 - Every number on screen means something to a viewer ("more than double anyone else"), not raw points.
 
@@ -130,6 +135,8 @@ Each line below is a graph ay flagged. Check every new graph against all of them
   (about 90-something %), after the pre-series chance, not the pre-series chance alone.
 - **Pick the most dramatic true example** for a "flip" or "swing" graphic (a 39 % chance winning isn't impressive;
   a game won from far behind is).
+- **Bars.** All stand on one line with one width, the first one at the axis. The one we talk about gets its colour and the player's
+  face, never a wider bar. No dials, podiums or stacks of blocks (ay 1 Jan 2027).
 - **Geometry check.** Lines and brackets sit centred on the values they join; a difference marker spans exactly the
   difference it's labelled with (R5n: the T1 bracket covered the whole gap and the "being Korean" line was off centre).
   Check every bracket and connector in a still at full size.
@@ -174,7 +181,9 @@ Each line below is a graph ay flagged. Check every new graph against all of them
 2. First: does ours do the job on the card for our line? Then the concrete differences (parts missing, timing, type size). No scores.
 3. Make a 0.5 s strip of our clip; check every tile for overlaps, cut-off text and empty states.
 4. Run `python3 /mnt/project-files/psych-video/overnight-9dec/tools/flash_scan.py` (bundled `<skill>/scripts/` copy only if missing) on the clip and on the cuts either side of it, and watch it once at full speed.
-5. Sound-off test: does the still at the end say the point without the voice? Then run the step 4b list on it.
+5. `python3 -I /mnt/project-files/quality-bar/tools/graph_check.py <clip or draft> --graphs <video>/GRAPHS.csv --script <script.md> --out <dir>`: zero FAIL.
+   Then open every page it writes, ours beside the reference, and tick its list and step 4b. It reads axes, numbers and bars; an ugly or
+   dull graph, a wrong face and a wrong idea only you can see.
 6. Repo: `uv run tools/qc.py --layout` for clipped text and the 28 px floor.
 7. Hand-off note: clip path, reference (id, graph, time), side-by-side path, cue words, data file.
 

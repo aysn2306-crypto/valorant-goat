@@ -96,7 +96,7 @@ questions, honesty, files, the PC and models. Neither is repeated here. On top o
 - **Open the reference image, every time.** Pick the frame from a contact sheet
   (`<skill>/scripts/refsheet.py`), the finished one, and make the side-by-side from that frame file with
   `<skill>/scripts/sbs.py`, never from an older side-by-side. Then open the side-by-side and check the ref half.
-- Real axes. Vary chart shapes. Short titles, no explanation text under them, +N arrows instead of text labels.
+- Both axes named, with values; `graph_check.py` at zero FAIL. Vary chart shapes. Short titles, no explanation text under them, +N arrows instead of text labels.
 - Few words; labels 28 px+ at 1080p, inside the chart, never overlapping, cut off, crossed by a line, or covered by a
   logo or photo. No source lines, method lines or internal codes on screen (they go in the description).
 - Elements appear on the word that names them (cue words are prefix matches: "six" hits "sixty"; pick a unique word and

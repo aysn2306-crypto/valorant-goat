@@ -20,7 +20,7 @@ Write the result of each step into the draft's report. A step you couldn't do is
 6. **Screen = speech:** every named play has its clock proof row (game clock, event time, word time, frame). Walk the line sheets line by line; no ambient gameplay; every
    voiced number visible when said; no 20 s on one thing.
 7. **Clips:** each has a frame sheet + transcript, ends ~0.5 s after the last word and before the camera cuts, never mid-sentence.
-8. **Graphics:** every new or re-rendered one has its side-by-side in `REF-REGISTRY.csv` against a pro reference, and you
+8. **Graphics:** `quality-bar/tools/graph_check.py` zero FAIL, every page it writes opened and its list ticked; every new or re-rendered one has its side-by-side in `REF-REGISTRY.csv` against a pro reference, and you
    opened each one and its ref half shows the named graph (not gameplay, a blank frame or our own video); no
    overlaps, cut-off text, empty circles or crossed text; watch each changed scene once at full speed.
 9. **Script:** goat-script check run, the voice table (`<script>.voice.md`) filled for this version with zero FAIL; no "AI", "honestly" or reused lines; every claim backed; names checked.

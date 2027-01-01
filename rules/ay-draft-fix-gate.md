@@ -16,6 +16,10 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - Then `quality-bar/tools/cheap_look.py <render> --out <dir> --past quality-bar/titles/*.json`, also zero FAIL (ay 23 Dec: Valorant draft 2
   passed the bar check and still looked "so cheaply made"). Play every LISTEN line, and tick its by-eye list.
 
+- Then `quality-bar/tools/graph_check.py <render> --graphs <video>/GRAPHS.csv --script <script.md> --out <dir>`, zero FAIL, every page it writes opened (ay 1 Jan 2027:
+  "no X and Y axes showing the percentages of what's going on"). `qa_gate.py` runs it too (G4). Why it got through before: nothing looked at axes,
+  and the reference was opened after the render instead of before the code.
+
 ## Section 3, before delivery: machine checks on the render
 - **Shot-match table, a hard gate (ay 14 Dec 22:45, the number one rule).** Write `<draft>/SHOT-MATCH.md` with one row
   per footage or gameplay segment: time, the words said over it, what its frames show (from the line sheet you opened,
