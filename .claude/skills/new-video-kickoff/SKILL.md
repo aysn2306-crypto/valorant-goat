@@ -99,8 +99,8 @@ with their usernames, never invented ones.
 2. **Beat sheet for the script** (ay 12 Dec script method): per part, the point, the facts and the numbers with
    sources. ay voice-notes each part in their own words and saves them to
    `%USERPROFILE%\Videos\voiceover-takes\voice-notes\<video>\`; we stage and transcribe them (ElevenLabs Scribe,
-   whisper if credits are out: ay-voiceover step 0), keep ay's words, tighten and add stats with
-   `goat-script`, then ay reads it aloud when recording. No voice notes yet: write the beats from our research and go on. The first
+   whisper if credits are out: ay-voiceover step 0), keep ay's words, and write the rest with
+   `goat-script` (`references/WRITE-A-PART.md`). No voice notes yet: write the beats from our research and go on. The first
    draft's picture runs on those voice notes, or on the Piper scratch voice (`tools/scratch-vo/`) until they exist;
    scratch audio is never published.
 3. **Graphics list:** each graphic with the line it sits under, the data shape and the named pro reference frame

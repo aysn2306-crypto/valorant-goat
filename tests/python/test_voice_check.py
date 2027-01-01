@@ -1,4 +1,4 @@
-"""voice_check.py (goat-script): a script can't pass without a true, up to date row for every line. All text here is invented."""
+"""voice_check.py (goat-script): a script needs a true, up to date row for every line and every part. All text here is invented."""
 import os, re, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
@@ -14,9 +14,10 @@ It made me wonder why nobody ever repairs a bicycle in winter, because the snow 
 """
 SCRIPT = """## One
 **1.** Yes, the red kettle boils faster, but when you think of a morning you go for the old copper one.
-**2.** Gardeners argue about tomatoes all summer, and honestly the soil decides it before anyone plants a seed.
+**2.** Gardeners argue about tomatoes all summer, and the soil decides it before anyone plants a seed.
 """
-GOOD = {"1": ("AY", "F01", "when you think of a morning", ""), "2": ("NEW", "F01", "but when you think of", "gives the usual argument first, then turns")}
+GOOD = {"1": ("AY", "F01", "when you think of a morning", ""), "2": ("NEW", "-", "", "")}
+PART = "tomatoes are decided before summer | that answers the gardening question | so what about the soil"
 
 
 class VoiceCheck(unittest.TestCase):
@@ -30,8 +31,8 @@ class VoiceCheck(unittest.TestCase):
         r = subprocess.run([sys.executable, str(TOOL), str(self.p / "s.md"), *args], capture_output=True, text=True, env=env)
         return r.returncode, r.stdout + r.stderr
 
-    def fill(self, rows):
-        self.run_it("--start"); t = (self.p / "s.voice.md").read_text()
+    def fill(self, rows, part=PART):
+        self.run_it("--start"); t = (self.p / "s.voice.md").read_text().replace("| One |  |  |  |", f"| One | {part} |")
         for i, (kind, src, words, note) in rows.items():
             t = re.sub(rf"^\| {i} \| (\w+) \|.*$", lambda m: f"| {i} | {m.group(1)} | {kind} | {src} | {words} | {note} |", t, flags=re.M)
         (self.p / "s.voice.md").write_text(t)
@@ -51,18 +52,39 @@ class VoiceCheck(unittest.TestCase):
         self.fill({**GOOD, "2": ("AY", "F01", "but when you think of", "")}); code, out = self.run_it()
         self.assertEqual(code, 1); self.assertIn("marked AY", out)
 
-    def test_new_line_on_what_ay_said_fails(self):
-        self.fill({**GOOD, "1": ("NEW", "F02", "it made me wonder", "says the thought before the point")}); code, out = self.run_it()
-        self.assertEqual(code, 1); self.assertIn("ay already talked about this in F01", out)
+    def test_new_line_on_what_ay_said_warns(self):
+        self.fill({**GOOD, "1": ("NEW", "-", "", "")}); code, out = self.run_it()
+        self.assertEqual(code, 0, out); self.assertIn("ay talked about this in F01", out)
+
+    def test_part_without_a_reason_fails(self):
+        self.fill(GOOD, part=" |  | "); code, out = self.run_it(); self.assertEqual(code, 1); self.assertIn('part "One": what the viewer thinks', out)
+
+    def test_number_without_a_source_fails(self):
+        (self.p / "s.md").write_text(SCRIPT.replace("all summer", "for 90 days")); self.fill(GOOD); code, out = self.run_it()
+        self.assertEqual(code, 1); self.assertIn("line 2: has a number and no source", out)
+        self.fill({**GOOD, "2": ("NEW", "data/garden.csv", "", "")})
+        code, out = self.run_it(); self.assertEqual(code, 0, out)
+
+    def test_fillers_fail_and_plain_uses_pass(self):
+        def out_for(text): (self.p / "s.md").write_text(SCRIPT + f"**3.** {text}\n"); self.fill({**GOOD, "3": ("NEW", "-", "", "")}); return self.run_it()
+        for bad in ("It was, like, really cold in the shed.", "The shed is cold, you know.", "This ranking was made by a model, so it's not perfect."):
+            self.assertEqual(out_for(bad)[0], 1, bad)
+        for ok in ("Plants like basil need the warm side.", "Do you know how a greenhouse works?"):
+            code, out = out_for(ok); self.assertEqual(code, 0, out)
+
+    def test_same_words_in_three_lines_warn(self):
+        (self.p / "s.md").write_text(SCRIPT + "".join(f"**{i}.** But then there is the {w} shed.\n" for i, w in ((3, "green"), (4, "old"), (5, "tall"))))
+        self.fill({**GOOD, **{str(i): ("NEW", "-", "", "") for i in (3, 4, 5)}}); code, out = self.run_it()
+        self.assertEqual(code, 0, out); self.assertIn("is in lines 3, 4, 5: say it once", out)
 
     def test_changed_line_needs_a_new_row(self):
         self.fill(GOOD); (self.p / "s.md").write_text(SCRIPT.replace("tomatoes", "carrots")); code, out = self.run_it()
         self.assertEqual(code, 1); self.assertIn("line 2: new or changed", out)
         self.run_it("--start"); t = (self.p / "s.voice.md").read_text(); self.assertIn("when you think of a morning", t)
 
-    def test_even_script_fails(self):
-        (self.p / "s.md").write_text("## One\n" + "\n".join(f"**{i}.** This plain sentence number {i} always has exactly ten words." for i in range(1, 121)))
-        self.run_it("--start"); code, out = self.run_it(); self.assertEqual(code, 1); self.assertIn("FAIL sentences are too even", out)
+    def test_sentence_length_is_not_scored(self):
+        (self.p / "s.md").write_text("## One\n" + "\n".join(f"**{i}.** This plain sentence always keeps the same length." for i in range(1, 121)))
+        self.fill({str(i): ("NEW", "-", "", "") for i in range(1, 121)}); code, out = self.run_it(); self.assertEqual(code, 0, out)
 
     def test_missing_corpus_says_so(self):
         code, out = self.run_it(corpus="gone.md"); self.assertEqual(code, 1); self.assertIn("AY-FREESTYLE.md not found", out)

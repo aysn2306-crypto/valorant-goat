@@ -10,7 +10,7 @@ Newer rules, if there are any, are in `rules/short-scripts.md` on `main` and win
 ay, 23 Dec 2026: study how Shorts with 1M+ views talk, find their intro, middle and ending, and use it for ours.
 
 **Order when things differ:** ay's own line, word for word. Then a true number. Then the patterns here. For ay's voice use
-`goat-script`, sections 1 and 1b. Its sections on long videos (chapters, conclusion, named methods, limits) don't apply to a Short.
+`goat-script`, section 1. Its sections on long videos (chapters, conclusion, named methods, limits) don't apply to a Short.
 
 ## What the study can and can't say
 48 narrated Shorts over 1M views from 14 channels, 18 under 1M from the same channels, 21 small ones from 12 other channels

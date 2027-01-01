@@ -23,7 +23,7 @@ Write the result of each step into the draft's report. A step you couldn't do is
 8. **Graphics:** `quality-bar/tools/graph_check.py` zero FAIL, every page it writes opened and its list ticked; every new or re-rendered one has its side-by-side in `REF-REGISTRY.csv` against a pro reference, and you
    opened each one and its ref half shows the named graph (not gameplay, a blank frame or our own video); no
    overlaps, cut-off text, empty circles or crossed text; watch each changed scene once at full speed.
-9. **Script:** goat-script check run, the voice table (`<script>.voice.md`) filled for this version with zero FAIL; no "AI", "honestly" or reused lines; every claim backed; names checked.
+9. **Script:** each part answers the three questions of goat-script `WRITE-A-PART.md` and a fresh reader has read it; the voice table (`<script>.voice.md`) filled for this version with zero FAIL; no "AI", "honestly" or reused lines; every claim backed; names checked.
 10. **Voice:** last takes, no repeats, stumbles, half words, abandoned sentences or missing pieces.
 11. **Complete:** no stand-ins, slates or stills where footage was asked; every download was done before the build.
 12. **Council** (`video-council`) when ay asks, and side by side against the channel's last published video (the floor:

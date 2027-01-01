@@ -14,3 +14,6 @@ commit `ce410fe`, word for word:
 If the clone doesn't have the commit: `git fetch origin main --unshallow`, or read it on GitHub under that commit.
 
 29 Dec 2026: the approval rules (`2026-12-29/ALL-questions-and-approvals.md`), replaced by "Decide, don't ask" in `ALL.md`.
+
+1 Jan 2027: goat-script's voice guide and its targets for sentence length, replaced by `references/WRITE-A-PART.md`. Old text:
+`git show b9139a8:.claude/skills/goat-script/references/AY-VOICE.md`, and `SKILL.md` and `scripts/voice_check.py` beside it.
