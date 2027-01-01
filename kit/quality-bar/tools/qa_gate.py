@@ -7,6 +7,8 @@ What it checks automatically (each check names the ay rule it comes from):
   C1 a clip that runs into the source's next shot (shot change in its last 1.2 s)                ay 5 Dec 08:12
   G1 a new/changed graphic with no reference side-by-side in quality-bar/REF-REGISTRY.csv        ay 5 Dec 04:36
   G2 a one-frame glitch in a new/changed animated graphic (frame-by-frame scan)                  ay 5 Dec 08:12
+  G4 a graph nobody can read: axes without names or values, the line's numbers missing, uneven
+     bars, a dial, no reference picture (graph_check.py with the video's GRAPHS.csv)              ay 1 Jan 2027
   T4 a graph that opens as a title over empty axes for more than 3 s                       LOCKED 24 Nov "no empty screens"
   T5 visuals changed since the last draft ay watched, on lines ay did not name             RULES 2 Dec 08:05 R1/R2
   T6 lines in the last draft that are gone now (only ay cuts)                              RULES 3 Dec 05:25, memory 3 Dec 08:21
@@ -35,6 +37,7 @@ them from --render; without --render the gate FAILs (G0) instead of skipping the
 segment id (the "graphic" column of quality-bar/REF-REGISTRY.csv, e.g. L1 or L2.2; the line id L2 also matches).
 Media root: without --media-root the gate tries the timeline's sibling public/ (src/timeline.json -> public/), then
 edit-engine/public, then psych-video, and prints the one it used. A clip or graphic file that is not found is a FAIL.
+GRAPHS.csv: one row for each graphic, written before the code (columns: graph_check.py). Read from --graphs, else from beside the script.
 --short (automatic when the timeline is under 90 s): one ## chapter heading is enough for W1.
 --no-voice "why" turns V1 into a WARN that has to be told to ay with the draft (demo footage, a cut with no script).
 Needs: ffmpeg, numpy, pip install rapidocr-onnxruntime opencv-python-headless (for S1/S2)."""
@@ -455,11 +458,32 @@ def check_glitches(changed, media, rep, render=None):
             rep.add("FAIL", "G2", f"{b}: one-frame glitch at {', '.join(f'{h / FPS:.2f}s' for h in hits[:6])} (frame differs from both neighbours, which match). Check those frames (ay 5 Dec: 7:07 glitch).")
 
 
+def check_graphs(segs, path, script, render, rep, out):
+    """G4: every graphic has its row in GRAPHS.csv, and every graph can be read without the voice (graph_check.py)."""
+    path = path or next((p for p in (os.path.join(os.path.dirname(os.path.abspath(script or ".")), "GRAPHS.csv"),) if os.path.isfile(p)), None)
+    need = [s for s in segs if is_graphic(s)]
+    if not need: return
+    if not path or not os.path.isfile(path):
+        rep.add("FAIL", "G4", f"No GRAPHS.csv for {len(need)} graphics. One row for each, written before the code: what each axis is called, its first and last value, the one point, the reference picture (top of graph_check.py)."); return
+    if not render: return  # G0 reports it
+    try: sys.path.insert(0, HERE); import graph_check as gc
+    except Exception as e: rep.add("FAIL", "G4", f"graph_check.py could not run: {e}"); return
+    rows = {r["id"].strip(): r for r in gc.load(path)}; todo = []
+    for s in need:
+        r = rows.get(gkey(s)) or rows.get(str(s.get("id"))) or rows.get(base_id(s.get("id")))
+        if not r: rep.add("FAIL", "G4", f"{gkey(s)} ({ts(s['from'])}) has no row in {path}."); continue
+        todo.append({**r, "id": gkey(s), "start": s["from"] / FPS, "end": (s["from"] + s["dur"]) / FPS})
+    if not todo: return
+    for lv, m in gc.check(render, todo, open(script, encoding="utf-8").read() if script else "", os.path.join(out, "graphs")): rep.add(lv, "G4", m)
+    rep.add("INFO", "G4", f"{len(todo)} rows checked. Open every picture in {os.path.join(out, 'graphs')} (ours beside the reference) and tick this list:\n" + gc.BY_EYE)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--timeline"); ap.add_argument("--prev-timeline"); ap.add_argument("--allowed", default="")
     ap.add_argument("--script"); ap.add_argument("--ideas"); ap.add_argument("--render")
     ap.add_argument("--media-root", action="append"); ap.add_argument("--out", required=True)
+    ap.add_argument("--graphs", help="the video's GRAPHS.csv (default: beside the script)")
     ap.add_argument("--no-ocr", action="store_true"); ap.add_argument("--no-sheets", action="store_true")
     ap.add_argument("--root", help="the project's shared folder (default $PROJECT_FILES or /mnt/project-files)")
     ap.add_argument("--short", action="store_true", help="a Short or test cut: one chapter heading is enough (automatic when the timeline is under 90 s)")
@@ -505,6 +529,7 @@ def main():
         ch = changed_graphics(segs, a.prev_timeline, media)
         check_refs(ch, rep); check_glitches(ch, media, rep, a.render)
         if not a.no_ocr: check_screen_text(segs, media, rep, a.out, a.render)
+        check_graphs(segs, a.graphs, a.script, a.render, rep, a.out)
         if not a.no_sheets: sheets = shot_sheets(segs, media, lines_by_id, a.out, a.render)
     if a.render: check_render(a.render, rep)
     nf, nw = rep.count("FAIL"), rep.count("WARN")

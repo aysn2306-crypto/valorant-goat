@@ -14,7 +14,7 @@ use them. These are hard blocks in every video project, from draft 1:
 - **Beat sheet with a picture for every line**: what is on screen, the reference frame it copies, the clip or photo
   file. Footage under every named event and every chapter opener; player photos on every graph that names a player.
 - **The draft gate, before ay sees any draft:** `kit/quality-bar/tools/bar_check.py` on the render with zero FAIL and
-  its sheet opened (the draft next to the channel's last published video), `qa_gate.py` with zero FAIL, a side-by-side
+  its sheet opened (the draft next to the channel's last published video), `qa_gate.py` and `graph_check.py` with zero FAIL, a side-by-side
   in `REF-REGISTRY.csv` for every graph, and the `ay-video-rules` pre-delivery checklist. A draft that fails any of these
   is not sent; fix and re-run. The coordinator checks the gate's result before relaying a draft.
 - **Proof it was opened:** a project's first video thread names in its first reply the recipe, the code map, the
