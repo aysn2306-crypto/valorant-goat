@@ -33,3 +33,5 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
 - `voice_check.py` checks facts, fillers, ay's own lines and the three answers for each part. It can't see whether a script is good, so zero FAIL is never a reason to call one good.
 - ay doesn't want to read scripts, and gets no ask to approve one. ay's recorded takes are not a model of ay's voice: ay is mostly reading our lines there.
 - No fillers: "you know", a loose "like", "honestly", "a model made this, so it's not perfect" (ay 1 Jan 2027).
+- **Show how the model works** (ay 2 Jan 2027: "I want to sound professional, sound smart like we did in my first video. Get into the stats, talk about the nitty-gritty"). What the simple way
+  gets wrong, the idea and the sport it comes from, one sum on a known name, the test, our choice: WRITE-A-PART.md, step 3. A claim that our model beats another measure waits for its test result.
