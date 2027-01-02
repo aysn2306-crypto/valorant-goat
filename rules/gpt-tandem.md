@@ -82,6 +82,10 @@ says so in its report, with the reason. ay is not the messenger: Claude puts the
   So: GPT for the idea and a first scene, Claude for cloth, light, people, letters and the final render. Hand it our models and photos in the job's `parts/`. How it went: the library's `jobs/2027-01-01-line-79-three-goes/OUR-CHECK.md`.
 - **One heavy job at a time (2 Jan).** Two halves of a 38 minute draft sent together used up the day before the second was done. A half takes about 15 minutes; short jobs after it (four 10 second pieces, two
   songs of 7 minutes, two pictures) still fitted in the same window. Ask about jumps and cuts without naming your own times: an answer that finds them by itself can be trusted.
+- **Keep a listening ask small (2 Jan).** "Turn up every gap, look for repeated bars" made GPT run 500 commands on 14 minutes of sound and it ran out before the answer. The same kind of
+  job with "listen once, about 80 commands at most, then write with what you have" took 12 minutes and came back whole. Repeated bars, levels and old voices we measure ourselves, free.
+- **There is a weekly limit too (2 Jan).** After about six heavy jobs in two days ChatGPT said "out of usage until" a date six days off, for every project on the account. So the near-final
+  draft comes first, and a part that will still be rebuilt isn't sent to be heard.
 - **For a hero moment GPT draws its own idea first, then sees ours and has to choose (2 Jan).** It picked ours over its own, gave three faults with a fix each, and redrew our last frame as the target for light and material.
 - First job after a big change is a say-back: questions whose answers are only in the pictures. A wrong answer means nothing it draws counts yet.
 - "Something specific will always beat just references here and there" (ay 30 Dec): name the exact moment and the picture codes that fit it.
