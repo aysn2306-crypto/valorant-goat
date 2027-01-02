@@ -67,6 +67,32 @@ class GraphCheck(unittest.TestCase):
         self.assertEqual(run(frame(UP, ["GAMES WON"], EVEN), s), ["R5"])
         self.assertEqual(run(frame(UP, ["GAMES WON", "69%"], EVEN), s), [])
 
+    def test_number_on_a_scene_that_is_no_graph_counts(self):
+        s = "**7.** They won 69% of their games at 15 minutes in 2023.\n"
+        class P:
+            def __init__(self, *a): pass
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def map(self, fn, jobs, chunksize=1): return [dict(frame(UP, ["GAMES WON"] if j[2] == "bars" else ["69%"], EVEN), t=j[1]) for j in jobs]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(gc, "Pool", P), mock.patch.object(gc, "sheets"), mock.patch.object(gc, "small"), mock.patch.object(gc.subprocess, "run"):
+            ref = Path(d) / "ref.jpg"; ref.write_text("x")
+            g = dict(id="g", start=0, end=9, kind="bars", x="names", y="GAMES WON: 0 .. 100", lines="7", point="p", who="T1: logo", ref=str(ref), look='"GAMES WON"')
+            self.assertEqual([m[:2] for lv, m in gc.check("x.mp4", [g, dict(id="m", start=10, end=19, kind="art", lines="7")], s, d) if lv == "FAIL"], [])
+
+    def test_letters_under_the_axis_are_no_bars(self):
+        try:
+            import cv2
+            import numpy as np
+        except ImportError:
+            self.skipTest("cv2 is missing")
+        im = np.full((540, 960, 3), 230, np.uint8); cv2.line(im, (100, 400), (800, 400), (20, 20, 20), 3)
+        for i in range(20):
+            cv2.rectangle(im, (110 + 30 * i, 411 - 200), (124 + 30 * i, 398), (60, 60, 200), -1)
+        for i in range(40):
+            cv2.rectangle(im, (300 + 7 * i, 405), (302 + 7 * i, 418), (20, 20, 20), -1)
+        box = (298 / 960, 404 / 540, 582 / 960, 419 / 540, "WINS IN A ROW")
+        self.assertEqual({int(b[1]) for b in gc.bars(im, None, [box])}, {15})
+
     def test_slash_years(self):
         self.assertEqual([x[0] for x in gc.text_rules(frame(text=["T1 2022/23/24"]))], ["YEAR"])
         self.assertEqual(list(gc.text_rules(frame(text=["T1 2022-24"]))), [])

@@ -118,8 +118,8 @@ def axis_lines(gray):
     return None
 
 
-def bars(img, ax):
-    """runs of colour standing on or hanging from the longest flat line: [(left, width)] in px"""
+def bars(img, ax, words=()):
+    """runs of colour standing on or hanging from the longest flat line: [(left, width)] in px. Letters are no bars: words = text boxes"""
     import cv2
     h, w = img.shape[:2]; g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     L = cv2.HoughLinesP(cv2.Canny(g, 40, 120), 1, np.pi / 180, 90, minLineLength=int(w * 0.3), maxLineGap=8)
@@ -131,6 +131,7 @@ def bars(img, ax):
             s = img[y + dy].astype(int); bg = np.median(s, axis=0); on = np.abs(s - bg).sum(1) > 60
             if on.mean() > 0.5: on = np.abs(s - np.percentile(s, 10, axis=0)).sum(1) > 60
             d = np.diff(np.r_[0, on, 0]); r = [(a, b - a) for a, b in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if b - a > 2]
+            r = [q for q in r if not any(x0 * w - 2 <= q[0] and q[0] + q[1] <= x1 * w + 2 and y0 * h - 2 <= y + dy <= y1 * h + 2 for x0, y0, x1, y1, *_ in words)]
             if len(r) > len(best): best = r
     return best
 
@@ -147,7 +148,7 @@ def read(job):
         g = [m for m in re.finditer(r"[+\-−]?\d[\d,]*%?", s)]
         if len(g) > 1 and re.fullmatch(r"(?:\s*[+\-−]\d+%?){2,}|\d+(?:\s+\d+)+", s.strip()):
             n += [(x0 + (x1 - x0) * m.start() / len(s), y0, x0 + (x1 - x0) * m.end() / len(s), y1, m.group(), num(m.group())) for m in g]
-    return dict(t=t, w=w, path=path, text=[b[4] for b in tk], box=tk, up=scale(n, 1), along=scale(n, 0), axes=axis_lines(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)), bars=bars(img, 0) if kind == "bars" else [])
+    return dict(t=t, w=w, path=path, text=[b[4] for b in tk], box=tk, up=scale(n, 1), along=scale(n, 0), axes=axis_lines(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)), bars=bars(img, 0, tk) if kind == "bars" else [])
 
 
 def flat(s): return re.sub(r"[^a-z0-9%+\-]", "", s.lower().replace("−", "-"))
@@ -202,6 +203,7 @@ def check(render, rows, script="", out=".", listed=True):
             seen.setdefault(s.split(": ", 1)[1], (lv, s))
     R += seen.values()
     if years: R.append(("FAIL", f'R9 years with a slash ("{min(years)[1]}") at {", ".join(tc(t) for t, _ in sorted(years)[:40])}: years take a dash, 2022-24 (ay 1 Jan 2027).'))
+    beside = {}                                                       # what scenes that are no graph show: it counts as shown, but asks nothing
     for r in rows:
         F, kind = r["_f"], r["kind"]; w = f'{r["id"]} ({tc(float(r["start"]))})'; add = lambda s, lv="FAIL": R.append((lv, f"{s[:2]} {w}: {s[3:]}"))
         if not F: add("R1 no frame could be read at these times."); continue
@@ -211,7 +213,10 @@ def check(render, rows, script="", out=".", listed=True):
             if (not listed or kind in NOT) and f["along"] and not f["up"] and len(f["along"]) > 5: add(f"R3 values along the bottom but none up the side at {tc(f['t'])}. Look at it.", "WARN"); break
         if not listed: continue
         if kind in NEVER: add(f"R2 a {kind}: never again (ay 1 Jan 2027). Show the thing itself, or a graph with numbers."); continue
-        if kind in NOT: continue
+        if kind in NOT:
+            for i in re.split(r"[,\s]+", (r.get("lines") or "").strip()):
+                if i: beside.setdefault(i, set()).update(t.replace(",", "") for f in F for t in f["text"])
+            continue
         if kind not in PLOT | OTHER: add(f'R1 kind "{kind}" is none of the kinds in the list at the top of graph_check.py.'); continue
         miss = [c for c in ("point", "who", "lines", "look") + (("x", "y") if kind in PLOT else ()) if not (r.get(c) or "").strip()]
         if miss: add("R1 empty in GRAPHS.csv: " + ", ".join(miss) + ".")
@@ -249,7 +254,7 @@ def check(render, rows, script="", out=".", listed=True):
             if i: shown.setdefault(i, [set(), w])[0].update(t.replace(",", "") for t in T)
     for i, (have, w) in shown.items():
         for v, loose, _ in said(script, [i]):
-            n = v.replace(",", "").rstrip("%"); hit = any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d.]*\d)", h) for h in have)
+            n = v.replace(",", "").rstrip("%"); hit = any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d.]*\d)", h) for h in have | beside.get(i, set()))
             if not hit: R.append(("WARN" if loose else "FAIL", f'R5 line {i} says {v}, no graph of that line shows it (first graph: {w}).'))
     if listed: small([r for r in rows if r["_f"] and r["kind"] not in PLOT | OTHER | NEVER], out); sheets([r for r in rows if r["kind"] in PLOT | OTHER | NEVER and r["_f"]], out)
     return R
