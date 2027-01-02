@@ -30,13 +30,23 @@ Put the facts away and say the whole part in one go. These are the beats. Use th
 
 The reason comes from our game data or a source we can name. No reason found: say what happened and leave it there. Never invent one.
 
+**A part that uses our model shows how it works** (ay 2 Jan 2027: "sound smart like we did in my first video. Get into the stats, talk about the nitty-gritty, the details of the
+algorithms"). Half of the first video was that, and its viewers asked to test the model themselves. A result without its working is a list of teams. In this order, leaving out what the part doesn't need:
+1. **What the simple way gets wrong,** with one team or player that came out silly. Best is a mistake we really made ("my first version had Faker in 14th"). Never make one up.
+2. **The idea and where it comes from:** chess, American football, baseball, basketball, a casino. Say its real name once, then what it does in one sentence a friend could repeat.
+3. **One sum on a name the viewer knows,** small enough to follow by ear (first video: 77% with him, 64% without him, so is he worth 13%? Not really, and why). One sum an idea; the rest goes on the graph.
+4. **Does it work?** What it was tested on, against what, and what the other one scored. No result yet: no claim.
+5. **What we chose ourselves and why,** and what changes if you'd choose differently. That is where viewers start arguing.
+Then the graph and the winner. Two fixes in a row lose people: after one hard idea comes a team or a play.
+
 **Invented example.** Before: "The Foxes led by 1,900 gold at 15 minutes and won 81% of their games. The Bears led by 1,400 and won 74%."
 After: "The Foxes' jungler basically lived in the top lane, so by the time the first tower fell, their top laner already had a full item more than the guy in front of him. You
 could send your own jungler up there to stop it, but then nobody's near the dragon. So most teams just picked which one to lose."
 
 ## 4. Cut
 - A fact that doesn't change what the viewer thinks. A second example of the same thing. A team that came up "for no reason".
-- Method nobody would doubt. Say how we measured it once, where a fan would ask, and only what they'd ask.
+- Settings that don't change what a friend would say about the model: sample rules, decimals, names of tests. The idea, one sum and the proof stay (step 3). Until 2 Jan 2027 this line said
+  to cut the method, and the next script's scoring part came out as results with no working.
 - A third number in a row. One number next to what it should have been beats four in a list, and the graph shows the rest.
 - Lines that label ("this is the part about"), announce, sum up, or explain the joke. Questions we asked ay: they are not lines for the video.
 - Fillers and hedges: "you know", a loose "like", "honestly", "so it's not perfect". ay says some of them when talking and wants them out (1 Jan 2027: "It holds up and
@@ -48,6 +58,8 @@ Now check every name, number and date against its file, and fix the sentence, no
 
 ## 6. The reads
 - **Next to the part before.** Could they swap places? Then it's a list, and step 1 isn't answered.
+- **Joins:** many sentences in a row that open on And, But, So or Then sound like a machine joining facts (League script 29: 46% of its sentences, the first video: 22%). Start on the team,
+  the number or the reason. This is for your ear, not a score.
 - **Out loud:** a row of short lines that pose ("And then it happened.") is as written as a list of stats. Join them the way you'd say them.
 - **A fresh reader, no context:** a helper that hasn't seen our notes reads it once and says what it learned, where it got lost and what it would skip. Fix those, then stop.
 Nobody can promise it sounds like ay. Don't claim it, and don't ask ay to read a script: ay hears it in the draft.

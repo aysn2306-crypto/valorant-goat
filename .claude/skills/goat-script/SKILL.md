@@ -108,10 +108,10 @@ rules in place or something." We did: the old check scored sentence lengths and 
   elite who left their mark), not as rank ranges.
 - Then climb bottom to top, giving the reason for each surprising placement.
 
-## 5. Showing the working (MachineLoLing, checked 25 Nov)
-Expert is showing the working where a fan would doubt the result, once. It is not a quota: the old rule of a sample size, a limit and a worked example in every part is
-gone, because it filled the script with lines that proved nothing.
-- Use what the doubt needs: the method in one plain clause, where the data is from and how much, why a cut-off exists, one worked example with real numbers, or a baseline
+## 5. Showing the working (MachineLoLing, checked 25 Nov; ay 2 Jan 2027)
+The details of our model are what viewers come for, so a part that uses it shows how it works: the five steps are in WRITE-A-PART.md, step 3. They are an order, not a quota for every part.
+On 1 Jan 2027 this section said to show the working only where a fan would doubt the result. That was wrong: ay missed "the nitty-gritty, the details of the algorithms" the next day.
+- The pieces: the method in one plain clause, where the data is from and how much, why a cut-off exists, one worked example with real numbers, or a baseline
   ("if you just picked players from the winning teams, you'd get 58%").
 - A real limit is said once, plainly, and the next clause is confident. No hedging, and no "a model made this, so it's not perfect" (ay 1 Jan 2027).
 - Don't fake credentials: ay is new to the maths and says so in the outro.
