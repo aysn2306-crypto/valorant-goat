@@ -37,6 +37,8 @@ differ, this file wins. Add a new rule as a dated bullet at the end (`README.md`
   dramatic, like once or twice a video type thing"). It sits only on a truly dramatic beat, such as one player far above
   everyone just before the camera reaches them, never in normal talking and never on a graph where the named player isn't
   the standout. This replaces "1-3 story drops per chapter" and the dip at each new graph.
+- **New words in a finished mix: build that stretch again from the stems, never subtract the old voice (2 Jan).** What the limiter changed stays behind: in four places the old voice was still there, 14 dB under the
+  new one, with words you could make out. Loudness, transcript and gap checks all passed; GPT heard it. Test: turn up the gaps between sentences and run speech recognition on them. It must find nothing.
 - **Scan the finished music stem for silence before a draft.** A gap between two beds, or a volume curve that touches zero,
   is heard as a mistake. List every dip under the voice with its time and match each one to a clip or a planned stop.
   Anything left over is a bug.
